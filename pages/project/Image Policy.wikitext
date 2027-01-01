@@ -1,7 +1,7 @@
 {{policy}}
-This policy sets out what may be uploaded to Coasterpedia. For how to upload, see '''[[Help:Uploading images]]'''.
+This policy says what you can upload to Coasterpedia. For how to upload, see '''[[Help:Uploading images]]'''.
 
-Coasterpedia is freely licensed and read worldwide. Uploading an image you have no right to upload puts us and the people reusing our content at risk of legal action, so this policy is enforced: files that breach it are deleted.
+Coasterpedia is freely licensed and read worldwide. Uploading an image you have no right to upload puts us and the people reusing our content at risk of legal action, so we delete files that break this policy.
 
 ==What you may upload==
 *'''Photographs you took yourself''', released under a licence you are willing to give. You keep the copyright.
@@ -9,19 +9,19 @@ Coasterpedia is freely licensed and read worldwide. Uploading an image you have 
 *'''Files from the sources the [[Coasterpedia:Image Wizard|Image Wizard]] lists''', on the terms shown there.
 *'''Publicity material''' issued by a park, manufacturer or operator for public use, marked as such.
 *'''Logos''', where needed to illustrate the subject of an article.
-*'''Photos no longer in copyright''', our content is hosted in the UK and we are bound by its copyright laws, this differs from US copyright law and is often stricter, see [https://www.gov.uk/government/publications/copyright-notice-duration-of-copyright-term/copyright-notice-duration-of-copyright-term GOV.UK] for official advice
+*'''Photos no longer in copyright''' under UK law. Coasterpedia is hosted in the UK, so UK copyright law applies, and it is often stricter than US law. [https://www.gov.uk/government/publications/copyright-notice-duration-of-copyright-term/copyright-notice-duration-of-copyright-term GOV.UK's guidance] explains how long copyright lasts.
 
 ==What you may not upload==
 *Photographs taken by somebody else that you found online and cannot license.
 *Images copied from park or manufacturer websites, other wikis, forums, social media or fan sites, unless a free licence is stated there.
 *Screenshots of video, satellite imagery or Street View.
 *Files with a watermark or credit removed, or edited to obscure their origin.
-*Files you cannot reliably determine the origin.
+*Files whose origin you can't find out for certain.
 
-Being unable to find a copyright notice is not the same as a file being free to use. Assume material is copyrighted unless it says otherwise.
+If you can't find a copyright notice, that doesn't mean a file is free to use. Assume material is copyrighted unless it says otherwise.
 
 ==Attribution==
-Every file must record where it came from and who made it. The [[Coasterpedia:Image Wizard|Image Wizard]] collects this and writes it into the file page, you do not need to add it by hand.
+Every file must record where it came from and who made it. The [[Coasterpedia:Image Wizard|Image Wizard]] collects this and writes it into the file page, so you don't need to add it by hand.
 
 Where a licence requires the author to be credited, the author's name must be on the file page. A link to the page you found it on is not a substitute for naming the photographer.
 
@@ -31,9 +31,9 @@ Where a licence requires the author to be credited, the author's name must be on
 *Identify the park and the ride or rides that are the subject of the photo, so it can be found and used.
 
 ==Challenged files==
-Any editor may question a file's licensing. Files whose origin cannot be established are listed at [[:Category:Pictures of unknown origin]] and may be deleted after a reasonable period.
+Any editor may question a file's licensing. We list files whose origin we can't establish at [[:Category:Pictures of unknown origin]], and may delete them after a reasonable period.
 
-If you are the copyright holder of a file hosted here and believe it was uploaded without permission, please [[Coasterpedia:Contact us|contact us]] and it will be removed.
+If you hold the copyright in a file here and think it was uploaded without your permission, [[Coasterpedia:Contact us|contact us]]. If it was added without a licence that allows it, we'll remove it.
 
 ==See also==
 *[[Help:Uploading images]]

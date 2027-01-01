@@ -1,1 +1,2 @@
 __HIDDENCAT__
+Pages that show a year on Coasterpedia, such as [[Coasterpedia:2026]], and the images they use. The page's look and its "Your year" section only load on pages in this category, so don't add anything else to it.

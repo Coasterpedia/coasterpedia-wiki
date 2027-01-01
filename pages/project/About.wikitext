@@ -1,6 +1,6 @@
 [[File:Cptiny.png|right]]
 {{about pages box}}
-'''Coasterpedia and Tilt-A-Wiki''' is a website that documents [[roller coaster]]s, thrill rides, [[amusement park]]s and all related companies, people and technology. Founded on 1 August 2009, it currently has {{NUMBEROFARTICLES}} articles which anybody can edit. It is a collaborative effort which relies on volunteers to expand it and keep it updated. It runs on [[wikipedia:MediaWiki|MediaWiki]], the same software used on [[wikipedia:Wikipedia|Wikipedia]] and is a not-for-profit project hosted by [[User:Lachlan|Lachlan]]. That being said, if you appreciate this website and wish to make a donation towards its upkeep, [https://ko-fi.com/lachlanshanks you can do so here].
+'''Coasterpedia and Tilt-A-Wiki''' is a website that documents [[roller coaster]]s, thrill rides, [[amusement park]]s and all related companies, people and technology. Founded on 1 August 2009, it currently has {{NUMBEROFARTICLES}} articles which anybody can edit. It is a collaborative effort which relies on volunteers to expand it and keep it updated. It runs on [[wikipedia:MediaWiki|MediaWiki]], the same software used on [[wikipedia:Wikipedia|Wikipedia]] and is a not-for-profit project hosted by [[User:Lachlan|Lachlan]]. That being said, if you appreciate this website and wish to make a donation towards its upkeep, [https://ko-fi.com/lachlanshanks you can do so here]. Its ride and park data is also available as JSON through the [https://developer.coasterpedia.net Coasterpedia API].
 
 ==A brief history==
 The wiki was started on Wikia (now Fandom) on 1 August 2009 by [[User:Kirby22|Kirby22]] though little content was added at this time. After almost a year, [[User:MontagnaMagica|MontagnaMagica]] picked up the website and, following large amounts of effort on his part, the website grew and attracted several new users, some of whom became administrators.
@@ -20,6 +20,11 @@ The aim of Coasterpedia is to collect the world's knowledge of rides into one pl
 *For counting your ridden roller coasters, and for pictures and information on travelling roller coasters, see [http://coaster-count.com/ Coaster-Count]
 *For articles, historical information, lists and Creative Commons licensed images, this is the website you are looking for
 Coasterpedia is not affiliated with any of the links posted on this page.
+
+==Using Coasterpedia's data==
+To use our ride and park data in an app, a website or a script, use the [https://developer.coasterpedia.net Coasterpedia API]. It returns roller coasters, other rides, water slides, parks and manufacturers as JSON, with heights, speeds, lengths and opening dates. Keys for non-commercial projects are free, and you can create one yourself by signing in with your Coasterpedia account.
+
+The data and the article text are under [https://creativecommons.org/licenses/by-sa/4.0/ CC BY-SA 4.0]. [[Help:Reusing content from Coasterpedia]] explains how to credit us.
 
 ==See also==
 I'm going to leave out the highly popular roller coaster websites you're probably already aware of here. Please feel free to [[Coasterpedia:Contact us|contact us]] about this list.
