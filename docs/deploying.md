@@ -45,11 +45,19 @@ In a hurry, you can undo the edit on the wiki instead. Later deploys leave that 
 
 ## Setting up the wiki account
 
-The deploy needs its own account on the wiki, and the account needs these rights: `edit`, `createpage`, `editinterface`, `editsitecss`, `editsitejs`, `editsitejson`, `editprotected`, `runcargoqueries` and `skipcaptcha`. No existing group has exactly these, so it needs a group of its own.
+The deploy signs in as [DeployBot](https://coasterpedia.net/wiki/User:DeployBot).
 
-1. Create the account, turn on two-factor authentication and add it to that group.
-2. Signed in as that account, open `Special:OAuthConsumerRegistration/propose/oauth2`. Choose "This consumer is for use only by" that account, and allow it to edit pages, create pages, edit protected pages, edit sitewide CSS and JavaScript, and use Cargo.
-3. Copy the access token. The wiki only shows it once.
-4. In this repo's settings, open **Environments**, then **wiki**. Limit it to the `main` branch, then add the token as a secret called `WIKI_TOKEN`.
+1. Confirm the account's email address. The wiki doesn't give out a token without one.
+2. Turn on two-factor authentication.
+3. Add the account to the **deploy** group, which can save scripts, styles and protected pages. Keep it in the **bot** group too. A new account isn't autoconfirmed, so without that group the wiki limits it to 8 edits a minute and asks for a captcha when it creates a page.
+4. Signed in as DeployBot, open `Special:OAuthConsumerRegistration/propose/oauth2`. Choose the option that limits it to your own account, and allow it to:
+   - High-volume (bot) access
+   - Edit existing pages
+   - Create, edit, and move pages
+   - Edit protected pages
+   - Edit sitewide and user CSS/JS
+   - Create, query and delete data through the Cargo extension, which is what lets it save modules
+5. Copy the access token. The wiki only shows it once.
+6. In this repo's settings, open **Environments**, then **wiki**. Limit it to the `main` branch, then add the token as a secret called `WIKI_TOKEN`.
 
 Anyone with the token can change the site's scripts, so don't put it anywhere else. To cancel it, disable the consumer on the wiki.

@@ -68,6 +68,7 @@ class Wiki:
         self.user = None
 
     def call(self, post=False, **params):
+        saving = params.get('action') == 'edit'
         params.update(format='json', formatversion=2, errorformat='plaintext')
         if self.token:
             params.update(assert_='user')
@@ -84,14 +85,14 @@ class Wiki:
                 with urllib.request.urlopen(request, timeout=60) as response:
                     answer = json.load(response)
             except urllib.error.HTTPError as error:
-                # Turned away before the wiki did anything, so it's safe to ask again.
-                if error.code in (429, 503) and attempt < TRIES:
-                    time.sleep(int(error.headers.get('Retry-After') or 10) if self.pause else 0)
+                # 429 and 503 turn us away before the wiki does anything. 502 and 504 are what you get
+                # while the wiki's own server restarts, and a save may have gone through first.
+                if (error.code in (429, 503) or error.code in (502, 504) and not saving) and attempt < TRIES:
+                    time.sleep(int(error.headers.get('Retry-After') or 20) if self.pause else 0)
                     continue
                 raise Stop('The wiki answered with error %d.' % error.code)
             except (urllib.error.URLError, TimeoutError, ValueError) as error:
-                # A save may have gone through, so don't repeat it blindly.
-                if not post and attempt < TRIES:
+                if not saving and attempt < TRIES:
                     time.sleep(5 if self.pause else 0)
                     continue
                 raise Stop("Couldn't get an answer from the wiki: %s" % error)

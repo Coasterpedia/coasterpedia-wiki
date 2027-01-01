@@ -294,10 +294,16 @@ class CallTest(unittest.TestCase):
         self.assertEqual(len(seen), 1)
 
     def test_a_save_that_may_have_worked_is_not_sent_twice(self):
-        wiki, seen = self.serve((500, {}))
-        with self.assertRaises(deploy.Stop):
-            wiki.call(post=True, action='edit')
-        self.assertEqual(len(seen), 1)
+        for status in (500, 502, 504):
+            wiki, seen = self.serve((status, {}))
+            with self.assertRaises(deploy.Stop):
+                wiki.call(post=True, action='edit')
+            self.assertEqual(len(seen), 1, status)
+
+    def test_it_waits_out_a_restart_of_the_wiki_while_reading(self):
+        wiki, seen = self.serve((502, {}), (504, {}), (200, {'ok': 1}))
+        self.assertEqual(wiki.call(post=True, action='query'), {'ok': 1})
+        self.assertEqual(len(seen), 3)
 
     def test_the_token_goes_in_the_header_and_not_the_address(self):
         wiki, seen = self.serve((200, {'ok': 1}))
