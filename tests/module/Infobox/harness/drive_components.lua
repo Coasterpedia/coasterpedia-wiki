@@ -190,3 +190,4 @@ check( 'nothing stores in template namespace', #_G.__CARGO_ROWS == 0, #_G.__CARG
 
 print( '' )
 print( pass .. ' passed, ' .. fail .. ' failed' )
+os.exit( fail == 0 and 0 or 1 )

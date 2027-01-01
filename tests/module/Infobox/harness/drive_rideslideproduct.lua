@@ -230,7 +230,7 @@ for _, case in ipairs( { { 'ride', RideProduct, RIDE, 'Ride_Products' },
 
 	local hU = run( mod, args, 0, 0, 0 )
 	check( label .. ': unsaved page says so',
-		hU:find( 'unavailable until the page is saved', 1, true ) ~= nil )
+		hU:find( 'Variant details appear once the page is saved.', 1, true ) ~= nil )
 end
 
 -- ── the base rows fit the variant tables ────────────────────────────────────

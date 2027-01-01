@@ -8,11 +8,12 @@ The tests were written against an older layout (Modules/Foo.lua beside Modules/F
 so this copies the pages and the tests into .testtree/ in that shape and runs them there.
 They always see the files in pages/, never a copy of their own. Nothing in the repo changes.
 
-KNOWN_FAILURES lists tests that already failed when the repo was made. A test that isn't on
-the list and fails is a failure; one that is on it and passes should come off it.
+A test fails if it exits with an error, or if it prints a line that starts with FAIL. Some of
+them report each check that way, and one of those once forgot to exit with an error.
 """
 import concurrent.futures
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -30,8 +31,6 @@ LUA = shutil.which('lua5.4') or 'lua'
 OLD_GADGET = {'AttractionBrowser': 'AttractionsBrowser'}
 # Tests that load modules from their own folder. The real ones are put there for them.
 LOCAL_MODULES = ('RankingsTable', 'RankingsPortal', 'RankingsRegistry')
-with open(os.path.join(ROOT, 'tests', 'known-failures.txt')) as known:
-    KNOWN_FAILURES = {line.strip() for line in known if line.strip() and not line.startswith('#')}
 
 
 def put(source, *target):
@@ -104,7 +103,8 @@ def run(test):
     start = time.time()
     try:
         done = subprocess.run(command, cwd=os.path.join(TREE, where), capture_output=True, text=True, timeout=TIMEOUT)
-        output, ok = done.stdout + done.stderr, done.returncode == 0
+        output = done.stdout + done.stderr
+        ok = done.returncode == 0 and not re.search(r'^\s*FAIL\b', output, re.M)
     except subprocess.TimeoutExpired:
         output, ok = 'took longer than %d seconds' % TIMEOUT, False
     return label, ok, output, time.time() - start
@@ -114,23 +114,19 @@ def main():
     word = sys.argv[1].lower() if len(sys.argv) > 1 else ''
     build()
     tests = [t for t in found() if word in t[0].lower()]
-    passed, failed, known, fixed, slow = 0, [], [], [], []
+    failed, slow = [], []
     with concurrent.futures.ThreadPoolExecutor(max(2, (os.cpu_count() or 4) - 2)) as pool:
         for label, ok, output, seconds in pool.map(run, tests):
-            passed += ok
             if seconds > 5:
                 slow.append('%s took %d seconds' % (label, seconds))
-            if ok and label in KNOWN_FAILURES:
-                fixed.append(label)
-            elif not ok:
-                (known if label in KNOWN_FAILURES else failed).append(label)
-                if label not in KNOWN_FAILURES:
-                    print('FAILED %s\n%s\n' % (label, '\n'.join('  ' + line for line in output.strip().split('\n')[-12:])))
-    print('%d passed, %d failed, %d already known to fail' % (passed, len(failed), len(known)))
+            if not ok:
+                failed.append(label)
+                lines = output.strip().split('\n')
+                named = [line for line in lines if re.match(r'\s*FAIL\b', line)][:12]
+                print('FAILED %s\n%s\n' % (label, '\n'.join('  ' + line for line in named + lines[-12:])))
+    print('%d passed, %d failed' % (len(tests) - len(failed), len(failed)))
     for line in slow:
         print('slow: ' + line)
-    for label in fixed:
-        print('now passes, so take it off tests/known-failures.txt: ' + label)
     return 1 if failed else 0
 
 

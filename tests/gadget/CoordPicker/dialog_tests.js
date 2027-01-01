@@ -363,7 +363,7 @@ function openOn( s, p ) {
 		s.onDefault();
 		await tick();
 		assert.strictEqual( s.pageState.value, 'blocked' );
-		assert.ok( /changed since this page loaded/.test( s.blockedText.value ), s.blockedText.value );
+		assert.ok( /changed Stealth’s coordinates after this page loaded/.test( s.blockedText.value ), s.blockedText.value );
 		assert.strictEqual( s.primaryAction.value.label, 'Open the editor' );
 	} );
 

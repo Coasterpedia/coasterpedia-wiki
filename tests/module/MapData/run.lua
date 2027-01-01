@@ -43,12 +43,12 @@ mw.text.jsonEncode = encode
 package.preload[ 'strict' ] = function() return {} end
 mw.ext = { cargo = dofile( 'cargo_stub.lua' ) }
 
-package.preload[ 'Module:CargoUtils' ] = function() return dofile( 'Module_CargoUtils.lua' ) end
+package.preload[ 'Module:CargoUtils' ] = function() return dofile( '../CargoUtils.lua' ) end
 package.preload[ 'Module:Arguments' ] = function()
 	return { getArgs = function( frame ) return ( frame and frame.args ) or {} end }
 end
 
-local MapData = dofile( 'Module_MapData.lua' )
+local MapData = dofile( '../MapData.lua' )
 
 local function payload( html )
 	local json = html:match( '<div class="cp%-map%-data[^"]*"[^>]*>(.*)</div>' )

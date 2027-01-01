@@ -102,12 +102,12 @@ check( 'bare |product= still stores one product',
 check( 'one component row', #comps3 == 1, #comps3 )
 check( 'one class category', has( html3, '[[Category:Tube water slides]]' ) )
 
--- ── Multi stays legal until the pages using it are converted ────────────────
+-- ── Multi is retired: the pages still using it are told, and stay in the list ──
 
 local html4, slide4 = run( { name = 'Zuluu Hill', status = 'operating', class = 'Multi' } )
-check( 'Multi is still accepted', slide4.Class == 'Multi', slide4.Class )
-check( 'Multi raises no validation error', not has( html4, 'not a recognised value' ) )
-check( 'Multi keeps its category — the retirement worklist',
+check( 'an old Multi page keeps what it says', slide4.Class == 'Multi', slide4.Class )
+check( 'Multi raises a validation error', has( html4, 'not a recognised value' ) )
+check( 'and stays in its category, which lists the pages to convert',
 	has( html4, '[[Category:Multi water slides]]' ) )
 
 -- ── an unknown class is still rejected ──────────────────────────────────────
@@ -152,3 +152,4 @@ check( 'no component rows stored in template namespace', #compsT == 0, #compsT )
 
 print( '' )
 print( '=== water slide components + class: ' .. pass .. ' passed, ' .. fail .. ' failed ===' )
+os.exit( fail == 0 and 0 or 1 )

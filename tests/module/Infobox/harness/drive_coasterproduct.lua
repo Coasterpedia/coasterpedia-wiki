@@ -183,7 +183,7 @@ end
 
 local html4, rows4 = run( ARGS, 0, 0, 0 )
 check( 'unsaved page: specs still render', html4:find( 'Specifications', 1, true ) ~= nil )
-check( 'unsaved page: says so', html4:find( 'unavailable until the page is saved', 1, true ) ~= nil )
+check( 'unsaved page: says so', html4:find( 'Variant details appear once the page is saved.', 1, true ) ~= nil )
 check( 'unsaved page: Variant_Count is left unset',
 	rows4.Roller_Coaster_Products.Variant_Count == nil,
 	rows4.Roller_Coaster_Products.Variant_Count )

@@ -420,7 +420,7 @@ battery('product block — the product gather is not capped at the facet limit',
 	cargo.reset()
 	local call
 	cargo.setResponder(function(tables, fields, args)
-		if tables == 'Roller_Coasters' and fields:find('Product,', 1, true) then
+		if tables == 'Roller_Coasters' and fields:find('Product=ListVal', 1, true) then
 			call = args
 		end
 		return {}
@@ -428,18 +428,35 @@ battery('product block — the product gather is not capped at the facet limit',
 	AB._options({ config_name = 'coasters' })
 	ok(call, 'the product option gather ran')
 	ok((call.limit or 0) > 201, 'it asks for more than the general facet cap')
-	eq(call.orderBy, 'Product', 'and pages on a total order rather than by count')
+	eq(call.orderBy, '_pageTitle', 'and pages on a total order rather than by count')
 end)
 
 --------------------------------------------------------------------------------
 -- Regressions from the live Disk'O rows (Rides, 2026-08-20)
 --------------------------------------------------------------------------------
 
+-- Product and Product_Variant are list columns, so the module reads one row for
+-- each page and counts the pages. The cells below are written the short way,
+-- with a count, and this spreads them out into the rows Cargo would give.
+local function asPages(cells, column)
+	local rows = {}
+	for _, cell in ipairs(cells) do
+		for _ = 1, cell.Count do
+			table.insert(rows, { _pageTitle = 'Ride ' .. (#rows + 1), ListVal = cell[column] })
+		end
+	end
+	return rows
+end
+
 local function ridesOptions(args, productCells, variantRows)
 	cargo.reset()
 	cargo.setResponder(function(tables, fields)
-		if tables == 'Rides' and fields:find('Product,COUNT', 1, true) then return productCells end
-		if tables == 'Rides' and fields:find('Product_Variant,COUNT', 1, true) then return variantRows end
+		if tables == 'Rides' and fields:find('Product=ListVal', 1, true) then
+			return asPages(productCells, 'Product')
+		end
+		if tables == 'Rides' and fields:find('Product_Variant=ListVal', 1, true) then
+			return asPages(variantRows, 'Product_Variant')
+		end
 		return {}
 	end)
 	args.config_name = 'rides'
@@ -476,7 +493,7 @@ battery('variant options — a variant keeps the parenthetical that names it', f
 	-- The round trip is the actual bug: whatever the option offers must be what
 	-- the where clause then looks for.
 	local w = internal.buildWhere({ product_variant = "mega disk'o (24)" }, coastersCfg)
-	has(w, 'Product_Variant,"") = "mega disk\'o (24)"',
+	has(w, 'Product_Variant HOLDS "mega disk\'o (24)"',
 		'and selecting it asks for exactly that value')
 end)
 
@@ -488,7 +505,7 @@ battery('_options — a facet does not narrow its own options', function()
 	cargo.reset()
 	local productWhere, classWhere
 	cargo.setResponder(function(tables, fields, args)
-		if tables == 'Rides' and fields:find('Product,COUNT', 1, true) then
+		if tables == 'Rides' and fields:find('Product=ListVal', 1, true) then
 			productWhere = args.where
 		end
 		if tables == 'Rides' and fields:find('Category1,COUNT', 1, true) then
@@ -517,10 +534,12 @@ battery('product labels — a product is called the same thing whatever is selec
 	}
 	local function labelsFor(args, cells)
 		cargo.reset()
-		cargo.setResponder(function(tables, fields)
-			if tables == 'Rides' and fields:find('Product,COUNT', 1, true) then return cells end
-			-- the unfiltered vocabulary gather: the column alone, no count
-			if tables == 'Rides' and fields == 'Product' then return VOCAB end
+		cargo.setResponder(function(tables, fields, queryArgs)
+			if tables == 'Rides' and fields:find('Product=ListVal', 1, true) then
+				-- The vocabulary is the same gather with nothing filtering it.
+				local unfiltered = queryArgs.where == '_pageNamespace = 0'
+				return asPages(unfiltered and VOCAB or cells, 'Product')
+			end
 			return {}
 		end)
 		args.config_name = 'rides'
@@ -537,6 +556,8 @@ battery('product labels — a product is called the same thing whatever is selec
 		'ambiguous unfiltered: the full title')
 	has(filtered, '"label":"Disk\'O (Zamperla product)"',
 		'and still the full title once the other claimant is filtered away')
+	eq(optionByValue(unfiltered, "disk'o"), 1, 'with no filter the generic page is offered')
+	eq(optionByValue(filtered, "disk'o"), nil, 'and it goes when the filter leaves it nothing')
 	has(unfiltered, '"label":"Jump Around"', 'an unambiguous product stays short')
 	has(filtered, '"label":"Jump Around"', 'in both states')
 end)
@@ -597,7 +618,9 @@ battery('redirects — a product cited through one is the product it points at',
 	}
 	cargo.reset()
 	cargo.setResponder(function(tables, fields, args)
-		if tables == 'Roller_Coasters' and fields:find('Product,COUNT', 1, true) then return CELLS end
+		if tables == 'Roller_Coasters' and fields:find('Product=ListVal', 1, true) then
+			return asPages(CELLS, 'Product')
+		end
 		if tables == '_pageData' and fields:find('_pageTitle=Title,_pageNameOrRedirect=PageName', 1, true) then
 			-- resolvePageTitles: title -> the page it resolves to
 			local out = {}
@@ -653,7 +676,9 @@ local function variantOptions(cfgName, declaredVariants, rows)
 			catalogueWhere = args.where
 			return { { N = tostring(declaredVariants) } }
 		end
-		if tables == 'Rides' and fields:find('Product_Variant,COUNT', 1, true) then return rows end
+		if tables == 'Rides' and fields:find('Product_Variant=ListVal', 1, true) then
+			return asPages(rows, 'Product_Variant')
+		end
 		if tables == 'Water_Slide_Components' then return rows end
 		if tables == 'Water_Slides' and fields == '_pageTitle' then
 			return { { _pageTitle = 'A' }, { _pageTitle = 'B' }, { _pageTitle = 'C' } }
