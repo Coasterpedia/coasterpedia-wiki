@@ -63,6 +63,7 @@ class FakeWiki(deploy.Wiki):
         assert p['action'] == 'edit' and post and self.token and p['assertuser'] == BOT, p
         if p['title'] in self.refuses:
             raise deploy.Stop('The wiki refused: ' + self.refuses[p['title']])
+        assert p['bot'], 'marked as a bot edit'
         assert ('createonly' in p) == (p['title'] not in self.pages), 'creating and updating are told apart'
         if 'baserevid' in p:
             assert p['baserevid'] == self.pages[p['title']][0]['revid'], 'saved over a newer edit'
