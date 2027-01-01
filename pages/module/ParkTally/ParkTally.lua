@@ -13,6 +13,13 @@
 	Render-free, per the Module:ParkRoster contract. The grouping is
 	Module:LinkTally; what is here is the part that is about parks.
 
+	Counts the CURRENT Park field only, so give the scope a status. With the
+	operating statuses it counts what is at the park now. Without a status it
+	counts everything whose last park was this one: closed rides, but not those
+	that moved away. That set means nothing. "Ever here" needs the past stints
+	as well, as Module:Navplate/Park and Module:ParkRoster read them, and
+	belongs here as an option once a counting surface asks for it.
+
 	See design-system/DR-004-scoped-aggregates.md §4.
 ]]
 

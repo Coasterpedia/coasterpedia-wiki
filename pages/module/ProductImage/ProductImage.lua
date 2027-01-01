@@ -97,6 +97,7 @@ end
 
 --- Rows are per attraction, and one row may answer for several of the products
 --- asked about: coasters and rides slash-join their citations into one string
+--- (§9 of the project 2 design), water slides hold a list of them (§10.4).
 --- Either way only the titles asked for are collected -- the WHERE is a prefix
 --- LIKE, so a link to "Volare II" comes back on a query for "Volare".
 local function eachCitedProduct(row, wanted, fn)

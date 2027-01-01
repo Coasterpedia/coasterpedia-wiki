@@ -35,10 +35,12 @@ function PlaceholderTitle.set(pageNames)
 	for i = 1, #list, CHUNK do
 		local chunk = {}
 		for j = i, math.min(i + CHUNK - 1, #list) do table.insert(chunk, list[j]) end
-		-- _categories is a list field: HOLDS, and no table alias.
+		-- _categories is a list field: HOLDS, and no table alias. A save stores
+		-- names with spaces; Cargo's category hooks add them with underscores.
 		for _, row in ipairs(mw.ext.cargo.query('_pageData', '_pageName=Page', {
 			where = '_pageNamespace = 0 AND _pageName IN (' .. cargoUtils.quoteList(chunk) .. ')'
-			        .. ' AND _categories HOLDS "' .. CATEGORY .. '"',
+			        .. ' AND (_categories HOLDS "' .. CATEGORY .. '"'
+			        .. ' OR _categories HOLDS "' .. CATEGORY:gsub(' ', '_') .. '")',
 			limit = #chunk,
 		}) or {}) do
 			if row.Page and seen[row.Page] then out[row.Page] = true end

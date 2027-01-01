@@ -215,9 +215,9 @@ body.cp-map-fs-lock {
 }
 
 /* ── Popup ───────────────────────────────────────────────────────────────
-   What a click on a mark opens, and the only way from a mark to its article:
-   a phone has no hover, so a mark that navigated on click could never be read
-   there. Frosts like the tooltip. The title is the link, at 1rem because it is
+   What a TAP on a mark opens (map-chrome.js bindMark): a finger has no hover,
+   so a mark that navigated on tap could never be read. A mouse click still goes
+   straight to the article, the tooltip having already named it. Frosts like the tooltip. The title is the link, at 1rem because it is
    the thing the reader operates.
 
    Three classes throughout, to beat leaflet.css, which ensureLeaflet() appends

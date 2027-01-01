@@ -11,9 +11,9 @@
     depends on the question -- "can I ride it" is operating alone, "can I
     photograph it" takes standing but not operating too, a chart wants its
     biggest slices and an Other -- so the bucketing belongs to the page asking
-    (DR-004 §11). `byGroup` is Module:Status.group's answer, carried because the
-    country page's tiles ask exactly that question; it is total by
-    construction, so its parts always sum to the whole.
+    (DR-004 §11). `byGroup` is Module:Status.group's answer -- the colour group, not a
+    reader's question: its 'transit' is mostly standing but not operating and
+    its 'ended' takes unknown. Nothing labels counts with it any more.
 
     See design-system/DR-004-scoped-aggregates.md §4 and §11.
 ]]

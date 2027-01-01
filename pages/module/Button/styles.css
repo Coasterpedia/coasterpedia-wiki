@@ -1,7 +1,7 @@
 /*
  * The button's icon is Module:Icon's mask primitive: the span carries
  * .t-icon--mask and stashes its file URL in --t-icon-url, and
- * MediaWiki:Gadget-cp-primitives.css paints it in currentColor. It is not
+ * the primitives block of MediaWiki:Common.css paints it in currentColor. It is not
  * masked here because TemplateStyles rejects the image-set( var( … ) ) the
  * mask needs. Sizing below is still ours — Codex's own icon sizes.
  */

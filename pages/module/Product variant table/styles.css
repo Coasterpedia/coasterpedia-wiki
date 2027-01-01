@@ -35,3 +35,9 @@
 .variantTable .cp-dimensions > .convertable-length:first-child > .cp-unit {
 	display: none;
 }
+
+/* Unit counts line up by digit, as the infobox's numbers do. */
+.variantTable__count {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}

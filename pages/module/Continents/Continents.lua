@@ -24,21 +24,15 @@
 	Georgia, Kazakhstan, Russia and Turkey are listed under both Europe and
 	Asia, which is how Module:RecordsTable had them.
 
-	That overlap is right for one kind of question and wrong for the other:
+	countriesIn( key, { primaryOnly = true } ) drops the countries whose
+	primary continent is elsewhere, so the continents partition the world. The
+	ranking pages and the portal ask for that (decided 2026-10-05): the
+	overlap put St Petersburg's Zaturn on the Asia page. The overlapping list
+	is still what a bare countriesIn() returns.
 
-	  * A RANKING may double-count. "The tallest roller coaster in Europe" can
-	    reasonably include Sochi, and the same ride can also be the tallest in
-	    Asia. countriesIn() returns the overlapping list, so rankings are
-	    unchanged.
-	  * A COUNT may not. If the continents are meant to partition the world --
-	    "how many coasters per continent" -- a country in two of them is
-	    counted twice and the parts no longer sum to the whole. For that,
-	    countriesIn( key, { primaryOnly = true } ) drops the countries whose
-	    primary continent is elsewhere.
-
-	(verify) The primary assignments below are a judgement call and nothing on
-	the wiki depended on one until now, because nothing counted by continent.
-	They are contestable and easy to change; only primaryOnly callers see them.
+	The primary assignments below are the wiki's definition: Russia and Cyprus
+	are Europe, the other five Asia. Turkey is whole, so a ride on Istanbul's
+	European side is ranked in Asia.
 
 	Values are the Country strings as the infoboxes enter them -- 'USA', 'UK',
 	'Czech Republic' -- which is Values.country in Module:Infobox/values, not

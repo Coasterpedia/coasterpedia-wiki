@@ -33,7 +33,8 @@ local TAGGED = {
 }
 CARGO = function( tables, fields, args )
 	if tables == '_pageData' then
-		assert( has( args.where, '_categories HOLDS "Articles with a placeholder title"' ), 'the category' )
+		assert( has( args.where, '_categories HOLDS "Articles with a placeholder title"' )
+			and has( args.where, '_categories HOLDS "Articles_with_a_placeholder_title"' ), 'both spellings' )
 		local out = {}
 		for page in pairs( TAGGED ) do
 			if has( args.where, "'" .. page .. "'" ) then out[ #out + 1 ] = { Page = page } end

@@ -673,10 +673,10 @@ end
 -- ---------------------------------------------------------------------------
 -- Search scope — whether a hit on what the attraction USED to be counts.
 --
--- buildCurrentMatchExpr and buildCurrentMissExpr both consult canonicalTitle,
+-- buildCurrentMatchExpr and buildCurrentMissExpr both consult searchAliases,
 -- which is a live redirect lookup, so these assert the column predicates rather
--- than the whole string: the redirect arm is present or absent depending on the
--- wiki, and is not what is under test.
+-- than the whole string: the alias arms are present or absent depending on the
+-- wiki, and are not what is under test.
 -- ---------------------------------------------------------------------------
 
 local function searchConfig()
