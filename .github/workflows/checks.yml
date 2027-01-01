@@ -1,0 +1,53 @@
+# Runs every check on each pull request, and again on main after a merge.
+# The job's name is what main's rules ask for. If you change it, change it there too.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: All checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # Actions are pinned to a commit, because a tag can be moved.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+
+      - name: Install Lua and Vue
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy lua5.1 lua5.4
+          npm ci --ignore-scripts --prefix tests/gadget/ImageWizard
+
+      # Each of these runs even if the one before it failed, so you see everything at once.
+      - name: Every file is a wiki page
+        if: ${{ !cancelled() }}
+        run: python3 tools/paths.py --check
+
+      - name: Lua 5.1 can load every module
+        if: ${{ !cancelled() }}
+        run: python3 tools/lint_lua.py
+
+      - name: Module tests
+        if: ${{ !cancelled() }}
+        run: python3 tools/test_lua.py
+
+      - name: Gadget tests and older module tests
+        if: ${{ !cancelled() }}
+        run: python3 tools/test.py

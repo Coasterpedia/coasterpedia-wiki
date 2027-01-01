@@ -135,8 +135,13 @@ local function jsonEncode(v, seen)
 			for i = 1, n do parts[i] = jsonEncode(v[i], seen) end
 			return '[' .. table.concat(parts, ',') .. ']'
 		end
-		for k, val in pairs(v) do
-			parts[#parts + 1] = jsonEncode(tostring(k)) .. ':' .. jsonEncode(val, seen)
+		-- In key order: pairs() gives a different one each run, and a test that
+		-- matches one field after another then passes only some of the time.
+		local keys = {}
+		for k in pairs(v) do keys[#keys + 1] = k end
+		table.sort(keys, function(x, y) return tostring(x) < tostring(y) end)
+		for _, k in ipairs(keys) do
+			parts[#parts + 1] = jsonEncode(tostring(k)) .. ':' .. jsonEncode(v[k], seen)
 		end
 		return '{' .. table.concat(parts, ',') .. '}'
 	end

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Reject Lua 5.2+ syntax in a Scribunto module.
+"""Reject a Scribunto module that Lua 5.1 can't load.
 
 Scribunto runs Lua 5.1. The offline harnesses run 5.4, which accepts a larger
 language, so `luac5.4 -p` passing says nothing about whether the wiki will load
 the file. Runtime additions (table.unpack, utf8, …) are stripped by each
 harness's env.lua; this catches the ones that are SYNTAX, which no runtime shim
-can reach.
+can reach. It then asks Lua 5.1's own compiler, luac5.1, to parse each file, which
+finds any other mistake in the syntax.
 
     python3 tools/lint_lua.py              every module in pages/
     python3 tools/lint_lua.py <file> ...
@@ -17,6 +18,8 @@ Module:Citation/CS1 is skipped. Pass --all to check it too.
 """
 import pathlib
 import re
+import shutil
+import subprocess
 import sys
 
 # (pattern, what it is, when it arrived)
@@ -98,6 +101,14 @@ def main(paths):
             failed = True
             print(f'{path}:{n}: {what} is Lua {since}; Scribunto is 5.1')
             print(f'    {text.strip()}')
+    compiler = shutil.which('luac5.1')
+    if not compiler:
+        print('luac5.1 is not installed, so only the patterns were checked')
+    elif paths:
+        done = subprocess.run([compiler, '-p', *paths], capture_output=True, text=True)
+        if done.returncode:
+            failed = True
+            print(done.stderr.strip())
     if failed:
         print('\nLua 5.1 only. The harness runs 5.4 and will not catch these.')
     return 1 if failed else 0

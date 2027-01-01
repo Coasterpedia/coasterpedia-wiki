@@ -24,6 +24,8 @@ import paths  # noqa: E402
 ROOT = paths.ROOT
 TREE = os.path.join(ROOT, '.testtree')
 TIMEOUT = 120
+# Plain `lua` can be any version, so ask for this one where it has its own name.
+LUA = shutil.which('lua5.4') or 'lua'
 # The one gadget whose folder had another name when its tests were written.
 OLD_GADGET = {'AttractionBrowser': 'AttractionsBrowser'}
 # Tests that load modules from their own folder. The real ones are put there for them.
@@ -92,7 +94,7 @@ def found():
                             where = os.path.join(where, inside)
                         script = os.path.join('tests', file) if inside == 'tests' else file
                         label = '/'.join(filter(None, [kind, name, '' if inside == '.' else inside, file]))
-                        yield label, where, ['lua' if lua else 'node', script]
+                        yield label, where, [LUA if lua else 'node', script]
 
 
 def run(test):
