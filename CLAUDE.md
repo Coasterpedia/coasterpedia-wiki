@@ -42,7 +42,8 @@ the wiki, and so are templates nobody has changed from this repo.
 
 People edit the help, guide and policy pages on the wiki too. Run `python3
 tools/deploy.py` before changing one, and if it was edited there, bring that
-edit into the pull request first.
+edit into the pull request first. Every night, `tools/wiki_edits.py` opens a pull
+request with any such edits.
 
 ## Checks
 

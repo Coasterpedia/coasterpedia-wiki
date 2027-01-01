@@ -1,0 +1,52 @@
+# Every night, puts any edits made on the wiki to pages in this repo into a pull request.
+# tools/wiki_edits.py does the work, and docs/deploying.md explains what to do with it.
+name: Wiki edits
+
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the wiki-edits branch
+  pull-requests: write
+  actions: write # start the checks on it
+
+jobs:
+  wiki-edits:
+    name: Look for edits on the wiki
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: wiki
+    # Not while a deploy is halfway through.
+    concurrency:
+      group: deploy-to-wiki
+      cancel-in-progress: false
+    steps:
+      # The whole history is how the script tells an old version of a page from somebody's edit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch the edited pages
+        id: fetch
+        env:
+          WIKI_TOKEN: ${{ secrets.WIKI_TOKEN }}
+        run: python3 tools/wiki_edits.py fetch "$RUNNER_TEMP/notes.md"
+
+      - name: Put them in a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          python3 tools/wiki_edits.py propose "$RUNNER_TEMP/notes.md"
+
+      # Fail, so that GitHub emails somebody.
+      - name: A page was changed on the wiki and here too
+        if: ${{ steps.fetch.outputs.conflicts == 'true' }}
+        run: |
+          echo "::error::A page was changed on the wiki and in this repo. The step above names it, and docs/deploying.md says how to settle it."
+          exit 1

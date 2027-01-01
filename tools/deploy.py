@@ -124,6 +124,12 @@ class Wiki:
                     found[asked.get(page['title'], page['title'])] = (revision['revid'], revision.get('sha1'))
         return found
 
+    def text_of(self, revid):
+        """The text of one revision. The wiki only gives it to somebody signed in."""
+        page = self.call(action='query', prop='revisions', revids=revid, rvprop='ids|content',
+                         rvslots='main')['query']['pages'][0]
+        return page['revisions'][0]['slots']['main']['content']
+
     def history(self, title):
         """Up to 500 revisions, newest first."""
         page = self.call(action='query', prop='revisions', titles=title, rvprop='ids|sha1|user',

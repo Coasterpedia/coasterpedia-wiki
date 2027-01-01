@@ -32,6 +32,20 @@ If someone edits the page again after you looked, the revision no longer matches
 
 Anyone can edit the help pages, guides and policies on the wiki. Before you change one here, run `python3 tools/deploy.py`. If it says the page was edited, bring that edit into your pull request first.
 
+## Edits made on the wiki
+
+Every night at about 3:30am UK time in winter, and 4:30am in summer, GitHub looks for pages here that somebody has edited on the wiki. If it finds any, it opens a pull request called "Bring in edits made on the wiki". To look straight away, open **Wiki edits** on the Actions page and choose **Run workflow**.
+
+- **To keep the edits**, merge it. The wiki already has them, so nothing there changes.
+- **To refuse one**, don't merge it. Put the repo's version back with the **Deploy** workflow, as in step 3 above. The pull request has the text to paste, and the next night it drops that page.
+- **To keep part of an edit**, change the text in the pull request and merge that. The deploy then reports a conflict, because the wiki still has the rest of the edit. Settle it as above.
+
+Once you've added a commit of your own to the pull request, the nightly run leaves it alone.
+
+If a page was changed on the wiki and here too, it isn't put in the pull request. The run fails, and GitHub emails whoever last changed its schedule.
+
+GitHub turns off nightly runs in a public repo after 60 days without a commit. It sends an email first, and the Actions page has a button to turn them back on.
+
 ## Undoing a deploy
 
 Revert the pull request on GitHub and merge the revert. The deploy puts the earlier version back.

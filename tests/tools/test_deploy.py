@@ -46,6 +46,10 @@ class FakeWiki(deploy.Wiki):
             return {'query': {'tokens': {'csrftoken': 't'}}}
         if p.get('list') == 'logevents':
             return {'query': {'logevents': self.events.get(p['letitle'], [])}}
+        if 'revids' in p:
+            assert self.token, "the wiki doesn't give a page's text to somebody signed out"
+            text = next(r['text'] for rs in self.pages.values() for r in rs if r['revid'] == p['revids'])
+            return {'query': {'pages': [{'revisions': [{'slots': {'main': {'content': text}}}]}]}}
         if p.get('prop') == 'revisions':
             assert p['titles'].count('|') < 50, 'the wiki takes 50 titles at a time'
             return {'query': {'pages': [
@@ -72,7 +76,9 @@ class FakeWiki(deploy.Wiki):
         return {'edit': {'result': 'Success'}}
 
 
-class DeployTest(unittest.TestCase):
+class RepoTest(unittest.TestCase):
+    """A repo in a temporary folder, and a wiki for it."""
+
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -111,6 +117,8 @@ class DeployTest(unittest.TestCase):
         deploy.Wiki = lambda token=None: self.wiki
         return deploy.main(list(arguments)), '\n'.join(self.said)
 
+
+class DeployTest(RepoTest):
     # What gets copied
 
     def test_an_older_version_is_updated_and_the_summary_says_where_from(self):
