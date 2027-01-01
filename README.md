@@ -26,4 +26,6 @@ npm ci --prefix tests/gadget/ImageWizard
 python3 tools/test.py
 ```
 
+GitHub runs both sets on every pull request, along with two quicker checks: `tools/paths.py --check` and `tools/lint_lua.py`. `main` only takes changes that pass all of them.
+
 Add a word to either to run only some of them, such as `python3 tools/test_lua.py Scope`.
