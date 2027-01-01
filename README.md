@@ -11,11 +11,19 @@ The Lua modules, templates, gadgets and site styles behind [Coasterpedia](https:
 
 ## Running the tests
 
-You need Python 3, Lua 5.4 and Node. The gadget tests also need Vue:
+There are two sets.
+
+`testcases.lua` beside a module holds its tests, and new module tests go there. They run on Lua 5.1, which is what the wiki uses, in the [Star Citizen Wiki's runner](https://github.com/StarCitizenTools/mediawiki-scribuntounit). You need Python 3 and `lua5.1`:
+
+```sh
+python3 tools/test_lua.py
+```
+
+`tests/` holds the gadget tests and the older module tests. You need Python 3, Lua 5.4 and Node, and the gadget tests need Vue:
 
 ```sh
 npm ci --prefix tests/gadget/ImageWizard
 python3 tools/test.py
 ```
 
-Add a word to run only some of them, such as `python3 tools/test.py Rankings`.
+Add a word to either to run only some of them, such as `python3 tools/test_lua.py Scope`.

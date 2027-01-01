@@ -1,6 +1,6 @@
 -- Module:Records/testcases
 -- ScribuntoUnit test suite for Module:Records.
--- Run via [[Special:BlankPage/ScribuntoConsole]] or the ScribuntoUnit test runner.
+-- Run: python3 tools/test_lua.py Records
 
 local ScribuntoUnit = require("Module:ScribuntoUnit")
 local suite			= ScribuntoUnit.new()
@@ -36,6 +36,17 @@ local function recordMock(statuses, rowsByMeasure)
 	return state
 end
 
+--- The queries that rank a measure. Records also looks the winners up again by name
+--- for their other details, and that query has an order of its own.
+local function rankingCalls(mock)
+	local out = {}
+	for _, call in ipairs(mock.calls) do
+		if call.args.orderBy and call.fields:find(' = Raw', 1, true) then table.insert(out, call) end
+	end
+	assert(#out > 0, 'no ranking query was made')
+	return out
+end
+
 local STATUSES = { 'Operating', 'Defunct', 'Under construction', '' }
 
 local function coasterRows()
@@ -66,11 +77,9 @@ function suite:testRankingIsOnTheMetricColumn()
 	runWithMock(mock.fn, function()
 		Records.forScope(Scope.new(), { table = 'Roller_Coasters', measures = { 'height' } })
 	end)
-	local ordered
-	for _, call in ipairs(mock.calls) do
-		if call.args.orderBy then ordered = call.args.orderBy end
+	for _, call in ipairs(rankingCalls(mock)) do
+		self:assertEquals('Height_Metric DESC, _pageName ASC', call.args.orderBy)
 	end
-	self:assertEquals('Height_Metric DESC, _pageName ASC', ordered)
 end
 
 function suite:testRowCarriesBothTheMetricAndTheEnteredValue()
@@ -95,10 +104,8 @@ function suite:testUnitlessMeasureUsesOneColumnForBoth()
 		self:assertEquals('count', rows[1].unit)
 		self:assertEquals(14, rows[1].entries[1].value)
 	end)
-	for _, call in ipairs(mock.calls) do
-		if call.args.orderBy then
-			self:assertEquals('Track_Inversions DESC, _pageName ASC', call.args.orderBy)
-		end
+	for _, call in ipairs(rankingCalls(mock)) do
+		self:assertEquals('Track_Inversions DESC, _pageName ASC', call.args.orderBy)
 	end
 end
 
@@ -107,11 +114,9 @@ function suite:testNullAndZeroMeasurementsAreExcluded()
 	runWithMock(mock.fn, function()
 		Records.forScope(Scope.new(), { table = 'Roller_Coasters', measures = { 'height' } })
 	end)
-	for _, call in ipairs(mock.calls) do
-		if call.args.orderBy then
-			self:assertStringContains('Height_Metric IS NOT NULL', call.args.where, true)
-			self:assertStringContains('Height_Metric > 0', call.args.where, true)
-		end
+	for _, call in ipairs(rankingCalls(mock)) do
+		self:assertStringContains('Height_Metric IS NOT NULL', call.args.where, true)
+		self:assertStringContains('Height_Metric > 0', call.args.where, true)
 	end
 end
 
@@ -145,11 +150,9 @@ function suite:testDefaultLifecycleIsLive()
 	runWithMock(mock.fn, function()
 		Records.forScope(Scope.new(), { table = 'Roller_Coasters', measures = { 'height' } })
 	end)
-	for _, call in ipairs(mock.calls) do
-		if call.args.orderBy then
-			self:assertStringContains('Status IN ("Operating")', call.args.where, true)
-			self:assertNotStringContains('Defunct', call.args.where, true)
-		end
+	for _, call in ipairs(rankingCalls(mock)) do
+		self:assertStringContains('Status IN ("Operating")', call.args.where, true)
+		self:assertNotStringContains('Defunct', call.args.where, true)
 	end
 end
 
@@ -161,11 +164,9 @@ function suite:testEndedIncludesTheBlankStatusArm()
 		Records.forScope(Scope.new(),
 			{ table = 'Roller_Coasters', measures = { 'height' }, lifecycle = 'ended' })
 	end)
-	for _, call in ipairs(mock.calls) do
-		if call.args.orderBy then
-			self:assertStringContains('Defunct', call.args.where, true)
-			self:assertStringContains('Status IS NULL OR Status = ""', call.args.where, true)
-		end
+	for _, call in ipairs(rankingCalls(mock)) do
+		self:assertStringContains('Defunct', call.args.where, true)
+		self:assertStringContains('Status IS NULL OR Status = ""', call.args.where, true)
 	end
 end
 
@@ -175,10 +176,8 @@ function suite:testAnyLifecycleAddsNoClause()
 		Records.forScope(Scope.new(),
 			{ table = 'Roller_Coasters', measures = { 'height' }, lifecycle = 'any' })
 	end)
-	for _, call in ipairs(mock.calls) do
-		if call.args.orderBy then
-			self:assertNotStringContains('Status IN', call.args.where, true)
-		end
+	for _, call in ipairs(rankingCalls(mock)) do
+		self:assertNotStringContains('Status IN', call.args.where, true)
 	end
 end
 
@@ -267,11 +266,9 @@ function suite:testScopeClauseReachesTheRecordQuery()
 		Records.forScope(Scope.new({ country = 'Germany' }),
 			{ table = 'Roller_Coasters', measures = { 'height' } })
 	end)
-	for _, call in ipairs(mock.calls) do
-		if call.args.orderBy then
-			self:assertStringContains('Country = "Germany"', call.args.where, true)
-			self:assertStringContains('_pageNamespace = 0', call.args.where, true)
-		end
+	for _, call in ipairs(rankingCalls(mock)) do
+		self:assertStringContains('Country = "Germany"', call.args.where, true)
+		self:assertStringContains('_pageNamespace = 0', call.args.where, true)
 	end
 end
 

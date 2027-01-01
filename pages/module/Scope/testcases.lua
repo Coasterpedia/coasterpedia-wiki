@@ -1,6 +1,6 @@
 -- Module:Scope/testcases
 -- ScribuntoUnit test suite for Module:Scope.
--- Run via [[Special:BlankPage/ScribuntoConsole]] or the ScribuntoUnit test runner.
+-- Run: python3 tools/test_lua.py Scope
 
 local ScribuntoUnit = require("Module:ScribuntoUnit")
 local suite			= ScribuntoUnit.new()
@@ -172,13 +172,18 @@ end
 -- Temporal dimension
 -- ---------------------------------------------------------------------------
 
-function suite:testYearUsesYearFunction()
-	self:assertEquals('YEAR(Opened) = 1975', Scope.new({ year = 1975 }):where('Rides'))
+--- A year takes a row only when its whole range is inside the year, and never an
+--- approximate date (Scope.dateInYears).
+local IN_1975 = '(Opened_EDTF NOT LIKE "%~%" AND Opened_EDTF NOT LIKE "%?%")'
+	.. ' AND YEAR(Opened_Earliest) >= 1975 AND YEAR(Opened_Latest) <= 1975'
+
+function suite:testYearTakesOnlyDatesCertainlyInIt()
+	self:assertEquals(IN_1975, Scope.new({ year = 1975 }):where('Rides'))
 end
 
 function suite:testYearCoercesAStringArgument()
 	-- Page args arrive as strings from {{#invoke:}}.
-	self:assertEquals('YEAR(Opened) = 1975', Scope.new({ year = '1975' }):where('Rides'))
+	self:assertEquals(IN_1975, Scope.new({ year = '1975' }):where('Rides'))
 end
 
 function suite:testNonNumericYearIsDropped()
@@ -217,11 +222,12 @@ function suite:testStatusListOrsItsValues()
 	self:assertStringContains(' OR (Status = "standing but not operating"', w, true)
 end
 
-function suite:testProductTakesHoldsLikeOnlyWhereProductIsAList()
+function suite:testProductIsAListOnEveryAttractionTable()
 	local s = Scope.new({ product = 'Volare' }):withTitles('Volare', { 'Volare', 'Volare (Zamperla)' })
-	self:assertStringContains('Product HOLDS LIKE "%[[Volare]]%"', s:where('Water_Slides'), true)
-	self:assertNotStringContains('HOLDS', s:where('Rides'), true)
-	self:assertStringContains('[[Volare (Zamperla)]]', s:where('Rides'), true)
+	for _, t in ipairs({ 'Roller_Coasters', 'Rides', 'Water_Slides' }) do
+		self:assertStringContains('Product HOLDS LIKE "%[[Volare]]%"', s:where(t), true)
+		self:assertStringContains('[[Volare (Zamperla)]]', s:where(t), true)
+	end
 	self:assertEquals(false, s:appliesTo('Amusement_Parks'))
 end
 
@@ -292,17 +298,19 @@ end
 
 function suite:testStintWhereAndWhenComeFromTheStint()
 	local w = Scope.new({ country = 'UK', year = 1991 }):stintFilter('P', 'Roller_Coasters', 'R')
-	self:assertStringContains('P.Country = "UK"', w)
-	self:assertStringContains('YEAR(P.Opened) = 1991', w)
-	self:assertNotStringContains('R.Country', w)
+	self:assertStringContains('P.Country = "UK"', w, true)
+	self:assertStringContains('YEAR(P.Opened_Earliest) >= 1991', w, true)
+	self:assertStringContains('YEAR(P.Opened_Latest) <= 1991', w, true)
+	self:assertNotStringContains('R.Country', w, true)
+	self:assertNotStringContains('R.Opened', w, true)
 end
 
 function suite:testStintWhatItIsComesFromTheAttraction()
 	local w = Scope.new({ propulsion = 'alpine', material = 'Wooden', category = 'Kiddie' })
 		:stintFilter('P', 'Roller_Coasters', 'R')
-	self:assertStringContains('R.Class = "alpine"', w)
-	self:assertStringContains('R.Track_Material = "Wooden"', w)
-	self:assertStringContains('R.Category1 LIKE "%Kiddie%"', w)
+	self:assertStringContains('R.Class = "alpine"', w, true)
+	self:assertStringContains('R.Track_Material = "Wooden"', w, true)
+	self:assertStringContains('R.Category1 LIKE "%Kiddie%"', w, true)
 end
 
 function suite:testStintFilterGuardsBothSides()

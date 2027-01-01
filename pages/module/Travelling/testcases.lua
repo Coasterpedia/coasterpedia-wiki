@@ -234,20 +234,15 @@ function suite:testClauseOnlyForTablesThatCanExpressIt()
 	self:assertEquals(true, Travelling.supports('Rides'))
 end
 
-function suite:testClauseMatchesAPrefixAndReadsPlaceholdersAsEmpty()
-	local where = Travelling.clause('Rides')
-	self:assertStringContains('Location LIKE "travel%"', where, true)
-	self:assertNotStringContains('"%travel%"', where, true)
-	-- Listed lower-cased; the collation ignores case.
-	self:assertStringContains("'germany'", where, true)
-	self:assertStringContains("'\\'\\'unknown\\'\\''", where, true)
-	self:assertNotStringContains("'ship'", where, true)
+function suite:testClauseReadsTheAnswerTheInfoboxStored()
+	self:assertEquals('LocationKind = "travelling"', Travelling.clause('Rides'))
+	self:assertEquals('LocationKind = "travelling"', Travelling.clause('Roller_Coasters'))
 end
 
-function suite:testClauseReadsTheOwnerColumn()
-	local where = Travelling.clause('Roller_Coasters')
-	self:assertStringContains('Owner IS NULL', where, true)
-	self:assertNotStringContains('Operator', where, true)
+function suite:testClauseAndClassifyUseTheSameWord()
+	-- The infobox stores classify()'s kind, so the clause has to ask for exactly that.
+	local kind = classify('', 'Bob Smith', 'Travelling').kind
+	self:assertEquals('LocationKind = "' .. kind .. '"', Travelling.clause('Rides'))
 end
 
 function suite:testClauseIsStableBetweenCalls()

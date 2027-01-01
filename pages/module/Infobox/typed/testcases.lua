@@ -1,6 +1,9 @@
 -- ScribuntoUnit tests for Module:Infobox/typed
--- Run locally:  lua5.4 test_runner.lua
--- Run on-wiki:  {{#invoke:Infobox/typed/testcases|run}}
+-- Run: python3 tools/test_lua.py Infobox/typed
+--
+-- A render call only adds a field to the list. Nothing is read, checked or stored
+-- until renderInfobox, so a test has to finish the infobox before it looks. The
+-- helpers below do that.
 
 local ScribuntoUnit = require('Module:ScribuntoUnit')
 local suite = ScribuntoUnit:new()
@@ -22,13 +25,42 @@ local function newNoCargoTyped()
     return Typed:new({ placeholderImage = 'Placeholder.svg' })
 end
 
+local finished = setmetatable({}, { __mode = 'k' })
+
+--- Finish the infobox as a page does, once, and return its HTML.
+local function finish(box)
+    if not finished[box] then finished[box] = box:renderInfobox() end
+    return finished[box]
+end
+
+--- The HTML one render call adds to the finished infobox.
+--- @param placed any what the render call returned
+local function shown(box, placed)
+    finish(box)
+    return box:_ibResolve(placed)
+end
+
+--- Run something as if the page were in another namespace. An article stores its
+--- row, so storing is off while this runs: on the wiki it would be a real one.
+local function inNamespace(namespace, fn)
+    local original, store = mw.title.getCurrentTitle, mw.ext.cargo.store
+    mw.title.getCurrentTitle = function() return { namespace = namespace, text = 'Test' } end
+    mw.ext.cargo.store = function() end
+    local ok, err = pcall(fn)
+    mw.title.getCurrentTitle, mw.ext.cargo.store = original, store
+    if not ok then error(err, 0) end
+end
+
 --- Retrieve the accumulated cargo data entry for a field.
 local function field(box, name)
+    assert(name, 'field() needs a field name')
+    finish(box)
     return box._data[name]
 end
 
 --- Retrieve the declared type for a field.
 local function fieldType(box, name)
+    finish(box)
     for _, f in ipairs(box._fields) do
         if f.field == name then return f.type end
     end
@@ -37,6 +69,7 @@ end
 
 --- True if an error was accumulated with this label.
 local function hasError(box, label)
+    finish(box)
     for _, e in ipairs(box._errors) do
         if e.label == label then return true end
     end
@@ -94,7 +127,7 @@ function suite:test_validateNumeric_unit_suffix_errors()
     local v, err = Typed._validateNumeric('120cm', 'Min height', false)
     self:assertEquals(nil, v)
     self:assertNotEquals(nil, err)
-    self:assertStringContains('is not valid', err, true)
+    self:assertStringContains('isn’t a number', err, true)
 end
 
 function suite:test_validateNumeric_zero_errors()
@@ -137,6 +170,7 @@ end
 function suite:test_cargo_disabled_no_fields()
     local box = newNoCargoTyped()
     box:renderItem({ label = 'Name', value = 'Test' })
+    finish(box)
     self:assertEquals(0, #box._fields)
     -- Note: #box._data is always 0 in Lua for hash-keyed tables,
     -- so we rely on _fields length to confirm no cargo was accumulated
@@ -168,20 +202,20 @@ end
 function suite:test_renderItem_data_only_no_cargo()
     local box = newTyped()
     box:renderItem({ label = 'Status', data = '<span>Operating</span>', storeCargo = false })
-    self:assertEquals(nil, field(box))
+    self:assertEquals(nil, field(box, 'Status'))
 end
 
 function suite:test_renderItem_uniq_marker_errors()
     local box = newTyped()
     box:renderItem({ label = 'Owner', value = 'Merlin UNIQ--ref-0000001A-QINU Entertainments' })
     self:assertTrue(hasError(box, 'Owner'))
-    self:assertEquals(nil, field(box))
+    self:assertEquals(nil, field(box, 'Owner'))
 end
 
 function suite:test_renderItem_empty_string_stores_nil()
     local box = newTyped()
     box:renderItem({ label = 'Name', value = '' })
-    self:assertEquals(nil, field(box))
+    self:assertEquals(nil, field(box, 'Name'))
 end
 
 function suite:test_renderItem_nil_value_stores_nil()
@@ -194,7 +228,7 @@ end
 function suite:test_renderItem_storeCargo_false_skips()
     local box = newTyped()
     box:renderItem({ label = 'Section', data = 'Thrills — Main', storeCargo = false })
-    self:assertEquals(nil, field(box))
+    self:assertEquals(nil, field(box, 'Section'))
 end
 
 -- ============================================================
@@ -250,14 +284,14 @@ end
 function suite:test_renderDate_approximate_stores_nil()
     local box = newTyped()
     box:renderDate({ label = 'Opened', value = '1980s' })
-    self:assertEquals(nil, field(box))   -- uncertain: never reaches the Date column
+    self:assertEquals(nil, field(box, 'Opened'))   -- uncertain: never reaches the Date column
     self:assertFalse(hasError(box, 'Opened'))  -- not an error
 end
 
 function suite:test_renderDate_circa_stores_nil()
     local box = newTyped()
     box:renderDate({ label = 'Closed', value = 'c.1995' })
-    self:assertEquals(nil, field(box))
+    self:assertEquals(nil, field(box, 'Closed'))
     self:assertFalse(hasError(box, 'Closed'))
 end
 
@@ -284,7 +318,7 @@ end
 function suite:test_renderDate_nil_stores_nil()
     local box = newTyped()
     box:renderDate({ label = 'Opened', value = nil })
-    self:assertEquals(nil, field(box))
+    self:assertEquals(nil, field(box, 'Opened'))
     self:assertFalse(hasError(box, 'Opened'))
 end
 
@@ -319,14 +353,14 @@ function suite:test_renderLength_no_metric_flag()
     local box = newTyped()
     box:renderLength({ label = 'Height', value = '100', units = 'metric', cargoField = 'Height', metric = false })
     self:assertEquals('100', field(box, 'Height'))
-    self:assertEquals(nil, field(box))
+    self:assertEquals(nil, field(box, 'Height_Metric'))
 end
 
 function suite:test_renderLength_unit_suffix_errors()
     local box = newTyped()
     box:renderLength({ label = 'Height', value = '61m', units = 'metric', cargoField = 'Height' })
     self:assertTrue(hasError(box, 'Height'))
-    self:assertEquals(nil, field(box))
+    self:assertEquals(nil, field(box, 'Height'))
 end
 
 function suite:test_renderLength_zero_errors()
@@ -379,25 +413,25 @@ function suite:test_renderSpeed_imperial_metric_conversion()
 end
 
 -- ============================================================
--- 5.7 renderAngle
+-- 5.7 renderFloat
 -- ============================================================
 
-function suite:test_renderAngle_stores_float()
+function suite:test_renderFloat_stores_float()
     local box = newTyped()
-    box:renderAngle({ label = 'Steepest drop', value = '90' })
+    box:renderFloat({ label = 'Steepest drop', value = '90' })
     self:assertEquals('90', field(box, 'Steepest_Drop'))
     self:assertEquals('Float', fieldType(box, 'Steepest_Drop'))
 end
 
-function suite:test_renderAngle_explicit_field()
+function suite:test_renderFloat_explicit_field()
     local box = newTyped()
-    box:renderAngle({ label = 'Steepest drop', value = '85', cargoField = 'Angle' })
+    box:renderFloat({ label = 'Steepest drop', value = '85', cargoField = 'Angle' })
     self:assertEquals('85', field(box, 'Angle'))
 end
 
-function suite:test_renderAngle_non_numeric_errors()
+function suite:test_renderFloat_non_numeric_errors()
     local box = newTyped()
-    box:renderAngle({ label = 'Steepest drop', value = '85deg', cargoField = 'Angle' })
+    box:renderFloat({ label = 'Steepest drop', value = '85deg', cargoField = 'Angle' })
     self:assertTrue(hasError(box, 'Steepest drop'))
 end
 
@@ -419,25 +453,26 @@ function suite:test_renderWeight_metric_field()
 end
 
 -- ============================================================
--- 5.9 renderAge
+-- 5.9 renderInteger
 -- ============================================================
 
-function suite:test_renderAge_stores_integer()
+function suite:test_renderInteger_stores_integer()
     local box = newTyped()
-    box:renderAge({ label = 'Minimum', value = '7', cargoField = 'Min_Age' })
+    box:renderInteger({ label = 'Minimum', value = '7', cargoField = 'Min_Age' })
     self:assertEquals('7', field(box, 'Min_Age'))
     self:assertEquals('Integer', fieldType(box, 'Min_Age'))
 end
 
-function suite:test_renderAge_drops_decimal()
+function suite:test_renderInteger_decimal_errors()
     local box = newTyped()
-    box:renderAge({ label = 'Minimum', value = '7.9', cargoField = 'Min_Age' })
-    self:assertEquals('7', field(box, 'Min_Age'))
+    box:renderInteger({ label = 'Minimum', value = '7.9', cargoField = 'Min_Age' })
+    self:assertTrue(hasError(box, 'Minimum'))
+    self:assertEquals(nil, field(box, 'Min_Age'))
 end
 
-function suite:test_renderAge_non_numeric_errors()
+function suite:test_renderInteger_non_numeric_errors()
     local box = newTyped()
-    box:renderAge({ label = 'Minimum', value = '7years', cargoField = 'Min_Age' })
+    box:renderInteger({ label = 'Minimum', value = '7years', cargoField = 'Min_Age' })
     self:assertTrue(hasError(box, 'Minimum'))
 end
 
@@ -467,7 +502,7 @@ end
 function suite:test_renderStatus_nil_stores_nil()
     local box = newTyped()
     box:renderStatus({ label = 'Status', value = nil, cargoField = 'Status' })
-    self:assertEquals(nil, field(box))
+    self:assertEquals(nil, field(box, 'Status'))
     self:assertFalse(hasError(box, 'Status'))
 end
 
@@ -477,7 +512,7 @@ end
 
 function suite:test_renderBool_yes_stores_and_displays()
     local box = newTyped()
-    local html = box:renderBool({ label = 'Indoor', value = 'yes', cargoField = 'Indoor' })
+    local html = shown(box, box:renderBool({ label = 'Indoor', value = 'yes', cargoField = 'Indoor' }))
     self:assertEquals('yes', field(box, 'Indoor'))
     self:assertEquals('Boolean', fieldType(box, 'Indoor'))
     self:assertStringContains('Yes', html, true)
@@ -485,15 +520,15 @@ end
 
 function suite:test_renderBool_no_stores_suppresses_display()
     local box = newTyped()
-    local html = box:renderBool({ label = 'Indoor', value = 'no', cargoField = 'Indoor' })
+    local html = shown(box, box:renderBool({ label = 'Indoor', value = 'no', cargoField = 'Indoor' }))
     self:assertEquals('no', field(box, 'Indoor'))
     self:assertEquals('', html)
 end
 
 function suite:test_renderBool_nil_stores_nil_no_display()
     local box = newTyped()
-    local html = box:renderBool({ label = 'Indoor', value = nil, cargoField = 'Indoor' })
-    self:assertEquals(nil, field(box))
+    local html = shown(box, box:renderBool({ label = 'Indoor', value = nil, cargoField = 'Indoor' }))
+    self:assertEquals(nil, field(box, 'Indoor'))
     self:assertEquals('', html)
 end
 
@@ -501,7 +536,7 @@ function suite:test_renderBool_invalid_value_errors()
     local box = newTyped()
     box:renderBool({ label = 'Indoor', value = 'maybe', cargoField = 'Indoor' })
     self:assertTrue(hasError(box, 'Indoor'))
-    self:assertEquals(nil, field(box))
+    self:assertEquals(nil, field(box, 'Indoor'))
 end
 
 function suite:test_renderBool_truthy_aliases()
@@ -556,14 +591,15 @@ function suite:test_renderCoord_nil_additional_skipped()
             { '51.7', '-0.3' },
         }
     })
-    self:assertEquals(nil, field(box))   -- nil pair skipped
+    self:assertEquals(nil, field(box, 'Coord2'))   -- nil pair skipped
     self:assertEquals('51.7, -0.3', field(box, 'Coord3'))
 end
 
-function suite:test_renderCoord_returns_empty_string()
+function suite:test_renderCoord_shows_the_coordinates()
     local box = newTyped()
-    local result = box:renderCoord({ lat = '51.5', long = '-0.1' })
-    self:assertEquals('', result)
+    local html = shown(box, box:renderCoord({ lat = '51.5', long = '-0.1' }))
+    self:assertStringContains('infobox__indicator', html, true)
+    self:assertStringContains('51.5', html, true)
 end
 
 -- ============================================================
@@ -583,7 +619,7 @@ function suite:test_renderParkSection_nil_subsection()
     local box = newTyped()
     box:renderParkSection({ section = 'Thrills', subsection = nil })
     self:assertEquals('Thrills', field(box, 'Section'))
-    self:assertEquals(nil, field(box))
+    self:assertEquals(nil, field(box, 'Subsection'))
 end
 
 function suite:test_renderParkSection_fixed_field_names_regardless_of_label()
@@ -595,7 +631,7 @@ end
 
 function suite:test_renderParkSection_custom_label()
     local box = newTyped()
-    local html = box:renderParkSection({ label = 'Location section', section = 'Water Park' })
+    local html = shown(box, box:renderParkSection({ label = 'Location section', section = 'Water Park' }))
     self:assertStringContains('Location section', html, true)
 end
 
@@ -607,19 +643,19 @@ function suite:test_renderCategories_stores_at_original_index()
     local box = newTyped()
     box:renderCategories({ label = 'Type', values = { 'Sit-Down', nil, 'Spinning' } })
     self:assertEquals('Sit-Down', field(box, 'Category1'))
-    self:assertEquals(nil, field(box))   -- nil preserved
+    self:assertEquals(nil, field(box, 'Category2'))   -- nil preserved
     self:assertEquals('Spinning', field(box, 'Category3'))
 end
 
 function suite:test_renderCategories_all_nil_returns_empty()
     local box = newTyped()
-    local html = box:renderCategories({ label = 'Type', values = { nil, nil } })
+    local html = shown(box, box:renderCategories({ label = 'Type', values = { nil, nil } }))
     self:assertEquals('', html)
 end
 
 function suite:test_renderCategories_renders_hlist()
     local box = newTyped()
-    local html = box:renderCategories({ values = { 'Sit-Down', 'Launched' } })
+    local html = shown(box, box:renderCategories({ values = { 'Sit-Down', 'Launched' } }))
     self:assertStringContains('hlist', html, true)
     self:assertStringContains('Sit-Down', html, true)
     self:assertStringContains('Launched', html, true)
@@ -771,18 +807,20 @@ function suite:test_renderVideo_rejects_non_youtube_id()
     local box = newTyped()
     -- Short string
     box:renderVideo({ value='short', cargoField='Video' })
+    finish(box)
     self:assertEquals(1, #box._errors)
     self:assertEquals(0, #box._videos)
     -- URL
     local box2 = newTyped()
     box2:renderVideo({ value='https://youtu.be/dQw4w9WgXcQ', cargoField='Video' })
+    finish(box2)
     self:assertEquals(1, #box2._errors)
     self:assertEquals(0, #box2._videos)
 end
 
 function suite:test_renderVideo_nil_value_returns_empty()
     local box = newTyped()
-    local result = box:renderVideo({ value = nil, cargoField = 'Video' })
+    local result = shown(box, box:renderVideo({ value = nil, cargoField = 'Video' }))
     self:assertEquals('', result)
     self:assertEquals(0, #box._videos)
     -- Field still pre-registered for declare
@@ -804,6 +842,7 @@ end
 function suite:test_renderLogo_nil_stores_nil()
     local box = newTyped()
     box:renderLogo({ value = nil })
+    finish(box)
     self:assertEquals(nil, box._logo)
 end
 
@@ -828,7 +867,7 @@ function suite:test_storeField_uniq_errors()
     local box = newTyped()
     box:storeField({ cargoField = 'Units', value = 'UNIQ--ref-AAAAAAAA-QINU' })
     self:assertTrue(hasError(box, 'Units'))
-    self:assertEquals(nil, field(box))
+    self:assertEquals(nil, field(box, 'Units'))
 end
 
 
@@ -960,6 +999,7 @@ function suite:test_no_duplicate_fields_in_registry()
     local box = newTyped()
     box:renderItem({ label = 'Name', value = 'First' })
     box:renderItem({ label = 'Name', value = 'Second' })
+    finish(box)
     local count = 0
     for _, f in ipairs(box._fields) do
         if f.field == 'Name' then count = count + 1 end
@@ -1040,6 +1080,7 @@ end
 function suite:test_no_errors_when_clean()
     local box = newTyped()
     box:renderItem({ label = 'Name', value = 'Clean Ride' })
+    finish(box)
     self:assertEquals(0, #box._errors)
 end
 
@@ -1057,6 +1098,7 @@ end
 function suite:test_logo_registered_and_stored()
     local box = newTyped()
     box:renderLogo({ value = 'ParkLogo.svg' })
+    finish(box)
     self:assertEquals('ParkLogo.svg', box._logo)
     self:assertEquals('File', fieldType(box, 'Logo'))
 end
@@ -1107,32 +1149,27 @@ function suite:test_param_dedup_in_params()
     local box = newTypedWithFrame({ name = 'Test' })
     box:renderItem({ param='name', label='Name' })
     box:renderItem({ param='name', label='Name' })
+    finish(box)
     self:assertEquals(1, #box._params)
 end
 
 function suite:test_required_param_error_in_ns0()
     -- Required param missing in ns0 should add an error
     local box = newTypedWithFrame({})
-    -- Temporarily patch namespace to 0
-    local origTitle = mw.title.getCurrentTitle
-    mw.title.getCurrentTitle = function()
-        return { namespace = 0, text = 'Test Ride' }
-    end
-    box:renderItem({ param='name', label='Name', required=true })
-    mw.title.getCurrentTitle = origTitle
+    inNamespace(0, function()
+        box:renderItem({ param='name', label='Name', required=true })
+        finish(box)
+    end)
     self:assertEquals(1, #box._errors)
     self:assertEquals('Name', box._errors[1].label)
 end
 
 function suite:test_required_param_no_error_in_ns10()
     local box = newTypedWithFrame({})
-    -- Default namespace stub is 0; patch to 10
-    local origTitle = mw.title.getCurrentTitle
-    mw.title.getCurrentTitle = function()
-        return { namespace = 10, text = 'Template:Test' }
-    end
-    box:renderItem({ param='name', label='Name', required=true })
-    mw.title.getCurrentTitle = origTitle
+    inNamespace(10, function()
+        box:renderItem({ param='name', label='Name', required=true })
+        finish(box)
+    end)
     self:assertEquals(0, #box._errors)
 end
 
@@ -1189,6 +1226,7 @@ end
 function suite:test_renderbool_auto_suggestedvalues_with_param()
     local box = newTypedWithFrame({ indoor = 'yes' })
     box:renderBool({ param='indoor', label='Indoor', cargoField='Indoor' })
+    finish(box)
     self:assertEquals(1, #box._params)
     local sv = box._params[1].suggestedvalues
     self:assertNotEquals(nil, sv)
@@ -1205,6 +1243,7 @@ function suite:test_rendercategories_parambase_count()
         description = 'Generic type of the slide',
         suggested   = true,
     })
+    finish(box)
     -- 3 TemplateData params registered
     self:assertEquals(3, #box._params)
     self:assertEquals('category1', box._params[1].param)
@@ -1221,6 +1260,7 @@ end
 function suite:test_renderrestrictions_registers_td_params()
     local box = newTypedWithFrame({ min_height = '48' })
     box:renderRestrictions()
+    finish(box)
     -- Should have registered at least min_height in params
     local found = false
     for _, p in ipairs(box._params) do
@@ -1232,6 +1272,7 @@ end
 function suite:test_renderrestrictions_no_max_weight_per_tube_by_default()
     local box = newTypedWithFrame({})
     box:renderRestrictions()
+    finish(box)
     local found = false
     for _, p in ipairs(box._params) do
         if p.param == 'max_weight_per_tube' then found = true; break end
@@ -1250,6 +1291,7 @@ function suite:test_renderrestrictions_additional_weight()
             }
         }
     })
+    finish(box)
     local found = false
     for _, p in ipairs(box._params) do
         if p.param == 'max_weight_per_tube' then found = true; break end
@@ -1262,6 +1304,7 @@ function suite:test_rendervideoSection_accumulates_and_clears()
     local box = newTypedWithFrame({})
     box:renderVideo({ value='xxxxxxxxxxx', cargoField='Video'  })
     box:renderVideo({ value='yyyyyyyyyyy', cargoField='Video2' })
+    finish(box)
     self:assertEquals(2, #box._videos)
     -- renderVideoSection renders and doesn't error
     box:renderVideoSection()
@@ -1295,6 +1338,7 @@ function suite:test_strictValues_valid_value_no_error()
         suggestedvalues = { 'operating', 'defunct', 'unknown' },
         strictValues    = true,
     })
+    finish(box)
     self:assertEquals(0, #box._errors)
 end
 
@@ -1305,6 +1349,7 @@ function suite:test_strictValues_invalid_value_adds_error()
         suggestedvalues = { 'operating', 'defunct', 'unknown' },
         strictValues    = true,
     })
+    finish(box)
     self:assertEquals(1, #box._errors)
     self:assertStringContains('"open"', box._errors[1].message, true)
     self:assertStringContains('operating', box._errors[1].message, true)
@@ -1317,6 +1362,7 @@ function suite:test_strictValues_case_insensitive()
         suggestedvalues = { 'operating', 'defunct' },
         strictValues    = true,
     })
+    finish(box)
     -- 'Operating' matches 'operating' case-insensitively → no error
     self:assertEquals(0, #box._errors)
 end
@@ -1328,6 +1374,7 @@ function suite:test_strictValues_absent_value_no_error()
         suggestedvalues = { 'metric', 'imperial' },
         strictValues    = true,
     })
+    finish(box)
     -- absent value is not flagged (that is required=true's job)
     self:assertEquals(0, #box._errors)
 end
@@ -1343,6 +1390,7 @@ function suite:test_strictValues_long_list_omits_enumeration()
         suggestedvalues = countries,
         strictValues    = true,
     })
+    finish(box)
     self:assertEquals(1, #box._errors)
     self:assertStringContains('"Narnia"', box._errors[1].message, true)
     -- Should NOT contain a comma-separated list
@@ -1357,6 +1405,7 @@ function suite:test_strictValues_works_on_renderItem()
         suggestedvalues = { 'metric', 'imperial' },
         strictValues    = true,
     })
+    finish(box)
     self:assertEquals(1, #box._errors)
     self:assertStringContains('"meters"', box._errors[1].message, true)
 end
@@ -1367,7 +1416,7 @@ end
 
 function suite:test_renderColumn_passthrough_exists()
     local box = newTyped()
-    local result = box:renderColumn({ content = 'hello' })
+    local result = shown(box, box:renderColumn({ content = 'hello' }))
     self:assertEquals('string', type(result))
 end
 
@@ -1378,6 +1427,7 @@ end
 function suite:test_renderHeader_image_param_registers_td()
     local box = newTypedWithFrame({ image = 'Test.jpg', name = 'Test' })
     box:renderHeader({ param = 'name', image_param = 'image' })
+    finish(box)
     local found = false
     for _, p in ipairs(box._params) do
         if p.param == 'image' then found = true; break end
@@ -1415,6 +1465,7 @@ function suite:test_renderHeader_status_passthrough_no_error()
         param  = 'name',
         status = 'In production',
     })
+    finish(box)
     self:assertEquals(0, #box._errors)
 end
 
@@ -1435,12 +1486,12 @@ function suite:test_renderInfobox_explicit_content_errors_prepended()
         suggestedvalues = { 'ok', 'nope' },
         strictValues    = true,
     })
-    -- Should have 1 error; renderInfobox with explicit content should include it
-    self:assertEquals(1, #box._errors)
     local output = box:renderInfobox('<columns/>')
-    -- Error section renders into base entries then gets prepended;
-    -- the explicit content should still be present in the output
-    self:assertStringContains('<columns/>', output, true)
+    self:assertEquals(1, #box._errors)
+    -- The error section goes before the content, which is still all there.
+    local errorAt = output:find('infobox__section--warning', 1, true)
+    local contentAt = output:find('<columns/>', 1, true)
+    self:assertTrue(errorAt ~= nil and contentAt ~= nil and errorAt < contentAt)
 end
 
 -- ============================================================
@@ -1476,12 +1527,13 @@ function suite:test_alias_fallback_required_fires_when_all_nil()
     -- Required checks only fire in namespace 0 (mainspace articles), so the
     -- title stub must be overridden here — the testcases page itself runs
     -- in the Module namespace, not 0.
-    local origTitle = mw.title.getCurrentTitle
-    mw.title.getCurrentTitle = function() return { text = 'Test', namespace = 0 } end
-    local box = newTypedWithFrame({})
-    box:renderItem({ param='inversions', aliases={'track_inversions'},
-        cargoField='Inversions', required=true })
-    mw.title.getCurrentTitle = origTitle
+    local box
+    inNamespace(0, function()
+        box = newTypedWithFrame({})
+        box:renderItem({ param='inversions', aliases={'track_inversions'},
+            cargoField='Inversions', required=true })
+        finish(box)
+    end)
     self:assertEquals(1, #box._errors)
 end
 
@@ -1490,6 +1542,7 @@ function suite:test_alias_fallback_required_no_error_when_alias_set()
     local box = newTypedWithFrame({ track_inversions = '4' })
     box:renderItem({ param='inversions', aliases={'track_inversions'},
         cargoField='Inversions', required=true })
+    finish(box)
     self:assertEquals(0, #box._errors)
 end
 
@@ -1506,6 +1559,7 @@ end
 function suite:test_status_param_registers_td()
     local box = newTypedWithFrame({ status = 'operating', name = 'Test' })
     box:renderHeader({ param='name', status_param='status', status_suggested=true })
+    finish(box)
     local found = false
     for _, p in ipairs(box._params) do
         if p.param == 'status' then found = true; break end
@@ -1516,11 +1570,12 @@ end
 function suite:test_status_param_required_fires_when_absent()
     -- Required checks only fire in namespace 0; override the title stub
     -- since the testcases page runs in the Module namespace.
-    local origTitle = mw.title.getCurrentTitle
-    mw.title.getCurrentTitle = function() return { text = 'Test', namespace = 0 } end
-    local box = newTypedWithFrame({ name = 'Test' })
-    box:renderHeader({ param='name', status_param='status', status_required=true })
-    mw.title.getCurrentTitle = origTitle
+    local box
+    inNamespace(0, function()
+        box = newTypedWithFrame({ name = 'Test' })
+        box:renderHeader({ param='name', status_param='status', status_required=true })
+        finish(box)
+    end)
     self:assertEquals(1, #box._errors)
 end
 
@@ -1535,6 +1590,7 @@ function suite:test_status_param_color_map_applied()
         status_strictValues    = true,
         status_color_map       = { ['in production'] = 'green', discontinued = 'red' },
     })
+    finish(box)
     -- 'flying' not in suggestedvalues → data error
     self:assertEquals(1, #box._errors)
     self:assertStringContains('"flying"', box._errors[1].message, true)
@@ -1543,6 +1599,7 @@ end
 function suite:test_status_param_absent_no_error_without_required()
     local box = newTypedWithFrame({ name = 'Test' })
     box:renderHeader({ param='name', status_param='status' })
+    finish(box)
     self:assertEquals(0, #box._errors)
 end
 
@@ -1581,7 +1638,11 @@ function suite:test_owner_alias_operator_matches_owner_exactly()
     local viaOperator = renderedHeader(
         newTypedWithFrame({ name = 'Waltzer', operator = 'Bob Smith', country = 'USA' }),
         OWNER_HEADER)
-    self:assertEquals(viaOwner, viaOperator)
+    -- On the wiki each render numbers its stylesheet markers on from the last.
+    local function unnumbered(html)
+        return (html:gsub('(UNIQ%-%-%a+)%-%x+', '%1'))
+    end
+    self:assertEquals(unnumbered(viaOwner), unnumbered(viaOperator))
 end
 
 function suite:test_owner_wins_over_unlinked_park_text_when_travelling()
@@ -1610,23 +1671,18 @@ end
 -- don't appear as orphaned flex items before the content column.
 -- ============================================================
 
-function suite:test_explicit_content_accumulated_entries_discarded()
-    -- renderHeader side-effects into entries; explicit layout does NOT include
-    -- the header HTML. After renderInfobox, the header must not appear in output
-    -- (entries were cleared; they are not prepended to explicit content).
+function suite:test_explicit_content_leaves_out_what_it_does_not_place()
+    -- With content passed in, only that content is shown. A header that was
+    -- rendered but not placed must not turn up as well.
     local box = newTypedWithFrame({ name = 'Test' })
     box:renderHeader({ param = 'name' })
-    self:assertEquals(1, #box._base.entries)  -- header is in entries
-    -- Explicit content that does NOT contain the header
     local output = box:renderInfobox('<div class="layout-only"/>')
     self:assertStringContains('<div class="layout-only"/>', output, true)
     self:assertNotStringContains('infobox__header', output, true)
 end
 
 function suite:test_explicit_content_error_section_still_prepended()
-    -- Errors accumulated during layout building must still appear in the output
-    -- even with explicit content.  Entries from renderHeader are discarded;
-    -- only the error section is prepended.
+    -- Errors still appear with content passed in. The unplaced header doesn't.
     local box = newTypedWithFrame({ status = 'bad', name = 'Test' })
     box:renderHeader({ param = 'name' })
     box:renderStatus({
@@ -1634,12 +1690,10 @@ function suite:test_explicit_content_error_section_still_prepended()
         suggestedvalues = { 'ok' },
         strictValues    = true,
     })
-    self:assertEquals(1, #box._errors)
-    self:assertEquals(1, #box._base.entries)  -- only renderHeader adds to entries
     local output = box:renderInfobox('<div class="layout-only"/>')
+    self:assertEquals(1, #box._errors)
     self:assertStringContains('<div class="layout-only"/>', output, true)
     self:assertStringContains('infobox__section--warning', output, true)
-    -- Header from entries must not bleed into output as orphan
     self:assertNotStringContains('infobox__header', output, true)
 end
 
@@ -1650,7 +1704,7 @@ end
 function suite:test_renderItem_param_only_display_from_param()
     -- Existing behaviour unchanged: display comes from resolved param value.
     local box = newTypedWithFrame({ layout = 'Figure-8' })
-    local html = box:renderItem({ param='layout', cargoField='Layout' })
+    local html = shown(box, box:renderItem({ param='layout', cargoField='Layout' }))
     self:assertStringContains('Figure-8', html, true)
     self:assertEquals('Figure-8', field(box, 'Layout'))
 end
@@ -1658,19 +1712,19 @@ end
 function suite:test_renderItem_value_only_display_from_value()
     -- Existing behaviour unchanged: display comes from opts.value.
     local box = newTypedWithFrame({})
-    local html = box:renderItem({ value='[[Figure-8 roller coaster|Figure-8]]',
-        cargoField='Layout' })
+    local html = shown(box, box:renderItem({ value='[[Figure-8 roller coaster|Figure-8]]',
+        cargoField='Layout' }))
     self:assertStringContains('Figure-8', html, true)
 end
 
 function suite:test_renderItem_param_and_value_display_uses_value()
     -- Combined mode: display uses opts.value (formatted), not the raw frame arg.
     local box = newTypedWithFrame({ layout = 'Figure-8' })
-    local html = box:renderItem({
+    local html = shown(box, box:renderItem({
         param      = 'layout',
         value      = '[[Figure-8 roller coaster|Figure-8]]',
         cargoField = 'Layout',
-    })
+    }))
     self:assertStringContains('[[Figure-8 roller coaster|Figure-8]]', html, true)
 end
 
@@ -1695,6 +1749,7 @@ function suite:test_renderItem_param_and_value_registers_td()
         description     = 'Named track layout.',
         suggestedvalues = { 'Figure-8', 'Oval' },
     })
+    finish(box)
     local found = false
     for _, p in ipairs(box._params) do
         if p.param == 'layout' then found = true; break end
@@ -1707,11 +1762,11 @@ function suite:test_renderItem_param_and_value_nil_param_hides_row()
     -- (opts.value is pre-computed from the param, so it should also be nil).
     -- Here we explicitly pass value=nil to simulate no layout.
     local box = newTypedWithFrame({})
-    local html = box:renderItem({
+    local html = shown(box, box:renderItem({
         param      = 'layout',
         value      = nil,
         cargoField = 'Layout',
-    })
+    }))
     self:assertEquals('', html)
     self:assertEquals(nil, field(box, 'Layout'))
 end
@@ -1771,25 +1826,20 @@ function suite:test_flushDeclare_columns_in_page_order()
     box:renderItem({ label='Zebra',  value='z', cargoField='Zebra'  })
     box:renderItem({ label='Apple',  value='a', cargoField='Apple'  })
     box:renderItem({ label='Mango',  value='m', cargoField='Mango'  })
+    finish(box)
     -- Accumulation order must be preserved (NOT sorted alphabetically)
     self:assertEquals('Zebra', box._fields[1].field)
     self:assertEquals('Apple', box._fields[2].field)
     self:assertEquals('Mango', box._fields[3].field)
 end
 
-function suite:test_flushDeclare_preprocess_called_in_ns10()
-    -- In namespace 10 (Template), renderInfobox should call _flushDeclare.
-    -- We can't easily assert the preprocess output, but we can verify that
-    -- no error is raised and the fields table is intact beforehand.
+function suite:test_flushDeclare_in_ns10_does_not_error()
     local box = Typed:new({ cargo = { table = 'T' } })
     box:renderItem({ label='Status', value='operating', cargoField='Status' })
     box:renderItem({ label='Name',   value='Test',      cargoField='Name'   })
-    -- Simulate namespace 10: swap getCurrentTitle stub temporarily
-    local origNs = mw.title.getCurrentTitle().namespace
-    mw.title.getCurrentTitle = function() return { text='Template:Test', namespace=10 } end
-    local ok, err = pcall(function() box:_flushDeclare() end)
-    mw.title.getCurrentTitle = function() return { text='Test', namespace=origNs } end
-    self:assertTrue(ok, err or 'no error')
+    inNamespace(10, function() finish(box) end)
+    self:assertEquals('Status', box._fields[1].field)
+    self:assertEquals('Name', box._fields[2].field)
 end
 
 -- ============================================================
@@ -1798,7 +1848,7 @@ end
 
 function suite:test_default_used_for_display_when_param_nil()
     local box = newTypedWithFrame({})
-    local html = box:renderItem({ param='units', cargoField='Units', default='metric' })
+    local html = shown(box, box:renderItem({ param='units', cargoField='Units', default='metric' }))
     self:assertStringContains('metric', html, true)
 end
 
@@ -1817,17 +1867,19 @@ end
 function suite:test_default_suppresses_required_error()
     local box = newTypedWithFrame({})
     box:renderItem({ param='units', cargoField='Units', required=true, default='metric' })
+    finish(box)
     self:assertEquals(0, #box._errors)
 end
 
 function suite:test_required_still_fires_without_default()
     -- Required checks only fire in namespace 0; override the title stub
     -- since the testcases page runs in the Module namespace.
-    local origTitle = mw.title.getCurrentTitle
-    mw.title.getCurrentTitle = function() return { text = 'Test', namespace = 0 } end
-    local box = newTypedWithFrame({})
-    box:renderItem({ param='units', cargoField='Units', required=true })
-    mw.title.getCurrentTitle = origTitle
+    local box
+    inNamespace(0, function()
+        box = newTypedWithFrame({})
+        box:renderItem({ param='units', cargoField='Units', required=true })
+        finish(box)
+    end)
     self:assertEquals(1, #box._errors)
 end
 
@@ -1841,6 +1893,7 @@ function suite:test_default_not_validated_by_strictValues()
         suggestedvalues = { 'metric', 'imperial' },
         strictValues    = true,
     })
+    finish(box)
     self:assertEquals(0, #box._errors)
 end
 
@@ -1854,6 +1907,7 @@ function suite:test_user_value_still_validated_by_strictValues_with_default()
         suggestedvalues = { 'metric', 'imperial' },
         strictValues    = true,
     })
+    finish(box)
     self:assertEquals(1, #box._errors)
 end
 
@@ -1886,17 +1940,12 @@ end
 -- renderImage caption display
 -- ============================================================
 
-function suite:test_caption_displayed_in_entries()
+function suite:test_caption_displayed()
     local box = newTypedWithFrame({ image='Test.jpg', caption='A test image' })
     box:renderImage({ param='image', caption_param='caption', cargoField='Image' })
-    -- Entries should have the image AND the caption div
-    local found = false
-    for _, e in ipairs(box._base.entries) do
-        if e:find('infobox__caption') and e:find('A test image') then
-            found = true; break
-        end
-    end
-    self:assertTrue(found, 'caption div should appear in entries')
+    local html = finish(box)
+    self:assertStringContains('infobox__caption', html, true)
+    self:assertStringContains('A test image', html, true)
 end
 
 function suite:test_caption_not_added_when_absent()
@@ -1916,15 +1965,11 @@ function suite:test_caption_stored_in_cargo()
 end
 
 function suite:test_caption_only_on_first_renderImage()
-    -- Caption is associated with the first image only; second renderImage
-    -- should not add another caption entry.
+    -- The caption belongs to the first image. A second one doesn't repeat it.
     local box = newTypedWithFrame({ image='A.jpg', image2='B.jpg', caption='Cap' })
     box:renderImage({ param='image',  caption_param='caption', cargoField='Image'  })
     box:renderImage({ param='image2', caption_param='caption', cargoField='Image2' })
-    local count = 0
-    for _, e in ipairs(box._base.entries) do
-        if e:find('infobox__caption') then count = count + 1 end
-    end
+    local _, count = finish(box):gsub('infobox__caption', '')
     self:assertEquals(1, count)
 end
 
@@ -1935,6 +1980,7 @@ end
 function suite:test_registerHistory_registers_five_slots()
     local box = newTyped()
     box:registerHistory({ paramBase = 'name' })
+    finish(box)
     local found = {}
     for _, p in ipairs(box._params) do
         if p.param:match('^name%d+$') then found[p.param] = true end
@@ -1947,6 +1993,7 @@ end
 function suite:test_registerHistory_default_maxCount_is_five()
     local box = newTyped()
     box:registerHistory({ paramBase = 'name' })
+    finish(box)
     local count = 0
     for _, p in ipairs(box._params) do
         if p.param:match('^name%d+$') then count = count + 1 end
@@ -1957,6 +2004,7 @@ end
 function suite:test_registerHistory_slot1_required()
     local box = newTyped()
     box:registerHistory({ paramBase = 'name' })
+    finish(box)
     for _, p in ipairs(box._params) do
         if p.param == 'name1' then
             self:assertTrue(p.required, 'name1 should be required')
@@ -1967,6 +2015,7 @@ end
 function suite:test_registerHistory_required_false_keeps_slot1_suggested()
     local box = newTyped()
     box:registerHistory({ paramBase = 'owner', required = false })
+    finish(box)
     for _, p in ipairs(box._params) do
         if p.param == 'owner1' then
             self:assertFalse(p.required, 'owner1 should not be required')
@@ -1978,6 +2027,7 @@ end
 function suite:test_registerHistory_slot1_has_bare_alias()
     local box = newTyped()
     box:registerHistory({ paramBase = 'name' })
+    finish(box)
     for _, p in ipairs(box._params) do
         if p.param == 'name1' then
             self:assertEquals('name', p.aliases[1])
@@ -1988,6 +2038,7 @@ end
 function suite:test_registerHistory_other_slots_not_required()
     local box = newTyped()
     box:registerHistory({ paramBase = 'name' })
+    finish(box)
     for _, p in ipairs(box._params) do
         if p.param == 'name2' or p.param == 'name5' then
             self:assertFalse(p.required, p.param .. ' should not be required')
@@ -1998,6 +2049,7 @@ end
 function suite:test_registerHistory_registers_from_to_variants()
     local box = newTyped()
     box:registerHistory({ paramBase = 'name' })
+    finish(box)
     local found = {}
     for _, p in ipairs(box._params) do
         found[p.param] = true
@@ -2011,6 +2063,7 @@ end
 function suite:test_registerHistory_custom_maxCount()
     local box = newTyped()
     box:registerHistory({ paramBase = 'owner', maxCount = 3 })
+    finish(box)
     local count = 0
     for _, p in ipairs(box._params) do
         if p.param:match('^owner%d+$') then count = count + 1 end
@@ -2021,6 +2074,7 @@ end
 function suite:test_registerHistory_no_paramBase_no_registration()
     local box = newTyped()
     box:registerHistory({ cargoField = 'Owner', value = 'Six Flags' })
+    finish(box)
     self:assertEquals(0, #box._params)
 end
 
@@ -2046,6 +2100,7 @@ function suite:test_registerHistory_no_underscore_prefixed_fields()
     -- Regression guard: Cargo rejects fields starting with underscore.
     local box = newTyped()
     box:registerHistory({ paramBase = 'owner', cargoField = 'Owner', value = 'Six Flags' })
+    finish(box)
     for field_name, _ in pairs(box._data) do
         self:assertFalse(field_name:sub(1,1) == '_', 'field should not start with underscore: ' .. field_name)
     end
@@ -2057,6 +2112,7 @@ function suite:test_registerHistory_can_run_before_other_render_calls()
     local box = newTyped()
     box:registerHistory({ paramBase = 'owner', cargoField = 'Owner', value = 'Six Flags' })
     box:renderItem({ param = 'area', cargoField = 'Area', value = '100 acres' })
+    finish(box)
     self:assertEquals('Owner', box._fields[1].field)
     self:assertEquals('owner1', box._params[1].param)
 end

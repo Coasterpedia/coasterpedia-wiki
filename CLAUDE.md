@@ -37,11 +37,14 @@ the wiki, and so are templates nobody has changed from this repo.
 
 ## Checks
 
+    python3 tools/test_lua.py [word]
     python3 tools/test.py [word]
     python3 tools/paths.py --check
     python3 tools/lint_lua.py
 
-Tests are in `tests/module/<Name>/` and `tests/gadget/<Name>/`.
+New module tests go in `testcases.lua` beside the module, which `test_lua.py`
+runs. `tests/` holds the gadget tests and the older module tests. Move an older
+one to `testcases.lua` when you're changing its module anyway.
 
 ## Design and writing
 

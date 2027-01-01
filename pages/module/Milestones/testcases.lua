@@ -141,13 +141,22 @@ function suite:testSelectOmitsColumnsATableLacks()
 	end
 end
 
-function suite:testCreatedJoinsPageDataAndAsksParksToo()
+--- Firms and products are articles too, so "recently created" asks for them.
+local CREATED_TABLES = 'Amusement_Parks Roller_Coasters Rides Water_Slides Manufacturers'
+	.. ' Roller_Coaster_Products Ride_Products Water_Slide_Products'
+
+local function tablesAsked(m)
+	local out = {}
+	for _, call in ipairs(m.calls) do table.insert(out, (call.tables:match('^[^,]+'))) end
+	return table.concat(out, ' ')
+end
+
+function suite:testCreatedJoinsPageDataAndAsksEveryArticleTable()
 	local m = mock({})
 	runWithMock(m.fn, function()
 		Milestones.forScope(Scope.new(), { event = 'created' })
 	end)
-	self:assertEquals(4, #m.calls)
-	self:assertEquals('Amusement_Parks,_pageData', m.calls[1].tables)
+	self:assertEquals(CREATED_TABLES, tablesAsked(m))
 	self:assertNotStringContains('.Park=', m.calls[1].fields, true)
 	self:assertStringContains('Amusement_Parks._pageNamespace = 0', m.calls[1].args.where, true)
 	self:assertEquals('Roller_Coasters,_pageData', m.calls[2].tables)
@@ -167,7 +176,7 @@ function suite:testCreatedNeverCollapsesIntoPark()
 		self:assertEquals(nil, rows[2].collapsed)
 	end)
 	-- No park-date lookup either: Amusement_Parks has no _creationDate column.
-	self:assertEquals(4, #m.calls)
+	self:assertEquals(CREATED_TABLES, tablesAsked(m))
 end
 
 function suite:testStintsTakeTheirCurrentTableKindAndName()
@@ -240,8 +249,12 @@ function suite:testInYearReadsTheEventColumn()
 	runWithMock(m.fn, function()
 		Milestones.forScope(Scope.new(), { event = 'closed', inYear = 2023 })
 	end)
-	self:assertStringContains('YEAR(Amusement_Parks.Closed) = 2023', m.calls[1].args.where, true)
-	self:assertStringContains('YEAR(Roller_Coasters.Closed) = 2023', m.calls[2].args.where, true)
+	-- The year it certainly closed in, so both of its bounds.
+	for i, t in ipairs({ 'Amusement_Parks', 'Roller_Coasters' }) do
+		self:assertStringContains('YEAR(' .. t .. '.Closed_Earliest) >= 2023', m.calls[i].args.where, true)
+		self:assertStringContains('YEAR(' .. t .. '.Closed_Latest) <= 2023', m.calls[i].args.where, true)
+		self:assertNotStringContains('.Opened', m.calls[i].args.where, true)
+	end
 end
 
 function suite:testTablesLimitsWhatIsAsked()

@@ -1,6 +1,6 @@
 -- Module:Segmented/testcases
 -- ScribuntoUnit test suite for Module:Segmented.
--- Run via [[Special:BlankPage/ScribuntoConsole]] or the ScribuntoUnit test runner.
+-- Run: python3 tools/test_lua.py Segmented
 
 local ScribuntoUnit = require("Module:ScribuntoUnit")
 local suite			= ScribuntoUnit.new()
@@ -66,7 +66,18 @@ function suite:testSlot()
 end
 
 function suite:testStylesheetIncluded()
-	self:assertStringContains('Module:Segmented/styles.css', Segmented.render(TWO), true)
+	-- MediaWiki swaps the tag for a marker, so the name never shows in the output.
+	-- Look at what was asked for.
+	local asked
+	local original = mw.getCurrentFrame
+	mw.getCurrentFrame = function()
+		return { extensionTag = function(_, tag) asked = tag; return '' end }
+	end
+	local ok, err = pcall(Segmented.render, TWO)
+	mw.getCurrentFrame = original
+	self:assertTrue(ok, err)
+	self:assertEquals('templatestyles', asked.name)
+	self:assertEquals('Module:Segmented/styles.css', asked.args.src)
 end
 
 return suite

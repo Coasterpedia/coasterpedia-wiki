@@ -1,6 +1,6 @@
 {{Documentation}}
 
-'''Module:Infobox/typed''' is a typed rendering layer built on top of [[Module:Infobox]]. It handles Cargo accumulation, unit conversion, data validation, and TemplateData generation for infobox modules. Consumer modules (e.g. [[Module:Infobox/ride/sandbox]]) call its render methods to build an infobox without needing to interact with [[Module:Infobox]], [[mw.ext.cargo]], or TemplateData JSON directly.
+'''Module:Infobox/typed''' is a typed rendering layer built on top of [[Module:Infobox]]. It handles Cargo accumulation, unit conversion, data validation, and TemplateData generation for infobox modules. Consumer modules (e.g. [[Module:Infobox/ride]]) call its render methods to build an infobox without needing to interact with [[Module:Infobox]], [[mw.ext.cargo]], or TemplateData JSON directly.
 
 This page documents the module from the perspective of writing a new infobox module that uses it as a base.
 
@@ -29,9 +29,13 @@ local infobox = Typed:new({
 | <code>description</code> || Root description written into the generated TemplateData JSON. || No
 |-
 | <code>cargo</code> || Table containing <code>table</code> (the Cargo table name), optionally <code>parent</code> (parent table name), and optionally <code>noDeclare = true</code> (skip schema declaration — use when another template already declares the same table). Omit <code>cargo</code> entirely to disable all Cargo operations. || No
-|-
-| <code>horizontal</code> || If <code>true</code>, switches to the horizontal/column layout (see [[#Horizontal layout|Horizontal layout]] below). || No
 |}
+
+=== When values are read and stored ===
+
+A render call such as <code>renderItem</code> or <code>renderLength</code> only adds a field to the infobox's list. Its value is read, checked and stored when you call <code>renderInfobox</code>, and that is also when any data issues are found. <code>templatedata</code> reads the same list to describe the parameters.
+
+Most render calls return a placeholder, which is a small table rather than HTML. You can put it in <code>renderSection</code>, <code>renderColumn</code> or the layout you give <code>renderInfobox</code>. You can't join it to a string with <code>..</code> or test whether it is empty. To find out whether a parameter was filled in, use [[#getParam|getParam]].
 
 === Cargo flush behaviour ===
 
@@ -70,27 +74,27 @@ The doc page then needs only <code><nowiki>{{#invoke:MyModule|templatedata}}</no
 
 == Horizontal layout ==
 
-Infoboxes for non-attraction entities (products, manufacturers, companies) typically use a horizontal/column layout instead of the standard vertical one. This requires three things working together:
+Infoboxes for products and manufacturers use columns instead of the standard vertical layout. To build one:
 
-# Pass <code>horizontal = true</code> to the constructor.
-# Build columns with <code>renderColumn</code> instead of letting sections accumulate automatically.
-# Pass the assembled layout string to <code>renderInfobox(layout)</code> instead of calling it with no arguments.
+# Build the columns with <code>renderColumn</code>.
+# Pass <code>true</code> as the second argument to <code>renderSection</code>, for sections you place yourself.
+# Pass the columns to <code>renderInfobox</code> as a table.
 
 <syntaxhighlight lang="lua">
-local infobox = Typed:new({ frame = frame, horizontal = true, cargo = { table = 'Products' } })
+local infobox = Typed:new({ frame = frame, cargo = { table = 'Products' } })
 
-local headerHtml = infobox:renderHeader({ param = 'name', image_param = 'image', ... })
+local header = infobox:renderHeader({ param = 'name', image_param = 'image', ... })
 local detailsSection = infobox:renderSection({ title = 'Details', col = 3, content = {...} }, true)  -- bypass = true
 local mapColumn = infobox:renderColumn({ narrow = true, content = infobox:renderMap({...}) })
 
 local contentColumn = infobox:renderColumn({
-    content = { headerHtml, infobox:renderColumn({ content = { detailsSection } }) },
+    content = { header, infobox:renderColumn({ content = { detailsSection } }) },
 })
 
-return infobox:renderInfobox(contentColumn .. mapColumn)
+return infobox:renderInfobox({ contentColumn, mapColumn })
 </syntaxhighlight>
 
-'''Important''': <code>renderHeader</code>, <code>renderImage</code>, and <code>renderSection</code> (without the <code>bypass</code> second argument) all insert their own output into the infobox's internal entry list as a side effect, ''in addition to'' returning it. In the explicit-content layout above, only the returned strings you place into <code>renderColumn</code> end up in the final output — when <code>renderInfobox(layout)</code> is called with an explicit argument, any side-effect entries that were never placed into the layout are discarded rather than appended. Pass <code>true</code> as the second argument to <code>renderSection</code> to suppress the side effect for sections you're assembling manually (as in the example above).
+When you pass a layout, the infobox shows only what you placed in it. If you call <code>renderHeader</code> and leave it out of the layout, its parameters are still checked and stored, but the header doesn't appear. Data issues always appear, above the layout.
 
 === renderColumn ===
 
@@ -99,7 +103,7 @@ Wraps content in a column <code>&lt;div&gt;</code> for the horizontal layout. Pu
 {| class="wikitable"
 ! Key !! Description
 |-
-| <code>content</code> || String or array of strings (concatenated).
+| <code>content</code> || What one render call returned, a string, or a table of either.
 |-
 | <code>narrow</code> || If <code>true</code>, applies a fixed-width style. Use for side panels such as the map.
 |-
@@ -539,30 +543,50 @@ infobox:renderWeight({ value = frameArgs['max_weight'], label = 'Maximum',
     cargoField = 'Max_Weight', row = true, spacebetween = true })
 </syntaxhighlight>
 
-=== renderAngle ===
+=== renderFloat ===
 
-Renders an angle in degrees. Stored as <code>Float</code>. Value must be a plain number.
+Renders a number that can have decimals, such as an angle or a G-force. Stored as <code>Float</code>.
+
+{| class="wikitable"
+! Key !! Description !! Required
+|-
+| <code>param</code> or <code>value</code> || Source of the value. || One of these
+|-
+| <code>label</code> || Row label. Auto-derived from <code>param</code> if omitted. || No
+|-
+| <code>cargoField</code> || Cargo field name. Auto-derived from the label if omitted. || No
+|-
+| <code>unit</code> || Text shown after the number, e.g. <code>'°'</code>. It is not stored, and readers can't switch it to another unit. || No
+|-
+| <code>allowZero</code> || If <code>true</code>, accepts 0. Otherwise 0 is a data issue. || No
+|-
+| <code>storeCargo</code> || Set to <code>false</code> to show the number without storing it. || No
+|-
+| <code>row</code>, <code>spacebetween</code>, <code>colspan</code>, <code>class</code> || Passed through to the base module. || No
+|}
+
+'''Validation''': the value must be a number with no unit, so <code>52</code> works and <code>52°</code> is a data issue.
 
 <syntaxhighlight lang="lua">
-infobox:renderAngle({ param = 'angle', label = 'Steepest angle',
-    description = 'Steepest descent angle in degrees.' })
+infobox:renderFloat({ param = 'angle', label = 'Steepest drop', unit = '°',
+    cargoField = 'Angle',
+    description = 'Steepest angle of the track in degrees.' })
 </syntaxhighlight>
 
-=== renderAge ===
+=== renderInteger ===
 
-Renders an age or year as an integer. The display is formatted via <code>common.years()</code>. Stored as <code>Integer</code>.
+Renders a whole number, such as a number of inversions or a minimum age. Takes the same keys as [[#renderFloat|renderFloat]]. Stored as <code>Integer</code>.
 
-'''Validation''': value must be a whole number. Decimal inputs are floored.
+'''Validation''': the value must be a whole number. A decimal such as <code>7.9</code> is a data issue and nothing is stored. It isn't rounded.
 
 <syntaxhighlight lang="lua">
--- Used inside renderRestrictions — not normally called directly
-infobox:renderAge({ value = frameArgs['min_age'], label = 'Minimum',
-    cargoField = 'Min_Age', row = true, spacebetween = true })
+infobox:renderInteger({ param = 'inversions', label = 'Inversions',
+    cargoField = 'Inversions', allowZero = true })
 </syntaxhighlight>
 
 === renderBool ===
 
-Renders a boolean field (yes/no). Returns an empty string for <code>no</code> or absent values — the row is only shown when the value is explicitly <code>yes</code>.
+Renders a boolean field (yes/no). The row only shows when the value is <code>yes</code>. <code>no</code> is stored but adds no row.
 
 {| class="wikitable"
 ! Key !! Description !! Required
@@ -620,7 +644,7 @@ infobox:renderStatus({
 
 === renderCoord ===
 
-Stores coordinates in Cargo. Does not render a visible row. Can register multiple coordinate pairs.
+Stores coordinates in Cargo and shows the main pair in the line of small links on the infobox. Can store more than one pair.
 
 {| class="wikitable"
 ! Key !! Description !! Required
@@ -631,7 +655,7 @@ Stores coordinates in Cargo. Does not render a visible row. Can register multipl
 |-
 | <code>cargoField</code> || Base Cargo field name. Defaults to <code>Coord</code>. Additional pairs are stored as <code>Coord2</code>, <code>Coord3</code>, etc. || No
 |-
-| <code>primary</code> || If <code>true</code> (default), sets the coordinate indicator on the article. || No
+| <code>primary</code> || If <code>true</code> (default), shows this pair on the infobox. || No
 |-
 | <code>suggested</code> || TemplateData suggested flag applied to both lat and long params. || No
 |-
@@ -910,7 +934,7 @@ Wraps content into a named section. Extends the base [[Module:Infobox]] <code>re
 {| class="wikitable"
 ! Key !! Description
 |-
-| <code>content</code> || Either a string (concatenated items) or a table (array of item strings). A table is required for <code>autoColumns</code>.
+| <code>content</code> || Either a string or a table of what render calls returned. A table is required for <code>autoColumns</code>.
 |-
 | <code>title</code> || Section heading.
 |-
@@ -928,7 +952,7 @@ infobox:renderSection({
         infobox:renderStatus({ ... }),
         infobox:renderDate({ ... }),
         infobox:renderItem({ ... }),
-        -- empty strings from absent params are filtered out by autoColumns
+        -- a field with no value is left out before the columns are counted
     },
 })
 </syntaxhighlight>
@@ -945,7 +969,7 @@ local country = infobox:getParam('country')  -- nil if not set
 
 === templatedata ===
 
-Returns the accumulated TemplateData as a JSON string. Call after running <code>populateInfobox</code> (which registers all params as a side effect). Do '''not''' call <code>renderInfobox</code> in the templatedata path — it is not needed and would attempt a Cargo store.
+Returns the accumulated TemplateData as a JSON string. Call it after <code>populateInfobox</code>, which adds the fields it describes. Do '''not''' call <code>renderInfobox</code> in the templatedata path — it is not needed and would attempt a Cargo store.
 
 The output includes the description passed to the constructor, the custom format string, and a <code>paramOrder</code> that follows the render call order in <code>populateInfobox</code>.
 
@@ -961,19 +985,19 @@ end
 
 Finalises the infobox and returns the HTML string. Appends error categories, the logo, and any article categories. Flushes Cargo (<code>declare</code> in ns 10, <code>store</code> in ns 0). Call once, at the end of the main entry point.
 
-Takes an optional layout string for [[#Horizontal layout|horizontal layout]] infoboxes; omit it for the standard vertical layout, which uses the entries accumulated automatically by earlier render calls.
+Takes an optional layout for [[#Horizontal layout|horizontal infoboxes]]: what one render call returned, a string, or a table of either. Leave it out for the standard vertical layout, which shows the header, images and sections in the order you added them. A row such as <code>renderItem</code> only shows inside a section.
 
 <syntaxhighlight lang="lua">
 -- Standard (vertical) layout
 return infobox:renderInfobox() .. table.concat(categories)
 
 -- Horizontal layout
-return infobox:renderInfobox(contentColumn .. mapColumn) .. table.concat(categories)
+return infobox:renderInfobox({ contentColumn, mapColumn }) .. table.concat(categories)
 </syntaxhighlight>
 
 == See also ==
 
 * [[Module:Infobox]] — the base rendering module
-* [[Module:Infobox/ride/sandbox]] — a full worked example using this module
+* [[Module:Infobox/ride]] — a full worked example using this module
 * [[Module:Infobox/common]] — shared formatting and subheading helpers used by render methods
-* [[Module:TemplateData/values]] — shared <code>suggestedvalues</code> lists for country, state, units, and yes/no fields
+* [[Module:Infobox/values]] — shared <code>suggestedvalues</code> lists for country, state, units, and yes/no fields
