@@ -1,7 +1,8 @@
 """Where a wiki page lives in this repo, and which page a file is.
 
     python3 tools/paths.py pages/module/Mbox/README.mediawiki   ->  Module:Mbox/doc
-    python3 tools/paths.py --check                              ->  every file maps back to itself
+    python3 tools/paths.py --check                              ->  every file maps back to itself,
+                                                                and the wiki would save it as it is
 
 The rules, for modules and templates:
 
@@ -20,7 +21,9 @@ Coasterpedia:Map/data/parks.
 For gadgets the folder only groups files, so pages/mediawiki/Patrol/Gadget-patrol.js is
 MediaWiki:Gadget-patrol.js.
 """
+import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -72,6 +75,26 @@ def files():
                 yield os.path.join(folder, name)
 
 
+def changed_by_saving(path):
+    """Why the wiki would save something other than this file, or None. Wikitext isn't checked."""
+    if path.endswith(('.wikitext', '.mediawiki')):
+        return None
+    with open(path, encoding='utf-8') as file:
+        text = file.read()
+    found = re.search(r'~{3,}|\{\{\s*(?:safe)?subst:', text)
+    if found:
+        line = text.count('\n', 0, found.start()) + 1
+        return 'has %s on line %d, which the wiki replaces when it saves the page' % (found.group(), line)
+    if path.endswith('.json'):
+        try:
+            tidy = json.dumps(json.loads(text), ensure_ascii=False, indent='\t')
+        except ValueError as error:
+            return 'is not valid JSON: %s' % error
+        if tidy != text.rstrip():
+            return 'is not laid out as the wiki saves JSON: indent it with tabs, one item to a line'
+    return None
+
+
 def check():
     seen, problems = {}, []
     for path in files():
@@ -89,6 +112,10 @@ def check():
 if __name__ == '__main__':
     if sys.argv[1:] == ['--check']:
         pages, found = check()
+        for where in pages.values():
+            reason = changed_by_saving(os.path.join(ROOT, where))
+            if reason:
+                found.append('%s %s' % (where, reason))
         print('\n'.join(found + ['%d pages, %d problems' % (len(pages), len(found))]))
         sys.exit(bool(found))
     for argument in sys.argv[1:]:

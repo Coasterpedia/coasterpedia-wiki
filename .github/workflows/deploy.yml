@@ -1,0 +1,52 @@
+# Copies what's on main to the wiki after each merge, once every check has passed.
+# docs/deploying.md says how it decides, and what to do when it stops.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      replace:
+        description: "Pages to replace even though they were edited on the wiki: Title@revision, with | between them"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  deploy:
+    name: Copy to the wiki
+    needs: checks
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # The token is kept in this environment, which only main can use.
+    environment: wiki
+    # One at a time, and never stopped halfway.
+    concurrency:
+      group: deploy-to-wiki
+      cancel-in-progress: false
+    steps:
+      # Always the newest main, so running an old deploy again can't put old pages back. The whole
+      # history is how the script tells an old version of a page from somebody's edit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Copy the pages
+        env:
+          WIKI_TOKEN: ${{ secrets.WIKI_TOKEN }}
+          REPLACE: ${{ inputs.replace }}
+        run: |
+          if [ -n "$WIKI_TOKEN" ]; then
+            python3 tools/deploy.py --save --replace "$REPLACE"
+          else
+            echo "There is no WIKI_TOKEN yet, so this only compares. Nothing is copied." | tee -a "$GITHUB_STEP_SUMMARY"
+            python3 tools/deploy.py --replace "$REPLACE"
+          fi
