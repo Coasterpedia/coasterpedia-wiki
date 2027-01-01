@@ -25,7 +25,7 @@ class FakeWiki(deploy.Wiki):
     def __init__(self, signed_in=True):
         super().__init__('token' if signed_in else None, pause=0)
         self.pages, self.events, self.saved, self.next = {}, {}, [], 100
-        self.refuses, self.alters = {}, {}
+        self.refuses, self.alters, self.protected = {}, {}, {}
         if signed_in:
             self.sign_in()
 
@@ -51,6 +51,13 @@ class FakeWiki(deploy.Wiki):
             return {'query': {'pages': [
                 {'title': t, 'revisions': self.pages[t][:None if 'rvlimit' in p else 1]} if t in self.pages
                 else {'title': t, 'missing': True} for t in p['titles'].split('|')]}}
+        if p.get('prop') == 'info':
+            assert p['titles'].count('|') < 50
+            return {'query': {'pages': [
+                {'title': t, 'actions': {
+                    'edit': [{'code': 'cascadeprotected', 'text': self.protected[t]}] if t in self.protected else [],
+                    'create': [{'code': 'exists', 'text': 'Exists'}] if t in self.pages else []}}
+                for t in p['titles'].split('|')]}}
         if p['action'] == 'parse':
             return {'parse': {'text': p['text'].replace('~~~~', '[[User:%s]]' % BOT)}}
         assert p['action'] == 'edit' and post and self.token and p['assertuser'] == BOT, p
@@ -200,6 +207,16 @@ class DeployTest(unittest.TestCase):
         code, said = self.run_it('--save')
         self.assertEqual((code, self.wiki.saved), (1, []))
         self.assertIn('Template:Foo', said)
+
+    def test_pages_it_may_not_save_are_all_named_before_anything_is_saved(self):
+        self.commit({'module/%s/%s.lua' % (n, n): 'return 1\n' for n in 'ABC'})
+        self.wiki.put('Module:C', 'return 1')
+        self.commit({'module/C/C.lua': 'return 2\n'})
+        self.wiki.protected = {'Module:B': 'Protected by\n* Template:X', 'Module:C': 'Protected too'}
+        code, said = self.run_it('--save')
+        self.assertEqual((code, self.wiki.saved), (1, []))
+        self.assertIn('- Module:B: Protected by * Template:X\n- Module:C: Protected too', said)
+        self.assertNotIn('Module:A: ', said.split('Nothing was copied')[1])
 
     def test_a_refusal_halfway_says_what_was_copied_and_the_next_run_carries_on(self):
         self.commit({'module/%s/%s.lua' % (n, n): 'return 1\n' for n in 'ABC'})
