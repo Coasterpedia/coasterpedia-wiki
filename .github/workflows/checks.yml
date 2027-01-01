@@ -1,10 +1,14 @@
-# Runs every check on each pull request. deploy.yml runs it again before copying main to the wiki.
+# Runs every check on each pull request. deploy.yml runs it again before copying main to the
+# wiki, and wiki-edits.yml runs it on the pull requests it opens.
 # The job's name is what main's rules ask for. If you change it, change it there too.
 name: Checks
 
 on:
   pull_request:
   workflow_call:
+  # wiki-edits.yml starts it this way. Checks on a pull request a workflow opened would
+  # otherwise wait for somebody to approve them.
+  workflow_dispatch:
 
 permissions:
   contents: read
