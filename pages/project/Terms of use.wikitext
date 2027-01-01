@@ -1,0 +1,68 @@
+{{about pages box}}
+These terms apply to everyone who uses Coasterpedia. By creating an account, editing or uploading, you agree to them. How we handle your data is covered separately, in our [[Coasterpedia:Privacy policy|privacy policy]] and [[Coasterpedia:Cookie statement|cookie statement]].
+
+Last updated: 27 October 2026.
+
+== About Coasterpedia ==
+Coasterpedia is a wiki about amusement rides, written by volunteers and run by volunteers in the United Kingdom. Anyone can read it. Anyone with an account can edit it, and every edit and upload is public.
+
+You can reach us at '''contact@coasterpedia.net'''.
+
+== Your contributions ==
+Everything you add to Coasterpedia, including text and photos you took yourself, is released under the [https://creativecommons.org/licenses/by-sa/4.0/ Creative Commons Attribution-ShareAlike 4.0] licence. Anyone may reuse it, including commercially, as long as they credit it and share their own changes under the same licence. You can't withdraw this later, so only add what you're happy to share on those terms.
+
+Text added before June 2024, when Coasterpedia moved to this licence, was released under [https://creativecommons.org/licenses/by-sa/3.0/ Creative Commons Attribution-ShareAlike 3.0]. You can reuse it under 3.0. If you change it or build something new from it, you can share the result under 4.0. Each photo's own page says which licence that photo uses.
+
+You keep the copyright in your own work. You may only add photos and text by other people if they are already available under a free licence that allows this; the [[Coasterpedia:Image Policy|image policy]] explains which. Do not copy text from other websites, including Wikipedia.
+
+Other people can and will change what you write. That is how a wiki works.
+
+== What you must not post ==
+* Anything illegal in the UK, including content that sexually exploits children, terrorist content, threats, harassment, hate, fraud and scams.
+* Content that is harmful to children, such as pornography or content encouraging self-harm. Many of our readers are young.
+* Anyone else's copyrighted work, unless it is under a licence that allows it.
+* Personal information about other people, such as home addresses, phone numbers or private photos.
+* Photos that are not of rides, parks or their history. We delete off-topic photos.
+* Spam, advertising, or links added to promote something.
+* Deliberately false information.
+
+Accident and incident sections should describe what happened factually. Do not upload graphic images of injuries.
+
+== How we moderate ==
+Volunteer administrators and patrollers review new edits and uploads. Automatic filters also block common spam and vandalism, and we automatically check every image against known child sexual abuse material. We remove content that breaks these terms, and we can warn or block accounts that do so, temporarily or permanently, depending on how serious and how repeated the problem is. We do not check users' ages or identities.
+
+We remove illegal content as soon as we know about it. We remove content that sexually exploits children immediately, keep it out of view of everyone including administrators, and report it to the [https://report.iwf.org.uk/ Internet Watch Foundation] and the police.
+
+== Reporting a problem ==
+If you find something on Coasterpedia that is illegal, harmful, infringes your copyright, or is untrue about you, tell us:
+* email '''contact@coasterpedia.net''', or
+* leave a message on the talk page of any [[Coasterpedia:Administrators|administrator]].
+
+Include a link to the page or file, and say what is wrong with it. For anything involving a child's safety, put "Urgent" in the subject line, and contact the police as well if someone is in immediate danger.
+
+You do not need an account to report something, and you will not be identified to the person who posted it.
+
+'''Copyright.''' Tell us which work is yours and where it appears. If it was added without a licence that allows it, we will remove it.
+
+'''Defamation.''' If you believe something here is defamatory, tell us your name, what the statement is and where it appears, and why it is untrue or harmful. We will deal with it as the [https://www.legislation.gov.uk/uksi/2013/3028/contents Defamation (Operators of Websites) Regulations 2013] require, which includes passing your complaint to the person who posted it.
+
+== Complaints and appeals ==
+You can complain to us about:
+* a report you made that you think we handled wrongly,
+* content or an account we removed or blocked, if you think we were wrong, or
+* how we are meeting these terms in general.
+
+Email '''contact@coasterpedia.net''', or, if your account is blocked, post on your own talk page, which stays open to you. We will acknowledge your complaint, look at it again with someone who was not involved in the original decision where we can, and tell you the outcome. If we got it wrong, we will put it right, for example by restoring your content or lifting a block.
+
+Complaints about how we handle your personal data are covered in the [[Coasterpedia:Privacy policy|privacy policy]].
+
+== Children ==
+Coasterpedia is suitable for all ages. Anyone under 13 must not share personal information, and must use a nickname rather than their real name when creating an account.
+
+== Disclaimer ==
+Coasterpedia is written by volunteers. We try to be accurate, but we cannot guarantee that anything here is correct, complete or up to date. Ride details, height restrictions, opening dates and safety information may be wrong, so check with the park before you rely on them. We are not responsible for the content of websites we link to.
+
+Coasterpedia is not connected to any park, manufacturer or operator unless it says so. Names and logos belong to their owners.
+
+== Changes to these terms ==
+When we change these terms, we update the date at the top of this page.

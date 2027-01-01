@@ -1,0 +1,1 @@
+Your {{SITENAME}} account is ready to use. If you'd like notifications by email, confirm your address below.

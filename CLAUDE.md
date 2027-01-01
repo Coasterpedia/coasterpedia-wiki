@@ -2,7 +2,7 @@
 
 MediaWiki wiki (Citizen skin, ~25,000 articles) documenting amusement rides.
 This repo holds its Lua modules, TemplateStyles, templates, gadgets and site
-CSS. Articles are not here.
+CSS, along with some interface messages, help pages and policies. Articles are not here.
 
 **Merging to `main` copies the changed pages to the wiki.** Make every change in
 a pull request, and say in it which wiki pages will change. Don't edit these
@@ -26,7 +26,10 @@ a key.
 | `pages/module/Mbox/styles.css` | `Module:Mbox/styles.css` |
 | `pages/template/…` | `Template:…`, by the same rules, with `.wikitext` files |
 | `pages/mediawiki/Patrol/Gadget-patrol.js` | `MediaWiki:Gadget-patrol.js`; the folder only groups files |
-| `pages/project/…` | `Coasterpedia:…`, the pages a module or gadget builds |
+| `pages/mediawiki/Messages/…` | `MediaWiki:…`, the wording of the wiki's own interface |
+| `pages/project/…` | `Coasterpedia:…` |
+| `pages/help/…`, `pages/category/…` | `Help:…`, `Category:…` |
+| `pages/main/…` | Ranking and year pages, which have no namespace |
 
 A subpage with pages of its own gets a folder: `pages/module/Infobox/typed/typed.lua`
 is `Module:Infobox/typed`. `tools/paths.py` is the definition.
@@ -36,6 +39,10 @@ gadget loads. Edit it there.
 
 Not every page is here. A doc page holding only `{{documentation}}` is left on
 the wiki, and so are templates nobody has changed from this repo.
+
+People edit the help, guide and policy pages on the wiki too. Run `python3
+tools/deploy.py` before changing one, and if it was edited there, bring that
+edit into the pull request first.
 
 ## Checks
 

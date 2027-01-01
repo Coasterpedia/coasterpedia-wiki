@@ -1,0 +1,13 @@
+{{#ifeq: {{NAMESPACENUMBER}} | -1
+| {{Editnotice
+|title=Only $1 can use this page.
+|desc=If you need it, contact us through [https://discord.gg/NSr45wb Discord].}}
+| {{#switch: $1
+|[[Coasterpedia:Users|Users]]={{Editnotice
+|title=<span class="plainlinks">[https://coasterpedia.net/w/index.php?title=Special:CreateAccount&returnto={{FULLPAGENAMEE}}&returntoquery=action%3Dedit Sign up] or [https://coasterpedia.net/w/index.php?title=Special:UserLogin&returnto={{FULLPAGENAMEE}}&returntoquery=action%3Dedit Log in] to edit a page.</span>
+|desc=Coasterpedia is made by people like you! Anyone can edit and improve any pages.}}
+|{{Editnotice
+|title=This page may only be edited by $1.
+|desc=You can submit an edit request by commenting on the [[{{TALKPAGENAME}}|talk page]] or contact us through [https://discord.gg/NSr45wb Discord].}}
+}}
+}}

@@ -1,0 +1,931 @@
+{{Guide pages box}}
+[[File:Dodgems (John Proctor) 2014 02.jpg|thumb|The most common ride type on this wiki is [[Dodgems]], with [[:Category:Dodgems|{{PAGESINCATEGORY:Dodgems}}]] individual Dodgems articles]]
+Rides with similar characteristics are grouped into types, listed below. Usually, these consist of multiple products. However, sometimes a product is not similar to any others and so is considered its own type.
+{{clr}}
+<div id="tagSelector"></div>
+<!-- Each tag below becomes a filter button above the cards. A card can carry
+several. Tag a card when the ride passes the test:
+  Water             you ride on or through water
+  Swinging          your seat swings like a pendulum or a swing chair
+  Spinning          your car or seat spins round, alone or in a group
+  Upside down       riders go fully upside down
+  Drop              a big vertical fall or launch is the point
+  Scenic            you ride it for the view, at a gentle pace
+  Rider controlled  riders steer, drive or shoot
+Write a tag as <div class="guide-card__tag">Water</div> after the description. -->
+==Tracked==
+<div class="guide-grid">
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Bayern Kurve (Kennywood) 2013 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Bayern Kurve]]</div>
+      <div class="guide-card__desc">A train of cars travel around a circular track.</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Jungle Cruise (Magic Kingdom).jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Boat Ride]]</div>
+      <div class="guide-card__desc">A boat-based ride which usually, but not always, follows a pre-determined path.</div>
+	  <div class="guide-card__tag">Water</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Cycle Monorail (Flamingo Land) 2006 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Cycle Monorail]]</div>
+      <div class="guide-card__desc">Gondolas move along an elevated track, powered by pedals</div>
+	  <div class="guide-card__tag">Scenic</div>
+	  <div class="guide-card__tag">Rider controlled</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Crazy Surfer (Movie Park Germany) 2007 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Disk'O]]</div>
+      <div class="guide-card__desc">A rotating gondola travels back-and-forth along a short track</div>
+	  <div class="guide-card__tag">Spinning</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Crealy Grand Prix (Crealy Adventure Park & Resort) 2012 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Go-Karts]]</div>
+      <div class="guide-card__desc">Riders race each other in petrol or electrically powered vehicles around a track</div>
+	  <div class="guide-card__tag">Rider controlled</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Raging River (Paultons Park) 2019 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Log Flume]]</div>
+      <div class="guide-card__desc">Water ride with one or more drops.</div>
+	  <div class="guide-card__tag">Water</div>
+	  <div class="guide-card__tag">Drop</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Minirail (La Ronde) 2012 04.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Monorail]]</div>
+      <div class="guide-card__desc">Trains straddle a single rail.</div>
+	  <div class="guide-card__tag">Scenic</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Mini-train Parc Merveilleux.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Miniature Railway]]</div>
+      <div class="guide-card__desc">A narrow-gauge railway.</div>
+	  <div class="guide-card__tag">Scenic</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Pleasurewood Ponies (Pleasurewood Hills) 2013 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Pony Trek]]</div>
+      <div class="guide-card__desc">A tracked ride where riders straddle the vehicles, which are often horse-shaped.</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Grand Rapids (Michigan's Adventure) 2009 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[River Rapids]]</div>
+      <div class="guide-card__desc">Boats move along a flowing stream of water. Turbulence in the water causes the boats to spin and rock.</div>
+	  <div class="guide-card__tag">Water</div>
+	  <div class="guide-card__tag">Spinning</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Rockin' Tug (Castle Park) 2018 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Rockin' Tug]]</div>
+      <div class="guide-card__desc">A rotating vehicle moves back-and-forth along a short track. Similar to, but smaller than, the [[Disk'O]].</div>
+	  <div class="guide-card__tag">Spinning</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Chairlifts (Pleasurewood Hills) 2010 02.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Ropeway]]</div>
+      <div class="guide-card__desc">Gondolas are transported along a set path by a moving cable.</div>
+	  <div class="guide-card__tag">Scenic</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Hydro (Oakwood Theme Park) 2002 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Shoot The Chute]]</div>
+      <div class="guide-card__desc">Water ride with at least one large drop and large vehicles sitting two or more riders abreast.</div>
+	  <div class="guide-card__tag">Water</div>
+	  <div class="guide-card__tag">Drop</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Penguin's Blizzard River (Six Flags America) 2006 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Spinning Raft]]</div>
+      <div class="guide-card__desc">Riders sit in spinning rafts that slide down a water slide..</div>
+	  <div class="guide-card__tag">Water</div>
+	  <div class="guide-card__tag">Spinning</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Battle Galleons (Alton Towers) 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Splash Battle]]</div>
+      <div class="guide-card__desc">Riders stand in boats that travel around a track. Riders and spectators can operate water cannons and the ride may have other features designed to soak riders.</div>
+	  <div class="guide-card__tag">Water</div>
+	  <div class="guide-card__tag">Rider controlled</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Ring of Fire (Big Rock Amusements) 2019 Robeson Regional Agricultural Fair 02.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Super Loop]]</div>
+      <div class="guide-card__desc">Riders sit in a train which travels around a circular vertical loop.</div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+   </div>
+</div>
+
+==Tower==
+<div class="guide-grid">
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Samba Tower (Pattaya Park) 2019 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Balloon Tower]]</div>
+      <div class="guide-card__desc">Gondolas attached to a central spinning point that rises up and down a tower</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Condor (Six Flags Great America) 2014 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Condor]]</div>
+      <div class="guide-card__desc">Rotating sets of seats are attached to arms which rotate around a central point, which itself moves up and down a tower</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Liberty Launch (Holiday World) 2011 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Drop Tower]]</div>
+      <div class="guide-card__desc">A gondola is launched upward, launched downward, or allowed to freefall.</div>
+	  <div class="guide-card__tag">Drop</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Star Flyer (Wurstelprater) 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Star Flyer]]</div>
+      <div class="guide-card__desc">Riders sit in seats suspended from a tower by chains. The attachment point climbs to the top of the tower while spinning.</div>
+	  <div class="guide-card__tag">Swinging</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Sky Tower (Rhyl) 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Observation Tower]]</div>
+      <div class="guide-card__desc">Riders sit or stand in a cabin which travels up and down a tower.</div>
+	  <div class="guide-card__tag">Scenic</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Slingshot (Puyallup Fair) 2008 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Reverse Bungee]]</div>
+      <div class="guide-card__desc">A gondola attached to bungee cords is launched into the air.</div>
+	  <div class="guide-card__tag">Drop</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Great Gasp (Six Flags Over Georgia) 2005 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Paratower]]</div>
+      <div class="guide-card__desc">Riders sit below parachutes connected by cables to a tower. These cables pull the parachutes to the top of the tower, then allow them to fall to the ground.</div>
+	  <div class="guide-card__tag">Drop</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:AeroSpin (Liseberg) 2019 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Sky Roller]]</div>
+      <div class="guide-card__desc"></div>
+	  <div class="guide-card__tag">Upside down</div>
+	  <div class="guide-card__tag">Rider controlled</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Skycoaster (Lake Compounce) 2019 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Skycoaster]]</div>
+      <div class="guide-card__desc">Riders are secured in a harness facing toward the ground, which travels through the air suspended from ropes, giving the impression of flying.</div>
+	  <div class="guide-card__tag">Swinging</div>
+	  <div class="guide-card__tag">Drop</div>
+    </div>
+   </div>
+</div>
+==Walk-Through==
+<div class="guide-grid">
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Old Tyme Brooklyn Cakewalk.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Cakewalk]]</div>
+      <div class="guide-card__desc">Relatively simple ride with walkways that move up, down, forward, and backward making it difficult to stay balanced</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:PellentaloIikWeek.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Funhouse]]</div>
+      <div class="guide-card__desc">Guests walk through a themed building with various obstacles and challenges.</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Coney Island (Luna Park) Jolly Tube.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Jolly Tubes]]</div>
+      <div class="guide-card__desc">Riders walk through a rotating hollow cylinder.</div>
+    </div>
+   </div>
+</div>
+==Slides==
+<div class="guide-grid">
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Aquachute (Walygator Grand Est) 2003 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Dinghy Waterslides]]</div>
+      <div class="guide-card__desc">Riders sit in sturdy dinghies and travel down slides</div>
+	  <div class="guide-card__tag">Water</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Rock Slide (Flamingo Land) 2010 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Giant Slide]]</div>
+      <div class="guide-card__desc">Riders slide down a bumpy trough while sitting on a mat or sack.</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Helter Skelter (Brighton Pier no.2) 2015 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Helter-Skelter]]</div>
+      <div class="guide-card__desc">Riders slide down a spiral-shaped trough while sitting on a mat or sack.</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Aqua Shute (Duinrell) 2018 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Toboggan Waterslides]]</div>
+      <div class="guide-card__desc">Riders sit on hard sleds and travel down slides</div>
+	  <div class="guide-card__tag">Water</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Snake Slide (Mack's Amusements) 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Tube Slide]]</div>
+      <div class="guide-card__desc">Riders slide inside one or more tubes.</div>
+    </div>
+   </div>
+</div>
+==Others==
+<div class="guide-grid">
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Acrobat (Bridlington) - 2005.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Acrobat]]</div>
+      <div class="guide-card__desc">Free-spinning gondolas that rise up and down, attached to arms which spin around a central point</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Air Race (Brighton Palace Pier) 2017 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Air Race]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Balloon Race (Flamingo Land) 2007 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Balloon Race]]</div>
+      <div class="guide-card__desc">Gondolas attached to a central spinning point that also tilts</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Crazy Barn (Story Land) 2019 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Barnyard]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Booster Maxxx G4 02.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Booster]]</div>
+      <div class="guide-card__desc">A vertical arm rotates around its centre point with gondolas at one or both ends. Each gondola also rotates.</div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Breakdance (Playland) 2006 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Breakdance]]</div>
+      <div class="guide-card__desc">Rotating gondolas are attached to short rotating arms, which themselves are attached to a rotating base, creating a complex motion</div>
+	  <div class="guide-card__tag">Spinning</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Tip Top (Sylvan Beach Amusement Park) 2009 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Bubble Bounce/Tip Top]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Tiki Twirl (Cedar Point) 2015 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Calypso]]</div>
+      <div class="guide-card__desc">Gondolas are attached to arms that rotate around a central point. These points are themselves attached to a rotating base which may also be raised at an angle.</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Carousel (Brighton Palace Pier) 2017 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Carousel]]</div>
+      <div class="guide-card__desc">Riders sit on carved animals attached to a rotating platform. These animals may also move up and down.</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Mulan (Great Yarmouth Pleasure Beach) 2014 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Caterpillar]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Plough (Loudoun Castle) 2014 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Chair-O-Plane]]</div>
+      <div class="guide-card__desc">Seats attached to chains hang from a circular roof. When the ride spins, the seats move outward at an angle.</div>
+	  <div class="guide-card__tag">Swinging</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Dragonfly (Lagoon) 2024 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Cobra]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Tetley Tea Cup Ride (Blackpool Pleasure Beach) 2004 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Crazy Daisy]]</div>
+      <div class="guide-card__desc">A fixed platform with multiple rotating platforms. Gondolas move around the outside of these platforms and move between the platforms.</div>
+	  <div class="guide-card__tag">Spinning</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Canyon Cars (Adventuredome) 2006 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Dodgems]]</div>
+      <div class="guide-card__desc">Riders drive a set of cars and can opt to avoid others, or deliberately crash into other cars</div>
+	  <div class="guide-card__tag">Rider controlled</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Witches' Wheel (Cedar Point) 2014 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Enterprise]]</div>
+      <div class="guide-card__desc">Gondolas are attached to the edge of a spinning disk, which moves from flat to vertical during the ride causing riders to go upside-down with each rotation</div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Giant Wheel (Cedar Point) 2009 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Ferris Wheel]]</div>
+      <div class="guide-card__desc">Gondolas hang from the edge of a vertically-orientated rotating disk, offering a scenic ride</div>
+	  <div class="guide-card__tag">Scenic</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Superbowl (Craig Danter) 2016 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Flipper]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Quantum (Thorpe Park) 2003 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Flying Carpet]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Ski Jump (James Rogers) 2014 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Flying Coaster]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Pagode (Efteling) 2008 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Flying Island]]</div>
+      <div class="guide-card__desc">A circular viewing platform rises into the air.</div>
+	  <div class="guide-card__tag">Scenic</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Professor John's Flying Machines (Kentucky Kingdom) 2017 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Flying Scooters]]</div>
+      <div class="guide-card__desc">Gondolas hang from arms that rotate around a central point. Each gondola is equipped with a rudder which riders can control to change the motion of the ride.</div>
+	  <div class="guide-card__tag">Rider controlled</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Freak Out (Horne) at Towyn 1.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Frisbee]]</div>
+      <div class="guide-card__desc">Riders sit around the edge of a spinning disk attached to a swinging arm. Sometimes, the arm completes a full circle causing riders to go upside-down.</div>
+	  <div class="guide-card__tag">Swinging</div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Inverter (Adventuredome) 2017 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Inverter]]</div>
+      <div class="guide-card__desc"></div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Roto Jets (Knoebels) 2012 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Jets]]</div>
+      <div class="guide-card__desc">Gondolas are attached to the ends of arms which rotate around a central base. Each arm also moves up and down.</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Ile aux Pieuvres (Fraispertuis City) 2019 03.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Jet Ski]]</div>
+      <div class="guide-card__desc"></div>
+	  <div class="guide-card__tag">Water</div>
+	  <div class="guide-card__tag">Rider controlled</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Dance Crazy (John Charles Matthews) Shoreham Airshow 2007.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Jump & Smile]]</div>
+      <div class="guide-card__desc">Gondolas are attached to the ends of arms which rotate around a central base. Each arm also moves up and down.</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Looper Rock n Roll ride.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Looper/Rock 'n' Roll]]</div>
+      <div class="guide-card__desc">Riders sit in circular gondolas that rotate like a wheel, inverting them multiple times, while also travelling around a circular track.</div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:The Loop-O-Plane.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Loop-O-Plane]]</div>
+      <div class="guide-card__desc"></div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Villa Volta (Efteling) 2018 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Madhouse]]</div>
+      <div class="guide-card__desc">A heavily themed ride where the seating area swings back and forth while the enclosure spins, creating the illusion that riders are travelling upside-down.</div>
+	  <div class="guide-card__tag">Swinging</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Ice Jet (Ocean Beach Pleasure Park) 2020 02.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Matterhorn]]</div>
+      <div class="guide-card__desc">Swinging gondolas travel around an undulating circular path.</div>
+	  <div class="guide-card__tag">Swinging</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Moby Dick (Keansburg Amusement Park) 2010 02.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Miami]]</div>
+      <div class="guide-card__desc">A row of seats are rotated in a vertical circle causing riders to move up and down and side-to-side.</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Moonrocket (Boblo Island) 1953.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Moonrocket]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Dragon's Claw (Adventure Island) 2019 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Move It]]</div>
+      <div class="guide-card__desc">Seats are mounted to fixed arms and rotate around a central point, which itself is attached to arm that rises up and rotates. The arm is mounted to a base that also rotates, creating a complex motion.</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Space Race (Flambards) 2007 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Musik Express]]</div>
+      <div class="guide-card__desc">Seats move around an undulating circular track.</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Mystic Swing 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Mystic Swing]]</div>
+      <div class="guide-card__desc">A simpler version of the [[Madhouse]].</div>
+	  <div class="guide-card__tag">Swinging</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:NebulaZ IAAPA 2019 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Nebula]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Predator (Monty Hammond) 2011 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Orbiter]]</div>
+      <div class="guide-card__desc">Riders sit in cars that rotate or "orbit" around the ends of arms, which themselves rotate around the centre of the ride.</div>
+	  <div class="guide-card__tag">Spinning</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Paratrooper (Clacton Pier) 2006 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Paratrooper]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Galleon (Codona's Amusement Park) 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Pirate Ship]]</div>
+      <div class="guide-card__desc">A swinging ship that does not go upside-down.</div>
+	  <div class="guide-card__tag">Swinging</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Monster (Cedar Point) 2012 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Polyp]]</div>
+      <div class="guide-card__desc">Arms attached to a spinning central point move up and down. At the end of each arm are rotating groups of gondolas.</div>
+	  <div class="guide-card__tag">Spinning</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Mighty Axe (Knott's Camp Snoopy) 2007 03.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Rotoshake]]</div>
+      <div class="guide-card__desc"></div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Quasar (Joseph Paul White) 1992 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Quasar]]</div>
+      <div class="guide-card__desc">Suspended gondolas are attached to a spinning wheel which is positioned at an angle, causing riders to also travel up and down.</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Sky Flyer (Flamingo Land) 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Ranger]]</div>
+      <div class="guide-card__desc">Riders sit in seats attached to the end of arms which rotate in a controlled manner, causing riders to go upside-down multiple times.</div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Rainbow (EsselWorld) 2015 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Rainbow]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Rock-O-Plane (Coney Island) 2012 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Rock-O-Plane]]</div>
+      <div class="guide-card__desc">Gondolas are attached to a vertically-orientated wheel, akin to a [[Ferris Wheel]]. However, they also rotate on their own axis, turning riders upside-down.</div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Crazy-Bulls.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Rodeo]]</div>
+      <div class="guide-card__desc">Riders sit on large "bulls" that move around, which themselves are attached to a platform that also moves. The surroundings are padded and riders can get back on their bull if they fall off..</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Knoebels 027 - 3260801221.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Roll-O-Plane]]</div>
+      <div class="guide-card__desc"></div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Silly Silo (Adventureland) 2008 02.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Rotor]]</div>
+      <div class="guide-card__desc">Riders lean against the inner wall of a spinning drum which spins very fast, causing riders to stick to the wall.</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Round-Up (N.J. Valley Amusements) 2012 Hunterdon County Fair.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Round-Up]]</div>
+      <div class="guide-card__desc">Like the [[Rotor]], riders are stuck to the inner wall of the ride as it spins. However, the Round-Up also rises up at an angle.</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:MC-Hopp (TusenFryd) 2010 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Roundabout]]</div>
+      <div class="guide-card__desc">A basic ride for younger children consisting of a rotating platform, or vehicles attached to a central rotating point.</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Wipeout (Knott's Berry Farm) 2018 02.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Satellite]]</div>
+      <div class="guide-card__desc">Riders sit around the edge of a rotating disk which also rises up at an angle.</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Pacific Scrambler (Knott's Berry Farm) 2018 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Scrambler]]</div>
+      <div class="guide-card__desc">Each group of cars rotate, and is attached to an arm which is attached to a central rotating base.</div>
+	  <div class="guide-card__tag">Spinning</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Jolly Buccaneer (Drayton Manor) 2008 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Sea Storm]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Crazy Shake (P. van Hezik & van de Wiel) 2011 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Shake]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Wild Jungle (Tokyo Joypolis) 2011 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Simulator]]</div>
+      <div class="guide-card__desc">A vehicle with multiple seats moves and tilts, creating an immersive experience with light and sound.</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Lightning Skid (Carter's Steam Fair) 2009 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Skid]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Excelsior Steam Yachts (Carter's Steam Fair) 2009 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Steam Yachts]]</div>
+      <div class="guide-card__desc"></div>
+	  <div class="guide-card__tag">Swinging</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Hurricane (Sarkanniemi) 2015 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Super Nova]]</div>
+      <div class="guide-card__desc">Riders sit in rows along a platform which is connected at each end to an arm. These arms rotate independently of each other, creating a complex motion.</div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Thunderbolt (Flambards) 2007 05.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Superstar]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Apollo (Dorney Park) 2007 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Swingaround]]</div>
+      <div class="guide-card__desc">Riders sit in cars attached to the bottom of vertical arms, the tops of which are attached to the middle of the ride. As the ride spins, actuators push the arms outward, causing them to swing up to a 90-degree angle.</div>
+	  <div class="guide-card__tag">Swinging</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Music Tagada (William Roberts) 2014 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Tagada]]</div>
+      <div class="guide-card__desc">A rotating, wobbling disk positioned at an angle, traditionally with bench seating around the perimeter and no restraints.</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Take Off (Sarkanniemi) 2015 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Take Off]]</div>
+      <div class="guide-card__desc"></div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Monsieur Cannibale (Efteling) 2012 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Teacups]]</div>
+      <div class="guide-card__desc">Riders sit in circular rotating "teacups" which are attached to a rotating base.</div>
+	  <div class="guide-card__tag">Spinning</div>
+	  <div class="guide-card__tag">Rider controlled</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Tempest (Coney Island) 2012 02.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Tempest]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Tilt-A-Whirl (Idlewild & SoakZone) 2019 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Tilt-A-Whirl]]</div>
+      <div class="guide-card__desc">Riders sit in hooded vehicles which rotate on a circular rail while moving around an undulating platform.</div>
+	  <div class="guide-card__tag">Spinning</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:RipTide (Knott's Berry Farm) 2010 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Top Spin]]</div>
+      <div class="guide-card__desc">Riders sit along a platform which is connected at each end to an arm. Depending on the ride, these arms rotate either in sync with each other, or independently.</div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Sound Machine (Hoefnagels) 2004 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Top Scan]]</div>
+      <div class="guide-card__desc">Riders are seated in groups arranged in a star-shape around a disk at the end of an arm, which is mounted at an angle. The arm spins, as does the disk the seats are mounted to. Additionally, the groups of seats can swivel independently of one another. </div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Shake, Rattle & Roll (Kings Island) 2009 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Troika]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Turtle (Kennywood) 2013 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Tumble Bug]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Expedition Nautilus (Attractiepark Slagharen) 2017 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Twist 'n' Splash]]</div>
+      <div class="guide-card__desc">Rides stand in rotating circular vehicles attached to a rotating base. Riders and spectators can operate water cannons.</div>
+	  <div class="guide-card__tag">Water</div>
+	  <div class="guide-card__tag">Spinning</div>
+	  <div class="guide-card__tag">Rider controlled</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Waltzer (Brighton Palace Pier) 2007 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Waltzer]]</div>
+      <div class="guide-card__desc">Riders sit in a spinning vehicle which travels around an undulating track. Attendants may "walk" the platform while the ride is in motion and further spin the vehicles.</div>
+	  <div class="guide-card__tag">Spinning</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Archelon (Adventure Island) 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Waveswinger]]</div>
+      <div class="guide-card__desc">Riders sit in chairs that hang from the top of the ride. The ride rotates and the top tilts, adding a vertical movement.</div>
+	  <div class="guide-card__tag">Swinging</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Kiddy Whip (Rye Playland) 2009 02.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Whip]]</div>
+      <div class="guide-card__desc">Ride vehicles are attached at one end to a central drive. When they travel around the corners, they swing outward.</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Zipper (North American Midway Entertainment) 2019 Calgary Stampede.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Zipper]]</div>
+      <div class="guide-card__desc"></div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+   </div>
+</div>
+==Uncategorised products==
+<div class="guide-grid">
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Chaos (Cedar Point) 2009 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Chaos]]</div>
+      <div class="guide-card__desc"></div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Evolution (Fantasilandia) 2008 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Evolution]]</div>
+      <div class="guide-card__desc"></div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Experience (Darren Matthews) 2007 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Experience]]</div>
+      <div class="guide-card__desc"></div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Rock-A-Bye Swings (Kentucky Kingdom) 2017 01.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Happy Swing]]</div>
+      <div class="guide-card__desc"></div>
+	  <div class="guide-card__tag">Swinging</div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Jimmy Neutron's Atomic Collider (Nickelodeon Universe) 2016 03.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Hexentanz]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+   </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Time Machine Fantasy Island.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Magic]]</div>
+      <div class="guide-card__desc"></div>
+	  <div class="guide-card__tag">Upside down</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Topple Tower (MarineLand) 2008 03.jpg|500px]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__header">[[Topple Tower]]</div>
+      <div class="guide-card__desc"></div>
+    </div>
+  </div>
+</div>
+
+<templatestyles src="Template:Guide page/shared/styles.css" />
+
+==Omitted rides==
+Due to their size, ubiquity, and difficulty of tracking, some attraction types are deliberately omitted from ride lists. These attractions do not warrant articles, though, where reliable sources are available, information on them may be added in the "History" section on the amusement park page.
+* Aquariums
+* Arcade games aside from those that use ride formats (i.e., a Simulator or Drop Tower)
+* Bumper boats or bumper cars that don't pick up power from the ceiling or floor
+* Cinema attractions where the seats do not each move independently
+* [[4D Cinema]] rides not within parks with other amusement rides
+* Driving school attractions
+* [[Go-Karts]] not within parks with other amusement rides
+* [[Miniature Railway]]s and [[Ropeway]]s not within parks with other amusement rides
+* Coin-operated Rides/Simulators (i.e., Kiddie Rides)
+* Meet-and-greet character facilities, unless the experience is optional and has a walk-through attraction connected to it
+* Playgrounds
+* Ropes Course
+* Stage Shows
+* [[Walk-Through]] attractions not within parks with other amusement rides
+
+[[Category:Type guide]]

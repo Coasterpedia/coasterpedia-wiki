@@ -1,0 +1,3 @@
+{{#invoke:RankingsTable|ranking|record=coaster-height-inverting|country=united-kingdom}}
+
+[[Category:Roller coaster rankings]]

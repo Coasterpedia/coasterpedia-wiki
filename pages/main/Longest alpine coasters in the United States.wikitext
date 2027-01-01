@@ -1,0 +1,3 @@
+{{#invoke:RankingsTable|ranking|record=coaster-length-alpine|country=united-states}}
+
+[[Category:Roller coaster rankings]]

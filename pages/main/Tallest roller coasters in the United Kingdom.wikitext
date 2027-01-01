@@ -1,0 +1,5 @@
+{{#invoke:RankingsTable|ranking|record=coaster-height|country=united-kingdom
+|note-Big One (Pleasure Beach Resort) = Advertised as {{Feet|235}}; the measured height of its lift hill is {{Feet|213}}.
+}}
+
+[[Category:Roller coaster rankings]]

@@ -1,0 +1,251 @@
+{{about pages box}}
+
+== Cookies on Coasterpedia ==
+A '''cookie''' is a small file that a website saves in your browser. Websites can also keep data in your browser's local storage, session storage and IndexedDB. This page lists all four, and we treat them the same way.
+
+Coasterpedia sets no advertising or tracking cookies. Almost everything below is set and read only by Coasterpedia. The exception is [[#Reading the site|Cloudflare]], which protects the site from bots. Cloudflare's own script sets its items, and Cloudflare reads them.
+
+Reading articles sets very little: Cloudflare's bot check, a copy of the site's code to make pages load faster, and any preferences you choose. Most of this list is only set once you log in or edit.
+
+We count visits with Matomo, which we host ourselves at analytics.coasterpedia.net. It is set up to use no cookies or browser storage. The one exception is if you [[Coasterpedia:Privacy policy#Analytics opt-out|opt out]], when a cookie remembers your choice. See our [[Coasterpedia:Privacy policy|privacy policy]] for what it records.
+
+Everything here is either needed for the site to work or remembers a choice you made, and preferences are only saved when you use the feature they belong to. So we don't show a cookie banner or offer an opt-out. You can still delete or block cookies and site data in your browser's settings. If you do, you will be logged out, your preferences will reset, and you may be asked to pass the bot check again.
+
+Some local and session storage items have a partner whose name starts with <code>_EXPIRY_</code>. It records when that item should be deleted, and is not listed separately.
+
+If you find a cookie or stored item on Coasterpedia that isn't listed here, [[Coasterpedia:Contact us|contact us]] and we'll check it.
+
+== Reading the site ==
+These are set for every visitor.
+{| class="wikitable"
+!Name
+!Stored as
+!Expires
+!What does it do?
+|-
+|<code>cf_clearance</code>
+|Cookie
+|365 days
+|Set by Cloudflare, which checks incoming traffic for bots. It records that your browser passed the check, so you are not asked again.
+|-
+|<code>__cf_ob</code>
+|Cookie
+|When you close your browser
+|Set by Cloudflare as part of its bot check. It is only ever sent to Cloudflare's own checking address, never to the wiki's pages.
+|-
+|<code>_cfPre_tabs</code>
+|Local storage
+|No expiry
+|Set by Cloudflare's bot-check script.
+|-
+|<code>_cfPre_tabId</code>
+|Session storage
+|When you close the tab
+|Set by Cloudflare's bot-check script.
+|-
+|<code>MediaWikiModuleStore:coasterpedia</code>
+|Local storage
+|Replaced when the site's code changes
+|Keeps a copy of the site's scripts and styles, so pages load faster.
+|}
+
+== Your preferences ==
+These remember a choice you made. Each one is only saved when you use the feature it belongs to.
+{| class="wikitable"
+!Name
+!Stored as
+!Expires
+!What does it do?
+|-
+|<code>mwclientpreferences</code>
+|Local storage
+|No expiry
+|Remembers your appearance settings, such as font size, dark mode, page width and units, when you are not logged in.
+|-
+|<code>unitsPref</code>
+|Cookie
+|1,000 days; most browsers limit this to 400
+|Remembers whether you want measurements in metric or imperial units.
+|-
+|<code>dismissSiteNotice</code>
+|Cookie
+|30 days
+|Remembers that you have dismissed the site notice.
+|-
+|<code>skin-citizen-command-palette-recent-items</code>
+|Local storage
+|No expiry
+|Remembers your five most recent searches, to show in the search box.
+|-
+|<code>ab-filters-collapsed</code>
+|Local storage
+|No expiry
+|Remembers whether you have collapsed the filters on the [[Coasters]], [[Rides]] and [[Parks]] pages.
+|-
+|<code>mmv.hasOpenedMetadata</code>
+|Local storage
+|No expiry
+|Remembers that you have opened the details panel in the image viewer, so it stops prompting you to.
+|-
+|<code>ev-youtube-consent-given</code>
+|Session storage
+|When you close the tab
+|Remembers that you have agreed to load YouTube videos. Videos are loaded from youtube-nocookie.com, which does not set cookies until you play one.
+|-
+|<code>mtm_consent_removed</code>
+|Cookie
+|400 days
+|Only set if you [[Coasterpedia:Privacy policy#Analytics opt-out|opt out]] of our visitor statistics. Stops Matomo and Cloudflare Web Analytics counting your visits.
+|}
+
+== Logging in ==
+These are only set when you log in.
+{| class="wikitable"
+!Name
+!Stored as
+!Expires
+!What does it do?
+|-
+|<code>coasterpedia_mw__session</code>
+|Cookie
+|When you close your browser
+|Manages your session, which is what keeps you logged in as you move between pages.
+|-
+|<code>coasterpedia_mw_mwuser-sessionId</code>
+|Cookie
+|When you close your browser
+|Identifies your current session.
+|-
+|<code>coasterpedia_mw_UserID</code>, <code>coasterpedia_mw_UserName</code>
+|Cookie
+|180 days if you choose "Keep me logged in". Otherwise not set.
+|Identifies you to the wiki and keeps you logged in.
+|-
+|<code>coasterpedia_mw_Token</code>
+|Cookie
+|180 days if you choose "Keep me logged in". Otherwise not set.
+|Provides "Keep me logged in".
+|-
+|<code>loginnotify_prevlogins</code>
+|Cookie
+|180 days
+|Recognises a device you have logged in from before. This affects how many failed login attempts it takes before you are notified.
+|}
+
+== Editing ==
+These are only set when you edit, or use the editing and maintenance tools.
+{| class="wikitable"
+!Name
+!Stored as
+!Expires
+!What does it do?
+|-
+|<code>VEE</code>
+|Cookie
+|30 days
+|Remembers whether you prefer the visual editor or source editing.
+|-
+|<code>wikiEditor-0-toolbar-section</code>
+|Cookie
+|30 days
+|Remembers which tab of the source editor's toolbar you last had open.
+|-
+|<code>wikiEditor-0-booklet-characters-page</code>
+|Cookie
+|30 days
+|Remembers which page of the special characters panel you last had open.
+|-
+|<code>ext-WikiEditor-ResizingDragBar__…</code>
+|Local storage
+|365 days
+|Remembers the size you dragged the source editor's panes to.
+|-
+|<code>mwedit-state-hiddenCategories</code>
+|Local storage
+|No expiry
+|Remembers whether hidden categories are shown below the editor.
+|-
+|<code>mwedit-state-limitReport</code>
+|Local storage
+|No expiry
+|Remembers whether the parser profiling section below the editor is collapsed.
+|-
+|<code>mwedit-state-templatesUsed</code>
+|Local storage
+|No expiry
+|Remembers whether the templates used section below the editor is collapsed.
+|-
+|<code>coasterpedia_editRecovery</code>
+|IndexedDB
+|30 days
+|Keeps a copy of your unsaved changes, so you can recover them if your browser closes or crashes before you save.
+|-
+|<code>EditRecovery-data-saved</code>
+|Session storage
+|When you close the tab
+|Records whether your unsaved changes have been stored for recovery.
+|-
+|<code>ve-changes</code>, <code>ve-dochtml</code>, <code>ve-docstate</code>, <code>ve-selection</code>
+|Session storage
+|When you close the tab
+|Keep your work in the visual editor, so it survives the page reloading.
+|-
+|<code>mw-ext-DiscussionTools-reply/…</code>
+|Local storage
+|30 days
+|Keeps a draft of a talk page reply or new topic you have not posted yet.
+|-
+|<code>cpPosIndex</code>
+|Cookie
+|10 seconds
+|Makes sure that the page you see straight after saving includes your change.
+|-
+|<code>coasterpedia_mw_changeslist-state</code>
+|Cookie
+|30 days
+|Remembers whether you have hidden the legend on [[Special:RecentChanges|recent changes]].
+|-
+|<code>coasterpedia_mw_rcfilters-toplinks-collapsed-state</code>
+|Cookie
+|30 days
+|Remembers whether you have collapsed the links panel on [[Special:RecentChanges|recent changes]].
+|-
+|<code>instantDiffs-settings</code>, <code>instantDiffs-version</code>
+|Local storage
+|No expiry
+|Remembers your settings for Instant Diffs, which shows changes in a pop-up, and which version you last used.
+|-
+|<code>instantDiffs-siteInfo</code>, <code>instantDiffs-specialPagesLocal</code>
+|Local storage
+|1 day
+|Keeps a copy of information about the wiki, so Instant Diffs loads faster.
+|-
+|<code>aa-draft:…</code>
+|Local storage
+|Deleted when you save
+|Keeps the rows you have entered in the Add attractions dialog, so closing it by accident loses nothing.
+|-
+|<code>cp-patrol-order</code>
+|Local storage
+|No expiry
+|Patrollers only. Remembers whether the patrol queue shows the oldest or newest edits first.
+|}
+
+== Developer portal ==
+These are only set on developer.coasterpedia.net, when you sign in to get a key for the Coasterpedia API. They are never sent to the wiki or the API.
+{| class="wikitable"
+!Name
+!Stored as
+!Expires
+!What does it do?
+|-
+|<code>__Host-portal-oauth</code>
+|Cookie
+|10 minutes
+|Links your return from the wiki's sign-in page to the sign-in you started, so nobody else can complete it for you.
+|-
+|<code>__Host-portal</code>
+|Cookie
+|8 hours
+|Keeps you signed in to the portal.
+|}

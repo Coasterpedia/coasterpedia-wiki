@@ -1,0 +1,13 @@
+{{#if:{{NAMESPACE}}||<!--
+-->{{card
+|title1=You're creating a new page!
+|text1=To leave the editor and return to where you were before, just use the back button in your browser.
+}}<!--
+  Each preload takes its values as $1, $2… (DR-008 §2.7), so every link passes
+  the full set, empty where unknown: attractions six (name, park, location,
+  state, country, units), parks one (name). With none, the editor shows a
+  literal "$1". [] is written %5B%5D because a bare ] ends the external link.
+-->
+If applicable, please click on one of the following links to load a preset layout: [{{SERVER}}{{localurl:{{NAMESPACE}}:{{PAGENAMEE}}|action=edit&preload=Template:CreateArticleCoaster&preloadparams%5B%5D=&preloadparams%5B%5D=&preloadparams%5B%5D=&preloadparams%5B%5D=&preloadparams%5B%5D=&preloadparams%5B%5D=metric}} Roller coaster], [{{SERVER}}{{localurl:{{NAMESPACE}}:{{PAGENAMEE}}|action=edit&preload=Template:CreateArticleWaterSlide&preloadparams%5B%5D=&preloadparams%5B%5D=&preloadparams%5B%5D=&preloadparams%5B%5D=&preloadparams%5B%5D=&preloadparams%5B%5D=metric}} water slide], [{{SERVER}}{{localurl:{{NAMESPACE}}:{{PAGENAMEE}}|action=edit&preload=Template:CreateArticleRide&preloadparams%5B%5D=&preloadparams%5B%5D=&preloadparams%5B%5D=&preloadparams%5B%5D=&preloadparams%5B%5D=&preloadparams%5B%5D=metric}} other rides], [{{SERVER}}{{localurl:{{NAMESPACE}}:{{PAGENAMEE}}|action=edit&preload=Template:CreateArticlePark&preloadparams%5B%5D=}} amusement park], [{{SERVER}}{{localurl:{{NAMESPACE}}:{{PAGENAMEE}}|action=edit&preload=Template:CreateArticlePark_water_park&preloadparams%5B%5D=}} water park]. Or, use the '''[[Coasterpedia:Article Creator|article creator tool]]'''.
+Simply press '''publish''' below to save your text!<!--
+-->}}{{#ifexist:Draft:{{PAGENAME}}|<big>There is a draft for this article at '''[[Draft:{{PAGENAME}}]]'''.</big>|}}

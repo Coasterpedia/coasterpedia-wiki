@@ -14,11 +14,14 @@ The rules, for modules and templates:
 A subpage with pages of its own gets a folder too: pages/module/Infobox/ride/ride.lua is
 Module:Infobox/ride.
 
-pages/project/ holds the Coasterpedia: pages that modules and gadgets build. These have no docs or
-styles, so each is one file at the path its title gives: pages/project/Map/data/parks.wikitext is
-Coasterpedia:Map/data/parks.
+Every other kind of page is one file, at the path its title gives:
 
-For gadgets the folder only groups files, so pages/mediawiki/Patrol/Gadget-patrol.js is
+    pages/project/Map/data/parks.wikitext   Coasterpedia:Map/data/parks
+    pages/help/Contents.wikitext            Help:Contents
+    pages/category/Years.wikitext           Category:Years
+    pages/main/Attractions by year.wikitext Attractions by year, which has no namespace
+
+For gadgets and interface messages the folder only groups files, so pages/mediawiki/Patrol/Gadget-patrol.js is
 MediaWiki:Gadget-patrol.js.
 """
 import json
@@ -28,7 +31,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = os.path.join(ROOT, 'pages')
-NAMESPACES = {'module': 'Module', 'template': 'Template', 'mediawiki': 'MediaWiki', 'project': 'Coasterpedia'}
+NAMESPACES = {'module': 'Module', 'template': 'Template', 'mediawiki': 'MediaWiki', 'project': 'Coasterpedia',
+              'help': 'Help', 'category': 'Category', 'main': ''}
 # Extensions that name the kind of file and are not part of the page's title.
 DROPPED = ('.lua', '.wikitext')
 README = 'README.mediawiki'
@@ -37,22 +41,23 @@ README = 'README.mediawiki'
 def title_of(path):
     """The wiki page a file under pages/ is published as, or None if it isn't one."""
     parts = os.path.relpath(os.path.abspath(path), PAGES).split(os.sep)
-    namespace = NAMESPACES.get(parts[0])
-    if namespace is None or len(parts) < 2 or parts[-1].startswith('.'):
+    if parts[0] not in NAMESPACES or len(parts) < 2 or parts[-1].startswith('.'):
         return None
+    namespace = NAMESPACES[parts[0]]
+    prefix = namespace + ':' if namespace else ''
     name = parts[-1]
     if parts[0] == 'mediawiki':
-        return namespace + ':' + (name[:-9] if name.endswith('.wikitext') else name)
+        return prefix + (name[:-9] if name.endswith('.wikitext') else name)
     folders = parts[1:-1]
     if name == README:
-        return namespace + ':' + '/'.join(folders + ['doc'])
+        return prefix + '/'.join(folders + ['doc'])
     for extension in DROPPED:
         if name.endswith(extension):
             name = name[:-len(extension)]
             if folders and folders[-1] == name:
-                return namespace + ':' + '/'.join(folders)
+                return prefix + '/'.join(folders)
             break
-    return namespace + ':' + '/'.join(folders + [name])
+    return prefix + '/'.join(folders + [name])
 
 
 def path_of(title, model, titles):
