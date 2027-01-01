@@ -68,7 +68,9 @@ end
 -- ── mw global ──────────────────────────────────────────────────────────────
 mw = {
 	html = { create = create },
-	ustring = { format = string.format },
+	-- Byte patterns do for what these tests feed it.
+	ustring = { format = string.format, match = string.match, gsub = string.gsub, find = string.find,
+		sub = string.sub, lower = string.lower, upper = string.upper, gmatch = string.gmatch },
 	text = {
 		split = function( s, sep, plain )
 			local out = {}

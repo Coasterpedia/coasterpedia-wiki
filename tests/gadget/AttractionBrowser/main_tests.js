@@ -59,6 +59,8 @@ const api = {
 global.mw = {
 	config: { get: () => '/w' },
 	cookie: { get: () => '' },
+	// Signed in, with the upload right: what the Add a photo button asks.
+	user:   { getRights: () => Promise.resolve( [ 'edit', 'upload' ] ) },
 	util:   { getUrl: ( t ) => '/wiki/' + t },
 	// setup() both fires and subscribes to coasterpedia.units.changed.
 	hook:   () => ( { fire: () => {}, add: () => {} } ),

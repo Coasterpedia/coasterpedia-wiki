@@ -22,6 +22,10 @@ end
 
 local SRC = '../..'   -- Modules/
 
+for _, name in ipairs({ 'SchemaState', 'FuzzyDate' }) do
+	package.preload['Module:' .. name] = function() return dofile(SRC .. '/' .. name .. '.lua') end
+end
+
 package.preload['Module:Infobox']        = function() return dofile(SRC .. '/Infobox.lua') end
 package.preload['Module:Infobox/common'] = package.preload['Module:Infobox/common/sandbox']
 package.preload['Module:Infobox/tiered'] = function()
@@ -106,7 +110,7 @@ local RULE = 'class="infobox__typeRule'
 gallery.slot = { leadFile = 'File:Lead.jpg', chip = nil, total = 1 }
 local _, html = build({ typeMark = 'coaster', args = { status = 'operating' } })
 has(html, 'infobox__typeRule--coaster', 'the coaster rule is drawn')
-before(html, '[[File:Lead.jpg|400px]]', RULE, 'photo first, rule under it')
+before(html, '[[File:Lead.jpg|400px|alt=Test]]', RULE, 'photo first, rule under it')
 before(html, RULE, 'infobox__header', 'and the rule immediately above the header')
 hasNot(html, '<div class="infobox__header"><div class="infobox__typeRule',
 	'the rule is never inside the padded header')
@@ -121,7 +125,7 @@ hasNot(html, 't-status--text', 'and NOT the coloured-text variant')
 gallery.slot = { leadFile = 'File:Lead.jpg', chip = nil, total = 1 }
 _, html = build({ typeMark = 'coaster',
 	args = { status = 'operating', caption = 'A caption' } })
-before(html, '[[File:Lead.jpg|400px]]', RULE, 'the rule closes the picture')
+before(html, '[[File:Lead.jpg|400px|alt=Test]]', RULE, 'the rule closes the picture')
 before(html, RULE, 'infobox__caption', 'and sits above the caption')
 before(html, 'infobox__caption', 'infobox__header', 'the caption still leads the header')
 local n = select(2, html:gsub('infobox__typeRule infobox__typeRule', ''))
@@ -207,8 +211,8 @@ box:renderHeader({ title = 'Test', status_param = 'status' })
 html = box:renderInfobox()
 ok(select(2, html:gsub('infobox__typeRule infobox__typeRule', '')) == 1,
 	'one rule for the whole card, however many slots fill')
-before(html, '[[File:Lead.jpg|400px]]', RULE, 'it closes the first picture')
-before(html, RULE, '[[File:Second.jpg|400px]]', 'and image2 sits below it')
+before(html, '[[File:Lead.jpg|400px|alt=Test]]', RULE, 'it closes the first picture')
+before(html, RULE, '[[File:Second.jpg|400px|alt=', 'and image2 sits below it')
 
 --------------------------------------------------------------------------------
 print(string.format('\n%d passed, %d failed', passed, failed))

@@ -36,6 +36,8 @@ local function run( module, args, ns )
 	_G.__CARGO_ROWS, _G.__PP_LOG = {}, {}
 	local M = dofile( '../../Infobox/' .. module .. '.lua' )
 	local html = M.main( { args = args,
+		-- Transcluded from some other page, so multitrack's own declaration stays out.
+		getParent = function() return { getTitle = function() return 'Some other page' end } end,
 		callParserFunction = function() return '' end,
 		preprocess = function( _, s ) return s end } )
 	local main
@@ -177,7 +179,7 @@ local long = string.rep( 'x', 301 )
 html, row = oneField( { website = long, name = 'Kept' }, { param = 'website', cargoField = 'Website' } )
 check( 'too long: the value is left out', row.Website == nil, row.Website and #row.Website )
 check( 'too long: the rest of the row still stores', row.Name == 'Kept', row.Name )
-check( 'too long: reported as a data issue', html:find( 'Longer than the 300 characters', 1, true ) ~= nil )
+check( 'too long: reported as a data issue', html:find( 'Shorten this to 300 characters or fewer', 1, true ) ~= nil )
 html, row = oneField( { website = string.rep( 'x', 300 ), name = 'Kept' }, { param = 'website', cargoField = 'Website' } )
 check( 'exactly 300 is stored', row.Website ~= nil and #row.Website == 300 )
 html, row = oneField( { website = long, name = 'Kept' }, { param = 'website', cargoField = 'Website', cargoType = 'Text' } )

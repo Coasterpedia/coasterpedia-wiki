@@ -86,10 +86,10 @@ package.preload[ 'libraryUtil' ] = function()
 	return { checkType = function() end, checkTypeForNamedArg = function() end }
 end
 package.preload[ 'Module:CargoUtils' ] = function()
-	return dofile( 'Module_CargoUtils.lua' )
+	return dofile( '../CargoUtils.lua' )
 end
 
-local maps = dofile( 'Module_Maps.lua' )
+local maps = dofile( '../Maps.lua' )
 
 -- ── assertions ─────────────────────────────────────────────────────────────
 local fails, checks = 0, 0

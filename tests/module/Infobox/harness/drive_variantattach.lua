@@ -67,3 +67,4 @@ check( 'no attach when the instance carries no cargo config',
 
 print( '' )
 print( '=== variant-table attach: ' .. pass .. ' passed, ' .. fail .. ' failed ===' )
+os.exit( fail == 0 and 0 or 1 )

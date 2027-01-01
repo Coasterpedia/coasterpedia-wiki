@@ -278,7 +278,7 @@ CountryPage = fresh()
 local usa = CountryPage.render_page_v2( frame_for{ Country = 'USA' } )
 -- Parsoid ends a heading's section at any wrapper round it, splitting the section.
 check( 'Headings: never wrapped in HTML', not has( usa, 'cp-country__head"' ) and not has( usa, '<SLOT/>' ) )
-check( 'USA: intro counts two states', has( usa, 'live on 2 state and territory pages' ) )
+check( 'USA: one row for each state', select( 2, usa:gsub( 'data%-coaster="', '' ) ) == 2 )
 check( 'USA: back to the countries index', has( usa, '[[Coasterpedia:Countries|All countries]]' ) )
 check( 'USA: atlas map on the lower 48, not the country map', not has( usa, '<MAP/>' )
 	and has( usa, '<div class="cp-country__atlas"><div class="cpAtlasMap" data-status="operating" data-bounds="24.4,-124.8,49.4,-66.9"></div></div>' ) )
@@ -294,7 +294,7 @@ check( 'USA: Georgia gets the state flag', has( usa, '<span class="cp-country__p
 check( 'USA: Ohio flag', has( usa, '[[File:Ohio.svg|20x14px|link=|alt=]]' ) )
 check( 'USA: rendered A–Z', usa:find( 'Georgia (state)', 1, true ) < usa:find( '[[Ohio', 1, true ) )
 check( 'USA: empty counts are dashes', has( usa, 'cp-country__num--none' ) )
-check( 'USA: national records', has( usa, '==National records==' ) and has( usa, "Records within a state are on that state's page" ) )
+check( 'USA: national records, with their holder', usa:find( '[[A|A]]', usa:find( '==National records==', 1, true ) or #usa, true ) ~= nil )
 check( 'USA: no opening soon or parks', not has( usa, '==Opening soon==' ) and not has( usa, '==Biggest parks==' ) )
 check( 'USA: travelling ranking link', has( usa, 'loc=current&sort=height-desc&status=operating&travelling=1' ) )
 check( 'USA: all travelling coasters link', has( usa, '/wiki/Coasters?country=USA&loc=current&travelling=1 All 30 travelling roller coasters]' ) )
@@ -342,7 +342,10 @@ CARGO = function( tbl, fields )
 end
 CountryPage = fresh()
 local countries = CountryPage.countries_page( frame_for{} )
-check( 'Countries: counts countries, not ships', has( countries, 'attractions in 6 countries' ) )
+-- Each continent says how many countries it has. "ship" is a seventh Country value, and isn't one.
+local counted = 0
+for n in countries:gmatch( 'cp%-country__group%-count">(%d+) countr' ) do counted = counted + tonumber( n ) end
+check( 'Countries: counts countries, not ships', counted == 6 and has( countries, 'Narnia' ), counted )
 -- 2026-12-06: a module writes these pages, so they carry the Special-page
 -- header marker and say what to edit instead.
 check( 'Module page: country marker', has( usa, 'cp-country cp-module-page' ) )

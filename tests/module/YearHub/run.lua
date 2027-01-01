@@ -33,7 +33,7 @@ for name, file in pairs{
 	['Module:TableTools'] = 'TableTools.lua', ['Module:Arguments'] = 'Arguments.lua',
 	['Module:YearHub'] = 'YearHub.lua', ['Module:Details'] = 'Details.lua',
 	['Module:LeadImage'] = 'LeadImage.lua', ['Module:CoasterTracks'] = 'CoasterTracks.lua',
-	['Module:Continents'] = 'Continents.lua',
+	['Module:Continents'] = 'Continents.lua', ['Module:Country handler'] = 'Country handler.lua',
 } do package.preload[name] = function() return dofile(here .. file) end end
 
 local pass, fail = 0, 0

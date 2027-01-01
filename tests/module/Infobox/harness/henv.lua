@@ -151,7 +151,7 @@ for _, name in ipairs( {
 	'SchemaState', 'FuzzyDate', 'Travelling', 'Scope',
 	'Counts', 'Records', 'Milestones', 'TimeSeries',
 	'LinkTally', 'ManufacturerTally', 'ParkTally', 'ValueTally',
-	'ProductRoster', 'ParkRoster', 'Roster', 'LeadImage',
+	'ProductRoster', 'ParkRoster', 'Roster', 'LeadImage', 'CoasterTracks', 'Continents',
 	'Country handler',
 } ) do
 	package.preload[ 'Module:' .. name ] = function()

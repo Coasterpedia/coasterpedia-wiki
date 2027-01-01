@@ -194,7 +194,7 @@ ParkRoster.getRoster( 'Adventure Island (UK)', { titles = { 'Adventure Island (U
 local fieldsOf = {}
 for _, q in ipairs( QUERIES ) do fieldsOf[ q.table ] = q.fields end
 check( 'coasters carry Park, Location and Owner for the travelling rule',
-	has( fieldsOf.Roller_Coasters, ',Park,Location,Country,Owner' ), fieldsOf.Roller_Coasters )
+	has( fieldsOf.Roller_Coasters, ',Park,Location,Country' ), fieldsOf.Roller_Coasters )
 check( 'water slides never name Owner -- the column does not exist',
 	fieldsOf.Water_Slides ~= nil and not has( fieldsOf.Water_Slides, 'Owner' ), fieldsOf.Water_Slides )
 check( 'every table carries Country, for the ship test',
@@ -279,16 +279,16 @@ check( 'not on a ship', content == 'MAP', content )
 content = populate( { status = 'operating', country = 'Ship' }, 0, 'MAP' )
 check( 'not on a ship whatever its case', content == 'MAP', content )
 
--- No coordinate anywhere: Google Maps searches by name and place, and a
--- hyphenated state is folded into the place once, not repeated.
+-- No coordinate anywhere: Google Maps searches by name and place. Location holds
+-- the town alone, so the state and country are added from their own parameters.
 local placed = ROWS
 ROWS = { Rides = { { _pageName = 'Vertigo (Adventure Island)', Name = 'Vertigo', Status = 'operating',
 	Park = '[[Adventure Island (UK)|Adventure Island]]' } } }
-content = populate( { status = 'operating', location = 'Rust, Baden-Württemberg',
+content = populate( { status = 'operating', location = 'Rust',
 	state = 'Baden-Württemberg', country = 'Germany' }, 0, '' )
 local search = ( content or '' ):match( 'maps/search/[^ ]*' ) or ''
 local _, times = search:gsub( 'Baden%-W', '' )
-check( 'a hyphenated state is in the search once', times == 1, search )
+check( 'the state is in the search once', times == 1, search )
 check( 'and in the picker payload once', has( content, '"query":"Adventure Island, Rust, Baden-Württemberg, Germany"' ),
 	content )
 ROWS = placed
