@@ -1,0 +1,3 @@
+{{#invoke:RankingsTable|ranking|record=coaster-oldest|country=united-kingdom}}
+
+[[Category:Roller coaster rankings]]

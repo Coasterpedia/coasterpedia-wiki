@@ -1,0 +1,308 @@
+{{#ifeq:{{NAMESPACE}}|Special|
+*Wikimedia Commons: <charinsert><nowiki>{{Wikimedia Commons|<!--Enter URL here -->+}}</nowiki></charinsert><br />
+*Flickr: <charinsert><nowiki>{{Flickr|<!--Enter URL here -->+}}</nowiki></charinsert>
+|
+Below are templates you can copy into the source editor. Expand a section to see them.
+{{Collapsible full width table|title=Roller coasters, powered coasters, alpine coasters|content=
+{{Multicol}}
+Use this to add statistics to a roller coaster page. Copy it into the article and fill in the blanks. [[Template:Infobox roller coaster]] explains each field.
+<pre>
+<nowiki>{{Infobox roller coaster
+|units=metric <!-- change to "imperial" for US coasters only -->
+|image        = 
+|name         = 
+|park         = 
+|location     = 
+|state        = 
+|country      = 
+|coord_lat    = 
+|coord_long   = 
+|status       = 
+|opened       = 
+|closed       = 
+|cost         = 
+|min_height   = 
+|min_height_unaccompanied = 
+|max_height   = 
+|manufacturer = 
+|builder      = 
+|designer     = 
+|track_material = 
+|support_material = 
+|category1    = 
+|category2    = 
+|category3    = 
+|category4    = 
+|product      = 
+|dimension1   = 
+|dimension2   = 
+|riders/train = 
+|riders/hour  = 
+|lift/launch  = 
+|height       = 
+|drop         = 
+|speed        = 
+|length       = 
+|duration     = 
+|inversions   = 
+|angle        = 
+|g-force       = 
+}}</nowiki></pre>
+Use this to add past location info, in the parameter <code><nowiki>|past-locations=</nowiki></code>.
+<pre><nowiki>
+{{infobox past
+ |park        = 
+ |location    = 
+ |state       = 
+ |country     = 
+ |coord_lat   = 
+ |coord_long  = 
+ |opened      = 
+ |closed      = 
+ |cost        = 
+ |replaced    = 
+ |replacement = 
+ |name        = 
+}}</nowiki></pre>
+{{Multicol-break}}
+<pre><nowiki>
+{{Trains
+|type      =
+|no/trains =
+|no/cars   =
+|across    =
+|rows      = 
+}}</nowiki></pre>{{Multicol-end}}
+}}
+{{Collapsible full width table|title=All other rides|content=
+<pre><nowiki>
+{{Infobox ride
+|units=metric <!-- change to "imperial" for US rides only -->
+|image        = 
+|video        = 
+|name         = 
+|park         = 
+|location     = 
+|state        = 
+|country      = 
+|coord_lat    = 
+|coord_long   = 
+|status       = 
+|opened       = 
+|closed       = 
+|cost         = 
+|theme        = 
+|min_height   = 
+|min_height_unaccompanied = 
+|max_height   = 
+|manufacturer = 
+|yearbuilt    = 
+|category1    = 
+|category2    = 
+|category3    = 
+|category4    = 
+|serialnumber = 
+|builder      = 
+|designer     = 
+|product      = 
+|dimension1   = 
+|dimension2   = 
+|capacity     = 
+|riders/hour  = 
+|height       = 
+|track_length = 
+|animatronics = 
+}}</nowiki></pre>
+Use this to add past location info, in the parameter <code><nowiki>|past-locations=</nowiki></code>.
+<pre><nowiki>
+{{infobox past
+ |park        = 
+ |location    = 
+ |country     = 
+ |opened      = 
+ |closed      = 
+ |cost        = 
+ |replaced    = 
+ |replacement = 
+ |name        = 
+}}</nowiki></pre>
+}}
+{{Collapsible full width table|title=Amusement parks|content=
+{{multicol}}
+<pre><nowiki>{{Infobox amusement park
+|image           = 
+|name1           = 
+|location        = 
+|country         = 
+|coord_lat       = 
+|coord_long      = 
+|status          = 
+|owner           = 
+|opened          = 
+|closed          = 
+|area            = 
+|operatingseason = 
+|website         = 
+}}</nowiki></pre>
+{{multicol-break}}
+<pre><nowiki>==Attractions==
+===Operating===
+{| class="wikitable sortable"
+!Name
+!Manufacturer
+!Type
+!Opened
+|-
+|}
+===Closed===
+{| class="wikitable sortable"
+!Name
+!Manufacturer
+!Type
+!Opened
+!Closed
+!Fate
+|-
+|}</nowiki></pre>
+{{Multicol-end}}
+}}
+{{Collapsible full width table|title=Manufacturers|content=
+<pre><nowiki>{{Infobox manufacturer
+|image        = 
+|name         = 
+|status       = 
+|headquarters = 
+|country      =
+|founded      = 
+|operated     = 
+|predecessor  = 
+|successor    = 
+|people       = 
+|website      = 
+|coasters     = 
+}}</nowiki></pre>
+}}
+{{Collapsible full width table|title=Products|content=
+{{Multicol}}
+For a coaster:
+<pre><nowiki>
+{{Infobox product
+|image        = 
+|name         = 
+|status       = 
+|introduced   = 
+|discontinued = 
+|no-built     = 
+|first-built  = 
+|latest-built = 
+|last-built   = 
+|cost         = 
+|manufacturer = 
+|country      = 
+|builder      = 
+|designer     = 
+|category1    = 
+|category2    = 
+|category3    = 
+|category4    = 
+|dimension1   = 
+|dimension2   = 
+|riders/train = 
+|riders/hour  = 
+|lift/launch  = 
+|height       = 
+|drop         = 
+|speed        = 
+|length       = 
+|duration     = 
+|inversions   = 
+|angle        = 
+|g-force      = 
+|power        = 
+}}
+</nowiki></pre>
+{{multicol-break}}
+For other rides:
+<pre><nowiki>
+{{Infobox product
+|image        = 
+|name         = 
+|status       = 
+|introduced   = 
+|discontinued = 
+|no-built     = 
+|first-built  = 
+|latest-built = 
+|last-built   = 
+|cost         = 
+|manufacturer = 
+|country      = 
+|builder      = 
+|designer     = 
+|category1    = 
+|category2    = 
+|category3    = 
+|category4    = 
+|dimension1   = 
+|dimension2   = 
+|riders/train = 
+|riders/hour  = 
+|capacity     = 
+|height       = 
+|drop         = 
+|speed        = 
+|length       = 
+|angle        = 
+|g-force      = 
+|power        = 
+}}
+</nowiki></pre>
+{{Multicol-end}}
+}}
+{{Collapsible full width table|title=Water slides|content=<pre>
+{{Infobox water slide
+|image        = 
+|video        = 
+|name         = 
+|park         = 
+|location     = 
+|state        = 
+|country      = 
+|coord_lat    = 
+|coord_long   = 
+|status       = 
+|opened       = 
+|closed       = 
+|cost         = 
+<!-- Height restrictions are in inches in the US and cm everywhere else. Enter numbers only. -->
+|min_height   = 
+|min_height_unaccompanied = 
+|max_height   = 
+|manufacturer = 
+|yearbuilt    = 
+|class        = 
+|category1    = 
+|category2    = 
+|category3    = 
+|category4    = 
+|category5    = 
+|category6    = 
+|number_of_slides = 
+|environment  =
+|containment  =
+|serialnumber = 
+|builder      = 
+|designer     = 
+|product      = 
+|dimension1   = 
+|dimension2   = 
+|riders/tube  = 
+|riders/hour  = 
+|height       = 
+|diff_elevation =
+|length       = 
+|animatronics = 
+|units        = 
+}}</pre>
+}}
+}}

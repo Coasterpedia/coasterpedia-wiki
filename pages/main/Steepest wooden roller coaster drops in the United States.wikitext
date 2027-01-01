@@ -1,0 +1,5 @@
+{{#invoke:RankingsTable|ranking|record=coaster-angle-wooden|country=united-states
+|note-Switchback (ZDT's Amusement Park) = Technically reaches 87°, but in a vertical rollback rather than a drop
+}}
+
+[[Category:Roller coaster rankings]]

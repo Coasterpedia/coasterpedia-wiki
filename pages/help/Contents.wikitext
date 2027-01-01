@@ -1,0 +1,88 @@
+{{about pages box}}
+{{help}}
+Welcome to Coasterpedia, a collaborative wiki of roller coasters, amusement rides, water slides and the parks they live in. Anyone can read Coasterpedia. To edit, you'll need a free account.
+
+'''[[Special:CreateAccount|Create an account]]''' &#xB7; '''[[Help:Editing/Your first edit|Make your first edit]]''' &#xB7; '''[[Coasterpedia:Manual of Style|Read the Manual of Style]]'''
+
+==What do you want to do?==
+===Correct or add information to an article===
+Spotted a wrong height, a closed ride still marked as operating, or a missing opening date? Open the article and press '''Edit'''.
+
+* [[Help:Editing/Your first edit|A walkthrough of a simple edit]]
+* [[Help:Editing|Choosing between the visual and source editors]]
+* Most ride facts live in an [[Help:Templates|infobox template]] rather than in the article text
+
+===Finish an article someone started===
+Some edits are kept but left unfinished: a claim without a source, a citation that needs tidying, a ride filed under the wrong type. A patroller leaves a note on the talk page saying what's missing, so each one is a small job with the problem already found.
+
+* '''[[Coasterpedia:Articles needing work|Articles needing work]]''' &#x2014; the list, filtered by what each article needs
+* Signed in, you'll see the note at the top of the article. When you've fixed it, press '''I've fixed it''' and a patroller will check your change
+
+===Add a photo===
+Photographs are one of the most useful things you can contribute, especially of rides that have since closed.
+
+* [[Help:Uploading images|Upload a photo]]
+* [[Help:Licenses|What licences we accept, and what you can upload]]
+* [[Coasterpedia:Image Policy|Image policy]]
+
+===Create a new article===
+Missing rides usually show up as red links on a park's page.
+
+* [[Help:Creating a page|How to create an article]]
+* [[Coasterpedia:Article Creator|Article Creator tool]]
+* [[Coasterpedia:Manual of Style/Naming convention|Naming convention]] &#x2014; what to call the page
+* [[Coasterpedia:Guide to coaster types|Guide to coaster types]]
+* [[Coasterpedia:Guide to ride types|Guide to ride types]]
+* [[Coasterpedia:Guide to water slides|Guide to water slides]]
+
+===Cite a source===
+Claims should be traceable. Citing as you go is far easier than going back later.
+
+* [[Help:Cite|Adding citations]]
+* [[Help:CS1 errors|Fixing citation errors]]
+* [[Help:Sources to use and avoid|Sources to use and avoid]]
+
+===Sort a page into categories===
+
+* [[Help:Categories|Using categories]]
+* [[Help:Categories/category text templates|Category text templates]]
+
+===Add coordinates===
+Coordinates let readers find rides near them and help verify that a ride was where we say it was.
+
+* [[Help:Coordinates|Finding and adding coordinates]]
+
+==House style==
+Our conventions help keep {{NUMBEROFARTICLES}} articles looking like one wiki rather than {{NUMBEROFARTICLES}} separate ones.
+
+* '''[[Coasterpedia:Manual of Style|Manual of Style]]''' &#x2014; units, dates, tone, article layout
+* [[Coasterpedia:Manual of Style/Parks|Amusement park articles]]
+* [[Coasterpedia:Manual of Style/Products|Product articles]]
+* [[Help:Disambiguation|Disambiguation pages]]
+
+==Maintaining pages==
+
+* [[Help:Move a page|Renaming or moving a page]]
+* [[Help:Delete a page|Nominating a page for deletion]]
+* [[Help:Templates|Working with templates]]
+
+==Your account==
+
+* [[Help:Why create an account|Why an account is required]]
+* [[Help:User pages|Your user page]]
+* [[Coasterpedia:User groups|User groups]] &#x2014; including how to become a patroller or administrator
+* To rename your account, [[Coasterpedia:Contact us|get in touch]]
+
+==Reusing our content==
+
+* [[Help:Reusing content from Coasterpedia|How to reuse Coasterpedia content]]
+
+==Still stuck?==
+Get in touch:
+
+* Join the [[Coasterpedia:Chat|Discord]]
+* Ask an [[Coasterpedia:Administrators|administrator]]
+* [[Coasterpedia:Contact us|Contact us]]
+
+Coasterpedia runs on MediaWiki, and the software's own [[mediawikiwiki:Help:Contents|help pages]] cover editing features in more depth than we do here.
+[[Category:Help| ]]

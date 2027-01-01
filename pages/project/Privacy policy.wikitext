@@ -1,0 +1,155 @@
+{{about pages box}}
+This policy explains what Coasterpedia collects about you, why, who else handles it, how long it is kept, and what you can ask us to do with it. For the cookies and browser storage the site uses, see our [[Coasterpedia:Cookie statement|cookie statement]].
+
+Last updated: 20 December 2026.
+
+== Who we are ==
+{{see also|Coasterpedia:About}}
+Coasterpedia is a wiki about amusement rides, run by volunteers in the United Kingdom on MediaWiki software. It is not a business and does not make money, though it accepts donations through Ko-fi. It runs no adverts of any kind. Articles with embedded YouTube videos may show adverts in the video player. Google controls those, not Coasterpedia.
+
+We are responsible for the personal data described here. You can reach us about anything in this policy at '''contact@coasterpedia.net'''.
+
+We do not sell your data, and nothing we collect is used for advertising.
+
+== What we collect ==
+=== When you read the site ===
+'''Server logs.''' Every request to the site records your IP address, the address of the page you asked for (which includes your search terms when you search), the page that linked you to it, your browser and device, and the time. We use these to keep the site running and to stop bots and abuse, including limiting how fast any one visitor can make requests.
+
+<span id="Bot_checks"></span>'''Bot checks.''' Cloudflare Turnstile checks that you are a person and not a bot when you create an account and when you use the attractions browser. It usually runs in the background without asking you to do anything. It sends Cloudflare your IP address, details of your browser and how it connects, and which of our pages the check is on. Cloudflare uses these to tell people from bots for us, and also to improve Turnstile, which Cloudflare is responsible for itself. Cloudflare says it does not use them to identify, profile or target you. For details, see Cloudflare's [https://www.cloudflare.com/en-gb/turnstile-privacy-policy/ Turnstile Privacy Addendum]. If you pass, the attractions browser is given a pass that lasts 30 minutes. We don't keep a record of who it was given to.
+
+'''Analytics.''' We count visits with Matomo, which we run ourselves at analytics.coasterpedia.net. It records the pages you view, the page that linked you to us, your browser, device and screen size, your approximate location, and whether you are logged in (but not who you are). It uses no cookies. Matomo shortens your IP address before it does anything else with it, so 192.168.100.1 becomes 192.168.0.0, and your approximate location, usually just your country, is worked out from that shortened address. If your browser sends a "Do Not Track" signal, Matomo does not record your visit at all.
+
+'''Site performance.''' Cloudflare Web Analytics measures how quickly pages load and respond for readers, so we can find slow pages. It records the page address, the page that linked you to it, your browser, device and country, and loading times. It uses no cookies or browser storage.
+
+<span id="Analytics_opt-out"></span>'''Opting out of analytics.''' You can stop both Matomo and Cloudflare Web Analytics counting your visits with the switch below. Your choice is saved in this browser in a cookie called <code>mtm_consent_removed</code>, so you will need to opt out again in another browser, or if you clear your cookies.
+<div id="cp-analytics-optout">This switch needs JavaScript. Without it, turning on "Do Not Track" in your browser settings has the same effect.</div>
+
+'''Searches.''' We keep a list of what people search for on the site, without who searched, so we can see which articles are missing.
+
+'''Nearby pages.''' If you use [[Special:Nearby]], your browser asks your permission to share your location. Your browser sends us your coordinates to find pages near you, and they appear in our server logs like any other request. We do not store them anywhere else.
+
+=== When you create an account ===
+'''Your username''' is public. We don't ask for your real name, and you don't need to use it.
+
+'''Your password''' is stored in a form that cannot be turned back into the password.
+
+'''Your email address''' is optional, but without one we cannot reset your password. We use it to confirm that the address is yours, to reset your password, and to send any email notifications you turn on in your preferences. If you allow it, other users can email you through the site without seeing your address; if you reply, they will see it. You can change or remove your email address at any time in your [[Special:Preferences|preferences]].
+
+'''Your account also holds''' your preferences and watchlist, which are private; two-factor authentication details, if you turn it on; any apps you have allowed to use your account; and a record of the devices you have logged in from, so we can warn you about logins from a new one.
+
+=== When you edit or upload ===
+'''Your contributions are public.''' Your username, every edit you make, your edit summaries and their times are shown to everyone, as are files you upload and thanks you give. You need an account to edit, so your IP address is never published with an edit. Public pages are copied by web archives and other sites that we don't control, so removing something from Coasterpedia does not remove those copies.
+
+'''Some details are kept privately to protect the site.''' For each edit, login and logged action, the site records the IP address and browser used. A small number of trusted administrators can see this, to investigate abuse such as people using several accounts. When an edit triggers one of our automatic abuse filters, the IP address is recorded privately with the filter log.
+
+'''Photos can contain more than the picture.''' Cameras and phones save details inside each photo, such as the camera model, the date and time, and often the exact place the photo was taken. We keep these details and show them publicly on the file's page. We use the location to suggest which rides and parks an upload shows, and may use it to place photos on maps. If you don't want to share where and when you took a photo, remove those details from the file before uploading it.
+
+'''Unsaved work stays in your browser.''' Drafts of edits and replies are kept on your own device, not on our servers. The [[Coasterpedia:Cookie statement|cookie statement]] lists them.
+
+=== When you use the developer portal ===
+<span id="Developer_portal"></span>'''Your portal account.''' To get a key for the Coasterpedia API, you sign in at developer.coasterpedia.net with your Coasterpedia account. The portal never sees your password. It keeps your username, your wiki user ID and the email address on your account, and uses the email address to write to you about your keys: changes to the API, your limits, and problems with how a key is being used. For each key it keeps the name and description you give it, and which version of the [https://developer.coasterpedia.net/terms API terms] you accepted and when. The key itself is stored only in a form that cannot be turned back into the key, with its first eight characters so you can tell your keys apart.
+
+'''Your API usage.''' Each request made with one of your keys is recorded with your account, the key's first eight characters, the kind of request, whether it worked and how many records it returned. We use this to show you your usage, enforce limits and spot misuse. This record is kept in Cloudflare's Analytics Engine. Each key's last use, and the kinds of data it used in the last 30 days, are also kept with the key. Cloudflare also logs each request to the API and the portal, with the IP address it came from, the approximate location Cloudflare works out from that address, and the browser or app that sent it. We use these logs to find faults and misuse. They never contain your key.
+
+'''Showcase listings.''' If you ask for a project to be listed in the portal's showcase, we publish its name, description, link and platform, one screenshot you upload, where it credits Coasterpedia, and the kinds of data it used in the last 30 days. Your username is published as its maker only if you tick the box. The listing is shown on the portal and in a public feed that other sites can read. We resize screenshots when you upload them, and don't keep the original. We hide a listing when its key hasn't been used for 90 days, and remove it when you withdraw it or revoke the key.
+
+== Other services that handle your data ==
+These services handle your data for us, or receive it from your browser when you use a feature that depends on them. Some of them are based outside the UK, mostly in the United States.
+{| class="wikitable"
+!Service
+!What it receives
+!When
+|-
+|Cloudflare
+|Your IP address and every request you make; the results of bot checks; how quickly pages load for you; uploaded files; our encrypted backups; developer portal accounts, keys, API usage and showcase screenshots
+|Always. Cloudflare sits in front of the whole site, checks for bots (including with [[#Bot checks|Turnstile]] when you create an account or use the attractions browser), measures site performance, and stores our files and backups. See also Cloudflare's [https://www.cloudflare.com/en-gb/turnstile-privacy-policy/ Turnstile Privacy Addendum].
+|-
+|Amazon Web Services
+|Your email address and the email we send you
+|When we email you
+|-
+|YouTube (Google)
+|Your IP address and the video you play
+|When you play an embedded video. Videos load from youtube-nocookie.com.
+|-
+|OpenStreetMap Foundation
+|Your IP address and the area of the map you view
+|When a page shows a map
+|-
+|Esri
+|Your IP address and the area of the map you view
+|When you switch a map to satellite view
+|-
+|unpkg
+|Your IP address
+|When a page shows a map, which loads its code from this service
+|-
+|OpenStreetMap Foundation (Nominatim)
+|Your IP address and the place you search for
+|When you search for a place while adding coordinates
+|-
+|Wikimedia Foundation
+|Your IP address and the web address, ISBN or DOI you are citing
+|When you use the automatic citation tool in the visual editor
+|}
+
+Links to Ko-fi, Discord and other sites take you to services with their own privacy policies.
+
+== How long we keep it ==
+{| class="wikitable"
+!What
+!How long
+|-
+|Server logs
+|About a week. They are deleted each time the site's software is updated, which happens automatically every week.
+|-
+|Analytics, visit by visit
+|60 days, deleted weekly. After that only totals are kept, such as visits per country, which identify no one.
+|-
+|IP addresses and browsers recorded with edits, logins and abuse filter logs
+|90 days
+|-
+|Your account and its private details
+|For as long as the account exists
+|-
+|Developer portal account and keys
+|Until you ask us to delete them. A revoked key's record is kept with the account.
+|-
+|API usage, request by request
+|Three months
+|-
+|Logs of requests to the API and the portal, with IP addresses
+|7 days
+|-
+|Showcase listings and screenshots
+|Until you withdraw the listing or revoke its key
+|-
+|Your contributions
+|Permanently, as part of the wiki's history
+|-
+|Backups
+|Our databases are backed up in encrypted form. Daily backups are kept for 8 days, weekly for 40 days and monthly for 400 days. Anything deleted from the site can survive in a backup until that backup expires.
+|}
+
+== Why we use it ==
+* '''To run and protect the site.''' Server logs, Cloudflare (including its Turnstile bot checks), and the private details recorded with edits and abuse filter logs. This is in our legitimate interest, and yours, in a site that works and isn't overrun by bots, spam or vandals.
+* '''To understand how the site is used.''' Analytics, performance measurements and search terms, which tell us what readers look for, what is missing and which pages are slow. This is in our legitimate interest, and we collect as little as we can to do it.
+* '''To identify and map what photos show.''' The place and time saved in uploaded photos, which we use to suggest which ride or park a photo shows and may use to place photos on maps. This is in our legitimate interest in documenting rides accurately; the photos are of rides and parks, and we tell uploaders before they upload.
+* '''To provide what you asked for.''' Your account, its email features and its settings; your API keys, the emails about them, and any showcase listing you ask for.
+* '''To keep the API fair.''' The record of each request made with a key, which we use to enforce limits and spot misuse. This is in our legitimate interest in a service that stays up for everyone who uses it.
+* '''With your consent.''' Playing YouTube videos, sharing your location for nearby pages, and the details you choose to include in your contributions.
+
+== Your rights ==
+'''For any questions, requests or complaints, contact us at contact@coasterpedia.net.''' We will reply within one month.
+
+You can ask us for a copy of the personal data we hold about you, to correct it, to delete it, to stop using it, or to object to how we use it.
+
+Contributions are released under the Creative Commons Attribution-ShareAlike licence, and that licence cannot be withdrawn, so we cannot remove your edits from the wiki's history. We can rename your account or hide your username, and remove contributions that contain personal information. We can't delete an account that has made edits, but we can rename it to something anonymous and block it so it can't be used again.
+
+If you are unhappy with how we have handled your data, you can also complain to the [https://ico.org.uk/make-a-complaint/ Information Commissioner's Office].
+
+== Children ==
+Anyone under 13 must not share personal information on Coasterpedia, and must use a nickname rather than their real name when creating an account.
+
+== Changes to this policy ==
+When we change this policy, we update the date at the top of this page.

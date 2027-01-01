@@ -12,7 +12,9 @@ didn't finish. A page that differs is one of these:
     edited      it had this version, and then somebody changed it on the wiki. It's left
                 alone and named in the output, because this deploy has nothing new for it
     conflict    the repo has something new, and the wiki has an edit the repo has never
-                seen. Copying would lose that edit, so nothing at all is copied
+                seen. Copying would lose that edit, so the page isn't copied. If it's a module,
+                a template or a MediaWiki page then nothing else is either, because code depends
+                on other code. A conflict in a text page, such as Help:, only holds that page back
 
 To settle a conflict, or to put the repo's version back over an edit, name the page and the
 revision you looked at. If anyone has edited it since, it's still a conflict:
@@ -307,8 +309,12 @@ def note(text):
             file.write(text + '\n')
 
 
-def how_to_settle(pages):
-    return ('Nothing was copied. For each page in conflict, compare it with the file here. Put any edit worth '
+def is_code(page):
+    return page.title.startswith(('Module:', 'Template:', 'MediaWiki:'))
+
+
+def how_to_settle(pages, held):
+    return (('Nothing was copied. ' if held else 'Everything else was copied. ') + 'For each page in conflict, compare it with the file here. Put any edit worth '
             'keeping in a pull request. Then run this again, replacing the revisions you looked at:\n\n'
             '    ' + '|'.join('%s@%s' % (p.title, p.revid or 'missing') for p in pages if p.state == 'conflict'))
 
@@ -371,11 +377,14 @@ def main(arguments=None):
         files = {title: os.path.join(paths.ROOT, where) for title, where in seen.items()}
         pages = plan(wiki, files, versions(), replacements(options.replace))
         note(report(pages))
-        if any(p.state == 'conflict' for p in pages):
-            note('\n' + how_to_settle(pages))
+        conflicts = [p for p in pages if p.state == 'conflict']
+        held = any(is_code(p) for p in conflicts)
+        if options.save and not held:
+            saved = len(copy(wiki, pages))
+            note('\nCopied %d %s to the wiki.' % (saved, 'page' if saved == 1 else 'pages'))
+        if conflicts:
+            note('\n' + how_to_settle(pages, held or not options.save))
             return 1 if options.save else 0
-        if options.save:
-            note('\nCopied %d pages to the wiki.' % len(copy(wiki, pages)))
         return 0
     except Stop as problem:
         note('\n' + str(problem))

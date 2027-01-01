@@ -1,0 +1,103 @@
+{{help}}Photographs are one of the most valuable things you can add to Coasterpedia, particularly of rides that have since closed. This page explains how to upload one and what the wizard is asking you.
+
+You need to be [[Help:Why create an account|logged in]] to upload.
+
+== Starting an upload ==
+The image wizard opens in a few places:
+
+* On an article. Where a ride or park has no photo yet, click the empty image slot in the infobox or the prompt at the end of the article, or drag a file onto either. Where it already has a photo, click Upload a photo at the top of the gallery, or drag a photo onto that button.
+* On a file page. "Edit file details" opens a smaller editor for correcting what an existing file page says. It doesn't upload anything new.
+* On the [[Coasterpedia:Image Wizard|Image Wizard page]]. Use it to add photos from a link, or to upload photos of several attractions or parks at once.
+
+You can add several photos at once. The wizard checks each one against files already on the wiki, so if you upload a duplicate it will tell you before anything is published.
+
+== Where did the photo come from? ==
+We ask so we know we're allowed to use the photo.
+
+=== I took it myself ===
+Choose the licence you want to release it under. All three let anyone reuse the photo, including commercially.
+
+* '''CC BY-SA 4.0''' (default) &#x2014; they must credit you, and anything they build from it must carry the same licence.
+* '''CC BY 4.0''' &#x2014; they must credit you, and may do as they like otherwise.
+* '''CC0''' &#x2014; you give up all claims, no credit required.
+
+If none of those fit, "custom" lets you name a licence template directly, for example <code><nowiki>{{PD-self}}</nowiki></code>.
+
+You cannot upload a photo somebody else took under "I took it myself".
+
+=== I found it somewhere ===
+Pick where you found it. Most sources set the licence themselves, and the wizard applies it for you:
+{| class="wikitable"
+!Source
+!Licence
+!You need to supply
+|-
+|Flickr
+|CC BY-SA 4.0 by default, adjustable
+|Link and photographer
+|-
+|Wikimedia Commons
+|CC BY-SA 4.0 by default, adjustable
+|Link and photographer
+|-
+|Geograph
+|CC BY-SA 2.0
+|Link and photographer
+|-
+|Geograph Deutschland
+|CC BY-SA 2.0
+|Link and photographer
+|-
+|Wikimapia
+|CC BY-SA 3.0
+|Link
+|-
+|PA-Community
+|CC BY-NC-ND
+|Link
+|-
+|Pexels
+|CC0
+|Link
+|-
+|Pxhere
+|CC0
+|Link
+|-
+|YouTube (Creative Commons only)
+|CC BY 3.0
+|Link and channel
+|-
+|Other / not listed
+|You name the licence template
+|Link, author and licence
+|}
+The wizard can fetch photos from Flickr, Geograph, Geograph Deutschland and Wikimedia Commons for you. Paste the link instead of downloading the photo and uploading it again, and the wizard collects the file and its details.
+
+'''Not everything on these sites is free to use.''' Flickr and YouTube host material under all sorts of licences, including all-rights-reserved. Check the licence on the original page. Both sites let you limit a search to content under a Creative Commons licence.
+
+=== I'm not sure ===
+Choose this if you don't know where a photo came from or can't work out its licence. The wizard marks the file with <code><nowiki>{{UnknownOrigin}}</nowiki></code>, which lists it at [[:Category:Pictures of unknown origin]] for a patroller to check.
+
+This is the right answer when you're not sure.
+
+== What is the photo of? ==
+You only see this step on the Image Wizard page, not when you upload from an article. The wizard asks which park and which ride or rides the photo shows, and uses this to attach the photo to the right articles. If a photo's location data places it at a park, that park is offered first.
+
+Pick every ride that is genuinely the subject of the photo. A coaster visible in the far background of a photo of something else is not a subject of that photo. If you're uploading several photos, select several at once to tag them together.
+
+== Details ==
+Everything on this step is optional. The wizard writes a title for you, and fills in other details from the photo's data where it can.
+
+* '''Date''' &#x2014; the date the image was taken.
+* '''Description''' &#x2014; a sentence saying what the photo shows. It appears on the file page.
+* '''Location & heading''' &#x2014; where the photo was taken and which way the camera faced, read from the photo when your camera saved them. These are published with the photo. Clearing the boxes removes them from the file page's details, but not from the photo file itself, so if you'd rather not share where you took a photo, remove the location from the file before uploading. See the [[Coasterpedia:Privacy policy|privacy policy]].
+
+== After uploading ==
+Every photo gets a file page carrying a <code><nowiki>{{Image documentation}}</nowiki></code> box with its description, subject, source, author and licence. If any of it is wrong, use "Edit file details" on that page to fix it.
+
+== See also ==
+
+* [[Help:Licenses|Licence reference]] &#x2014; what each licence template means
+* [[Coasterpedia:Image Policy|Image policy]] &#x2014; what may and may not be uploaded
+* [[Help:Reusing content from Coasterpedia|Reusing Coasterpedia content]]

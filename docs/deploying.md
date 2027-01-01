@@ -17,16 +17,20 @@ Before copying anything, the deploy compares every page here with the live one.
 | The wiki has an older version from this repo | Updates the page |
 | The page doesn't exist yet | Creates it |
 | Somebody edited the page on the wiki, and the repo has nothing new for it | Leaves it alone and names it in the run |
-| Somebody edited the page on the wiki, and the repo has a new version too | Stops, and copies nothing at all |
-| The page was deleted or moved on the wiki | Stops, and copies nothing at all |
+| Somebody edited the page on the wiki, and the repo has a new version too | Doesn't copy it, and the run fails |
+| The page was deleted or moved on the wiki | Doesn't copy it, and the run fails |
 
-When it stops, the run names each page and the revision it found. For each one:
+If one of those last two happens to a module, a template or a `MediaWiki:` page, nothing else is copied either, because code depends on other code. If it's a text page, such as a help page, the rest is still copied.
+
+The run names each page and the revision it found. For each one:
 
 1. Compare the live page with the file here.
 2. If the wiki's edit is worth keeping, add it to the file in a pull request and merge that.
 3. On the Actions page, open **Deploy** and choose **Run workflow**. Paste the page and revision from the failed run, such as `Module:Example@12345`.
 
-If someone edits the page again after you looked, the revision no longer matches and it stops again.
+If someone edits the page again after you looked, the revision no longer matches and it won't be copied.
+
+Anyone can edit the help pages, guides and policies on the wiki. Before you change one here, run `python3 tools/deploy.py`. If it says the page was edited, bring that edit into your pull request first.
 
 ## Undoing a deploy
 

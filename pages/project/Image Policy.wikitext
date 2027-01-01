@@ -1,0 +1,44 @@
+{{policy}}
+This policy sets out what may be uploaded to Coasterpedia. For how to upload, see '''[[Help:Uploading images]]'''.
+
+Coasterpedia is freely licensed and read worldwide. Uploading an image you have no right to upload puts us and the people reusing our content at risk of legal action, so this policy is enforced: files that breach it are deleted.
+
+==What you may upload==
+*'''Photographs you took yourself''', released under a licence you are willing to give. You keep the copyright.
+*'''Files under a free licence''' (CC0, CC BY, CC BY-SA) from anywhere, provided the licence is stated on the original and you credit the author.
+*'''Files from the sources the [[Coasterpedia:Image Wizard|Image Wizard]] lists''', on the terms shown there.
+*'''Publicity material''' issued by a park, manufacturer or operator for public use, marked as such.
+*'''Logos''', where needed to illustrate the subject of an article.
+*'''Photos no longer in copyright''', our content is hosted in the UK and we are bound by its copyright laws, this differs from US copyright law and is often stricter, see [https://www.gov.uk/government/publications/copyright-notice-duration-of-copyright-term/copyright-notice-duration-of-copyright-term GOV.UK] for official advice
+
+==What you may not upload==
+*Photographs taken by somebody else that you found online and cannot license.
+*Images copied from park or manufacturer websites, other wikis, forums, social media or fan sites, unless a free licence is stated there.
+*Screenshots of video, satellite imagery or Street View.
+*Files with a watermark or credit removed, or edited to obscure their origin.
+*Files you cannot reliably determine the origin.
+
+Being unable to find a copyright notice is not the same as a file being free to use. Assume material is copyrighted unless it says otherwise.
+
+==Attribution==
+Every file must record where it came from and who made it. The [[Coasterpedia:Image Wizard|Image Wizard]] collects this and writes it into the file page, you do not need to add it by hand.
+
+Where a licence requires the author to be credited, the author's name must be on the file page. A link to the page you found it on is not a substitute for naming the photographer.
+
+==Naming and describing files==
+*Give files a descriptive name. The ride and park, and the year if known, is usually enough.
+*Describe what the image shows, in a sentence.
+*Identify the park and the ride or rides that are the subject of the photo, so it can be found and used.
+
+==Challenged files==
+Any editor may question a file's licensing. Files whose origin cannot be established are listed at [[:Category:Pictures of unknown origin]] and may be deleted after a reasonable period.
+
+If you are the copyright holder of a file hosted here and believe it was uploaded without permission, please [[Coasterpedia:Contact us|contact us]] and it will be removed.
+
+==See also==
+*[[Help:Uploading images]]
+*[[Help:Licenses|Licence reference]]
+*[[Coasterpedia:Manual of Style]]
+
+[[Category:Policy]]
+[[Category:Organization]]

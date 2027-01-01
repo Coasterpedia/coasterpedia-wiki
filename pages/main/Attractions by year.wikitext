@@ -1,0 +1,3 @@
+{{SHORTDESC:New roller coasters, rides and water slides, year by year}}
+{{#invoke:YearHub|main|year={{CURRENTYEAR}}|month={{CURRENTMONTH}}|day={{CURRENTDAY}}}}
+[[Category:Years]]

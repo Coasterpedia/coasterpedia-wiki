@@ -1,0 +1,30 @@
+[[File:Cptiny.png|right]]
+{{about pages box}}
+'''Coasterpedia and Tilt-A-Wiki''' is a website that documents [[roller coaster]]s, thrill rides, [[amusement park]]s and all related companies, people and technology. Founded on 1 August 2009, it currently has {{NUMBEROFARTICLES}} articles which anybody can edit. It is a collaborative effort which relies on volunteers to expand it and keep it updated. It runs on [[wikipedia:MediaWiki|MediaWiki]], the same software used on [[wikipedia:Wikipedia|Wikipedia]] and is a not-for-profit project hosted by [[User:Lachlan|Lachlan]]. That being said, if you appreciate this website and wish to make a donation towards its upkeep, [https://ko-fi.com/lachlanshanks you can do so here].
+
+==A brief history==
+The wiki was started on Wikia (now Fandom) on 1 August 2009 by [[User:Kirby22|Kirby22]] though little content was added at this time. After almost a year, [[User:MontagnaMagica|MontagnaMagica]] picked up the website and, following large amounts of effort on his part, the website grew and attracted several new users, some of whom became administrators.
+
+In 2013, Lachlan forked the wiki, setting Coasterpedia up as an independent website. Coasterpedia continued to grow in subsequent years. Meanwhile, in March 2018, the ''Tilt-A-Wiki'' project was restarted. This wiki, dedicated to flat rides, was also hosted by Wikia however the decision was taken to start from scratch in 2018. The website grew thanks to [[User:Jason foulkes|Jason foulkes]] who worked on the project.
+
+In 2019, Lachlan and Jason decided to combine Tilt-A-Wiki and Coasterpedia into a single wiki. The move took place in December, adding more than 3,000 articles to this project.
+
+The 10,000th article, [[Star Force Orbiter]], was created by contributor [[User:Loch Ness|Loch Ness]] on 29 January 2021. In March, the 150,000th edit was made. The wiki has remained active since then. In August 2022, the editcount was over 200,000. The 14,000th article was [[Sky Wheel (Janfusun Fancyworld)]].
+
+We [[Coasterpedia:Introducing water slides|added water slides]] in 2024. The 1000th water slide article, [[Toboggan (Stade Nautique Rainier III)|Toboggan]] was created on 2 December 2024.
+
+==Why Coasterpedia?==
+The aim of Coasterpedia is to collect the world's knowledge of rides into one place. It has a broader scope than Wikipedia, which has stricter guidelines on what can have its own article.
+*For searching for roller coasters based on certain parameters, and for pictures and statistics, see [https://RCDB.com the RCDB]
+*For a map of roller coasters across the world, see [http://coast2coaster.com Coast2Coaster]
+*For counting your ridden roller coasters, and for pictures and information on travelling roller coasters, see [http://coaster-count.com/ Coaster-Count]
+*For articles, historical information, lists and Creative Commons licensed images, this is the website you are looking for
+Coasterpedia is not affiliated with any of the links posted on this page.
+
+==See also==
+I'm going to leave out the highly popular roller coaster websites you're probably already aware of here. Please feel free to [[Coasterpedia:Contact us|contact us]] about this list.
+*[http://schwarzkopf-coaster.net/ Schwarzkopf Coaster Net] - A very interesting little website with lots of photographs and statistics on Schwarzkopf rides.
+*[http://newsplusnotes.blogspot.co.uk/ NewsPlusNotes] - A blog with news from all over the industry.
+*[https://captaincoaster.com/ Captain Coaster] - Coaster counter, user-submitted reviews and rankings
+*[https://darkridedatabase.com/ Dark Ride Database] - dark rides with maps, news, photos, and videos
+[[Category:Roller Coaster Wiki]]

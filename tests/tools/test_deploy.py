@@ -162,6 +162,17 @@ class DeployTest(unittest.TestCase):
         self.assertEqual((code, self.wiki.saved), (1, []))
         self.assertIn('Module:Foo@%d' % edited, said)
 
+    def test_an_edit_to_a_text_page_only_holds_that_page_back(self):
+        self.commit({'help/Contents.wikitext': 'one\n', 'module/Foo/Foo.lua': 'return 1\n'})
+        edited = self.wiki.put('Help:Contents', 'one, edited by hand')
+        self.commit({'help/Contents.wikitext': 'two\n', 'main/Example.wikitext': 'an article\n'})
+        code, said = self.run_it('--save')
+        self.assertEqual(code, 1, 'it still shows as failed, so that somebody looks')
+        self.assertEqual([t for t, _ in self.wiki.saved], ['Module:Foo', 'Example'])
+        self.assertEqual(self.wiki.text('Help:Contents'), 'one, edited by hand')
+        self.assertIn('Everything else was copied', said)
+        self.assertIn('Help:Contents@%d' % edited, said)
+
     def test_an_edit_to_a_page_this_deploy_has_nothing_new_for_is_left_alone(self):
         self.commit({'module/Foo/Foo.lua': 'return 1\n', 'module/Bar/Bar.lua': 'return 1\n'})
         self.run_it('--save')

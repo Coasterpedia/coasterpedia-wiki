@@ -1,0 +1,5 @@
+<!-- This page appears on Special:Upload -->Only upload photos you took yourself, or photos under a free licence such as Creative Commons (from sites such as Wikimedia Commons or Flickr). Don't upload photos from anywhere else, such as Facebook, unless you're sure they're under a free licence. We delete copyrighted photos.
+
+Photos often contain the place and time they were taken. These are published with the photo, so remove them before uploading if you don't want to share them. See our [[Coasterpedia:Privacy policy|privacy policy]].
+
+To upload several photos at once, use the [[Coasterpedia:Image Wizard|Image Wizard]].

@@ -43,7 +43,9 @@ def put(source, *target):
 def build():
     shutil.rmtree(TREE, ignore_errors=True)
     for path in paths.files():
-        namespace, name = paths.title_of(path).split(':', 1)
+        namespace = paths.NAMESPACES[os.path.relpath(path, paths.PAGES).split(os.sep)[0]]
+        title = paths.title_of(path)
+        name = title.split(':', 1)[1] if namespace else title
         extension = next((e for e in paths.DROPPED if path.endswith(e)), '')
         if namespace == 'MediaWiki':
             folder = os.path.basename(os.path.dirname(path))
@@ -51,8 +53,8 @@ def build():
                 put(path, name)
             else:
                 put(path, 'Gadgets', OLD_GADGET.get(folder, folder), name.replace('Gadget-', '', 1))
-        elif namespace == 'Coasterpedia':
-            put(path, 'Pages', 'Coasterpedia-' + name + '.wikitext')
+        elif namespace not in ('Module', 'Template'):
+            put(path, 'Pages', (namespace + '-' if namespace else '') + name + '.wikitext')
         elif name.endswith('/doc'):
             put(path, namespace + 's', name + '.wikitext')
         else:

@@ -1,0 +1,26 @@
+You can reuse, change and share almost everything on Coasterpedia, including commercially. This page explains what the licences ask of you, and how to get the data behind the articles.
+
+==Reusing text==
+Text on Coasterpedia is available under the [https://creativecommons.org/licenses/by-sa/4.0/ Creative Commons Attribution-ShareAlike 4.0] licence (CC BY-SA 4.0). You can copy it, change it and use it commercially, as long as you:
+
+* credit Coasterpedia, without suggesting that we endorse you or what you made
+* share anything you make from it under the same licence
+
+Text added before June 2024 was released under [https://creativecommons.org/licenses/by-sa/3.0/ CC BY-SA 3.0]. You can reuse it under 3.0, or share your changed version under 4.0.
+
+You don't need to credit us for a single fact or statistic. We're a small community, so we'd still appreciate a link.
+
+==Reusing images==
+[[File:Nemesis_loop.JPG|thumb|Click a photo to see where it came from and which licence it uses.]]
+Photos on Coasterpedia come from many places and use different licences, and some are only available here. Before you reuse a photo, click it. Its file page says who took it, where it came from and which licence it uses. If the file page doesn't name a licence, don't reuse the photo.
+
+== Reusing the data ==
+To use Coasterpedia's ride and park data in an app, a website or a script, use the [https://developer.coasterpedia.net Coasterpedia API]. It returns attractions, parks, manufacturers and products as JSON, built from the same infoboxes the articles show.
+
+The wiki's own API (<code>api.php</code>) doesn't answer database queries unless you're logged in, and scripts that read article pages in bulk slow the site down for everyone reading it. Use the Coasterpedia API instead.
+
+The data is under CC BY-SA 4.0, like the text, so the same rules apply.
+
+== Crediting Coasterpedia ==
+Wherever you show text or data from Coasterpedia, credit us with a link to the page you used or to the main page, for example:<blockquote>Content from [https://coasterpedia.net Coasterpedia], CC BY-SA 4.0</blockquote>If you changed what you took, say so.
+[[Category:Help]]

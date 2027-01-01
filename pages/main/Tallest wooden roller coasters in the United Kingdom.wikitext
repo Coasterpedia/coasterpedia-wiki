@@ -1,0 +1,3 @@
+{{#invoke:RankingsTable|ranking|record=coaster-height-wooden|country=united-kingdom}}
+
+[[Category:Roller coaster rankings]]

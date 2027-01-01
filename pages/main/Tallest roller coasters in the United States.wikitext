@@ -1,0 +1,5 @@
+{{#invoke:RankingsTable|ranking|record=coaster-height|country=united-states
+|note-Top Thrill 2 = Runs back and forth since 2024, but its tallest point is the top hat so is not excluded with other shuttle coasters
+}}
+
+[[Category:Roller coaster rankings]]

@@ -1,0 +1,3 @@
+{{Editnotice
+|title=<span class="plainlinks">[{{fullurl:Special:CreateAccount|returnto=Coasterpedia:Image_Wizard}} Create an account] or [{{fullurl:Special:UserLogin|returnto=Coasterpedia:Image_Wizard}} log in] to add a photo</span>
+|desc=Accounts are free, and you don't have to give an email address.}}

@@ -1,0 +1,7 @@
+Your account is ready and you're logged in. There are a few ways to get started:
+
+* If you see a mistake or something missing in an article, press '''Edit''' and change it.
+* [[Coasterpedia:Image Wizard|Upload photos]] you've taken of rides and parks.
+* [[Coasterpedia:Article Creator|Create an article]] about a ride or park we don't have yet.
+
+If you get stuck, read our [[Help:Contents|help pages]] or ask us on [https://discord.gg/NSr45wb Discord].
