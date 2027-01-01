@@ -1,0 +1,12 @@
+__NOTOC__ __NOEDITSECTION__
+Since December 2026, Flickr has only sent us small copies of its photos, no wider or taller than 1024 pixels. The photos below were uploaded since then and still need their full-size versions.
+
+# Choose '''Open on Flickr''' beside a photo. You need to be signed in to Flickr.
+# Choose the download icon, then '''Original''', or the biggest size there is.
+# Download as many as you like, then drop all the files on this page at once. Don't rename them, because we use the name to work out which photo each one is.
+
+Flickr lets you download 20 photos a minute, 300 an hour and 1,000 a day.
+
+This list comes from every file uploaded since 1 December 2026 that is 1024 pixels or smaller and links to Flickr on its file page.
+
+<div class="cp-module-page"><div class="flickrOriginals">Loading the list. You need to be logged in with an account that can upload files.</div></div>

@@ -1,0 +1,3 @@
+{{SHORTDESC:How many roller coasters, rides, water slides and parks Coasterpedia covers}}
+{{About pages box}}
+{{#invoke:StatisticsPage|renderPage|year={{CURRENTYEAR}}|month={{CURRENTMONTH}}|day={{CURRENTDAY}}}}

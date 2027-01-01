@@ -24,7 +24,7 @@ a key.
 | `pages/module/Mbox/styles.css` | `Module:Mbox/styles.css` |
 | `pages/template/…` | `Template:…`, by the same rules, with `.wikitext` files |
 | `pages/mediawiki/Patrol/Gadget-patrol.js` | `MediaWiki:Gadget-patrol.js`; the folder only groups files |
-| `pages/project/…` | `Coasterpedia:…`, the pages a gadget depends on |
+| `pages/project/…` | `Coasterpedia:…`, the pages a module or gadget builds |
 
 A subpage with pages of its own gets a folder: `pages/module/Infobox/typed/typed.lua`
 is `Module:Infobox/typed`. `tools/paths.py` is the definition.

@@ -1,0 +1,3 @@
+Edits that were kept but need finishing. Anyone can pick one up and fix it; a patroller or admin then marks it done. Each note is on the article's talk page, and signed-in editors also see it at the top of the article.
+
+<div id="cp-needs-work-list">{{#if:{{CURRENTLOGGEDUSER}}|Loading the list. If it doesn't appear, the same talk pages are in [[:Category:Articles needing work]].|<span class="plainlinks">'''[{{fullurl:Special:UserLogin|returnto={{FULLPAGENAMEE}}}} Sign in]''' to see the list: what each article needs, who flagged it and when. No account yet? [{{fullurl:Special:CreateAccount|returnto={{FULLPAGENAMEE}}}} Create one], it's free.</span> The talk pages themselves are in [[:Category:Articles needing work]].}}</div>

@@ -1,0 +1,2 @@
+Alternatively, switch back to the  [[Special:Upload|old form]]
+{{ImageWizard}}

@@ -1,0 +1,14 @@
+<div class="cp-module-page">Due to large volumes of bot traffic, we've had to restrict these pages to users who are logged in:
+
+* old versions of an article
+* the changes between two versions
+* some lists of recent changes, such as the changes to pages linked from an article
+
+Programs that copy whole websites were opening thousands of them an hour, which slowed the site down for everyone.
+
+'''[[Special:UserLogin|Log in]]''', then open your link again. If you don't have an account, you can [[Special:CreateAccount|create one]].
+
+You don't need an account to read articles, see who edited them, or look at [[Special:RecentChanges|recent changes]].
+
+__NOINDEX__ __NOEDITSECTION__
+</div>

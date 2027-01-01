@@ -1,0 +1,1 @@
+<div class="cp-module-page"><div id="cp-patrol-app">The patrol tool needs JavaScript and the patrol right. If you have both and still see this, check that "Patrol" is ticked in [[Special:Preferences#mw-prefsection-gadgets|Preferences → Gadgets]].</div></div>

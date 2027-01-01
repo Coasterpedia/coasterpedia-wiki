@@ -11,9 +11,14 @@ The rules, for modules and templates:
     pages/module/Mbox/styles.css         Module:Mbox/styles.css  .css and .json keep their extension
 
 A subpage with pages of its own gets a folder too: pages/module/Infobox/ride/ride.lua is
-Module:Infobox/ride. For gadgets the folder only groups files, so
-pages/mediawiki/Patrol/Gadget-patrol.js is MediaWiki:Gadget-patrol.js. pages/project/ works the
-same way and holds the Coasterpedia: pages that a gadget depends on.
+Module:Infobox/ride.
+
+pages/project/ holds the Coasterpedia: pages that modules and gadgets build. These have no docs or
+styles, so each is one file at the path its title gives: pages/project/Map/data/parks.wikitext is
+Coasterpedia:Map/data/parks.
+
+For gadgets the folder only groups files, so pages/mediawiki/Patrol/Gadget-patrol.js is
+MediaWiki:Gadget-patrol.js.
 """
 import os
 import sys
@@ -33,7 +38,7 @@ def title_of(path):
     if namespace is None or len(parts) < 2 or parts[-1].startswith('.'):
         return None
     name = parts[-1]
-    if parts[0] in ('mediawiki', 'project'):
+    if parts[0] == 'mediawiki':
         return namespace + ':' + (name[:-9] if name.endswith('.wikitext') else name)
     folders = parts[1:-1]
     if name == README:
