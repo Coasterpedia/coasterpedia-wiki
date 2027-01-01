@@ -41,7 +41,7 @@ In a hurry, you can undo the edit on the wiki instead. Later deploys leave that 
 - Styles and modules go first, in the order they need each other, and then templates, gadgets and documentation. The whole copy takes a few seconds for each page.
 - If the wiki refuses a page partway through, the run says which pages were copied and which weren't. Fix the problem and run it again, and it carries on with the rest.
 - Deleting a file here doesn't delete the page. Delete that on the wiki.
-- The wiki changes some text as it saves. Four tildes become a signature, for example. `tools/paths.py --check` looks for this in scripts, styles, modules and JSON, and the deploy asks the wiki about every page before it copies any.
+- The wiki changes some text as it saves. Four tildes become a signature, for example. `tools/paths.py --check` looks for this in scripts, styles, modules and JSON, and the deploy asks the wiki about every page before it copies any. It also checks that DeployBot is allowed to save each one.
 
 ## Setting up the wiki account
 
@@ -55,9 +55,10 @@ The deploy signs in as [DeployBot](https://coasterpedia.net/wiki/User:DeployBot)
    - Edit existing pages
    - Create, edit, and move pages
    - Edit protected pages
+   - Protect and unprotect pages, which the wiki also asks for when a page is locked because a protected page uses it. The main page does this to everything on it
    - Edit sitewide and user CSS/JS
    - Create, query and delete data through the Cargo extension, which is what lets it save modules
-5. Copy the access token. The wiki only shows it once.
+5. Copy the access token. The wiki only shows it once. What it allows can't be changed later, so to add something you have to make a new one.
 6. In this repo's settings, open **Environments**, then **wiki**. Limit it to the `main` branch, then add the token as a secret called `WIKI_TOKEN`.
 
 Anyone with the token can change the site's scripts, so don't put it anywhere else. To cancel it, disable the consumer on the wiki.

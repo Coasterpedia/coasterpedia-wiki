@@ -138,6 +138,23 @@ class Wiki:
                 return 'was moved by %s' % event.get('user', 'someone')
         return None
 
+    def refusals(self, pages):
+        """{title: why} for the pages this account isn't allowed to save."""
+        found = {}
+        for i in range(0, len(pages), 50):
+            some = pages[i:i + 50]
+            query = self.call(post=True, action='query', prop='info', titles='|'.join(p.title for p in some),
+                              intestactions='edit|create', intestactionsdetail='full')['query']
+            asked = {n['to']: n['from'] for n in query.get('normalized', [])}
+            new = {p.title for p in some if not p.revid}
+            for page in query['pages']:
+                title = asked.get(page['title'], page['title'])
+                actions = page.get('actions', {})
+                problems = actions.get('edit', []) + (actions.get('create', []) if title in new else [])
+                if problems:
+                    found[title] = ' '.join(' '.join(p.get('text', p['code']) for p in problems).split())
+        return found
+
     def as_saved(self, title, text):
         """What the wiki would store if this text were saved."""
         return self.call(post=True, action='parse', onlypst=1, title=title, text=text)['parse']['text']
@@ -299,6 +316,10 @@ def how_to_settle(pages):
 def copy(wiki, pages):
     """Save them, then make sure the wiki has exactly what the repo has."""
     todo = in_order([p for p in pages if p.state in ('behind', 'new')])
+    refused = wiki.refusals(todo)
+    if refused:
+        raise Stop('Nothing was copied. The wiki won\'t let %s save these pages:\n\n%s' % (
+            wiki.user, '\n'.join('- %s: %s' % item for item in sorted(refused.items()))))
     # Find out first, for every page, whether the wiki would store something else: it turns four
     # tildes into a signature, and lays JSON out its own way.
     for page in todo:
