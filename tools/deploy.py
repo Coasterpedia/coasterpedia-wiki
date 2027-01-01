@@ -163,7 +163,7 @@ class Wiki:
         token = self.call(action='query', meta='tokens')['query']['tokens']['csrftoken']
         params = {'nocreate': 1, 'baserevid': page.revid} if page.revid else {'createonly': 1}
         answer = self.call(post=True, action='edit', title=page.title, text=page.text, summary=summary,
-                           watchlist='nochange', maxlag=5, assertuser=self.user, token=token, **params)
+                           bot=1, watchlist='nochange', maxlag=5, assertuser=self.user, token=token, **params)
         if answer['edit'].get('result') != 'Success':
             raise Stop('The wiki did not save it: %s' % json.dumps(answer['edit'])[:300])
 

@@ -1,10 +1,8 @@
 # Deploying to the wiki
 
-When a pull request is merged, GitHub runs every check again and then copies the changed pages to the wiki. You don't need to do anything else. The **Deploy** run on the [Actions page](https://github.com/Coasterpedia/coasterpedia-wiki/actions) lists what it copied, and each page's history on the wiki links back to the commit.
+When a pull request is merged, GitHub runs every check again and then copies the changed pages to the wiki. You don't need to do anything else. The **Deploy** run on the [Actions page](https://github.com/Coasterpedia/coasterpedia-wiki/actions) lists what it copied, and each page's history on the wiki links back to the commit. The edits are marked as bot edits, so recent changes hides them unless you choose to show bots.
 
-Until the wiki account below is set up, the run only says what it would copy.
-
-To see the same list yourself, run this. It doesn't change anything:
+To see what the wiki is missing at any time, run this. It doesn't change anything:
 
 ```sh
 python3 tools/deploy.py

@@ -4,11 +4,11 @@ MediaWiki wiki (Citizen skin, ~25,000 articles) documenting amusement rides.
 This repo holds its Lua modules, TemplateStyles, templates, gadgets and site
 CSS. Articles are not here.
 
-**Merging to `main` copies the changed pages to the wiki**, once the deploy
-workflow has its `WIKI_TOKEN`. Until then they are copied by hand, so end a task
-with the list of changed files and the wiki page each maps to. `python3
-tools/deploy.py` lists what the wiki is missing. It changes nothing without
-`--save`, and only the workflow uses that. See `docs/deploying.md`.
+**Merging to `main` copies the changed pages to the wiki.** Make every change in
+a pull request, and say in it which wiki pages will change. Don't edit these
+pages on the wiki. `python3 tools/deploy.py` lists what the wiki is missing. It
+changes nothing without `--save`, and only the workflow uses that. See
+`docs/deploying.md`.
 
 **`main` is what is on the wiki.** Check a page hasn't been edited there before
 changing it here.
