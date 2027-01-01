@@ -272,4 +272,50 @@ function suite:testScopeClauseReachesTheRecordQuery()
 	end
 end
 
+-- ---------------------------------------------------------------------------
+-- Never built
+-- ---------------------------------------------------------------------------
+
+local WITH_CANCELLED = { 'Operating', 'Defunct', 'Cancelled', '' }
+
+function suite:testCancelledIsExcludedAtEveryLifecycle()
+	-- 'Cancelled' groups as ended, so without its own arm a "tallest ever
+	-- built" ranking is topped by a project that was never built.
+	for _, lifecycle in ipairs({ 'live', 'ended', 'any' }) do
+		local mock = recordMock(WITH_CANCELLED, coasterRows())
+		runWithMock(mock.fn, function()
+			Records.forScope(Scope.new(),
+				{ table = 'Roller_Coasters', measures = { 'height' }, lifecycle = lifecycle })
+		end)
+		for _, call in ipairs(rankingCalls(mock)) do
+			self:assertStringContains('Status NOT IN ("Cancelled")', call.args.where, true)
+		end
+	end
+end
+
+function suite:testNeverBuiltArmKeepsUnstatusedRows()
+	-- NOT IN is NULL for a NULL status, which would drop every row that has
+	-- none -- the same trap the shuttle exclusion spells out.
+	local mock = recordMock(WITH_CANCELLED, coasterRows())
+	runWithMock(mock.fn, function()
+		Records.forScope(Scope.new(),
+			{ table = 'Roller_Coasters', measures = { 'height' }, lifecycle = 'any' })
+	end)
+	for _, call in ipairs(rankingCalls(mock)) do
+		self:assertStringContains('Status IS NULL OR Status NOT IN', call.args.where, true)
+	end
+end
+
+function suite:testNoNeverBuiltArmWhenTheTableHoldsNone()
+	-- STATUSES has no cancelled row, so the arm would exclude nothing.
+	local mock = recordMock(STATUSES, coasterRows())
+	runWithMock(mock.fn, function()
+		Records.forScope(Scope.new(),
+			{ table = 'Roller_Coasters', measures = { 'height' }, lifecycle = 'any' })
+	end)
+	for _, call in ipairs(rankingCalls(mock)) do
+		self:assertNotStringContains('NOT IN', call.args.where, true)
+	end
+end
+
 return suite

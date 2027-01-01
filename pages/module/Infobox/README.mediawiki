@@ -35,48 +35,29 @@ infobox:renderIndicator( {
 |-
 | <code>subtitle</code> || Subtitle of the infobox || string || optional
 |-
-| <code>badge</code> || Image or flag displayed beside the title (vertical mode only) || string || optional
+| <code>badge</code> || Image or flag displayed beside the title || string || optional
 |-
-| <code>status</code> || Status pill text displayed below the subtitle || string || optional
-|-
-| <code>statusColor</code> || Colour of the status pill: <code>green</code>, <code>red</code>, <code>yellow</code>, or <code>grey</code> (default). Applies the <code>infobox__status--*</code> CSS class. || string || optional
-|-
-| <code>image</code> || Filename of the cover image shown at the left of the header. Horizontal mode only. || string || optional
+| <code>status</code> || Status pill text displayed below the subtitle. Pass the finished pill from [[Module:Status]]; the infobox only positions it. || string || optional
 |}
 
 <syntaxhighlight lang="lua">
--- Vertical mode
 infobox:renderHeader( {
 	title = 'Title',
 	subtitle = 'Subtitle'
 } )
 
--- Vertical mode with status pill
+-- With a status pill
 infobox:renderHeader( {
-	title       = 'Title',
-	subtitle    = 'Subtitle',
-	status      = 'Operating',
-	statusColor = 'green',
-} )
-
--- Horizontal mode
-infobox:renderHeader( {
-	title       = 'Title',
-	subtitle    = 'Subtitle',
-	status      = 'In production',
-	statusColor = 'green',
-	image       = 'Example.jpg',
+	title    = 'Title',
+	subtitle = 'Subtitle',
+	status   = require( 'Module:Status' ).get_pill( 'Operating' ),
 } )
 </syntaxhighlight>
 
 === Column ===
-Wraps content into a flex column for use in horizontal infoboxes. Two or more columns passed to <code>renderInfobox</code> produce a side-by-side layout.
-
-Columns can be nested: a column whose content includes other columns lays those sub-columns out horizontally, while non-column children (such as a header) always span the full column width. This allows a header row to sit above a pair of data sub-columns without any additional wrapper element.
+Wraps content into a grouping element. The side-by-side layout it was built for has been retired, so a column carries no styling of its own — it groups, and it drops empty content, so a panel with nothing in it (a product with nothing mapped) disappears instead of rendering an empty box.
 
 This method does '''not''' insert into the infobox's internal entries list — the return value must be passed explicitly to <code>renderInfobox</code> or to another <code>renderColumn</code>.
-
-While primarily intended for horizontal infoboxes, <code>renderColumn</code> can also be used in vertical infoboxes to produce a multi-column section layout.
 
 {| class="wikitable"
 ! Parameter !! Description !! Type !! Status
@@ -85,18 +66,12 @@ While primarily intended for horizontal infoboxes, <code>renderColumn</code> can
 |-
 | <code>class</code> || Extra CSS class to add to the column element || string || optional
 |-
-| <code>narrow</code> || If <code>true</code>, applies a fixed width suitable for a map panel || boolean || optional
+| <code>narrow</code> || Adds <code>infobox__column--narrow</code>. No styles are attached to it. || boolean || optional
 |}
 
 <syntaxhighlight lang="lua">
 box:renderColumn( {
 	content = { section1, section2 }
-} )
-
--- Narrow column (map panel)
-box:renderColumn( {
-	narrow  = true,
-	content = box:renderMap( { content = mapHTML } ),
 } )
 </syntaxhighlight>
 
@@ -159,17 +134,16 @@ This is used to wrap items into a section.
 | <code>class</code> || HTML classes to be added to the section || string || optional
 |}
 
-When composing a horizontal infobox, pass <code>true</code> as the second argument to prevent the section from being added to the internal entries list.
+Pass <code>true</code> as the second argument to prevent the section from being added to the internal entries list — needed when the caller composes the layout itself and passes it to <code>renderInfobox</code> explicitly.
 
 <syntaxhighlight lang="lua">
--- Vertical mode
 infobox:renderSection( {
 	title = 'Section title',
 	content = table.concat( sectionTable ),
 	col = 3
 } )
 
--- Horizontal mode (noInsert = true)
+-- noInsert = true: returned, not collected
 local section = infobox:renderSection( {
 	title = 'Section title',
 	content = table.concat( sectionTable ),
@@ -282,56 +256,4 @@ infobox:renderSection( {
 	content = table.concat( sectionTable ),
 	col = 4
 } )
-</syntaxhighlight>
-
-== Horizontal layout ==
-A horizontal infobox lays its content in columns side by side rather than stacking vertically. It is used for wide summary boxes such as manufacturer product pages.
-
-Pass <code>horizontal = true</code> to <code>Infobox.new</code> to enable the layout. Content is then composed explicitly using <code>renderColumn</code> and passed as a string to <code>renderInfobox</code>, rather than relying on the internal entries list that vertical infoboxes use.
-
-{{#invoke:Infobox/example|makeHorizontalExample}}
-
-The typical structure is an outer content column containing a full-width header and one or more inner data columns, placed beside a narrow map column:
-
-<syntaxhighlight lang="lua">
-local box = require( 'Module:Infobox' ):new( { horizontal = true } )
-
--- Build sections with noInsert = true so they are not added to the
--- internal entries list (which is unused in horizontal mode).
-local detailsSection = box:renderSection( {
-	title   = 'Details',
-	content = sectionTable,
-	col     = 3,
-}, true )
-
-local unitsSection = box:renderSection( {
-	title   = 'Units on Coasterpedia',
-	content = unitsTable,
-	col     = 3,
-}, true )
-
--- Content column: full-width header above inner data sub-column.
-local contentColumn = box:renderColumn( {
-	content = {
-		box:renderHeader( {
-			title       = 'Product name',
-			subtitle    = 'Product subtitle',
-			status      = 'In production',
-			statusColor = 'green',
-			image       = 'Example.jpg',
-		} ),
-		box:renderColumn( {
-			content = { detailsSection, unitsSection },
-		} ),
-	},
-} )
-
--- Narrow map column: fills the full height of the infobox.
-local mapColumn = box:renderColumn( {
-	narrow  = true,
-	content = box:renderMap( { content = mapHTML } ),
-} )
-
--- Pre-concatenate columns into a string and pass to renderInfobox.
-return box:renderInfobox( contentColumn .. mapColumn )
 </syntaxhighlight>

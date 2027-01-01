@@ -12,7 +12,7 @@ module.exports = {
 	/**
 	 * @param {Object} payload
 	 * @param {string} payload.page  the article the link was on
-	 * @param {'attraction'|'park'} payload.kind
+	 * @param {'attraction'|'park'|'product'|'manufacturer'} payload.kind
 	 */
 	open: function ( payload ) {
 		if ( !vm ) {

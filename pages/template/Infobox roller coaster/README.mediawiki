@@ -1,4 +1,6 @@
 {{documentation}}
+''To use the data in these infoboxes in your own project, use the [https://developer.coasterpedia.net Coasterpedia API]. It returns every coaster's fields as JSON, with measurements in metric and the figure the editor typed kept alongside. Keys for non-commercial projects are free.''
+
 This template is added at the top section of an article that is about a [[roller coaster]], [[powered coaster]], or [[alpine coaster]]. For coasters with multiple tracks, use [[Template:Infobox coaster multitrack]] instead.
 {{template usage|
 <pre><nowiki>

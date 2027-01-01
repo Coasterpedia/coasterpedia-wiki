@@ -634,6 +634,70 @@ function suite:test_escapeSql_plainStringUnchanged()
 end
 
 -- ---------------------------------------------------------------------------
+-- 10b. escapeSql — list field defusal
+--
+-- Cargo scans the raw WHERE string for the bare name of every list field in the
+-- query's tables and does not skip string literals, so a title spelling one out
+-- kills the whole query. escapeSql breaks the word with a backslash MySQL drops.
+-- ---------------------------------------------------------------------------
+
+function suite:test_escapeSql_defusesListFieldNameInATitle()
+    self:assertEquals('Carousel (Needles Landmark Attr\\action)',
+        cargoUtils.escapeSql('Carousel (Needles Landmark Attraction)'),
+        "'Attraction' standing as a whole word in a title should be broken with a backslash")
+end
+
+function suite:test_escapeSql_defusalIsCaseSensitive()
+    self:assertEquals('Zzz attraction test', cargoUtils.escapeSql('Zzz attraction test'),
+        "Cargo's scan is case-sensitive, so a lowercase spelling needs no defusal")
+end
+
+function suite:test_escapeSql_leavesLongerWordsAlone()
+    self:assertEquals('Zzz Attractions Test', cargoUtils.escapeSql('Zzz Attractions Test'),
+        "Cargo's scan wants a non-word character after the name, so 'Attractions' is already safe")
+end
+
+function suite:test_escapeSql_defusesAListNameFromAnotherTable()
+    -- One table's literal collides with any other table's list fields, so the
+    -- defusal is not limited to the table being queried.
+    self:assertEquals('Large attraction (Sega Pr\\oduct)',
+        cargoUtils.escapeSql('Large attraction (Sega Product)'),
+        "'Product' (Water_Slides) should be defused even in a literal built for another table")
+end
+
+function suite:test_escapeSql_defusesADerivedListName()
+    self:assertEquals('A Pr\\oduct_Variant B', cargoUtils.escapeSql('A Product_Variant B'),
+        "'Product_Variant' is a field name in its own right and must be defused as a whole word")
+end
+
+function suite:test_escapeSql_defusalNeverPrecedesAMysqlEscapeCharacter()
+    -- \c is dropped by MySQL; \n, \t, \0 and friends are not, and would
+    -- silently change the value being compared.
+    local names = { 'Attraction', 'Type', 'Product', 'Product_Variant', 'Class',
+                    'Track_Material', 'Support_Material', 'Lift_Launch', 'Restraints',
+                    'Containment', 'Slide_Material', 'Riders_Tube', 'Element' }
+    for _, name in ipairs(names) do
+        local escaped = cargoUtils.escapeSql(name)
+        local following = escaped:match('\\(.)')
+        self:assertFalse(following == nil,
+            name .. " should be defused")
+        self:assertFalse(("0'\"bnrtZN\\%_"):find(following, 1, true) ~= nil,
+            name .. " is defused in front of a MySQL escape character, which would change its value")
+    end
+end
+
+function suite:test_escapeLikePattern_defusesToo()
+    self:assertEquals('Go\\_Kart Attr\\action', cargoUtils.escapeLikePattern('Go_Kart Attraction'),
+        "escapeLikePattern builds on escapeSql, so wildcard escaping and defusal both apply")
+end
+
+function suite:test_quoteList_defusesToo()
+    self:assertEquals("'Needles Landmark Attr\\action','Alton Towers'",
+        cargoUtils.quoteList({ 'Needles Landmark Attraction', 'Alton Towers' }),
+        "an IN-list of titles goes into the same WHERE string and needs the same defusal")
+end
+
+-- ---------------------------------------------------------------------------
 -- 11. escapeLikePattern — pure string logic, no mocking required
 -- ---------------------------------------------------------------------------
 

@@ -275,16 +275,15 @@ function p.navplateTemplate( frame )
 	return _navplate()
 end
 
---- Keep this render out of the parser cache. Call it when a plate can't see
---- its own page yet: page ID 0, or no Cargo row. The Parsoid render made
---- during a save can see either, and MediaWiki caches it unchecked, so the
---- plate stayed wrong until a purge. Scribunto's os.time() sets a 1-second
---- expiry, so the next view renders again.
+--- Cap how long a render is cached when a plate can't see its own page yet:
+--- page ID 0, or no Cargo row. MediaWiki raises the os.time() expiry to about
+--- midnight on articles, so this is only a backstop. What clears the render
+--- made during a save is the PageSaveComplete handler in LocalSettings.php.
 function p.notCached()
 	os.time()
 end
 
---- The plate shown before the page exists, kept out of the cache.
+--- The plate shown before the page exists.
 --- @return string
 function p.unsaved()
 	p.notCached()
