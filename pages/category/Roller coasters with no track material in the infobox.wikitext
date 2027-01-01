@@ -1,0 +1,2 @@
+__HIDDENCAT__
+Coasters whose infobox gives no |track_material=. Set by [[Module:Infobox/common]] (addCoasterTypeCategories).
