@@ -4,9 +4,11 @@ MediaWiki wiki (Citizen skin, ~25,000 articles) documenting amusement rides.
 This repo holds its Lua modules, TemplateStyles, templates, gadgets and site
 CSS. Articles are not here.
 
-**Nothing deploys itself yet.** Until the deploy workflow exists, files are
-copied to the wiki by hand, so end a task with the list of changed files and the
-wiki page each maps to. `python3 tools/paths.py <file>` gives the page.
+**Merging to `main` copies the changed pages to the wiki**, once the deploy
+workflow has its `WIKI_TOKEN`. Until then they are copied by hand, so end a task
+with the list of changed files and the wiki page each maps to. `python3
+tools/deploy.py` lists what the wiki is missing. It changes nothing without
+`--save`, and only the workflow uses that. See `docs/deploying.md`.
 
 **`main` is what is on the wiki.** Check a page hasn't been edited there before
 changing it here.
@@ -41,6 +43,7 @@ the wiki, and so are templates nobody has changed from this repo.
     python3 tools/test.py [word]
     python3 tools/paths.py --check
     python3 tools/lint_lua.py
+    python3 -m unittest discover -b tests/tools
 
 New module tests go in `testcases.lua` beside the module, which `test_lua.py`
 runs. `tests/` holds the gadget tests and the older module tests. Move an older

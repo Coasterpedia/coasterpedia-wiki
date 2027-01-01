@@ -5,8 +5,9 @@ The Lua modules, templates, gadgets and site styles behind [Coasterpedia](https:
 | Folder | What's in it |
 | --- | --- |
 | [`pages/`](pages) | Every wiki page this repo looks after. A file's path gives its title, so `pages/module/Mbox/Mbox.lua` is [Module:Mbox](https://coasterpedia.net/wiki/Module:Mbox). `README.mediawiki` beside it is its documentation page. |
-| [`tests/`](tests) | Tests for the modules and gadgets. They run without the wiki. |
-| [`tools/`](tools) | The scripts that run the tests and work out which file is which page. |
+| [`tests/`](tests) | Tests for the modules, gadgets and deploy script. They run without the wiki. |
+| [`tools/`](tools) | The scripts that run the tests, copy pages to the wiki, and work out which file is which page. |
+| [`docs/deploying.md`](docs/deploying.md) | How merged changes get to the wiki, and what to do if somebody has edited a page there. |
 | [`docs/design-standards.md`](docs/design-standards.md) | How things should look, move and read. |
 
 ## Running the tests
@@ -26,6 +27,6 @@ npm ci --prefix tests/gadget/ImageWizard
 python3 tools/test.py
 ```
 
-GitHub runs both sets on every pull request, along with two quicker checks: `tools/paths.py --check` and `tools/lint_lua.py`. `main` only takes changes that pass all of them.
+GitHub runs both sets on every pull request, along with some quicker checks: `tools/paths.py --check`, `tools/lint_lua.py` and the deploy script's own tests. `main` only takes changes that pass all of them.
 
 Add a word to either to run only some of them, such as `python3 tools/test_lua.py Scope`.

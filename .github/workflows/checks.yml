@@ -1,11 +1,10 @@
-# Runs every check on each pull request, and again on main after a merge.
+# Runs every check on each pull request. deploy.yml runs it again before copying main to the wiki.
 # The job's name is what main's rules ask for. If you change it, change it there too.
 name: Checks
 
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_call:
 
 permissions:
   contents: read
@@ -47,6 +46,10 @@ jobs:
       - name: Module tests
         if: ${{ !cancelled() }}
         run: python3 tools/test_lua.py
+
+      - name: Tests of the deploy script
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest discover -b tests/tools
 
       - name: Gadget tests and older module tests
         if: ${{ !cancelled() }}
