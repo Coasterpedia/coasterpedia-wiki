@@ -1,0 +1,1317 @@
+/*
+ * AttractionsBrowser  →  MediaWiki:Gadget-attraction-browser-styles.css
+ *
+ * Gadget CSS, listed on the AttractionBrowser line in Gadgets-definition
+ * alongside the JS and the .vue files. 
+ */
+
+/* ── Hero ─────────────────────────────────────────────── */
+/* top and its transition come from Citizen's .mw-sticky-header-element, which
+   carries !important and already tracks the sticky header appearing. The bar
+   moves down instead of padding itself out of the way; --height-sticky-header
+   is a live measurement Citizen's JS writes, so padding by it reserved the
+   whole 56px strip permanently. --header-offset-block-start is the fallback
+   for a page where the skin's rule is not in play. */
+.ab-hero {
+    position: sticky;
+    top: var( --header-offset-block-start );
+    z-index: 1;
+    padding: var( --space-xs ) 0;
+    margin-bottom: var( --space-xs );
+    background-color: var( --ab-pinned-ground );
+    backdrop-filter: var( --backdrop-filter-frosted-glass );
+    -webkit-backdrop-filter: var( --backdrop-filter-frosted-glass );
+    border-bottom: 1px solid var( --border-color-subtle );
+}
+
+.ab-hero__count {
+    font-size: var( --font-size-medium );
+    color: var( --color-subtle );
+    margin: 0;
+}
+
+/* A query is running (DR-007 §4.4). Held back 200ms like the list's dim, so a
+   fast one shows nothing; the delay survives both motion-off settings. */
+.ab-hero__loading {
+    display: inline-flex;
+    align-items: center;
+    gap: var( --space-xxs );
+    margin-inline-start: var( --space-sm );
+    vertical-align: -0.125em;
+    /* Fades in rather than popping; the 200ms still decides whether it shows. */
+    transition: opacity var( --transition-hover ) 200ms;
+}
+
+@starting-style {
+    .ab-hero__loading { opacity: 0; }
+}
+
+/* Chrome, so the accent; the arc against the track is the indicator. */
+.ab-hero__spinner {
+    inline-size: 1em;
+    block-size: 1em;
+    box-sizing: border-box;
+    border: 2px solid var( --border-color-subtle );
+    border-block-start-color: var( --color-progressive );
+    border-radius: 50%;
+    /* A loop's period, not a transition; the same as the lightbox's. */
+    animation: ab-spin 700ms linear infinite;
+}
+
+@keyframes ab-spin {
+    to { transform: rotate( 360deg ); }
+}
+
+/* Where motion is off the spinner would freeze into a broken-looking arc, so
+   the word stands in: reduced motion, or Citizen's performance mode. */
+.ab-hero__loading-text { display: none; }
+.citizen-feature-performance-mode-clientpref-1 .ab-hero__spinner { display: none; }
+.citizen-feature-performance-mode-clientpref-1 .ab-hero__loading-text { display: inline; }
+
+@media ( prefers-reduced-motion: reduce ) {
+    .ab-hero__spinner { display: none; }
+    .ab-hero__loading-text { display: inline; }
+}
+
+/* First load. Still grey shapes where the rows, options and histograms will
+   be, so the page has its layout before the data arrives. No shimmer: nothing
+   has changed that motion could explain (DR-007 §3). */
+.ab-pending-line {
+    display: block;
+    block-size: 0.75em;
+    inline-size: 60%;
+    border-radius: var( --border-radius-base );
+    background-color: var( --color-surface-3 );
+}
+
+.ab-pending-line--title {
+    block-size: 1em;
+    inline-size: 40%;
+}
+
+.ab-filter-group__pending {
+    margin: var( --space-sm ) 0;
+    inline-size: 70%;
+}
+
+.ab-filter-group__pending:nth-child( even ) {
+    inline-size: 50%;
+}
+
+.ab-pending-block {
+    display: block;
+    block-size: 40px;
+    border-radius: var( --border-radius-base );
+    background-color: var( --color-surface-3 );
+}
+
+.ab-result-row--pending:hover {
+    background: none;
+}
+
+/* ── Page layout ──────────────────────────────────────── */
+.ab-layout {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    grid-template-areas: "results filters";
+    gap: var( --space-lg );
+    align-items: start;
+}
+
+.ab-results-panel { grid-area: results; }
+.ab-sidebar       { grid-area: filters; }
+
+/* Filters hidden by the reader, to give the rows the wide layout. Desktop
+   only: the phone panel is a popover and never takes width. No animation --
+   the rows change layout as the width crosses their breakpoints, so the
+   change snaps (DR-007). */
+@media ( width > 720px ) {
+    .ab-layout--filters-collapsed {
+        grid-template-columns: 1fr;
+        grid-template-areas: "results";
+    }
+
+    .ab-layout--filters-collapsed .ab-sidebar { display: none; }
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────────── */
+.ab-sidebar { overflow: visible; }
+
+.ab-sidebar__header {
+    display: flex;
+    align-items: baseline;
+    gap: var( --space-xs );
+    padding: 0 0 var( --space-xs );
+}
+
+.ab-sidebar__title {
+    font-size: var( --font-size-medium );
+    font-weight: var( --font-weight-semi-bold );
+    color: var( --color-emphasized );
+}
+
+/* Same text-button treatment as "Clear all", at control size. */
+.ab-sidebar__hide {
+    margin-left: auto;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var( --font-size-medium );
+    color: var( --color-progressive );
+}
+
+.ab-sidebar__hide:hover { text-decoration: underline; }
+
+/* Brings the filters back. Where the sidebar was, at the end of the toolbar;
+   the phone has its own toggle, so this never shows there. */
+.ab-filters-show {
+    display: inline-flex;
+    align-items: center;
+    gap: var( --space-xs );
+    min-height: 32px;
+    padding: 0 var( --space-sm );
+    background: var( --color-surface-2 );
+    border: 1px solid var( --border-color-base );
+    border-radius: var( --border-radius-base );
+    color: var( --color-base );
+    font-family: inherit;
+    font-size: var( --font-size-medium );
+    cursor: pointer;
+}
+
+.ab-filters-show:hover { background: var( --color-surface-3 ); }
+
+@media ( max-width: 720px ) {
+    .ab-filters-show { display: none; }
+}
+
+.ab-mobile-filter-toggle .t-badge,
+.ab-filters-show .t-badge,
+.ab-sidebar__header .t-badge {
+    font-size: var( --font-size-small );
+    font-variant-numeric: tabular-nums;
+    border-color: var( --border-color-progressive );
+    background-color: var( --background-color-progressive-subtle );
+    color: var( --color-emphasized );
+}
+
+/* ── Filter group ─────────────────────────────────────── */
+.ab-filter-group,
+.ab-range-filter,
+.ab-location-filter {
+    border-top: 1px solid var( --border-color-subtle );
+    padding-top: var( --space-xs );
+    margin-top: var( --space-xs );
+}
+
+/* The toggle and Clear are siblings (a control inside a button is
+   unreachable by keyboard); the row lays them out as the head used to be. */
+.ab-filter-group__headrow {
+    display: flex;
+    align-items: center;
+    gap: var( --space-xs );
+}
+
+.ab-filter-group__headrow > .ab-filter-group__head {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    /* The summary sits beside the label, not pushed to the far end. */
+    justify-content: flex-start;
+}
+
+.ab-filter-group__head {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var( --space-xs );
+    padding: var( --space-xxs ) 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var( --font-size-medium );
+    font-weight: var( --font-weight-semi-bold );
+    color: var( --color-emphasized );
+    text-align: left;
+}
+
+.ab-filter-group__head:hover { color: var( --color-progressive ); }
+
+
+.ab-filter-group__label { flex-shrink: 0; }
+
+.ab-filter-group__summary {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var( --color-subtle );
+    font-weight: var( --font-weight-normal );
+}
+
+.ab-filter-group__clear {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 0;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: var( --font-size-small );
+    color: var( --color-progressive );
+    font-weight: var( --font-weight-normal );
+    cursor: pointer;
+}
+
+.ab-filter-group__clear:hover { text-decoration: underline; }
+
+.ab-filter-group__chevron {
+    flex-shrink: 0;
+    cursor: pointer;
+    font-size: 1em;
+    color: var( --color-subtle );
+    display: inline-block;
+    transform: rotate( 90deg );
+    transition: var( --transition-hover );
+    transition-property: transform;
+    /* Turns with the body it opens, which animates (DR-007). */
+    transition-duration: var( --transition-duration-medium );
+}
+
+.ab-filter-group--collapsed .ab-filter-group__chevron,
+.ab-range-filter--collapsed .ab-filter-group__chevron { transform: rotate( 0deg ); }
+
+.ab-filter-group__search {
+    padding: var( --space-xxs ) 0;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.ab-filter-group__search .cdx-search-input { width: 100%; min-width: 0; box-sizing: border-box; }
+.ab-filter-group__search .cdx-search-input__input-wrapper { min-width: 0; flex: 1; }
+.ab-filter-group__search .cdx-text-input { width: auto; min-width: 0; }
+
+.ab-filter-group__body { display: flex; flex-direction: column; }
+
+.ab-filter-group__order { padding: var( --space-xxs ) 0; }
+
+.ab-filter-group__options {
+    padding: var( --space-xxs ) 0;
+}
+
+.ab-filter-group__more {
+    display: block;
+    width: 100%;
+    padding: var( --space-xxs ) 0;
+    background: none;
+    border: none;
+    color: var( --color-progressive );
+    font-family: inherit;
+    font-size: var( --font-size-small );
+    cursor: pointer;
+    text-align: left;
+}
+
+.ab-filter-group__more:hover { text-decoration: underline; }
+
+.ab-filter-group__option {
+    display: flex;
+    align-items: center;
+    gap: var( --space-xs );
+    padding: 6px var( --space-xxs );
+    border-radius: var( --border-radius-base );
+}
+
+.ab-filter-group__option:hover { background: var( --color-surface-2 ); }
+.ab-filter-group__option .cdx-checkbox { flex: 1; min-width: 0; margin: 0; }
+.ab-filter-group__option-label { font-size: var( --font-size-medium ); }
+.ab-filter-group__option-hint {
+    display: block;
+    font-size: var( --font-size-small );
+    color: var( --color-subtle );
+}
+
+.ab-filter-group__option .cdx-checkbox__label.cdx-label,
+.ab-location-filter__row .cdx-radio__label.cdx-label {
+    line-height: 1.25rem;
+}
+
+.ab-filter-group__option-count {
+    font-size: var( --font-size-small );
+    color: var( --color-subtle );
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+/* ── Range filter ─────────────────────────────────────── */
+.ab-range-filter__unit {
+    font-weight: var( --font-weight-normal );
+    color: var( --color-subtle );
+}
+
+.ab-range-filter__body { padding: var( --space-xxs ) 0; }
+
+/* A group's body grows open and shrinks shut (DR-007 §4.6b), while
+   attraction-browser-collapse.js has it. The script sets pixel heights, so
+   this needs no interpolate-size and runs in Safari too. Border-box so the
+   measured height includes the padding; padding goes too, or a closed body
+   keeps its 4px. */
+.ab-collapse-run {
+    box-sizing: border-box;
+    overflow: clip;
+    transition:
+        block-size var( --transition-duration-medium ) var( --transition-timing-function-ease ),
+        padding-block var( --transition-duration-medium ) var( --transition-timing-function-ease );
+}
+
+.ab-range-filter__inputs {
+    display: flex;
+    align-items: center;
+    gap: var( --space-xs );
+    margin-bottom: var( --space-xxs );
+}
+
+.ab-range-filter__inputs .cdx-text-input { flex: 1; min-width: 0; width: auto; }
+.ab-range-filter__sep { color: var( --color-subtle ); flex-shrink: 0; }
+
+.ab-range-filter__hist {
+    display: flex;
+    align-items: flex-end;
+    gap: 1px;
+    height: 40px;
+    margin: 2px 0 var( --space-xxs );
+}
+
+.ab-range-filter__bar {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    background: var( --color-progressive );
+    border-radius: 1px 1px 0 0;
+    opacity: 0.85;
+    /* Height only: in-range dimming has to keep up with a thumb being dragged. */
+    transition: height var( --transition-duration-medium ) var( --transition-timing-function-ease );
+}
+
+.ab-range-filter__bar:hover { opacity: 1; }
+
+.ab-range-filter__bar--muted {
+    background: var( --color-subtle );
+    opacity: 0.3;
+}
+
+.ab-range-filter__bar--empty {
+    height: 2px;
+    border-radius: 1px;
+    opacity: 0.25;
+}
+
+.ab-range-filter__track {
+    height: 4px;
+    border-radius: 2px;
+    background: var( --color-surface-3 );
+    position: relative;
+    margin: var( --space-xs ) 0 var( --space-xxs );
+    touch-action: none;
+    cursor: pointer;
+}
+
+.ab-range-filter__fill {
+    position: absolute;
+    top: 0; bottom: 0;
+    background: var( --color-progressive );
+    border-radius: 2px;
+}
+
+.ab-range-filter__thumb {
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    box-sizing: border-box;
+    border: 1px solid var( --background-color-base );
+    border-radius: var( --border-radius-base );
+    background: var( --color-progressive );
+    transform: translateY( -50% );
+    cursor: grab;
+    touch-action: none;
+}
+
+.ab-range-filter__thumb::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+}
+
+.ab-range-filter__thumb:focus-visible {
+    outline: 2px solid var( --outline-color-progressive--focus );
+    outline-offset: 2px;
+}
+
+.ab-range-filter__track--dragging,
+.ab-range-filter__track--dragging .ab-range-filter__thumb { cursor: grabbing; }
+
+/* ── Active filter chips ────────────────────────────────────────────────── */
+.ab-active-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var( --space-xxs );
+    margin-bottom: var( --space-xs );
+}
+
+.ab-active-chips__clear {
+    margin-left: var( --space-xxs );
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var( --font-size-small );
+    color: var( --color-progressive );
+}
+
+.ab-active-chips__clear:hover { text-decoration: underline; }
+
+.ab-active-chip__remove {
+    font-size: 1.15em;
+    line-height: 1;
+    color: var( --color-subtle );
+}
+
+.ab-active-chips .t-facet:hover .ab-active-chip__remove { color: var( --color-emphasized ); }
+
+/* ── History mode sub-filter ────────────────────────────────────────────── */
+.ab-filter-group__history-select {
+    padding: var( --space-xxs ) 0 0;
+}
+
+.ab-filter-group__history-select .cdx-select-vue { width: 100%; }
+.ab-filter-group__history-select .cdx-select-vue__handle { min-width: 0; }
+
+/* ── Floating surfaces ──────────────────────────────────────────────────── */
+
+.ab-root {
+    --ab-frosted-ground: color-mix( in srgb, var( --color-surface-1 ) calc( var( --opacity-glass ) * 100% ), transparent );
+
+    /* The pinned count strip, same recipe one surface down — it matches
+       Citizen's own .citizen-sticky-header-background. A bar the page scrolls
+       under belongs to the page ground, not to the card ground. */
+    --ab-pinned-ground: color-mix( in srgb, var( --color-surface-0 ) calc( var( --opacity-glass ) * 100% ), transparent );
+}
+
+.ab-root .cdx-menu {
+    background-color: var( --ab-frosted-ground );
+    backdrop-filter: var( --backdrop-filter-frosted-glass );
+    -webkit-backdrop-filter: var( --backdrop-filter-frosted-glass );
+}
+
+@media ( prefers-reduced-transparency: reduce ) {
+    .ab-root {
+        --ab-frosted-ground: var( --color-surface-1 );
+        --ab-pinned-ground:  var( --color-surface-0 );
+    }
+
+    .ab-root .cdx-menu,
+    .ab-hero {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+}
+
+/* ── Toolbar ──────────────────────────────────────────── */
+.ab-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var( --space-xs );
+    margin-bottom: var( --space-xs );
+    flex-wrap: wrap;
+}
+
+.ab-toolbar__search {
+    flex: 1;
+    min-width: 0;
+}
+
+.ab-toolbar__sort {
+    display: flex;
+    align-items: center;
+    gap: var( --space-xs );
+    font-size: var( --font-size-medium );
+    color: var( --color-subtle );
+    flex-shrink: 0;
+}
+
+/* ── Search scope ─────────────────────────────────────────────────────────. */
+.ab-match-scope {
+    display: flex;
+    align-items: center;
+    gap: var( --space-xxs );
+    margin-bottom: var( --space-xs );
+    flex-wrap: wrap;
+}
+
+.ab-match-scope__label {
+    font-size: var( --font-size-x-small );
+    color: var( --color-subtle );
+}
+
+.ab-match-scope .ab-match-scope__count {
+    margin-left: var( --space-xxs );
+    opacity: 0.75;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Results list ─────────────────────────────────────── */
+.ab-no-results {
+    padding: var( --space-xl );
+    text-align: center;
+    color: var( --color-subtle );
+    font-size: var( --font-size-medium );
+}
+
+.ab-results-list { transition: opacity var( --transition-hover ); }
+
+/* Dims only once a query has run 200ms, so a fast one never flickers. Clicks
+   are blocked at once: the rows are already stale. */
+.ab-results-list--loading {
+    opacity: 0.5;
+    pointer-events: none;
+    transition: opacity var( --transition-hover ) 200ms;
+}
+
+.ab-error {
+    padding: var( --space-sm );
+    margin-bottom: var( --space-xs );
+    border: 1px solid var( --color-destructive );
+    border-radius: var( --border-radius-base );
+    color: var( --color-destructive );
+    font-size: var( --font-size-medium );
+}
+
+.ab-error__retry {
+    margin-left: var( --space-xs );
+    color: var( --color-destructive );
+    background: none;
+    border: 1px solid var( --color-destructive );
+    border-radius: var( --border-radius-base );
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    padding: 1px var( --space-xs );
+}
+
+.ab-error__retry:hover { background: color-mix( in oklab, var( --color-destructive ) 8%, transparent ); }
+
+/* ── Result row ───────────────────────────────────────── */
+/* One DOM, three layouts, chosen by the list's own width so the filter
+   sidebar counts (the results get about 840px at Citizen's default width):
+     under 46rem  the card: name and year, location, chips and status, stats
+     46rem up     two lines: name block with its chips below, then status,
+                  stats and year as columns spanning the row
+     60rem up     one line per field: chips get their own column
+   From 46rem the list is the grid and every row and the heading take its
+   columns as a subgrid, so they line up without a table. Every column is
+   fixed except status, which is as wide as the widest pill on this page:
+   "Standing but not operating" is 165px, "Operating" 75px, and a fixed column
+   sized for the one would take 90px from the name on every page without it.
+   A trailing 0px track lets the gap before it pad the right edge while row
+   backgrounds still reach it. main.vue sets --ab-stat-count on the list, and
+   --no-stats when it is zero, which a repeat() cannot express.
+   The query container is the results panel: the list cannot query itself. */
+.ab-results-panel { container-type: inline-size; }
+
+.ab-results-list {
+    border: 1px solid var( --border-color-base );
+    border-radius: var( --border-radius-medium );
+    overflow: hidden;
+}
+
+.ab-result-row {
+    display: grid;
+    grid-template-columns: 72px minmax( 0, 1fr ) auto;
+    grid-template-areas:
+        "img ident year"
+        "img tags  tags"
+        "img stats stats";
+    align-content: center;
+    column-gap: var( --space-sm );
+    row-gap: 3px;
+    padding: var( --space-xs ) var( --space-sm ) var( --space-xs ) 0;
+    border-bottom: 1px solid var( --border-color-subtle );
+    min-height: 72px;
+    box-sizing: border-box;
+}
+
+.ab-result-row:last-child { border-bottom: none; }
+.ab-result-row:hover { background: var( --color-surface-2 ); }
+
+.ab-result-row__img {
+    grid-area: img;
+    align-self: stretch;
+    margin-block: calc( -1 * var( --space-xs ) );
+    background: var( --color-surface-2 );
+    overflow: hidden;
+    position: relative;
+    min-height: 72px;
+}
+
+.ab-result-row__img a {
+    display: block;
+    position: absolute;
+    inset: 0;
+}
+
+.ab-result-row__img img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.ab-result-row__ident {
+    grid-area: ident;
+    align-self: first baseline;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.ab-result-row__title {
+    font-size: var( --font-size-medium );
+    font-weight: var( --font-weight-semi-bold );
+    color: var( --color-link );
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.ab-result-row__title:hover { text-decoration: underline; }
+
+.ab-result-row__subtitle {
+    font-size: var( --font-size-small );
+    color: var( --color-subtle );
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ab-result-row__past {
+    font-size: var( --font-size-medium );
+    color: var( --color-base );
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ab-result-row__past-flag {
+    font-weight: var( --font-weight-medium );
+    color: var( --color-emphasized );
+}
+
+.ab-result-row__year {
+    grid-area: year;
+    align-self: first baseline;
+    font-size: var( --font-size-small );
+    color: var( --color-subtle );
+    font-variant-numeric: tabular-nums;
+}
+
+/* Chips then status, flowing as one line that may wrap. */
+.ab-result-row__tags {
+    grid-area: tags;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var( --space-xxs );
+    align-items: center;
+}
+
+.ab-result-row__chips { display: contents; }
+
+/* A chip longer than its column ("Hebei Zhongye Metallurgical Equipment
+   Manufacturing") is cut off, with the full name in its title, rather than
+   running into the status beside it. */
+.ab-result-row__chips .t-chip {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ab-result-row__stats {
+    grid-area: stats;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var( --space-xxs );
+}
+
+.ab-result-row__stat {
+    font-size: var( --font-size-small );
+    color: var( --color-subtle );
+    white-space: nowrap;
+}
+
+/* A duelling coaster's range, in a card: "410–465 m long", the low end
+   leading the figure. Its own unit never shows: the high end gives it. The
+   copy of the high end is the column's. */
+.ab-result-row__stat-low-value .cp-unit,
+.ab-result-row__stat-high { display: none; }
+
+/* The card leaves a missing stat out, as it always has; the columns keep it. */
+.ab-result-row__year--empty,
+.ab-result-row__stat--empty { display: none; }
+
+.ab-result-row__stat:not( .ab-result-row__stat--empty ) ~ .ab-result-row__stat:not( .ab-result-row__stat--empty )::before {
+    content: '·';
+    padding-right: calc( var( --space-xxs ) + 1px );
+}
+
+/* Headings exist only where there are columns to head. */
+.ab-results-head { display: none; }
+
+/* ── Two lines, stat columns (the default width) ── */
+@container ( min-width: 46rem ) {
+    .ab-results-list {
+        --ab-stat-w: 4.75rem;
+        display: grid;
+        grid-template-columns:
+            [img] 88px [ident] minmax( 0, 1fr ) [status] auto
+            repeat( var( --ab-stat-count ), var( --ab-stat-w ) ) [year] 4rem 0px;
+        column-gap: var( --space-sm );
+    }
+
+    .ab-results-list--no-stats {
+        grid-template-columns: [img] 88px [ident] minmax( 0, 1fr ) [status] auto [year] 4rem 0px;
+    }
+
+    /* Loading line and no-results message included. */
+    .ab-results-list > * { grid-column: 1 / -1; }
+
+    .ab-result-row,
+    .ab-results-head {
+        grid-template-columns: subgrid;
+        padding-right: 0;
+    }
+
+    .ab-result-row {
+        grid-template-areas: none;
+        grid-template-rows: auto auto;
+        align-items: center;
+        row-gap: 2px;
+        min-height: 0;
+    }
+
+    .ab-result-row__img {
+        grid-area: auto;
+        grid-column: img;
+        grid-row: 1 / -1;
+        min-height: 60px;
+    }
+
+    .ab-result-row__ident {
+        grid-area: auto;
+        grid-column: ident;
+        grid-row: 1;
+        align-self: end;
+    }
+
+    .ab-result-row__tags { display: contents; }
+
+    .ab-result-row__chips {
+        grid-column: ident;
+        grid-row: 2;
+        align-self: start;
+        min-width: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var( --space-xxs );
+    }
+
+    .ab-result-row__chips:empty { display: none; }
+
+    /* Centred on the whole row. Never wraps: a wrapped pill stretches to the
+       full column and reads as a lozenge. Left edges line up at every width,
+       under a left-aligned heading. */
+    .ab-result-row__status {
+        grid-column: status;
+        grid-row: 1 / -1;
+        justify-self: start;
+    }
+
+    .ab-result-row__stats { display: contents; }
+
+    .ab-result-row__stat {
+        grid-row: 1 / -1;
+        text-align: right;
+        font-size: var( --font-size-medium );
+        color: var( --color-base );
+        font-variant-numeric: tabular-nums;
+    }
+
+    .ab-result-row__stat::before { content: none !important; }
+
+    /* The range, in a column: the largest figure where every other row's
+       figure is, and "410–465 m" small under it. Out of flow, so the figure
+       doesn't move off the line the others sit on, and a range wider than
+       the column runs under the next one rather than into it. */
+    .ab-result-row__stat:has( .ab-result-row__stat-low ) { position: relative; }
+    .ab-result-row__stat-low {
+        position: absolute;
+        inset-block-start: 100%;
+        inset-inline-end: 0;
+        font-size: var( --font-size-small );
+        font-weight: var( --font-weight-normal );
+        color: var( --color-subtle );
+        white-space: nowrap;
+    }
+    .ab-result-row__stat-high { display: inline; }
+
+    /* The heading names what the card's words did. */
+    .ab-result-row__stat-label,
+    .ab-result-row__stat-noun { display: none; }
+
+    .ab-result-row__stat--sorted { font-weight: var( --font-weight-semi-bold ); }
+
+    .ab-result-row__year {
+        grid-area: auto;
+        grid-column: year;
+        grid-row: 1 / -1;
+        align-self: center;
+        text-align: right;
+        font-size: var( --font-size-medium );
+        color: var( --color-base );
+    }
+
+    .ab-result-row__year--empty,
+    .ab-result-row__stat--empty {
+        display: block;
+        color: var( --color-subtle );
+    }
+
+    /* A background step inside the list's frame, not a box of its own. */
+    .ab-results-head {
+        display: grid;
+        align-items: end;
+        padding-block: var( --space-xxs );
+        background: var( --color-surface-2 );
+        border-bottom: 1px solid var( --border-color-subtle );
+        color: var( --color-subtle );
+        font-size: var( --font-size-medium );
+    }
+
+    .ab-results-head > * { grid-row: 1; }
+    .ab-results-head__img    { grid-column: img; }
+    .ab-results-head__name   { grid-column: ident; }
+    .ab-results-head__chips  { display: none; }
+    .ab-results-head__status { grid-column: status; }
+    .ab-results-head__num    { text-align: right; white-space: nowrap; }
+    .ab-results-head__year   { grid-column: year; }
+}
+
+/* ── One line per field (widened page) ── */
+@container ( min-width: 60rem ) {
+    /* Name and chips give way rather than push the row past the page, which a
+       fourth stat column did with the filters hidden at the default width.
+       5rem holds "250 km/h" at 1rem. */
+    .ab-results-list {
+        --ab-stat-w: 5rem;
+        grid-template-columns:
+            [img] 96px [ident] minmax( 0, 1fr ) [chips] minmax( 0, 1fr )
+            [status] auto repeat( var( --ab-stat-count ), var( --ab-stat-w ) ) [year] 4rem 0px;
+        column-gap: var( --space-md );
+    }
+
+    .ab-results-list--no-stats {
+        grid-template-columns:
+            [img] 96px [ident] minmax( 0, 1fr ) [chips] minmax( 0, 1fr )
+            [status] auto [year] 4rem 0px;
+    }
+
+    /* Four stat columns or more (a contextual stat on top of the three
+       defaults): a chips column would leave name and chips 147px each, so the
+       chips go back under the name, as at the default width. */
+    .ab-results-list--many-stats {
+        grid-template-columns:
+            [img] 96px [ident] minmax( 0, 1fr )
+            [status] auto repeat( var( --ab-stat-count ), var( --ab-stat-w ) ) [year] 4rem 0px;
+    }
+
+    .ab-results-list--many-stats .ab-result-row__ident { grid-row: 1; align-self: end; }
+
+    .ab-results-list--many-stats .ab-result-row__chips {
+        grid-column: ident;
+        grid-row: 2;
+        align-self: start;
+    }
+
+    .ab-results-list--many-stats .ab-results-head__chips { display: none; }
+
+    .ab-result-row__ident { grid-row: 1 / -1; align-self: center; }
+
+    .ab-result-row__chips {
+        grid-column: chips;
+        grid-row: 1 / -1;
+        align-self: center;
+    }
+
+    .ab-results-head__chips  { display: block; grid-column: chips; }
+}
+
+/* Sort buttons: the heading text itself, no chrome. Selection in the accent. */
+.ab-results-head__sort {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.ab-results-head__sort:hover { color: var( --color-base ); }
+.ab-results-head__sort--on,
+.ab-results-head__sort--on:hover { color: var( --color-progressive ); }
+
+.ab-results-head__sort:focus-visible {
+    outline: 2px solid var( --outline-color-progressive--focus );
+    outline-offset: 2px;
+    border-radius: var( --border-radius-base );
+}
+
+.ab-results-head__arrow { margin-inline: 0.2em; }
+
+/* ── Pagination ───────────────────────────────────────── */
+.ab-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var( --space-xs );
+    margin-top: var( --space-sm );
+    font-size: var( --font-size-medium );
+    color: var( --color-subtle );
+    flex-wrap: wrap;
+    transition: opacity var( --transition-hover );
+}
+
+/* Same reload treatment as the rows: dims only past 200ms, blocks clicks at
+   once. The strip itself stays, so the button just clicked keeps its place. */
+.ab-pagination--loading {
+    opacity: 0.5;
+    pointer-events: none;
+    transition: opacity var( --transition-hover ) 200ms;
+}
+
+.ab-pagination__btns { display: flex; gap: var( --space-xxs ); align-items: center; }
+
+.ab-page-btn {
+    font-family: inherit;
+    font-size: var( --font-size-medium );
+    font-variant-numeric: tabular-nums;
+    padding: var(--space-xs) var(--space-sm);
+    min-width: 2.5em;
+    border: 1px solid var( --border-color-base );
+    border-radius: var( --border-radius-base );
+    cursor: pointer;
+    color: var( --color-base );
+    background: var( --color-surface-1 );
+    transition: var( --transition-hover );
+    transition-property: background-color, border-color;
+}
+
+.ab-page-btn:hover:not( :disabled ) {
+    background: var( --color-surface-2 );
+    border-color: var( --border-color-progressive );
+}
+
+.ab-page-btn--active {
+    background: var( --background-color-progressive-subtle );
+    border-color: var( --border-color-progressive );
+    color: var( --color-emphasized );
+    font-weight: var( --font-weight-medium );
+}
+
+.ab-page-btn:disabled { cursor: default; opacity: 0.5; }
+
+/* ── Mobile ───────────────────────────────────────────── */
+.ab-mobile-filter-toggle {
+    display: none;
+    width: 100%;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    background: var( --color-surface-2 );
+    border: 1px solid var( --border-color-base );
+    border-radius: var( --border-radius-base );
+    color: var( --color-base );
+    font-family: inherit;
+    font-size: var( --font-size-medium );
+    cursor: pointer;
+}
+
+.ab-mobile-filter-toggle:hover { background: var( --color-surface-3 ); }
+
+@media ( max-width: 720px ) {
+    .ab-mobile-filter-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var( --space-xs );
+    }
+
+    .ab-layout {
+        display: block;
+        position: relative;
+    }
+
+    .ab-sidebar { display: none; }
+
+    .ab-layout--filters-open .ab-sidebar {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        margin: var( --space-xs );
+        padding: var( --space-xs ) var( --space-sm ) var( --space-sm );
+        max-height: 70vh;
+        max-height: 70dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border: 1px solid var( --border-color-base );
+        border-radius: var( --border-radius-medium );
+        background-color: var( --ab-frosted-ground );
+        backdrop-filter: var( --backdrop-filter-frosted-glass );
+        -webkit-backdrop-filter: var( --backdrop-filter-frosted-glass );
+        box-shadow: var( --box-shadow-large );
+    }
+
+    .ab-layout--filters-open .ab-sidebar:focus { outline: none; }
+    .ab-sidebar__header { display: none; }
+
+    .ab-toolbar         { flex-wrap: wrap; }
+    .ab-toolbar__search { flex-basis: 100%; }
+
+    .ab-result-row__past { white-space: normal; }
+}
+
+@media ( max-width: 720px ) and ( prefers-reduced-transparency: reduce ) {
+    .ab-layout--filters-open .ab-sidebar {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+}
+
+/* ── Location filter ──────────────────────────────────── */
+.ab-location-filter__head {
+    font-size: var( --font-size-medium );
+    font-weight: var( --font-weight-semi-bold );
+    color: var( --color-emphasized );
+    padding: var( --space-xxs ) 0;
+}
+
+.ab-location-filter__options { display: flex; flex-direction: column; padding: var( --space-xxs ) 0; }
+
+.ab-location-filter__row {
+    display: flex;
+    align-items: center;
+    gap: var( --space-xs );
+    padding: 0 var( --space-xxs );
+    border-radius: var( --border-radius-base );
+}
+
+.ab-location-filter__row:hover { background: var( --color-surface-2 ); }
+.ab-location-filter__row .cdx-radio { flex: 1; margin: 0; }
+.ab-location-filter__row .cdx-radio__wrapper { padding: 6px var( --space-xs ); }
+.ab-location-filter__row .cdx-label__label__text { font-size: var( --font-size-medium ); }
+
+.ab-location-filter__count {
+    font-size: var( --font-size-small );
+    color: var( --color-subtle );
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+/* ── Formerly note ────────────────────────────────────── */
+.ab-formerly-note {
+    font-size: var( --font-size-medium );
+    color: var( --color-subtle );
+    margin: var( --space-xxs ) 0 0;
+}
+
+/* ── Photos view ──────────────────────────────────────── */
+/* The same results as cards with the photo first. Every result shows, a gap
+   as plainly as a photo: an empty card says so and, for someone who can
+   upload, asks for one. */
+
+.ab-toolbar__view { flex-shrink: 0; }
+
+/* A control, so it takes the accent as "Clear all" does. */
+.ab-gap-note {
+    margin: 0 0 var( --space-xs );
+    font-size: var( --font-size-medium );
+    color: var( --color-base );
+}
+
+.ab-gap-note__show {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    color: var( --color-progressive );
+}
+
+.ab-gap-note__show:hover { text-decoration: underline; }
+
+/* No frame round the grid: each card is the frame, and one never holds
+   another. 24 to a page fills the last row at two, three, four or six. */
+.ab-cards {
+    display: grid;
+    grid-template-columns: repeat( auto-fill, minmax( 12rem, 1fr ) );
+    gap: var( --space-md );
+    transition: opacity var( --transition-hover );
+}
+
+/* The list's reload treatment: dim past 200ms, block clicks at once. */
+.ab-cards--loading {
+    opacity: 0.5;
+    pointer-events: none;
+    transition: opacity var( --transition-hover ) 200ms;
+}
+
+.ab-cards > .ab-loading,
+.ab-cards > .ab-no-results { grid-column: 1 / -1; }
+
+.ab-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var( --border-color-base );
+    border-radius: var( --border-radius-medium );
+    background-color: var( --color-surface-1 );
+    overflow: hidden;
+}
+
+/* Clips, so the hover zoom in Common.css stays inside it. */
+.ab-card__photo {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background-color: var( --color-surface-2 );
+    overflow: hidden;
+}
+
+/* The photo's own link only: the empty box's "Upload a photo" is a link too. */
+.ab-card__photo > a {
+    position: absolute;
+    inset: 0;
+    display: block;
+}
+
+.ab-card__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ab-card__empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var( --space-xs );
+    padding: var( --space-sm );
+    text-align: center;
+}
+
+.ab-card__empty-icon {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: var( --color-subtle );
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ab-card__empty-title {
+    font-size: var( --font-size-medium );
+    color: var( --color-emphasized );
+}
+
+.ab-card__empty-note {
+    font-size: var( --font-size-small );
+    color: var( --color-subtle );
+}
+
+.ab-card__empty-link { font-size: var( --font-size-small ); }
+
+/* A file held over an empty card: the box is where it will land. */
+.ab-card__photo--over {
+    background-color: var( --background-color-progressive-subtle );
+    outline: 2px dashed var( --color-subtle );
+    outline-offset: -6px;
+}
+
+.ab-card__photo--over .ab-card__empty-icon { stroke: var( --color-emphasized ); }
+
+.ab-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    padding: var( --space-xs ) var( --space-sm ) var( --space-sm );
+    min-width: 0;
+}
+
+.ab-card__title {
+    font-size: var( --font-size-medium );
+    font-weight: var( --font-weight-semi-bold );
+    line-height: 1.3;
+    color: var( --color-link );
+    text-decoration: none;
+}
+
+.ab-card__title:hover { text-decoration: underline; }
+
+.ab-card__subtitle {
+    font-size: var( --font-size-small );
+    color: var( --color-subtle );
+}
+
+.ab-card__past {
+    font-size: var( --font-size-small );
+    color: var( --color-base );
+}
+
+/* Pushed to the foot, so the year lines up along a row of cards whatever
+   their names wrap to. */
+.ab-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var( --space-xxs ) var( --space-xs );
+    margin-top: auto;
+    padding-top: var( --space-xs );
+}
+
+.ab-card__facts {
+    font-size: var( --font-size-small );
+    font-variant-numeric: tabular-nums;
+    color: var( --color-base );
+}
+
+.ab-card--pending .ab-card__body { gap: var( --space-xs ); }

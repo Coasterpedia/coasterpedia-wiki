@@ -1,0 +1,4 @@
+{{Documentation}}
+{{t|No article text}} is a template used on no article pages. It is used to replace MediaWiki interface message [[MediaWiki:Noarticletext]] and [[MediaWiki:Noarticletext-nopermission]].
+
+<includeonly>[[Category:Interface message templates|{{PAGENAME}}]]</includeonly>

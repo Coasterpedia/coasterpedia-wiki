@@ -1,0 +1,84 @@
+{{Infobox roller coaster
+|video        = 
+|image        = 
+|name         = Little D
+|name1From    = 2019
+|name1To      = 2019
+|name2        = Barnyard Coaster
+|name2From    = 2019
+|name2To      = 2022
+|park         = [[4D Farm]]
+|location     = Cullman
+|state        = Alabama
+|country      = USA
+|coord_lat    = 
+|coord_long   = 
+|status       = defunct
+|opened       = 2019
+|closed       = 2022
+|min_height   = 
+|min_height_unaccompanied = 
+|max_height   = 
+|units        = imperial
+|manufacturer = [[Allan Herschell Company]]
+|builder      = 
+|designer     = 
+|category1    = Kiddie
+|track_material = Steel
+|category2    = 
+|tracks       = 
+|layout       = Oval
+|product      = [[Little Dipper (product)|Little Dipper]]
+|product_variant =
+|dimension1   = 
+|dimension2   = 
+|restraints   = 
+|riders/train = 12
+|riders/hour  = 
+|lift/launch  = [[Chain lift]] hill
+|height       = 
+|drop         = 
+|speed        = 
+|length       = 
+|duration     = 
+|inversions   = 0
+|g-force      = 
+}}
+{{infobox past
+|park         = [[Southern Adventures]]
+|location     = Huntsville
+|state        = Alabama
+|country      = USA
+|opened       = 1999
+|closed       = 2018
+|name         = Renegade
+}}
+{{infobox past
+|park         = [[Sertoma Playland]]
+|location     = Huntsville
+|state        = Alabama
+|country      = USA
+|opened       = ''1990 or earlier''
+|closed       = 1998
+|name         = Roller Coaster
+}}
+
+'''Barnyard Coaster''' was a [[steel]] [[kiddie]] [[roller coaster]] located at [[4D Farm]] in Cullman, Alabama, USA. The ride opened in 2019 and closed in 2022. It was a Kiddie Coaster Little Dipper installation from [[Allan Herschell Company]].
+
+==History==
+Barnyard Coaster previously operated at [[Sertoma Playland]] in Huntsville, Alabama as Roller Coaster from 1990 or earlier to 1998, then at [[Southern Adventures]] in Huntsville, Alabama as Renegade from 1999 to 2018.
+
+==Design==
+===Trains===
+{{Trains
+|type      = train
+|no/trains = 1
+|no/cars   = 3
+|across    = 2
+|rows      = 2
+}}
+
+==External links==
+{{RCDB|link=https://rcdb.com/18709.htm}}
+
+{{Navplate park}}

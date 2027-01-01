@@ -1,0 +1,16 @@
+<noinclude><div id="home-content" class="home-grid"></noinclude><div id="home-editing" class="home-card home-card--row3">
+<div class="home-editing__intro">
+<div class="home-card__header">[[Help:Contents|Get involved]]</div>
+Coasterpedia is a wiki dedicated to amusement rides, water slides, and coasters across the world. It is continuously under construction and maintained by people like you. You can join us by [[Special:CreateAccount|creating an account]].
+</div>
+{{Statsbar
+|label1 = Articles
+|data1 = {{NUMBEROFARTICLES}}
+
+|label2 = Edits
+|data2 = {{NUMBEROFEDITS}}
+
+|label3 = Images
+|data3 = {{NUMBEROFFILES}}
+}}
+</div><templatestyles src="Template:Main page/editing/styles.css"/><noinclude></div><!-- For preview only --><templatestyles src="Template:Main page/shared/styles.css" /></noinclude>

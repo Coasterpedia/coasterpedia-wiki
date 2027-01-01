@@ -1,0 +1,1 @@
+Display links to [[Help:Disambiguation|disambiguation pages]] in orange

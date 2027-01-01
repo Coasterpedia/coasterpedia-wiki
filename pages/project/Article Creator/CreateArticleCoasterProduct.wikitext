@@ -1,0 +1,27 @@
+<div class="cp-article-creator" data-kind="product" data-option="coaster">
+{{create header|roller coaster product}}
+
+<p style="text-align:center">'''What is the name of the roller coaster product?'''</p>
+<inputbox>
+ type=create
+ break=no
+ preload=Template:CreateArticleCoasterProduct
+ preloadparams[]=
+ preloadparams[]=
+ useve=true
+ summary=Created with Article Creator
+</inputbox>
+
+<p style="text-align:center">Is the roller coaster product offered in several ''named'' configurations, the way Zamperla's Disk'O is sold as both Disk'O and Mega Disk'O? Start it here instead, the specifications then belong to each named variant rather than to the product.</p>
+<inputbox>
+ type=create
+ break=no
+ preload=Template:CreateArticleCoasterProductVariants
+ preloadparams[]=
+ preloadparams[]=
+ useve=true
+ buttonlabel=Create with variants
+ summary=Created with Article Creator
+</inputbox>
+</div>
+[[Category:Article Creation]]

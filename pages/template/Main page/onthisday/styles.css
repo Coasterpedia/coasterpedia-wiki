@@ -1,0 +1,84 @@
+#home-onthisday {
+	padding: var(--space-md) 0 0 0;
+}
+
+#home-onthisday .home-onthisday__top,
+#home-onthisday .home-onthisday-section {
+	padding: 0 var(--space-md);
+}
+
+/* Title on the left, the way into Attractions by year on the right. A link is
+   text-sized but gets a 44px target; on a phone it wraps under the title. */
+.home-onthisday__top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--space-xxs) var(--space-md);
+}
+
+.home-onthisday__more a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	margin-bottom: -10px;
+	font-size: var(--font-size-medium);
+}
+
+/* Gadget:ExpandPanel measures the open height and animates to it, then
+   releases to none, so a long day is never clipped. Keep 340px in step with
+   COLLAPSED there. */
+.home-onthisday-section {
+	overflow: hidden;
+	max-height: 340px;
+	position: relative;
+	transition: max-height var(--transition-duration-medium) var(--transition-timing-function-ease);
+}
+
+.home-onthisday-section.expanded {
+	max-height: none;
+}
+
+.home-onthisday__expand {
+    display: flex;
+    justify-content: center;
+	gap: var(--space-xs);
+	padding: var(--space-sm) 0;
+	cursor: pointer;
+}
+
+.home-onthisday__expand::after {
+	content: "Expand";
+}
+
+.home-onthisday__expand.expanded::after {
+	content: "Collapse";
+}
+
+.home-onthisday__expand.expanded .mw-ui-icon-wikimedia-collapse {
+	transform: rotate3d(1, 0, 0, 0deg);
+}
+
+.home-onthisday__expand .mw-ui-icon-wikimedia-collapse {
+	transform: rotate3d(1, 0, 0, 180deg);
+}
+
+/* Gadget:ExpandPanel sets --fits when the day is short enough not to clip.
+   The button was the card's bottom edge, so padding takes its place. */
+#home-onthisday.home-onthisday--fits {
+	padding-bottom: var(--space-md);
+}
+
+.home-onthisday--fits .home-onthisday__expand {
+	display: none;
+}
+
+/* Gadget:ExpandPanel makes it focusable; inset so the card doesn't clip it. */
+.home-onthisday__expand:focus-visible {
+	outline: 2px solid var( --outline-color-progressive--focus );
+	outline-offset: -2px;
+}
+
+.home-onthisday__expand:hover {
+	background-color: var(--background-color-button-quiet--hover)!important;
+}

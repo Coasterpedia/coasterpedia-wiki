@@ -1,0 +1,293 @@
+/* Gadget:NeedsWork. The note strip on articles and the list page. */
+
+/* Anchored, so opaque, and a background step rather than a frame: it sits in
+   the article, above its first line. */
+.nw-strip {
+	margin: 0 0 var( --space-md );
+	overflow: hidden;
+	border-radius: var( --border-radius-medium );
+	background-color: var( --color-surface-2 );
+	font-size: var( --font-size-medium );
+}
+
+.nw-note {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: var( --space-sm ) var( --space-md );
+	padding: var( --space-sm ) var( --space-md );
+}
+
+.nw-note + .nw-note {
+	border-top: 1px solid var( --border-color-subtle );
+}
+
+.nw-note__body {
+	display: flex;
+	flex: 1 1 20rem;
+	flex-direction: column;
+	gap: var( --space-xxs );
+}
+
+.nw-note__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-xs );
+}
+
+.nw-note__title {
+	font-weight: var( --font-weight-semi-bold );
+}
+
+.nw-note__meta {
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+.nw-note__actions {
+	display: flex;
+	gap: var( --space-xs );
+}
+
+.nw-note--done {
+	opacity: 0.6;
+}
+
+.nw-btn {
+	display: inline-block;
+	padding: var( --space-xxs ) var( --space-md );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-base );
+	background-color: var( --color-surface-1 );
+	color: var( --color-emphasized );
+	font: inherit;
+	font-size: var( --font-size-medium );
+	cursor: pointer;
+	transition: var( --transition-hover );
+	transition-property: border-color;
+}
+
+a.nw-btn,
+a.nw-btn:visited {
+	color: var( --color-emphasized );
+	text-decoration: none;
+}
+
+.nw-btn:hover {
+	border-color: var( --border-color-progressive );
+}
+
+.nw-btn:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+
+.nw-btn:focus-visible {
+	outline: 2px solid var( --outline-color-progressive--focus );
+	outline-offset: 1px;
+}
+
+/* The main action on a note: the accent fill, like the rest of the site's
+   primary buttons. */
+.nw-btn--primary,
+.nw-btn--primary:hover {
+	border-color: var( --color-progressive );
+	background-color: var( --color-progressive );
+	color: var( --color-inverted-fixed );
+}
+
+.nw-btn--primary:hover {
+	opacity: 0.9;
+}
+
+/* Being reviewed: who fixed it is the news, so it reads at full size. */
+.nw-note__review {
+	font-weight: var( --font-weight-medium );
+}
+
+/* "I've fixed it", "Not yet" and Mark done's reply ask one question, below the note: depth
+   becomes sequence, no box round it. */
+.nw-form {
+	display: flex;
+	flex: 1 1 100%;
+	flex-direction: column;
+	gap: var( --space-xs );
+}
+
+.nw-form__label {
+	font-weight: var( --font-weight-semi-bold );
+}
+
+.nw-form__hint {
+	color: var( --color-subtle );
+}
+
+.nw-form__controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-xs );
+}
+
+.nw-input {
+	flex: 1 1 18rem;
+	min-width: 0;
+	padding: var( --space-xxs ) var( --space-sm );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-base );
+	background-color: var( --color-surface-1 );
+	color: var( --color-base );
+	font: inherit;
+	font-size: var( --font-size-medium );
+	line-height: 1.6;
+}
+
+.nw-input:focus-visible {
+	outline: 2px solid var( --outline-color-progressive--focus );
+	outline-offset: 1px;
+}
+
+.nw-form__status {
+	color: var( --color-subtle );
+}
+
+/* Recent talk-page activity, on Citizen's Discussion button. */
+.nw-talk-dot {
+	display: inline-block;
+	width: 0.5rem;
+	height: 0.5rem;
+	margin-inline-start: var( --space-xxs );
+	border-radius: 50%;
+	background-color: var( --color-progressive );
+	vertical-align: super;
+}
+
+.nw-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset( 50% );
+	white-space: nowrap;
+}
+
+/* The list is the section: read row by row, so no frame, just dividers. */
+.nw-facets {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xs );
+	margin: var( --space-md ) 0;
+}
+
+.nw-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var( --font-size-medium );
+}
+
+.nw-table th {
+	padding: 0 var( --space-md ) var( --space-xs ) 0;
+	border-bottom: 1px solid var( --border-color-base );
+	color: var( --color-subtle );
+	font-size: var( --font-size-x-small );
+	font-weight: var( --font-weight-medium );
+	text-align: start;
+}
+
+.nw-table td {
+	padding: var( --space-sm ) var( --space-md ) var( --space-sm ) 0;
+	border-bottom: 1px solid var( --border-color-subtle );
+	vertical-align: top;
+}
+
+.nw-table__age {
+	font-weight: var( --font-weight-semi-bold );
+	white-space: nowrap;
+}
+
+.nw-table__reasons .t-chip {
+	margin: 0 var( --space-xxs ) var( --space-xxs ) 0;
+}
+
+.nw-table__note {
+	color: var( --color-subtle );
+}
+
+/* Only on a phone, where the By column heading isn't shown. */
+.nw-table__by-label {
+	display: none;
+}
+
+/*
+ * A phone has no room for five columns. Each note becomes a short stack, still
+ * one row per note with a divider between: the article and its age on the
+ * first line (the age is what the list is ordered by), then the reasons, the
+ * note and who flagged it.
+ */
+@media ( max-width: 640px ) {
+	.nw-table,
+	.nw-table tbody {
+		display: block;
+	}
+
+	.nw-table thead {
+		display: none;
+	}
+
+	.nw-table tr {
+		display: grid;
+		grid-template-areas:
+			'article age'
+			'reasons reasons'
+			'note note'
+			'by by';
+		grid-template-columns: minmax( 0, 1fr ) auto;
+		gap: var( --space-xxs ) var( --space-sm );
+		padding: var( --space-sm ) 0;
+		border-bottom: 1px solid var( --border-color-subtle );
+	}
+
+	.nw-table td {
+		padding: 0;
+		border: 0;
+	}
+
+	.nw-table__article {
+		grid-area: article;
+		font-weight: var( --font-weight-semi-bold );
+		overflow-wrap: anywhere;
+	}
+
+	.nw-table__age {
+		grid-area: age;
+		color: var( --color-subtle );
+		font-weight: var( --font-weight-normal );
+		text-align: end;
+	}
+
+	.nw-table__reasons {
+		grid-area: reasons;
+	}
+
+	.nw-table__note {
+		grid-area: note;
+	}
+
+	.nw-table__by {
+		grid-area: by;
+		color: var( --color-subtle );
+	}
+
+	.nw-table__by-label {
+		display: inline;
+	}
+
+	.nw-table td:empty {
+		display: none;
+	}
+}
+
+.nw-empty {
+	color: var( --color-subtle );
+}

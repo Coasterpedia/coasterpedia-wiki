@@ -1,0 +1,11 @@
+.home-banner .home-card {
+	height: 5rem;
+	margin-bottom: 1em;
+}
+
+.home-banner .home-card__background:after {
+	/*
+	 * Theme gradient color
+	 */
+	background: linear-gradient(to right,#101e3c,transparent);
+}

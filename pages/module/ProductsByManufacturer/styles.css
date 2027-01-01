@@ -1,0 +1,14 @@
+/* Module:ProductsByManufacturer. The cards are Module:PhotoGrid's and carry
+   their own stylesheet; this one is the list of products with no article. */
+
+/* SBF Visa runs to about 50 names. Columns keep that to a few rows, and each
+   name stays whole rather than breaking across the column foot. */
+.cp-products__unwritten > ul {
+	column-width: 16em;
+	column-gap: var( --space-xl );
+	margin-top: 0;
+}
+
+.cp-products__unwritten li {
+	break-inside: avoid;
+}

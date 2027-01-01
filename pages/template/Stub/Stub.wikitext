@@ -1,0 +1,8 @@
+{{#invoke:Mbox|main
+|type=warning
+|icon=WikimediaUI-Notice.svg
+|open=yes
+|title=This article is a stub.
+|text=This article needs some ❤️! You can help Coasterpedia by <span class="plainlinks">[{{fullurl:{{FULLPAGENAME}}|action=edit}} expanding it]</span>. See [[:Category:Stubs]] for other pages that need expansion.
+}}<includeonly>[[Category:Stubs]]</includeonly><noinclude>
+{{/doc}}[[Category:Templates]]</noinclude>

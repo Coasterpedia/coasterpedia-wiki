@@ -1,0 +1,47 @@
+{{stub}}
+{{Infobox manufacturer
+|image        = 
+|name         = Heinz Fähtz
+|status       = defunct
+|founded      = 
+|operated     = 
+|headquarters = 
+|country      = Germany
+|people       = 
+|website      = 
+|coasters     = 
+}}
+'''Heinz Fähtz''' was a ride manufacturer previously located in Germany. The company was represented by American firm [[International Amusement Devices]] in the late 1970s.<ref>{{cite web |title=Heinz Fähtz Advertisement |url=https://www.themeparkreview.com/parks/photo.php?pageid=189&linkid=12227&pageno=2 |website=Theme Park Review |accessdate=2025-06-10|archive-url=http://web.archive.org/web/20260430131237/https://www.themeparkreview.com/parks/photo.php?pageno=2&pageid=189&linkid=12227|archive-date=2026-04-30|url-status=live}}</ref>
+
+{{Products by manufacturer}}
+
+The following products do not yet have articles on Coasterpedia and are therefore not included in the above list.
+
+{|class="wikitable sortable"
+!Name
+!Type
+!Introduced
+|-
+|[[Autoscooter (Heinz Fähtz product)|Autoscooter]]
+|[[Dodgems]]
+|{{unknown}}
+|-
+|[[Caterpillar (Heinz Fähtz product)|Caterpillar]]
+|[[Caterpillar]]
+|''1982 or earlier''
+|-
+|[[Fliegender Teppich]]
+|[[Flying Carpet]]
+|{{unknown}}
+|-
+|[[Hollywood Star (Heinz Fähtz product)|Hollywood Star]]
+|{{unknown}}
+|''1979 or earlier''<ref>{{cite web |title=1979 IAAPA Expo Advertisement |url=https://www.themeparkreview.com/parks/photo.php?pageid=189&linkid=12227&pageno=2 |website=Theme Park Review |accessdate=2025-06-10|archive-url=http://web.archive.org/web/20260430131237/https://www.themeparkreview.com/parks/photo.php?pageno=2&pageid=189&linkid=12227|archive-date=2026-04-30|url-status=live}}</ref>
+|-
+|[[Matterhorn (Heinz Fähtz)|Matterhorn]]
+|[[Matterhorn]]
+|''1981 or earlier''
+|}
+
+==References==
+<references />

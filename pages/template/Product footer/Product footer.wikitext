@@ -1,0 +1,1 @@
+<includeonly>{{Clr}}{{#invoke:ImageGallery|productGallery|page={{{page|}}}}}{{Navplate product}}</includeonly><noinclude>{{/doc}}</noinclude>

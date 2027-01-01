@@ -1,0 +1,58 @@
+{{documentation|fromStarCitizen=true}}
+
+Renders a single inline icon, either as a rasterised <code><nowiki>[[File:]]</nowiki></code> thumbnail or as a CSS mask filled with <code><nowiki>currentColor</nowiki></code> (so it recolours with the surrounding text). Optionally linked. The shared icon primitive behind [[Module:IconText]], [[Module:IconLink]], and [[Module:Badge]].
+
+== Usage ==
+
+<syntaxhighlight lang="lua">
+local Icon = require( 'Module:Icon' )
+
+-- a recolourable mask icon, sized to the text, no link
+Icon.render( { icon = 'CdxIconArrowUp.svg', size = '16px', mask = true } )
+
+-- a plain thumbnail linked to a page
+Icon.render( { icon = 'Sc-icon-uec.svg', link = 'United Earth Credit' } )
+</syntaxhighlight>
+
+From wikitext:
+
+<syntaxhighlight lang="wikitext">
+{{#invoke:Icon|main|icon=CdxIconArrowUp.svg|mask=yes|size=16px}}
+</syntaxhighlight>
+
+== Templatestyles contract ==
+
+<code><nowiki>render</nowiki></code> returns '''markup only''' — no <code><nowiki><templatestyles></nowiki></code>. Callers must load <code><nowiki>Module:Icon/styles.css</nowiki></code> themselves (the consumers above do). This keeps the style tag out of any wikilink label when a caller wraps the icon in a link of its own (e.g. BadgeLua's whole-pill link). The wikitext entry point <code><nowiki>main</nowiki></code> does emit the stylesheet, since it returns a standalone value.
+
+== API ==
+
+=== <code><nowiki>p.render( props )</nowiki></code> ===
+
+Returns the icon markup string.
+
+{| class="wikitable"
+|-
+! Field
+! Type
+! Required
+! Default
+! Description
+|-
+| <code><nowiki>icon</nowiki></code> || <code><nowiki>string</nowiki></code> || Yes || || File name (without the <code><nowiki>File:</nowiki></code> prefix).
+|-
+| <code><nowiki>size</nowiki></code> || <code><nowiki>string</nowiki></code> || No || <code><nowiki>20px</nowiki></code> || CSS length for width and height.
+|-
+| <code><nowiki>mask</nowiki></code> || <code><nowiki>boolean</nowiki></code> || No || <code><nowiki>false</nowiki></code> || Render as a <code><nowiki>currentColor</nowiki></code> mask instead of a thumbnail.
+|-
+| <code><nowiki>link</nowiki></code> || <code><nowiki>string</nowiki></code> || No || || Link target; empty/nil leaves the icon unlinked.
+|-
+| <code><nowiki>title</nowiki></code> || <code><nowiki>string</nowiki></code> || No || || Tooltip / caption.
+|-
+| <code><nowiki>class</nowiki></code> || <code><nowiki>string</nowiki></code> || No || || Extra class(es) on the icon element. Consumers pass their own slot class (e.g. <code><nowiki>t-icon-text__icon</nowiki></code>) so existing selectors keep working.
+|}
+
+The icon element always carries the base class <code><nowiki>t-icon</nowiki></code>, plus <code><nowiki>t-icon--mask</nowiki></code> in mask mode.
+
+=== <code><nowiki>p.main( frame )</nowiki></code> ===
+
+Wikitext entry point. Reads named arguments (and positional <code><nowiki>1</nowiki></code> as <code><nowiki>icon</nowiki></code>), emits <code><nowiki>Module:Icon/styles.css</nowiki></code>, and forwards to <code><nowiki>render</nowiki></code>. <code><nowiki>mask</nowiki></code> accepts any [[Module:Yesno|Yesno]] truthy value.

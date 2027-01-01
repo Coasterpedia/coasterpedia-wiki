@@ -1,0 +1,2 @@
+{{documentation|fromWikipedia=true}}
+This template implements {{tl|Item}}, {{tl|Component}} and {{tl|Format item}}.

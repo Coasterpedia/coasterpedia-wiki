@@ -1,0 +1,62 @@
+/* Module:AttractionsByProduct/styles.css — the offered vs as-built strip (§5.3)
+ *
+ * The pills used to be .productFacets__pill: a private copy of a value chip in
+ * here, and a private copy of a filter chip in the gadget, on one class doing
+ * both jobs. They are t-chip in the parser output now and Gadget:ProductFacets
+ * swaps them for t-facet when it binds them — square while they are values you
+ * read, round once they are controls you press (DR-001 §2).
+ *
+ * Both overrides below are scoped to the surface, so they beat the primitive on
+ * specificity rather than on injection order (DR-001 §4). */
+
+.productFacets {
+	margin-bottom: var( --space-md );
+	display: grid;
+	gap: var( --space-xs );
+}
+
+.productFacets__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var( --space-xs ) var( --space-md );
+}
+
+.productFacets__rowLabel {
+	color: var( --color-subtle );
+	font-size: var( --font-size-x-small );
+}
+
+.productFacets__pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xxs );
+}
+
+/* A chip here holds a label and a count, which inline-block t-chip gives no way
+   to space apart — the module emits no whitespace between the two spans, so
+   without this they read as "Steel12". t-facet is already inline-flex with the
+   same gap, so this is only needed in chip mode. */
+.productFacets .t-chip {
+	display: inline-flex;
+	align-items: baseline;
+	gap: var( --space-xxs );
+}
+
+/* Built but never advertised. The outline is the only signal, and it stays
+   neutral: divergence between what a product offers and what was actually built
+   is content, not a fault. Scoped so it survives the swap to t-facet. */
+.productFacets .productFacets__pill--unadvertised {
+	border-style: dashed;
+	background-color: transparent;
+}
+
+/* Opacity, not a colour, so the count tracks whatever its parent is doing —
+   quiet inside a resting chip, and still legible inside a selected facet, where
+   a hardcoded --color-subtle would have stayed grey while the label brightened.
+   Same treatment as .t-facet__count, which this cannot borrow: the count sits
+   inside a t-chip half the time. */
+.productFacets__count {
+	opacity: 0.75;
+	font-variant-numeric: tabular-nums;
+}

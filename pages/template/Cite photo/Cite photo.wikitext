@@ -1,0 +1,74 @@
+<includeonly>{{#if:{{{url|}}}|[{{#switch:{{{url-status|}}}|dead|unfit|usurped={{#if:{{{archive-url|}}}|{{{archive-url}}}|{{{url}}}}}|#default={{{url}}}}} Photo]|Photo (no link given)}}{{#if:{{{which|}}}|&#32;({{{which}}})}} on {{#if:{{{website|}}}|{{{website}}}|a website}}{{#if:{{{access-date|}}}|, seen {{{access-date}}}}}{{#if:{{{archive-url|}}}|&#32;({{#switch:{{{url-status|}}}|dead|unfit|usurped=archived copy{{#if:{{{archive-date|}}}|&#32;from {{{archive-date}}}}}, as the original has gone|#default=[{{{archive-url}}} archived copy{{#if:{{{archive-date|}}}|&#32;from {{{archive-date}}}}}]}})}}.{{#if:{{{shows|}}}|&#32;{{{shows}}}}}</includeonly><noinclude>
+A photo on a website, such as the park's own or the manufacturer's, used as a source for what you can see in it. In the visual editor it's under Cite → Manual → Photo on a website.
+
+{{tl|Cite photo}} says which photo to look at and what to look for, because a link to the page by itself makes the next person hunt for it.
+
+If the words on the page say it, use {{tl|Cite web}} instead. If you took the photo or saw the ride yourself, use {{tl|Cite visit}}.
+
+[[User:ArchiveBot|ArchiveBot]] adds a link to an archived copy, in case the website changes or removes the photo.
+
+== Example ==
+<pre>
+<ref>{{Cite photo |url=https://www.thelandoflegends.com/en/theme-park/nickelodeon-land/fiery-fist-o-fun |which=second photo |shows=The Zamperla logo is on the seat |website=The Land of Legends |access-date=1 January 2027}}</ref>
+</pre>
+{{Cite photo |url=https://www.thelandoflegends.com/en/theme-park/nickelodeon-land/fiery-fist-o-fun |which=second photo |shows=The Zamperla logo is on the seat |website=The Land of Legends |access-date=1 January 2027}}
+
+<templatedata>
+{
+	"description": "A photo on a website, cited for what you can see in it.",
+	"format": "inline",
+	"params": {
+		"url": {
+			"label": "Link",
+			"description": "The page the photo is on",
+			"type": "url",
+			"example": "https://www.thelandoflegends.com/en/theme-park/nickelodeon-land/fiery-fist-o-fun",
+			"required": true
+		},
+		"which": {
+			"label": "Which photo",
+			"description": "If there's more than one on the page",
+			"type": "string",
+			"example": "second photo",
+			"suggested": true
+		},
+		"shows": {
+			"label": "What it shows",
+			"description": "What to look for, and where in the photo it is",
+			"type": "string",
+			"example": "The Zamperla logo is on the seat",
+			"required": true
+		},
+		"website": {
+			"label": "Name of the website",
+			"type": "string",
+			"example": "The Land of Legends",
+			"suggested": true
+		},
+		"access-date": {
+			"label": "Date you saw it",
+			"description": "Websites change their photos, so this helps someone find the right one",
+			"type": "string",
+			"example": "1 January 2027",
+			"suggested": true
+		},
+		"archive-url": {
+			"label": "Link to an archived copy",
+			"type": "url"
+		},
+		"archive-date": {
+			"label": "Date of the archived copy",
+			"type": "string"
+		},
+		"url-status": {
+			"label": "Is the page still there?",
+			"description": "ArchiveBot fills this in, along with the archived copy",
+			"type": "string",
+			"suggestedvalues": [ "live", "dead" ]
+		}
+	},
+	"paramOrder": [ "url", "which", "shows", "website", "access-date", "archive-url", "archive-date", "url-status" ]
+}
+</templatedata>
+[[Category:Templates]]
+</noinclude>

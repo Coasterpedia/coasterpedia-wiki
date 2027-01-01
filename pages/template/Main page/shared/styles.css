@@ -1,0 +1,201 @@
+.home-grid {
+	display: grid;
+	grid-gap: var( --space-xs );
+	grid-template-columns: 1fr 2fr;
+	align-items: start; 
+}
+
+.home-left-column {
+	display: grid;
+	grid-auto-rows: minmax( 3rem, auto );
+	grid-gap: var( --space-xs );
+	grid-auto-flow: row dense;
+	grid-template-rows: minmax(3rem, auto);
+}
+
+@media screen and ( max-width: 1000px ) {
+	.home-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.home-grid a.external {
+	background-image: none;
+}
+
+.home-card {
+	position: relative;
+	padding: var( --space-md );
+	background: var( --color-surface-1 );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+	font-size: var( --font-size-small );
+}
+
+.home-card table.timeline {
+	margin-top: 0.2rem;
+}
+
+.home-card--row3 {
+	grid-row: span 3;
+}
+
+.home-card--row4 {
+	grid-row: span 4;
+}
+
+.home-card--row7 {
+	grid-row: span 7;
+}
+
+.home-card--row8 {
+	grid-row: span 8 / auto;
+}
+
+.home-card__label {
+	color: var( --color-subtle );
+	font-size: var( --font-size-x-small );
+}
+
+/* The blue title is the link cue; no trailing arrow. */
+.home-card__header {
+	color: var( --color-emphasized );
+	font-size: var( --font-size-medium );
+    font-weight: var( --font-weight-semi-bold );
+    line-height: 1.25;
+}
+
+.home-card__background {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	background: #242a31;
+	border-radius: var( --border-radius-medium );
+}
+
+.home-card__background:after {
+	position: absolute;
+    pointer-events: none;
+	top: 0;
+	bottom: 0;
+	left: 0;
+    right: 0;
+    display: block;
+    background: #000;
+    content: "";
+    opacity: 0.4;
+}
+
+.home-card__background picture,
+.home-card__background img {
+	width: 100%;
+	height: 100%;
+}
+
+.home-card__background img {
+	object-fit: cover;
+	object-position: center;
+}
+
+.home-card__foreground {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	padding: var( --space-md );
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: var( --space-xxs );
+	color: #fff;
+	line-height: 1.25;
+	pointer-events: none;
+}
+
+.home-card__foreground .home-card__header {
+	color: #fff;
+}
+
+.home-card__foreground .home-card__label {
+	color: #bababa;
+}
+
+.home-card p {
+	margin-top: var( --space-xs );
+	font-size: var( --font-size-small );
+}
+
+.home-card.home-card--button {
+	overflow: hidden;
+	padding: 0;
+	background: #242a31;
+	border: 0;
+}
+
+.home-card--button a {
+	display: flex;
+	height: 100%;
+	justify-content: center;
+	align-items: center;
+	padding: 0 var( --space-md );
+	background: transparent;
+	color: #fff;
+	font-weight: 500;
+}
+
+.home-card--button .home-card__background a {
+	padding: 0;
+}
+
+.home-link {
+	display: grid;
+	margin-top: var( --space-xs );
+	font-size: var( --font-size-small );
+	font-weight: 500;
+	grid-gap: var( --space-xs );
+	text-align: center;
+}
+
+.home-link__button {
+	display: flex;
+}
+
+.home-link__button a {
+	flex-grow: 1;
+	padding: var( --space-xs );
+	border: 1px solid var( --border-color-base );
+	background: var( --color-surface-2 );
+	border-radius: var( --border-radius-medium );
+	color: var( --color-emphasized ) !important;
+    line-height: 1.25;
+    text-decoration: none !important;
+}
+
+.home-link__button a:hover {
+	background: var( --color-surface-2--hover );
+}
+
+.home-link__button a:active {
+	background: var( --color-surface-2--active );
+}
+
+#home-content {
+	margin-top: var( --space-lg );
+}
+
+.home-card .template-statsbar {
+	margin: 0;
+}
+
+#home-card-discord {
+	background: #5865f2;
+}
+
+.home-footer {
+	font-size: var( --font-size-small );
+	font-family: var( --font-family-monospace );
+	text-align: center;
+}

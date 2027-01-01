@@ -1,0 +1,5 @@
+{{#invoke:Infobox/water slide|main}}<noinclude>
+{{#cargo_attach:
+_table = Water_Slide_Components
+}}
+{{/doc}}</noinclude>

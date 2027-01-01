@@ -1,0 +1,1 @@
+[[Wikipedia:Wikipedia:RefToolbar|refToolbar]]: add a "cite" button to the editing toolbar for quick addition of commonly used citation templates

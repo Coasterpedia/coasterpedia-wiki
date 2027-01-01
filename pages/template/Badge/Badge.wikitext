@@ -1,0 +1,5 @@
+<includeonly><!--
+-->{{#invoke:Badge|main}}<!--
+--></includeonly><noinclude>
+{{/doc}}
+</noinclude>

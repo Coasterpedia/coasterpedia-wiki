@@ -1,0 +1,55 @@
+{{Infobox water slide
+|image        = 
+|video        = 
+|name         = Whirlwind
+|park         = [[Raging Waters Sydney]]
+|location     = Prospect, New South Wales
+|country      = Australia
+|coord_lat    = -33.805442
+|coord_long   = 150.910151
+|caption      = 
+|status       = operating
+|opened       = November 2019
+|closed       = 
+|cost         = <!-- Units for height restrictions is inches (US), cm (everywhere else), input numbers only -->
+|min_height   = 110
+|min_height_unaccompanied = 
+|max_height   = 
+|manufacturer = [[WhiteWater West]]
+|yearbuilt    = 
+|class        = Tube
+|exit         = Runout
+|category1    = 
+|category2    = 
+|category3    = 
+|category4    = 
+|category5    = 
+|category6    = 
+|number_of_slides = 
+|environment  = Outdoors
+|containment  = Partially enclosed
+|serialnumber = 
+|builder      = 
+|designer     = 
+|product      = [[Tailspin (WhiteWater West product)|Tailspin]]
+|dimension1   = 
+|dimension2   = 
+|riders/tube  = 2
+|riders/hour  = 
+|power        = 
+|height       = 
+|diff_elevation = 
+|length       = 206
+|animatronics = 
+|units        = metric
+}}
+
+'''Whirlwind''' is a [[WhiteWater West]] [[Tailspin (WhiteWater West product)|Tailspin]] [[tube]] water slide located at [[Raging Waters Sydney]] in Prospect, New South Wales, Australia.<ref name=":0">{{Cite news |date=January 2021 |title=Water Parks Down Under |pages=38-39 |work=EAP Magazine |url=https://viewer.eap-magazin.de/en/profiles/0b7599ef9dd0/editions/316544275a48b9c2cf2b/pages/page/20 |access-date=2024-11-22}}</ref> The slide opened in November 2019.<ref name=":0" />
+
+The ride contains two [[Tailspin (WhiteWater West product)|Tailspin]] elements, and shares a slide tower with [[360 Rush]] and [[H2Go Racers]].
+
+==References==
+<references />{{Navplate park}}
+[[Category:Water slides manufactured by WhiteWater West]]
+[[Category:Tailspin (WhiteWater West product)]]
+[[Category:Water slides opened in 2019]]

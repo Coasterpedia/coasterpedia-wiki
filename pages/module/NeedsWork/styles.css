@@ -1,0 +1,49 @@
+/* Module:NeedsWork — a patrol note on a talk page. A background step, like the
+   strip Gadget:NeedsWork draws on the article, so the two read as one thing. */
+
+.cp-needs-work {
+	margin: var( --space-xs ) 0 var( --space-md );
+	padding: var( --space-sm ) var( --space-md );
+	border-radius: var( --border-radius-medium );
+	background-color: var( --color-surface-2 );
+	font-size: var( --font-size-medium );
+}
+
+.cp-needs-work__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-xs );
+}
+
+.cp-needs-work__title {
+	font-weight: var( --font-weight-semi-bold );
+}
+
+.cp-needs-work__note {
+	margin-top: var( --space-xxs );
+}
+
+.cp-needs-work__meta,
+.cp-needs-work__done {
+	margin-top: var( --space-xxs );
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+.cp-needs-work--done {
+	background-color: transparent;
+	box-shadow: inset 0 0 0 1px var( --border-color-subtle );
+}
+
+.cp-needs-work--done .cp-needs-work__head,
+.cp-needs-work--done .cp-needs-work__note {
+	color: var( --color-subtle );
+}
+
+/* Being reviewed: still open, so still the background step; the line saying
+   who fixed it is the change, in full-size text. */
+.cp-needs-work__review {
+	margin-top: var( --space-xs );
+	font-weight: var( --font-weight-medium );
+}

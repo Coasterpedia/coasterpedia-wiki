@@ -1,0 +1,12 @@
+{{#invoke:Navpills|pagenav
+|text1 = Coasters
+|page1 = Coasters
+|text2 = Rides
+|page2 = Rides
+|text3 = Water slides
+|page3 = Water slides
+|text4 = Parks
+|page4 = Parks
+|text5 = Countries
+|page5 = Coasterpedia:Countries
+}}<noinclude>[[Category:Side notice templates]]</noinclude>

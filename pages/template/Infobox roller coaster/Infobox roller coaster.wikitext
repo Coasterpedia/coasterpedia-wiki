@@ -1,0 +1,2 @@
+{{#invoke:Infobox/coaster|main}}<noinclude>
+{{/doc}}</noinclude>

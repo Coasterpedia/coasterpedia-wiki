@@ -1,0 +1,213 @@
+/*
+ * ===========================================================================
+ * cp-codex-geometry — house geometry for Codex components
+ * ===========================================================================
+ *
+ * Codex reads 107 CSS custom properties and declares none of them. Citizen
+ * sets all 107 at :root, so every Codex component already wears the wiki's
+ * colours and type scale. What Codex does NOT read is geometry: radius,
+ * padding, border width and control size are literals in its stylesheet, and
+ * Citizen's --border-radius-base never reaches them.
+ *
+ * Citizen patches this for exactly one component. skins.citizen.codex.styles
+ * is ~505 selector-fragments of button, plus three declarations: a checkbox
+ * box-sizing fix, .cdx-message radius, and .cdx-button icon alignment.
+ * text-input, label, menu, card, dialog, select, progress-bar and the rest
+ * render as stock Codex. That is the whole reason a Codex surface looks unlike
+ * the rest of the wiki — not the components, just the eleven Citizen skipped.
+ *
+ * This file finishes Citizen's job, in Citizen's own idiom: `.skin-citizen`
+ * prefix, Citizen's tokens, no !important. Full reasoning in
+ * design-system/DR-009-codex-boundary.md.
+ *
+ * SCOPE — geometry only. Deliberately absent:
+ *   - Colour. Already correct via Citizen's :root. Touching it is drift.
+ *   - Padding. Codex's 4/8/12/16px already sit on Citizen's --space-* grid;
+ *     rewriting literals to identical tokens is churn. And growing padding is
+ *     the wrong lever anyway (CLAUDE.md: bigger means type, not padding).
+ *   - Transitions. Codex runs 100ms and 250ms, both inside DR-007's ceiling.
+ *     Only the easing differs, which is not legible at 100ms, and overriding
+ *     transition-* on components whose animated properties we do not control
+ *     breaks more than it fixes.
+ *   - Motion settings. Citizen already zeroes animation and transition under
+ *     prefers-reduced-motion AND .citizen-feature-performance-mode-clientpref-1,
+ *     with !important. A stylesheet adds no block of its own (DR-007).
+ *
+ * Specificity: every rule here is one class deeper than the Codex rule it
+ * overrides, so load order does not matter. Surface stylesheets scope to
+ * themselves and stay above both.
+ */
+
+/* --------------------------------------------------------------------------
+ * 1. Radius — the house scale, not Codex's flat 2px
+ *
+ * Square (--border-radius-base, 4px) for controls and objects; medium (8px)
+ * for a framed thing or a floating surface, matching what Citizen already
+ * does to .cdx-message. Codex's pill radii are LEFT ALONE where they are
+ * already house-correct: .cdx-info-chip carries status in both of its uses,
+ * .cdx-input-chip is a removable token, and round means state (DR-001).
+ * ---------------------------------------------------------------------- */
+
+/* Text controls. __input and __chips take `border-radius: inherit`, so the
+   wrapper is the only place that needs setting. */
+.skin-citizen .cdx-text-input,
+.skin-citizen .cdx-text-area__textarea,
+.skin-citizen .cdx-select-vue__handle,
+.skin-citizen .cdx-search-input--has-end-button,
+.skin-citizen .cdx-chip-input {
+	border-radius: var( --border-radius-base );
+}
+
+.skin-citizen .cdx-checkbox__icon {
+	border-radius: var( --border-radius-base );
+}
+
+/* .cdx-menu is not here — a menu is a floating surface and takes Citizen's own
+   menu treatment instead. See §6. */
+
+/* Base rather than pill: a pill here would read as a facet or a status, and
+   those hues and shapes are spoken for (DR-001). */
+.skin-citizen .cdx-progress-bar:not( .cdx-progress-bar--inline ) {
+	border-radius: var( --border-radius-base );
+}
+
+/* A card is a framed thing and a dialog is a floating ground — both take the
+   treatment Citizen already gives .cdx-message. */
+.skin-citizen .cdx-card,
+.skin-citizen .cdx-dialog {
+	border-radius: var( --border-radius-medium );
+}
+
+/* --------------------------------------------------------------------------
+ * 2. The locked input box
+ *
+ * .cdx-text-input__input ships `min-height: 32px; max-height: 2rem`, which at
+ * the default type size are the same 32px — the control cannot grow. Raise
+ * --font-size-medium (the one Codex token that does reach it) and the text
+ * grows inside a box that cannot follow. That is the wrong failure for
+ * anyone with low vision, and it is the one thing here that is a bug
+ * rather than a preference.
+ *
+ * min-height stays 32px, which is .cdx-button's height, so controls sharing a
+ * row still line up. Nothing changes at the default size; the ceiling is just
+ * no longer there.
+ * ---------------------------------------------------------------------- */
+
+.skin-citizen .cdx-text-input__input {
+	max-height: none;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. The 256px floor
+ *
+ * Codex gives every text control `min-width: 256px` so it cannot collapse.
+ * In a filter column, a flex row or a narrow dialog that floor overflows its
+ * container instead, which is why the surfaces have been patching it by hand —
+ * attraction-browser-styles.css twice, ImageWizard once.
+ *
+ * TEXT INPUTS ONLY. The floor is load-bearing on a select and was removed from
+ * one here by mistake: `.cdx-menu` is `width: 100%` of the select, and the
+ * handle only ever shows the *current* option. Zero the floor and the browser's
+ * sort control shrinks to the width of "Name (A–Z)", taking the menu with it,
+ * and every longer option wraps to two lines. Codex's 256px is what stops that.
+ * Nothing had asked for the text-area or chip-input floors to go either, so
+ * those keep them too — this file overrides what is demonstrably wrong and
+ * nothing else.
+ * ---------------------------------------------------------------------- */
+
+.skin-citizen .cdx-text-input {
+	min-width: 0;
+}
+
+/* Lookup's inner input carries its own 224px floor at (0,2,0). */
+.skin-citizen .cdx-combobox__input.cdx-text-input {
+	min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Field labels
+ *
+ * `font-weight: 700` on a field label is shouting — size and --color-subtle
+ * already say "label" (CLAUDE.md). --font-weight-medium is what Citizen moved
+ * .cdx-button to, so the two now agree.
+ *
+ * Checkbox and radio labels set 400 at (0,3,0) and keep winning, correctly:
+ * those are sentences the reader chooses between, not field names.
+ * ---------------------------------------------------------------------- */
+
+.skin-citizen .cdx-label__label__text {
+	font-weight: var( --font-weight-medium );
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Control height
+ *
+ * Codex builds a 32px control: `padding: 4px 8px` around a 1rem/1.375 line.
+ * That is five pixels of air above and below the text. The design canvas
+ * specifies `padding: 9px 11px` on a field and `10px 18px` on a button — a
+ * ~42px control — and Citizen's own chrome buttons run 40px
+ * (`citizen-cdx-button--size-large`). Codex's 32px is the outlier, and it is
+ * what makes a dialog of 1rem text read as cramped: the type is right and the
+ * boxes around it are a tier too small.
+ *
+ * This is not "bigger means padding, not type". The type is already 1rem and
+ * stays 1rem. This is the box being too tight for the type it holds.
+ *
+ * BLOCK AXIS ONLY. `.cdx-text-input--has-start-icon .cdx-text-input__input`
+ * sets `padding-left: 34px` to clear the icon, and the clearable and end-icon
+ * variants set `padding-right` by calc. Those rules are (0,2,0), the same as
+ * ours, and this file loads later — so a `padding` shorthand here would win
+ * and swallow the icon inset. Leaving the inline axis at Codex's 8px keeps
+ * every icon variant intact; the height is what was actually wrong.
+ * ---------------------------------------------------------------------- */
+
+.skin-citizen .cdx-text-input__input,
+.skin-citizen .cdx-text-area__textarea {
+	padding-top: 9px;
+	padding-bottom: 9px;
+}
+
+.skin-citizen .cdx-select-vue__handle {
+	min-height: 42px;
+	padding-top: 9px;
+	padding-bottom: 9px;
+}
+
+.skin-citizen .cdx-chip-input__chips,
+.skin-citizen .cdx-chip-input__separate-input {
+	min-height: 42px;
+}
+
+/* Buttons follow, or a control row stops lining up — `.iw-source__inputrow` is
+   `align-items: flex-start`, so nothing stretches to cover a mismatch.
+   Excluded: Citizen's own sized chrome buttons (40px, and ours must not
+   silently retune the skin's header), Codex's small and icon-only variants,
+   and Codex's own large (44px). */
+.skin-citizen .cdx-button:not( .citizen-cdx-button--size-large ):not( .cdx-button--size-small ):not( .cdx-button--size-large ):not( .cdx-button--icon-only ) {
+	min-height: 42px;
+}
+
+/* --------------------------------------------------------------------------
+ * 6. Menus — Citizen's own values
+ *
+ * A Codex menu and a Citizen menu are the same object and do not look it.
+ * Citizen: `--border-radius-medium` card, items at `min-height: 2.25rem` with
+ * `padding-inline: var( --space-md )`. Codex: 2px, no min-height, 8px 12px.
+ * Citizen's numbers win — matching the rest of the site is a reason on its own,
+ * and a dropdown is the surface where the two sit closest together.
+ *
+ * This overrides §1's radius for `.cdx-menu` deliberately: a menu is a
+ * floating surface like Citizen's own, not an extension of the 4px control it
+ * hangs from.
+ * ---------------------------------------------------------------------- */
+
+.skin-citizen .cdx-menu {
+	border-radius: var( --border-radius-medium );
+}
+
+.skin-citizen .cdx-menu-item {
+	min-height: 2.25rem;
+	padding-inline: var( --space-md );
+}
+
+/* END cp-codex-geometry */

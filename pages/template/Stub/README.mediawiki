@@ -1,0 +1,8 @@
+{{documentation}}
+This template is added to the end of article pages that could be expanded with readily available information. 
+
+Do not use this template on article pages that:
+*are short but are written on a simple topic or one with limited information available on it
+*are very low effort or contain no information at all. These should be [[Help:Article deletion|deleted]].
+==Usage==
+Add {{T|stub}} to the end of an article, below everything else in the editor.

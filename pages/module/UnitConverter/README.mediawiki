@@ -1,0 +1,10 @@
+{{documentation}}
+
+
+<pre>{{#invoke:UnitConverter|convert|100|metric|feet}}</pre>
+
+Output: {{#invoke:UnitConverter|convert|100|metric|feet}}
+
+<pre>{{#invoke:UnitConverter|convert|5|imperial|km}}</pre>
+
+Output: {{#invoke:UnitConverter|convert|5|imperial|km}}

@@ -1,0 +1,3 @@
+{{Documentation}}
+
+'''Module:LibraryUtil''' is mostly to keep track of modules using the standard Scributo library <code>[[mw:Extension:Scribunto/Lua_reference_manual#libraryUtil|libraryUtil]]</code>. See [https://runescape.wiki/w/Module:LibraryUtil Module:LibraryUtil] on RuneScape Wiki for more details.

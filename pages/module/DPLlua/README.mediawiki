@@ -1,0 +1,3 @@
+{{Documentation}}
+
+'''Module:DPLlua''' uses [[Template:DPLlua helper]] to make it possible to include all parameters of a template while maintaining good performance. See [https://runescape.wiki/w/Module:DPLlua Module:DPLlua] on RuneScape Wiki for more details.

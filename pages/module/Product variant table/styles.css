@@ -1,0 +1,37 @@
+/* Module:Product variant table/styles.css */
+
+.variantTable {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.variantTable + .variantTable {
+	margin-top: var( --space-md );
+}
+
+.variantTable th[scope="row"] {
+	text-align: left;
+	white-space: nowrap;
+}
+
+/* One table per group, so the group name is the table's own caption. */
+.variantTable__group {
+	text-align: left;
+	padding-bottom: var( --space-xs );
+	color: var( --color-emphasized );
+	font-weight: var( --font-weight-semi-bold );
+}
+
+/* Module:Infobox/styles.css scopes these under .infobox__data, so the table has
+   to repeat them: space around the separator, and only the second unit shown. */
+.variantTable .cp-dimensions__x {
+	margin: 0 0.25em;
+	color: var( --color-subtle );
+	font-size: var( --font-size-x-small );
+	font-weight: var( --font-weight-normal );
+}
+
+.variantTable .cp-dimensions > .convertable-length:first-child > .cp-unit {
+	display: none;
+}

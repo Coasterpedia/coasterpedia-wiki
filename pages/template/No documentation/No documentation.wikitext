@@ -1,0 +1,9 @@
+<includeonly>{{documentation|Template:No documentation|DependencyList=No}}
+{{#invoke:Mbox|main
+|type=warning
+|icon=WikimediaUI-Alert.svg
+|class=plainlinks
+|open=yes
+|title=This module does not have any documentation.
+|text=Please consider adding documentation at [[{{#invoke:String|replace|{{FULLPAGENAME}}|/doc}}/doc]].
+}}{{#If:{{{DependencyList|}}}||{{DependencyList}}}}</includeonly><noinclude>{{/doc}}</noinclude>

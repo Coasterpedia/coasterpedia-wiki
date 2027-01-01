@@ -1,0 +1,550 @@
+/*
+ * site-year.css — SiteYearStyles, the styles peer of Gadget:SiteYear
+ *
+ * Loads only on pages in Category:Year on Coasterpedia, in the page head, so
+ * Module:SiteYear's output never shows unstyled. The page is a one-month
+ * exception to the design standard (agreed 2 December 2026) for its type and
+ * its one ride, but it wears the site's own colours: every colour is a
+ * Citizen token or a --t-type-* fill, so it follows the reader's light or dark
+ * theme. Type colours and the brand green only ever appear as fills: green
+ * text fails 4.5:1 on the light theme's white.
+ */
+
+.sy {
+	display: flex;
+	flex-direction: column;
+	gap: 5.5rem;
+	/* Edge to edge, with the words held to a readable column. */
+	padding-block: 3.5rem 4rem;
+	padding-inline: max( clamp( 1rem, 4vw, 3rem ), calc( ( 100% - 72rem ) / 2 ) );
+	color: var( --color-base );
+	font-size: 1rem;
+	line-height: 1.6;
+}
+
+.sy p {
+	margin: 0;
+}
+
+.sy h1,
+.sy h2,
+.sy h3 {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	color: var( --color-emphasized );
+	font-family: inherit;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+
+/* Citizen marks external links with an icon; on this page they are buttons
+ * and a developer portal link that names itself. */
+.sy .plainlinks a.external,
+.sy a.external {
+	background-image: none;
+	padding-inline-end: 0;
+}
+
+.sy-section {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+.sy-eyebrow {
+	color: var( --color-subtle );
+	font-size: 1.125rem;
+	font-weight: 500;
+}
+
+.sy-title {
+	font-size: clamp( 2.75rem, 7vw, 5.5rem );
+	line-height: 0.95;
+}
+
+.sy-title--mine {
+	font-size: clamp( 2.5rem, 6vw, 4.5rem );
+}
+
+.sy-h2 {
+	font-size: clamp( 2rem, 4vw, 3rem );
+	line-height: 1.05;
+}
+
+.sy-h3 {
+	font-size: clamp( 1.75rem, 3vw, 2.25rem );
+	line-height: 1.1;
+}
+
+.sy-lede {
+	max-width: 46rem;
+	color: var( --color-subtle );
+	font-size: 1.25rem;
+}
+
+.sy-sub {
+	max-width: 46rem;
+	color: var( --color-subtle );
+	font-size: 1.125rem;
+}
+
+/* ── The page around it ──────────────────────────────────────────────────
+ * The page fills Citizen's content area. The title bar and the page footer
+ * (categories, last edited) go: the hero title is the page's <h1>, and the
+ * page is read, not edited. Edit through ?action=edit, or the sticky header
+ * Citizen shows once the reader scrolls. */
+
+.mw-body:has( .sy ) .citizen-page-header,
+.mw-body:has( .sy ) .citizen-page-footer {
+	display: none;
+}
+
+.mw-body:has( .sy ) .citizen-body-container {
+	grid-template-columns: minmax( 0, 1fr );
+	padding: 0;
+	margin-bottom: 0;
+}
+
+/* ── Track ──────────────────────────────────────────────────────────────── */
+
+.sy-track {
+	position: relative;
+}
+
+.sy-track__svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.sy-track__ground,
+.sy-track__supports {
+	stroke: var( --border-color-base );
+	stroke-width: 2;
+	fill: none;
+}
+
+.sy-track__ties {
+	stroke: var( --border-color-base );
+	stroke-width: 12;
+	stroke-dasharray: 2 8;
+	fill: none;
+}
+
+.sy-track__label {
+	fill: var( --color-emphasized );
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.sy-track__label--quiet {
+	fill: var( --color-subtle );
+	font-size: 15px;
+	font-weight: 400;
+}
+
+.sy-track__rail {
+	fill: none;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+.sy-track__rail--site,
+.sy-track__rail--plain { stroke: var( --color-progressive ); }
+.sy-track__rail--coaster { stroke: var( --t-type-coaster ); }
+.sy-track__rail--ride { stroke: var( --t-type-ride ); }
+.sy-track__rail--slide { stroke: var( --t-type-slide ); }
+.sy-track__rail--ghost { stroke: var( --color-subtle ); }
+
+.sy-track__shine {
+	fill: none;
+	stroke: color-mix( in oklch, var( --t-type-slide ) 55%, white );
+	stroke-width: 4;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+.sy-track__car {
+	fill: var( --color-emphasized );
+}
+
+.sy-track__months {
+	position: relative;
+	height: 1.5rem;
+}
+
+.sy-track__months span {
+	position: absolute;
+	transform: translateX( -50% );
+	color: var( --color-subtle );
+	font-size: 0.75rem;
+}
+
+/* Without the gadget, the sentence is the track. */
+.sy-track:not( .sy-track--drawn ) .sy-track__words {
+	color: var( --color-subtle );
+	font-size: 1.125rem;
+}
+
+/* ── The ride stats sign: one framed thing, a ladder of rules inside ──── */
+
+.sy-sign {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	padding: 1.75rem;
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+	background-color: var( --color-surface-1 );
+}
+
+.sy-sign__title {
+	font-size: 1.75rem;
+	line-height: 1.2;
+}
+
+.sy-sign__grid {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 15rem, 1fr ) );
+	gap: 1.75rem 2rem;
+}
+
+.sy-stat {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid var( --border-color-base );
+}
+
+.sy-stat__label {
+	color: var( --color-subtle );
+	font-size: 0.875rem;
+}
+
+.sy-stat__value {
+	font-size: 2.5rem;
+	font-weight: 800;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+
+.sy-stat__detail {
+	color: var( --color-subtle );
+}
+
+.sy-note {
+	color: var( --color-subtle );
+}
+
+.sy-summary {
+	font-size: 1.125rem;
+}
+
+/* ── Features ───────────────────────────────────────────────────────────── */
+
+.sy-features__grid,
+.sy-articles__grid {
+	display: grid;
+	gap: 1rem;
+}
+
+/* Three across at full width, so a screenshot is big enough to recognise. */
+.sy-features__grid {
+	grid-template-columns: repeat( auto-fill, minmax( min( 20rem, 100% ), 1fr ) );
+}
+
+.sy-feature {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+	background-color: var( --color-surface-1 );
+}
+
+/* The screenshot: media across the top of the card, a divider below it. */
+.sy-feature__shot {
+	position: relative;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	border-bottom: 1px solid var( --border-color-base );
+	background-color: var( --color-surface-2 );
+}
+
+.sy-feature__img,
+.sy-feature__img > * {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.sy-feature__img img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top left;
+}
+
+/* Both themes are uploaded: show the one the reader sees the site in. A
+ * hidden lazy image is never fetched. */
+.sy-feature__shot--themed .sy-feature__img--dark {
+	display: none;
+}
+
+html.skin-theme-clientpref-night .sy-feature__shot--themed .sy-feature__img--light {
+	display: none;
+}
+
+html.skin-theme-clientpref-night .sy-feature__shot--themed .sy-feature__img--dark {
+	display: block;
+}
+
+@media ( prefers-color-scheme: dark ) {
+	html.skin-theme-clientpref-os .sy-feature__shot--themed .sy-feature__img--light {
+		display: none;
+	}
+
+	html.skin-theme-clientpref-os .sy-feature__shot--themed .sy-feature__img--dark {
+		display: block;
+	}
+}
+
+.sy-feature__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 1.25rem;
+}
+
+.sy-feature__month {
+	color: var( --color-subtle );
+	font-size: 0.875rem;
+}
+
+.sy-feature__name {
+	font-size: 1.375rem;
+	font-weight: 800;
+	line-height: 1.2;
+}
+
+.sy-feature__text {
+	color: var( --color-subtle );
+}
+
+.sy-feature__link {
+	margin-top: auto;
+	padding-top: 0.25rem;
+	font-weight: 500;
+}
+
+/* ── New articles by type ───────────────────────────────────────────────── */
+
+.sy-articles__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.5rem 1.5rem;
+}
+
+.sy-articles__head > div {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.sy-articles__more {
+	font-size: 1.125rem;
+}
+
+.sy-articles__grid {
+	grid-template-columns: repeat( auto-fill, minmax( 14rem, 1fr ) );
+}
+
+.sy-tile {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+	background-color: var( --color-surface-1 );
+}
+
+/* The type rule: a fill, with the type's word in the tile. */
+.sy-tile__rule {
+	height: 8px;
+	background-color: var( --sy-tile-colour );
+}
+
+.sy-tile--coaster { --sy-tile-colour: var( --t-type-coaster ); }
+.sy-tile--ride { --sy-tile-colour: var( --t-type-ride ); }
+.sy-tile--slide { --sy-tile-colour: var( --t-type-slide ); }
+.sy-tile--park { --sy-tile-colour: var( --t-type-park ); }
+
+.sy-tile__body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	padding: 1.25rem 1.5rem;
+}
+
+.sy-tile__value {
+	font-size: 3.5rem;
+	font-weight: 800;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.sy-tile__word {
+	font-size: 1.125rem;
+	font-weight: 500;
+}
+
+.sy-tile__detail {
+	color: var( --color-subtle );
+}
+
+/* ── Your year ──────────────────────────────────────────────────────────── */
+
+.sy-swatch-line {
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	color: var( --color-subtle );
+	font-size: 1.125rem;
+}
+
+.sy-swatch {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	border-radius: 4px;
+	background-color: var( --sy-tile-colour );
+}
+
+.sy-swatch--coaster { --sy-tile-colour: var( --t-type-coaster ); }
+.sy-swatch--ride { --sy-tile-colour: var( --t-type-ride ); }
+.sy-swatch--slide { --sy-tile-colour: var( --t-type-slide ); }
+
+.sy-who,
+.sy-photo {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.sy-thanks-panel {
+	display: flex;
+	align-items: center;
+	gap: 1.75rem;
+	padding: 1.5rem 1.75rem;
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+	background-color: var( --color-surface-1 );
+}
+
+.sy-thanks-panel__value {
+	font-size: 3.5rem;
+	font-weight: 800;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.sy-thanks-panel__words {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+}
+
+.sy-thanks-panel__line {
+	font-size: 1.125rem;
+}
+
+.sy-thanks-panel__sent {
+	color: var( --color-subtle );
+}
+
+.sy-photo__frame {
+	max-width: 60rem;
+	overflow: hidden;
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+}
+
+.sy-photo__canvas {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.sy-photo__status {
+	align-self: center;
+	color: var( --color-subtle );
+}
+
+.sy-fineprint {
+	max-width: 47.5rem;
+	color: var( --color-subtle );
+	font-size: 0.875rem;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+
+.sy-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.25rem;
+}
+
+/* A button is the element itself, or the link a Lua span wraps. */
+.sy span.sy-button {
+	display: contents;
+}
+
+.sy .sy-button,
+.sy span.sy-button > a {
+	display: inline-block;
+	padding: 0.75rem 1.375rem;
+	border: var( --border-base );
+	border-radius: 4px;
+	background: transparent;
+	color: var( --color-emphasized );
+	font: inherit;
+	font-size: 1.125rem;
+	font-weight: 500;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color var( --transition-hover ), border-color var( --transition-hover );
+}
+
+/* The external-link rule at the top takes this padding away: put it back. */
+.sy .sy-buttons span.sy-button > a.external {
+	padding-inline-end: 1.375rem;
+}
+
+.sy .sy-button--primary,
+.sy span.sy-button--primary > a {
+	border-color: var( --border-color-progressive );
+	background-color: var( --background-color-progressive );
+	color: var( --color-inverted-primary );
+}
+
+.sy .sy-button:hover,
+.sy span.sy-button > a:hover {
+	border-color: var( --color-emphasized );
+	color: var( --color-emphasized );
+	text-decoration: none;
+}
+
+.sy .sy-button--primary:hover,
+.sy span.sy-button--primary > a:hover {
+	border-color: var( --border-color-progressive--hover );
+	background-color: var( --background-color-progressive--hover );
+	color: var( --color-inverted-primary );
+}

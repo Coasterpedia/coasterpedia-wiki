@@ -1,0 +1,38 @@
+/* Module:Segmented/styles.css
+ *
+ * Switchable panels (DR-005). The options' look is the t-segmented primitive in
+ * Common.css; this lays out the labels without JS and swaps them for the
+ * tablist once Gadget:Segmented has wired it. The tablist is inserted inside
+ * .mw-parser-output, so this stylesheet reaches it. */
+
+/* Without JS each label heads its panel. */
+.cp-segmented__label {
+	margin: var( --space-lg ) 0 var( --space-sm );
+	color: var( --color-emphasized );
+	font-size: var( --font-size-large );
+	font-weight: var( --font-weight-bold );
+}
+
+.cp-segmented__panel:first-child > .cp-segmented__label {
+	margin-top: 0;
+}
+
+/* With JS the selected option names the panel, so the label would say it twice. */
+.cp-segmented--ready > .cp-segmented__panel > .cp-segmented__label {
+	display: none;
+}
+
+.cp-segmented__tabs {
+	margin-bottom: var( --space-md );
+}
+
+/* Beside a heading the row already separates it from the panels. */
+.cp-segmented__slot .cp-segmented__tabs {
+	margin-bottom: 0;
+}
+
+/* The primitive sizes options at --font-size-small. Here the reader operates
+ * the control to reach content, and a control sits at 1rem. */
+.cp-segmented__tabs .t-segmented__option {
+	font-size: var( --font-size-small );
+}

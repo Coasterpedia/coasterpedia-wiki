@@ -1,0 +1,1 @@
+HotCat: easily add / remove / change a category on a page, with name suggestion

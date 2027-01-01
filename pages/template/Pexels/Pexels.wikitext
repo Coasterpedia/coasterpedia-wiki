@@ -1,0 +1,6 @@
+{{License card
+|image={{#if:{{{cc0|}}}|[[File:Public Domain logo.svg|40px|link=]]|[[File:WikimediaUI-Notice.svg|40px|link=]]}}
+|text=This file was taken from [https://www.pexels.com Pexels]. {{#if:{{{cc0|}}}|It is licensed under [https://creativecommons.org/publicdomain/zero/1.0/deed.en Creative Commons Zero (CC0)].|It is used under the [https://www.pexels.com/license/ Pexels License]. You can use and change it for free, but you can't sell copies you haven't changed or share it on another photo site.}} {{#if:{{{1|}}}|Link: {{{1}}}.|}}
+}}<includeonly>[[Category:Pictures taken from Pexels]]</includeonly><noinclude>
+Use <code><nowiki>{{Pexels|link}}</nowiki></code> for a photo under the Pexels License, which is what Pexels shows for most photos. Add <code><nowiki>|cc0=yes</nowiki></code> only when the photo's Pexels page says CC0.
+[[Category:Image notice templates]]</noinclude>

@@ -1,0 +1,146 @@
+/* Module:OnThisDay/styles.css
+ *
+ * A day's openings and closings beside its month: the day pages, the main
+ * page's card (the rows alone) and Attractions by year's By day. Citizen's
+ * tokens only.
+*/
+
+.cp-otd__sub {
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+/* The list is the section, so it goes unframed; the calendar is a control and
+ * keeps its edge. */
+.cp-otd {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr ) 20rem;
+	column-gap: var( --space-xxl );
+	row-gap: var( --space-lg );
+	align-items: start;
+	margin-top: var( --space-md );
+}
+
+.cp-otd__head {
+	display: flex;
+	align-items: baseline;
+	gap: var( --space-sm );
+	margin-bottom: var( --space-xs );
+}
+
+.cp-otd__date {
+	color: var( --color-emphasized );
+	font-size: 1.125rem;
+	font-weight: 600;
+}
+
+/* One row per year. The year leads, at a fixed width, so the sentences start
+ * in one column; a divider parts the years and space parts one year's events. */
+.cp-otd__event {
+	display: grid;
+	grid-template-columns: 3.5em minmax( 0, 1fr );
+	column-gap: var( --space-md );
+	align-items: baseline;
+	padding: var( --space-sm ) 0;
+}
+
+.cp-otd__event + .cp-otd__event {
+	border-top: var( --border-base );
+}
+
+.cp-otd__event-year {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-otd__event-items {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xs );
+}
+
+.cp-otd__more {
+	margin-top: var( --space-sm );
+}
+
+.cp-otd__calendar {
+	padding: var( --space-sm ) var( --space-md ) var( --space-md );
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+	background-color: var( --color-surface-1 );
+}
+
+.cp-otd__calendar-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: var( --space-xs );
+}
+
+.cp-otd__calendar-month {
+	color: var( --color-emphasized );
+	font-weight: 600;
+}
+
+.cp-otd__calendar-step a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 var( --space-xs );
+}
+
+.cp-otd__calendar-grid {
+	display: grid;
+	grid-template-columns: repeat( 7, minmax( 0, 1fr ) );
+	gap: 4px;
+}
+
+.cp-otd__calendar-day {
+	display: flex;
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-otd__calendar-day a,
+.cp-otd__calendar-day--current {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	justify-content: center;
+	min-height: 40px;
+	border-radius: var( --border-radius-base );
+}
+
+.cp-otd__calendar-day a {
+	transition: background-color var( --transition-hover );
+}
+
+.cp-otd__calendar-day a:hover {
+	background-color: var( --color-surface-2 );
+	text-decoration: none;
+}
+
+/* Which day: round, in the accent, as t-pagenav marks the current page. */
+.cp-otd__calendar-day--current {
+	border-radius: 9999px;
+	background-color: var( --color-progressive );
+	color: var( --color-inverted-fixed );
+	font-weight: 600;
+}
+
+.cp-otd__calendar-foot {
+	margin-top: var( --space-sm );
+	padding-top: var( --space-sm );
+	border-top: var( --border-base );
+}
+
+/* The calendar drops under the list. */
+@media ( max-width: 719px ) {
+	.cp-otd {
+		grid-template-columns: minmax( 0, 1fr );
+	}
+
+	.cp-otd__calendar-day a,
+	.cp-otd__calendar-day--current {
+		min-height: 44px;
+	}
+}

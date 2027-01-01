@@ -1,0 +1,8 @@
+{{#invoke:Navpills|pagenav
+|text1 = Coasters
+|page1 = Coasterpedia:Guide to coaster types
+|text2 = Rides
+|page2 = Coasterpedia:Guide to ride types
+|text3 = Water slides
+|page3 = Coasterpedia:Guide to water slides
+}}<noinclude>[[Category:Side notice templates]]</noinclude>

@@ -1,0 +1,9 @@
+<div class="cp-article-creator" data-kind="other">
+{{create header|subject}}
+<p style="text-align:center">'''What is the name of the article?'''</p>
+<inputbox>
+ type=create
+ preload=Template:CreateArticleOther
+</inputbox>
+</div>
+[[Category:Article Creation]]

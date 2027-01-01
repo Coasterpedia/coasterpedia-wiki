@@ -1,0 +1,1 @@
+<noinclude>{{/doc}}</noinclude><includeonly><div class="cp-module-page"><div class="attractionBrowser" data-config="{{{1|coasters}}}">{{#invoke:AttractionBrowser|getConfig|config_name={{{1|coasters}}}}}</div></div>[[Category:Browser]]</includeonly>

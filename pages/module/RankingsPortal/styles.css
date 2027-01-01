@@ -1,0 +1,446 @@
+/* Module:RankingsPortal/styles.css
+ *
+ * Layout and the card frame. The photo placeholder and the type colours are
+ * primitives from Common.css, and every colour, space and size below is one of
+ * Citizen's tokens. Nothing here restates a token and nothing here declares a
+ * palette.
+ *
+ * TemplateStyles is prefixed .mw-parser-output, which is fine: every element
+ * this styles is wikitext the module emitted. It is also sanitised, so there
+ * are no url() values here -- the placeholder's icon is painted by Common.css
+ * for exactly that reason.
+ *
+ * TYPE IS A FILL, STATUS IS AN OUTLINE. The rule under each photo is the only
+ * colour that says which kind of thing the card is about, it is always a fill,
+ * and the section heading writes the word beside the same colour -- so nothing
+ * on this page is told apart by colour alone. That is what lets the park use
+ * Citizen's accent green at all. */
+
+.cp-rank {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xl );
+}
+
+/* The control itself is .t-pagenav, in Common.css, because Module:RankingsTable
+   draws the same one and TemplateStyles cannot reach across modules. */
+.cp-rank__nav {
+	margin-block-end: calc( -1 * var( --space-xs ) );
+}
+
+/* ── Section head ─────────────────────────────────────────────────────────
+ * A square mark and the word. 4px radius: this names a thing, not a state. */
+
+.cp-rank__section-head {
+	display: flex;
+	align-items: center;
+	gap: var( --space-xs );
+	margin-block-end: var( --space-md );
+}
+
+.cp-rank__mark {
+	flex-shrink: 0;
+	width: 0.7em;
+	height: 0.7em;
+	/* 2px, as every other type swatch: at this size 4px reads as a disc. */
+	border-radius: 2px;
+}
+
+.cp-rank__mark--coaster { background-color: var( --t-type-coaster ); }
+.cp-rank__mark--slide { background-color: var( --t-type-slide ); }
+.cp-rank__mark--ride { background-color: var( --t-type-ride ); }
+.cp-rank__mark--park { background-color: var( --t-type-park ); }
+
+.cp-rank__section-label {
+	font-size: var( --font-size-large );
+	font-weight: var( --font-weight-semi-bold );
+	color: var( --color-emphasized );
+}
+
+/* ── Grid ─────────────────────────────────────────────────────────────────
+ * Four across, two on a phone: the headline cards are four once the hero has
+ * taken its records, and eight without one, so neither count leaves an orphan.
+ * auto-fill gave three at common widths and stranded the fourth on a row of
+ * its own. */
+
+.cp-rank__grid {
+	display: grid;
+	grid-template-columns: repeat( 4, minmax( 0, 1fr ) );
+	gap: var( --space-md );
+}
+
+/* ── Card ─────────────────────────────────────────────────────────────────
+ * The frame the rest of the site wears: a border, the medium radius and one
+ * background step -- the main page's .home-card and Module:CountryPage's tiles.
+ *
+ * Module:CountryPage's record cards ARE these: it emits .cp-rank__card and
+ * .cp-rank__hero and loads this stylesheet, so a change here reaches every
+ * country page too.
+ *
+ * Declared here rather than borrowed. The class was .t-card, which is defined
+ * in Module:Card/styles.css, and TemplateStyles only reaches the page when its
+ * own module runs -- so the portal was emitting a class with nothing behind it
+ * and the cards came out unframed. .t-card also carries no background, and a
+ * card on this wiki is --color-surface-1.
+ *
+ * overflow: clip so the photo and the type rule are cut to the corners. One
+ * frame deep: nothing inside a card draws another border. */
+
+.cp-rank__card,
+.cp-rank__hero {
+	display: flex;
+	flex-direction: column;
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+	overflow: clip;
+	background-color: var( --color-surface-1 );
+}
+
+.cp-rank__photo {
+	position: relative;
+	height: 9.5rem;
+	overflow: hidden;
+	background-color: var( --color-surface-2 );
+	/* The placeholder glyph is sized from here; 40% is the primitive's
+	   default and this box is wide enough to want it smaller. */
+	--t-photo-placeholder-size: 28%;
+}
+
+.cp-rank__photo .cp-rank__img img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* The rule is the type fill. 3px, under the photo rather than over it, where
+   it also separates the picture from the words. */
+.cp-rank__rule {
+	height: 3px;
+	flex-shrink: 0;
+}
+
+.cp-rank__card--coaster .cp-rank__rule,
+.cp-rank__hero.cp-rank__card--coaster .cp-rank__rule { background-color: var( --t-type-coaster ); }
+.cp-rank__card--slide .cp-rank__rule { background-color: var( --t-type-slide ); }
+.cp-rank__card--ride .cp-rank__rule { background-color: var( --t-type-ride ); }
+.cp-rank__card--park .cp-rank__rule { background-color: var( --t-type-park ); }
+
+/* The stack is record, figure, holder, place. Four registers on purpose: the
+   record is the WAY IN, the figure is the FACT, the holder is a NAME and the
+   place is CONTEXT. One size and one colour for all
+   of them is what made the card read as a paragraph of grey.
+   Module:CountryPage's record cards are spaced this way for the same reason. */
+.cp-rank__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	padding: var( --space-md );
+}
+
+/* The record this card is about, as the link to its ranking. Reading size and
+   first in the stack: at the label size it was the smallest text on the card,
+   under a much larger link to the attraction, and the attraction got the
+   click. The weight is what sets it apart from the holder below. */
+.cp-rank__record,
+.cp-rank__hero-record,
+.cp-rank__row-record {
+	font-size: var( --font-size-medium );
+	font-weight: var( --font-weight-medium );
+}
+
+/* The figure, at the size the record deserves: this is what the card is about.
+   Same treatment as Module:CountryPage's record cards, which are the same
+   object.
+
+   The unit recedes rather than the number growing away from it -- the pair is
+   Module:Infobox's .cp-value / .cp-unit, written by Module:RankingsFormat, and
+   Gadget:UnitSelect rewrites the two spans in place, so "162 m" becomes "531
+   ft" without either size changing. Tabular figures so a column of cards lines
+   up; the tighter tracking is the display register, as h1 has. */
+.cp-rank__value {
+	margin-block-start: var( --space-xxs );
+	color: var( --color-emphasized );
+	font-size: var( --font-size-xxx-large );
+	font-weight: var( --font-weight-semi-bold );
+	line-height: var( --line-height-xxx-large );
+	letter-spacing: var( --letter-spacing-display );
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-rank__value .cp-unit {
+	color: var( --color-subtle );
+	font-size: var( --font-size-medium );
+	font-weight: var( --font-weight-normal );
+	letter-spacing: normal;
+}
+
+/* Who holds it. A link, at reading size. */
+.cp-rank__holder {
+	margin-block-start: var( --space-sm );
+	min-width: 0;
+	font-size: var( --font-size-medium );
+}
+
+.cp-rank__meta {
+	font-size: var( --font-size-small );
+	color: var( --color-subtle );
+}
+
+/* An absent record keeps the em dash at the figure's size, so the card is the
+   same height as the ones beside it and the grid does not ripple. */
+.cp-rank__value--absent {
+	color: var( --color-subtle );
+	font-weight: var( --font-weight-normal );
+}
+
+.cp-rank__absent {
+	margin-block-start: var( --space-xs );
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+	line-height: var( --line-height-small );
+}
+
+/* ── Hero ─────────────────────────────────────────────────────────────────
+ * One attraction that holds several of the group's records: its photograph
+ * once, with the records listed beside it. The alternative is the same picture
+ * three or four times, which is what the page it replaces does. */
+
+.cp-rank__hero {
+	margin-block-end: var( --space-md );
+}
+
+.cp-rank__hero-inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+}
+
+.cp-rank__hero-inner .cp-rank__photo {
+	flex: 1 1 22rem;
+	height: auto;
+	min-height: 14rem;
+}
+
+.cp-rank__hero-body {
+	flex: 1 1 20rem;
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xxs );
+	padding: var( --space-md );
+}
+
+
+.cp-rank__hero-name {
+	font-size: var( --font-size-x-large );
+	font-weight: var( --font-weight-semi-bold );
+	color: var( --color-emphasized );
+	line-height: 1.375;
+}
+
+.cp-rank__hero-lede {
+	margin-block: var( --space-xs ) 0;
+	color: var( --color-base );
+}
+
+/* The held records as rows of record and figure, the shape the list below
+   uses, so a record in the hero and a record on a shelf read the same way.
+   Dividers rather than space: four figures at this size need the rule to
+   say which name each belongs to. */
+.cp-rank__hero-list {
+	margin-block-start: var( --space-sm );
+}
+
+.cp-rank__hero-row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var( --space-md );
+	padding-block: var( --space-xs );
+	border-block-start: var( --border-subtle );
+}
+
+.cp-rank__hero-row .cp-rank__value {
+	margin-block-start: 0;
+	font-size: var( --font-size-x-large );
+	line-height: 1.375;
+	white-space: nowrap;
+}
+
+.cp-rank__empty {
+	color: var( --color-subtle );
+}
+
+/* ── Shelves ──────────────────────────────────────────────────────────────
+ * Every record that is not a headline: a row each, under the set it names.
+ * A list read row by row that is the section, so it carries no frame --
+ * heading, then dividers between rows, the lowest rungs that work. */
+
+.cp-rank__shelf-label {
+	margin-block: var( --space-lg ) var( --space-xs );
+	color: var( --color-emphasized );
+	font-size: var( --font-size-medium );
+	font-weight: var( --font-weight-semi-bold );
+}
+
+/* An unheaded shelf -- the slides -- straight after cards or a hero. */
+.cp-rank__grid + .cp-rank__list,
+.cp-rank__hero + .cp-rank__list {
+	margin-block-start: var( --space-lg );
+}
+
+.cp-rank__list {
+	border-block-end: var( --border-subtle );
+}
+
+/* Thumbnail, record, figure, holder, place. The thumbnail and record columns
+   are fixed so the record names start at one edge and the figures line up
+   down every shelf on the page, not just within one. Placed by line number:
+   the sanitiser is not known to accept grid-template-areas. */
+.cp-rank__row {
+	display: grid;
+	grid-template-columns: 4.5rem 14rem 8rem minmax( 0, 1fr ) minmax( 0, 1.3fr );
+	align-items: center;
+	column-gap: var( --space-md );
+	padding-block: var( --space-xs );
+	border-block-start: var( --border-subtle );
+}
+
+.cp-rank__thumb { grid-column: 1; grid-row: 1; }
+.cp-rank__row-record { grid-column: 2; grid-row: 1; }
+.cp-rank__row-value { grid-column: 3; grid-row: 1; }
+.cp-rank__row-holder { grid-column: 4; grid-row: 1; }
+.cp-rank__row-meta { grid-column: 5; grid-row: 1; }
+
+/* The figure, right-aligned so the digits stack. Smaller than a card's: a row
+   is one fact among many, and the record name carries the scan. */
+.cp-rank__row-value {
+	justify-self: end;
+	color: var( --color-emphasized );
+	font-size: var( --font-size-large );
+	font-weight: var( --font-weight-semi-bold );
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.cp-rank__row-value .cp-unit {
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+	font-weight: var( --font-weight-normal );
+}
+
+.cp-rank__row-holder {
+	min-width: 0;
+	font-size: var( --font-size-medium );
+}
+
+.cp-rank__row-meta {
+	min-width: 0;
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+/* Square, 4px: a photo is a thing. Fixed and always drawn, the placeholder
+   standing in, so the column never comes and goes. Clips, so the site's hover
+   zoom stays inside it (Common.css, "Photo hover zoom"). */
+.cp-rank__thumb {
+	position: relative;
+	width: 4.5rem;
+	height: 3rem;
+	overflow: hidden;
+	border-radius: var( --border-radius-base );
+	background-color: var( --color-surface-2 );
+	--t-photo-placeholder-size: 50%;
+}
+
+.cp-rank__thumb > span,
+.cp-rank__thumb a {
+	display: block;
+	height: 100%;
+}
+
+.cp-rank__thumb img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* ── Also ranked ──────────────────────────────────────────────────────────
+ * Records kept by hand on their own pages: named and linked, no figure. */
+
+.cp-rank__also {
+	margin-block: var( --space-md ) 0;
+	font-size: var( --font-size-medium );
+}
+
+.cp-rank__also-label {
+	color: var( --color-subtle );
+}
+
+/* ── Feedback ─────────────────────────────────────────────────────────────
+ * Two sentences a reader acts on, so reading size and full contrast, not the
+ * subtle small print of the source line. Space and a divider set it apart
+ * from the last section; no frame. */
+.cp-rank__feedback {
+	margin-block-start: var( --space-xl );
+	padding-block-start: var( --space-md );
+	border-block-start: var( --border-base );
+	font-size: var( --font-size-medium );
+}
+
+.cp-rank__feedback p {
+	margin: 0;
+}
+
+.cp-rank__feedback p + p {
+	margin-block-start: var( --space-xs );
+}
+
+/* ── Narrow ───────────────────────────────────────────────────────────────
+ * The hero stacks on its own through flex-wrap. Below the grid's floor the
+ * cards are already one column, so the only thing left to do is give the hero
+ * photo less height when it is above the text rather than beside it. */
+
+@media screen and ( max-width: 640px ) {
+	.cp-rank__hero-inner .cp-rank__photo {
+		min-height: 11rem;
+	}
+}
+
+/* A row too narrow for five columns runs to three lines beside its thumbnail:
+   record and figure, then holder, then place. 760px rather than the hero's
+   640: below it the holder and place columns are under 10rem each and wrap
+   every name. */
+@media screen and ( max-width: 760px ) {
+	.cp-rank__grid {
+		grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+		gap: var( --space-sm );
+	}
+
+	.cp-rank__photo {
+		height: 6.5rem;
+	}
+
+	.cp-rank__row {
+		grid-template-columns: 4rem minmax( 0, 1fr ) auto;
+		row-gap: 2px;
+		column-gap: var( --space-sm );
+		align-items: baseline;
+	}
+
+	.cp-rank__thumb {
+		grid-row: 1 / span 3;
+		align-self: start;
+		width: 4rem;
+	}
+
+	.cp-rank__row-holder {
+		grid-column: 2 / span 2;
+		grid-row: 2;
+	}
+
+	.cp-rank__row-meta {
+		grid-column: 2 / span 2;
+		grid-row: 3;
+	}
+}

@@ -1,0 +1,18 @@
+<div class="cp-article-creator" data-kind="attraction" data-option="alpine">
+{{create header|alpine coaster|commonnames=yes}}
+<p style="text-align:center">'''What is the name of the Alpine Coaster?'''</p>
+<inputbox>
+ type=create
+ break=no
+ preload=Template:CreateArticleAlpineCoaster
+ preloadparams[]=
+ preloadparams[]=
+ preloadparams[]=
+ preloadparams[]=
+ preloadparams[]=
+ preloadparams[]=
+ useve=true
+ summary=Created with Article Creator
+</inputbox>
+</div>
+[[Category:Article Creation]]

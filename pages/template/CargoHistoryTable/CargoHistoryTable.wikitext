@@ -1,0 +1,11 @@
+{{#cargo_declare:
+_table = History
+|Type = String(size=10;allowed values=name, owner, operator)
+|Name = String
+|Start = Start date
+|End = End date
+|Position = Integer
+|LocationOrdering = Integer
+}}
+<noinclude>
+An empty template just to define a Cargo table, do not delete</noinclude>

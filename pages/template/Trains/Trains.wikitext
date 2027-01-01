@@ -1,0 +1,62 @@
+<onlyinclude>{{#invoke:Trains|main|Ordering={{#vardefineecho:cpTrainsN|{{#expr:{{#var:cpTrainsN}}+1}}}}}}</onlyinclude>
+{{/doc}}
+<noinclude>
+{{#cargo_declare:_table=Trains
+|Ordering=Integer
+|Vehicle=String (allowed values=train,car)
+|Vehicle_Count=Integer
+|Cars_Per_Train=Integer
+|Riders_Per_Row=Integer
+|Rows_Per_Car=Integer
+|Front_Car_Rows=Integer
+|Back_Car_Rows=Integer
+}}
+<templatedata>
+{
+	"params": {
+		"type": {
+			"label": "Trains or cars",
+			"description": "Must be either \"train\" or, if the coaster only has single cars,  \"car\"",
+			"type": "string",
+			"default": "train",
+			"suggestedvalues": [
+				"train",
+				"car"
+			]
+		},
+		"no/trains": {
+			"label": "Number of trains",
+			"description": "For roller coasters that operate single cars, leave this field blank",
+			"type": "number"
+		},
+		"no/cars": {
+			"label": "Number of cars",
+			"description": "On roller coasters with multi-car trains, this is the number of cars per train. On coasters with single cars, this is the total number of cars. If unknown, leave blank.",
+			"type": "number"
+		},
+		"across": {
+			"label": "Riders per row",
+			"description": "Number of riders in each row",
+			"type": "number"
+		},
+		"rows": {
+			"label": "Number of rows",
+			"description": "Number of rows per car",
+			"type": "number"
+		},
+		"front car rows": {
+			"label": "Front car rows (if different)",
+			"description": "Number of rows in front car. Only use if this is different to the number of rows in the other cars of the train.",
+			"type": "number"
+		},
+"back car rows": {
+	"label": "Back car rows (if different)",
+	"description": "Number of rows in the back car. Only use if this is different to the number of rows in the other cars of the train. Can be used together with front car rows.",
+	"type": "number"
+}
+	},
+	"description": "Decscribes the layout of the vehicles used by the roller coaster",
+	"format": "block"
+}
+</templatedata>
+</noinclude>

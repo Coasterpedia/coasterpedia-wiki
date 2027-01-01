@@ -1,0 +1,79 @@
+<includeonly><templatestyles src="Template:No article text/styles.css"/><div class="mw-parser-output"><div class="noarticletext"><div class="noarticletext-header"><div class="noarticletext-404">404</div>
+<div class="noarticletext-title">This page does not exist</div>
+</div>
+</div>
+
+{{#if:{{{nopermission|}}}
+|<nowiki/>
+{{card
+ |title1=The article that you're looking for doesn't exist.
+ |text1=<nowiki/>
+There is currently no text in this page. You can [[Special:Search/{{PAGENAME}}|search for this page title]] in other pages, or <span class="plainlinks">[{{fullurl:{{#Special:Log}}|page={{FULLPAGENAMEE}}}} search the related logs]</span>.
+}}
+|<nowiki/>
+{{card
+ |title1=The article that you're looking for doesn't exist.
+ |text1=<nowiki/>
+There is currently no text in this page. You can [[Special:Search/{{PAGENAME}}|search for this page title]] in other pages, <span class="plainlinks">[{{fullurl:{{#Special:Log}}|page={{FULLPAGENAMEE}}}} search the related logs]</span>.
+ |bottom1=<nowiki/>
+* Before you create an article, you should read [[Coasterpedia:Manual_of_Style|this guide]].
+* New to Coasterpedia? See our [[Help:Editing/Your first edit|your first edit]] page for everything you need to know to get started.
+* Need interactive help? You can ask questions on our [https://discord.gg/NSr45wb Discord]!
+}}}}<!--
+
+Actions
+
+-->{{#if:{{{nopermission|}}}
+|<h1 class="subheader">Maybe {{PAGENAME}} should be on the wiki?</h1>{{card
+ |column=3
+ |title1=Help us out!
+ |text1=<nowiki/>
+'''Make an account!'''
+
+You would need an account make edits on Coasterpedia. It is simple to create one, and you will be good to go!
+ |pagelink1={{fullurl:Special:CreateAccount|returnto={{FULLPAGENAMEE}}}}
+ |pagetext1=Create account
+ |colorbgbutton1=#36c
+ |title2=I have an account.
+ |text2=<nowiki/>
+'''Maybe you are not logged in?''' 
+
+We prepared a button for you to log straight back in! Once you logged in this page should look different.
+ |pagelink2={{fullurl:Special:UserLogin|returnto={{FULLPAGENAMEE}}}}
+ |pagetext2=Log in
+ |colorbgbutton2=36c
+ |title3=Need more help?
+ |text3=<nowiki/>
+'''Chat with us on Discord!''' 
+
+If you need any help or just want to hang out with us, we are happy to chat with you in the ''#wiki'' channel in our Discord!
+ |pagelink3=https://discord.gg/NSr45wb
+ |pagetext3=Contact us
+ |colorbgbutton3=#7289DA
+}}
+|<h2 class="subheader">There are different ways to edit Coasterpedia:</h2>{{card
+ |column=3
+ |title1=Sandbox
+ |text1=<nowiki/>
+'''Ready to try editing?'''
+
+You can experiment in your own sandbox to get a feel for editing Coasterpedia. This is a great place to start without affecting live articles.
+ |pagelink1={{fullurl:Special:MyPage/Sandbox|action=edit}}
+ |pagetext1=Start editing
+ |colorbgbutton1=#EF6C00
+ |colortext=#fff
+ |title2=Improve
+ |text2=<nowiki/>
+'''Coasterpedia needs your help.''' 
+
+Pick small editing tasks from a list, such as fixing spelling and grammar. Learn by making improvements to existing articles.
+ |pagelink2={{fullurl:Help:Contents}}
+ |pagetext2=Start helping
+ |colorbgbutton2=#2E7D32
+ |title3=Create
+ |text3=<nowiki/>
+'''If you already have experience with editing,''' you can click the create button to create a page for ''{{PAGENAME}}''. Thank you for contributing to Coasterpedia!
+ |pagelink3={{fullurl:{{FULLPAGENAME}}|action=edit}}
+ |pagetext3=Start creating
+ |colorbgbutton3=#1565C0
+}}}}</div></includeonly><noinclude>{{/doc}}</noinclude>

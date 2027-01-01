@@ -1,0 +1,330 @@
+/*
+ * infobox-map-styles.css  →  MediaWiki:Gadget-infobox-map-styles.css (packaged)
+ *
+ * The infobox map's own layout. Everything it shares with Coasterpedia:Map --
+ * the type palette, the fullscreen overlay, Leaflet's controls, the tooltip --
+ * is in map-chrome-styles.css, and the two controls are .t-facet and
+ * .t-segmented from ext.gadget.cp-primitives.
+ *
+ * These styles are a GADGET stylesheet, not the infobox's TemplateStyles, for
+ * the usual two reasons: TemplateStyles is sanitised (what it makes of
+ * backdrop-filter and color-mix is still unknown, and a rejected declaration is
+ * dropped silently), and the map's DOM is built by the gadget after parse. The
+ * same conclusion the Attractions Browser reached.
+ *
+ * ── The controls sit ON the map ─────────────────────────────────────────────
+ *
+ * They used to be a band above it, separated by a divider, which put a 1px
+ * hairline between the controls and the thing they control and left them
+ * reading as a third stripe of infobox. Now they are absolutely positioned over
+ * the canvas, which grows by their height so nothing is lost.
+ *
+ * Nothing is painted behind them. Frosting was tried and does not work here:
+ * --color-surface-0 and both basemaps sit close enough in luminance that a tint
+ * heavy enough to hold the text is indistinguishable from an opaque slab, so
+ * the blur is paid for and the map still does not read as continuing
+ * underneath. .t-facet and .t-segmented are already opaque, so the text is
+ * legible by construction and the tiles running to the edge do the tying.
+ *
+ * ── Two layouts, and the CSS decides which ──────────────────────────────────
+ *
+ * Wide: a band along the top, where it fits on one line anyway.
+ * Narrow: a column down the right, because vertical space is the scarce one on
+ * a short wide map and horizontal space is not.
+ *
+ * The test is a CONTAINER QUERY on the map's own width, not the infobox's
+ * classes. Keying on an infobox class looked right and covered almost nothing:
+ * the ordinary park box is a plain .infobox capped at 400px, so it is narrow
+ * and carries no modifier to key on. The map's width is what the question was
+ * actually about, and asking it directly covers the sidebar box, a phone and
+ * the fullscreen overlay without naming any of them.
+ *
+ * The gadget is still not told which. --cp-imap-fit carries the answer back to
+ * the JS, which needs it only to know which edge fitBounds should keep clear.
+ * It lives on .cp-imap-inner rather than .cp-imap because a container cannot be
+ * styled by a query against itself.
+ */
+
+.cp-imap {
+	background: var( --color-surface-0 );
+	color: var( --color-base );
+	/* The query container. inline-size only: the block axis still sizes from
+	   the content, which is what lets the auto-height vertical layout take its
+	   height from the canvas. */
+	container-type: inline-size;
+	container-name: cp-imap;
+}
+
+/* No height on .cp-imap itself. It gets one where a definite height actually
+   exists -- the infobox's own stylesheet forces `.infobox__map > div` to 100%
+   in the narrow map column, and .cp-map-is-fullscreen sets it in the overlay --
+   and stays auto in the vertical layout, where the canvas is what sets the
+   height. A blanket `height: 100%` here resolved against an ancestor and
+   stretched the map to the height of the whole infobox.
+
+   --cp-imap-fit is read by infobox-map-layer.js's fitPadding(); it sits here
+   rather than on .cp-imap because a container cannot be styled by a query
+   against itself. */
+.cp-imap-inner {
+	--cp-imap-fit: top;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+/* ── The control block ────────────────────────────────────────────────────
+   Neither layout fills its edge, so the block must not swallow clicks meant
+   for the map beside it. */
+
+.cp-imap-bar {
+	position: absolute;
+	z-index: 1001;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-xxs ) var( --space-xs );
+	padding: var( --space-xs );
+	pointer-events: none;
+}
+
+.cp-imap-bar > * {
+	pointer-events: auto;
+}
+
+/* The legend control in the Leaflet stack hides the whole block. Nothing here
+   re-fits the map: the reader cleared the corner to see what was under it, and
+   moving the map at that moment would undo exactly that. */
+.cp-imap[ data-legend-hidden ] .cp-imap-bar {
+	display: none;
+}
+
+/* A disc, because it is a picture of an L.circleMarker and a key that does not
+   look like the thing it keys is a weaker key. The radius rule -- full radius
+   is state, 4px is a thing -- governs the shape of a CONTROL; this is a
+   depiction inside one.
+
+   Note .cp-atlas-swatch deliberately stays square: there the swatch keys the
+   stacked composition bar directly beneath it, which is made of rectangles. */
+.cp-imap-swatch {
+	width: 10px;
+	height: 10px;
+	flex: none;
+	border-radius: 50%;
+}
+
+/* A park's mark is a square (map-chrome.js squareMarker), so its key is one --
+   9px, the disc's area. The shape is what separates park green from ride
+   orange, so the key has to carry it too. */
+.cp-imap-swatch--park {
+	width: 9px;
+	height: 9px;
+	border-radius: 1px;
+}
+
+.cp-imap .t-facet[ aria-pressed='false' ] .cp-imap-swatch {
+	opacity: 0.35;
+}
+
+/* The component animates a chip between its old and new width (map-chrome.js
+   animateWidths). The primitive's own transitions are restated because this
+   shorthand replaces them. Overflow hidden would otherwise let a crowded row
+   shrink a chip below its text. */
+.cp-imap-facets > .t-facet,
+.cp-imap-facets > .t-chip {
+	flex-shrink: 0;
+	box-sizing: border-box;
+	overflow: hidden;
+	white-space: nowrap;
+	transition:
+		width var( --transition-duration-medium ) var( --transition-timing-function-ease ),
+		border-color var( --transition-hover ),
+		color var( --transition-hover ),
+		background-color var( --transition-hover );
+}
+
+/* ── Wide: the band along the top ─────────────────────────────────────────
+   The facets group takes the slack, which puts the status control at the far
+   end when the two share a line, and at the START of its own line when it
+   wraps. An `auto` margin on the status cannot tell those two cases apart. */
+
+.cp-imap-bar {
+	inset: 0 0 auto;
+}
+
+.cp-imap-facets {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-xxs ) var( --space-xs );
+	flex: 1 1 auto;
+}
+
+/* Leaflet's corners clear the band. Two classes beats .leaflet-top's one, which
+   is what keeps this from losing on source order to the leaflet.css
+   ensureLeaflet() appends after ResourceLoader has placed this file. */
+.cp-imap .leaflet-top {
+	top: var( --cp-imap-bar-h, 0px );
+}
+
+/* ── Narrow: the column down the right ────────────────────────────────────
+   480px, comfortably above the 400px an ordinary .infobox is capped at and
+   below anything the vertical layout gives the map.
+
+   Every rule inside keeps its `.cp-imap ` prefix. A container query adds no
+   specificity of its own, so a bare `.leaflet-top` in here would still lose to
+   `.cp-imap .leaflet-top` above it -- and to leaflet.css, which ensureLeaflet()
+   appends after this file. */
+
+@container cp-imap ( max-width: 480px ) {
+	.cp-imap-inner {
+		--cp-imap-fit: right;
+		/* Zero the band's height rather than restating the canvas's flex here.
+		   The canvas rule is further down the file at equal specificity, so an
+		   override inside this block loses on source order -- which is what
+		   made the column's map 250px + the block's height, and shrink by that
+		   much the moment the map key was hidden. Feeding the calc a nought
+		   settles it wherever either rule sits. */
+		--cp-imap-bar-h: 0px;
+	}
+
+	.cp-imap-bar {
+		inset: 0 0 auto auto;
+		/* column-REVERSE: the status control leads, because it is the coarser
+		   filter -- what is on the map at all -- and the types refine it.
+		   Reversing the container rather than re-ordering the children keeps
+		   .cp-imap-facets in its own order, and keeps one DOM for both layouts,
+		   which is what lets the wide band go on reading facets-then-status as
+		   it always has. */
+		flex-direction: column-reverse;
+		align-items: flex-end;
+		flex-wrap: nowrap;
+		max-width: 100%;
+		max-height: 100%;
+		overflow: hidden;
+	}
+
+	.cp-imap-facets {
+		flex-direction: column;
+		align-items: flex-end;
+		flex: none;
+		gap: var( --space-xxs );
+	}
+
+	/* Mirrored, and at their own widths. Right-aligned pills with the swatch
+	   trailing put every swatch on one x and every label's right edge on
+	   another, because each label ends where its own swatch begins; only the
+	   counts go ragged, and a ragged edge of two-character numbers is not what
+	   "lead with the constant" exists to catch. Equal widths were tried first
+	   and left a wide gap between the short labels and their counts.
+
+	   row-reverse rather than a grid, because the label is a bare text node
+	   between the swatch and the count: an anonymous flex item can be
+	   re-ordered, an anonymous grid item cannot be placed. */
+	.cp-imap .t-facet,
+	.cp-imap .t-chip {
+		flex-direction: row-reverse;
+	}
+
+	/* Fullscreen would be under the column. It moves to the top-left stack in
+	   infobox-map-layer.js; this is the corner it left. */
+	.cp-imap .leaflet-top.leaflet-right {
+		display: none;
+	}
+
+	.cp-imap .leaflet-top {
+		top: 0;
+	}
+}
+
+/* ── One type ────────────────────────────────────────────────────────────
+   Nothing to filter, so this is a key, not a control, and it says so by not
+   being pressable. The band used to render nothing at all here, which is right
+   about the control and wrong about the colour: this is the one surface where
+   the type palette has no legend anywhere else.
+
+   The status control is a separate axis and does not affect this. It used to:
+   the key wanted one type AND no status, so a single-type scope with historic
+   rows -- a product page, typically -- got a lone round facet that promised a
+   toggle and then refused to switch off. The key lives inside .cp-imap-facets
+   for that reason too: it stands in for the facets, so it takes the slack they
+   would have taken and inherits the narrow column's mirroring.
+
+   It is .t-chip -- "one value in a row being scanned, neutral, never coloured,
+   never hoverable" is exactly the job, and the 4px that separates a thing from
+   a state comes with it. Two overrides, scoped to this surface the way the
+   primitives file says to vary one: inline-flex, because the swatch needs a
+   flex container and the narrow column mirrors it; and --font-size-small,
+   because t-chip's own x-small is a label size and this key would otherwise be
+   smaller than the facets it stands in for. */
+
+.cp-imap .t-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: var( --space-xxs );
+	padding: 4px var( --space-xs );
+	font-size: var( --font-size-small );
+	line-height: 1.375;
+}
+
+/* ── The canvas ──────────────────────────────────────────────────────────
+   250px matches the height the Cargo map used, so switching a page over does
+   not move everything below it. In the narrow column and in fullscreen the
+   canvas takes the space it is given instead.
+
+   The basis has to carry the 250, not `height`: `flex: 1` is `flex: 1 1 0%`,
+   and that zero basis beats any height in a column flex container, which
+   collapsed the map to 1px in the auto-height vertical layout.
+
+   Along the top the basis also carries the band's height, so the container ends
+   up exactly as tall as it was when the band was in flow and the page below it
+   does not move. Down the right the band costs no height at all, so it does
+   not. */
+
+.cp-imap-canvas {
+	flex: 1 1 calc( 250px + var( --cp-imap-bar-h, 0px ) );
+	min-height: 0;
+	background: var( --color-surface-0 );
+}
+
+/* Only when the filter has emptied the map. Without it a blank basemap reads
+   as broken rather than as filtered. Neutral on purpose: this reports the state
+   of the filter, not the state of a ride, so it takes none of the reserved
+   lifecycle colours. */
+.cp-imap-empty {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate( -50%, -50% );
+	z-index: 1000;
+	padding: var( --space-xs ) var( --space-sm );
+	border-radius: var( --border-radius-medium );
+	background: var( --color-surface-0 );
+	font-size: var( --font-size-small );
+	color: var( --color-subtle );
+}
+
+/* ── Fullscreen ──────────────────────────────────────────────────────────
+   map-chrome-styles.css owns the overlay; this is what the infobox map does
+   with the space it gains. The overlay is not the narrow column, so the band
+   goes back along the top -- which is correct: there is room for it there. */
+
+.cp-imap.cp-map-is-fullscreen {
+	height: 100%;
+}
+
+/* ── Tooltip ─────────────────────────────────────────────────────────────
+   The status line answers the question the hollow ring raises, so it is the
+   one line in the tooltip that is not secondary ink. */
+
+.leaflet-tooltip.cp-map-tip .cp-imap-state,
+.leaflet-popup.cp-map-pop .cp-imap-state {
+	color: var( --color-emphasized );
+	font-weight: var( --font-weight-medium );
+}
+
+.leaflet-tooltip.cp-map-tip .cp-imap-state.is-historic,
+.leaflet-popup.cp-map-pop .cp-imap-state.is-historic {
+	color: var( --color-subtle );
+	font-weight: var( --font-weight-normal );
+}

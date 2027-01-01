@@ -1,0 +1,5 @@
+{{coaster category}}
+{{#vardefine:subject|{{#switch:{{#explode:{{PAGENAME}}| |0}}|Amusement=amusement parks|Rides=rides|Water=water slides|#default={{lc:{{#explode:{{PAGENAME}}| |0}}}} coasters}}}}{{#vardefine:year|{{#explode:{{PAGENAME}}||-1}}}}<includeonly>The following {{#var:subject}} {{#ifeq:{{#explode:{{PAGENAME}}| |-3}}|closed|closed|opened}} in {{#var:year}}. {{#switch:{{#var:subject}}|amusement parks=See [[{{#var:year}}|everything in {{#var:year}}]], or every year in [[Attractions by year|attractions by year]].|#default=[[{{#var:year}} in {{#switch:{{#var:subject}}|water slides=water slides|rides=rides|#default=coasters}}]] tells the year's story, and [[Attractions by year|attractions by year]] has every other year.}}
+[[Category:{{#var:year}}| ]]
+[[Category:{{#var:subject}} by {{#ifeq:{{#explode:{{PAGENAME}}| |-3}}|closed|closing|opening}} year|{{#var:year}}]]</includeonly><noinclude>
+[[Category:Category text templates]]</noinclude>

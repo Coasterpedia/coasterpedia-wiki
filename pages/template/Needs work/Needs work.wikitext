@@ -1,0 +1,46 @@
+<includeonly>{{#invoke:NeedsWork|main}}</includeonly><noinclude>
+A patrol note on a talk page: an edit that was kept but needs finishing. The patrol tool writes these; you can also add one by hand.
+
+While it is open, the talk page is listed on [[Coasterpedia:Articles needing work]], in the hidden [[:Category:Articles needing work]] and one subcategory per reason, and logged-in editors see the note at the top of the article. Any logged-in editor who has fixed it can say so with "I've fixed it" on the article. That adds <code>|fixed=</code> and <code>|fixedby=</code> and a reply under the note, and the note reads "Being reviewed" until a patroller checks it. Patrollers and admins close it with "Mark done", which adds <code>|done=</code> and <code>|doneby=</code>, or send it back with "Not yet", which takes the fixed params out again. A done note stays on the talk page as a record.
+
+== Usage ==
+<pre>
+== Needs work (22 September 2026) ==
+{{Needs work
+|reason = citation, source
+|note   = The closing date is cited with a references group.
+|user   = ExampleEditor
+|revs   = 450259-465427
+|by     = Lachlan
+|date   = 2026-09-22
+}}
+</pre>
+
+; reason : One or more of, separated by commas: <code>citation</code>, <code>parameter</code>, <code>type</code>, <code>source</code>, <code>unconfirmed</code>, <code>wikitext</code>, <code>other</code>. The labels come from [[MediaWiki:Gadget-patrol-reasons.json]]. An unrecognised word counts as Other.
+; note : What needs doing, in a sentence.
+; user : Whose edit it was.
+; revs : The run of edits, as <code>from-to</code> revision ids; <code>0-to</code> for a new page.
+; by, date : Who added the note, and when (YYYY-MM-DD).
+; fixed, fixedby : Set by "I've fixed it": the date (YYYY-MM-DD) and who. Files the talk page in [[:Category:Articles needing work: Being reviewed]] as well.
+; done, doneby : Set by "Mark done".
+
+<templatedata>
+{
+	"description": "A patrol note: an edit that was kept but needs finishing. Lists the talk page on Articles needing work until marked done.",
+	"format": "block",
+	"params": {
+		"reason": { "label": "Reasons", "description": "Comma-separated: citation, parameter, type, source, unconfirmed, wikitext, other", "type": "string", "required": true },
+		"note": { "label": "Note", "description": "What needs doing", "type": "string" },
+		"user": { "label": "Editor", "description": "Whose edit it was", "type": "wiki-user-name" },
+		"revs": { "label": "Revisions", "description": "from-to revision ids; 0-to for a new page", "type": "string" },
+		"by": { "label": "Noted by", "type": "wiki-user-name" },
+		"date": { "label": "Date", "description": "YYYY-MM-DD", "type": "date" },
+		"fixed": { "label": "Fixed on", "description": "YYYY-MM-DD; set by I've fixed it", "type": "date" },
+		"fixedby": { "label": "Fixed by", "type": "wiki-user-name" },
+		"done": { "label": "Done on", "description": "YYYY-MM-DD; set by Mark done", "type": "date" },
+		"doneby": { "label": "Done by", "type": "wiki-user-name" }
+	}
+}
+</templatedata>
+[[Category:Maintenance templates|{{PAGENAME}}]]
+</noinclude>

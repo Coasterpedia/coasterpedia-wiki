@@ -1,0 +1,69 @@
+{{Infobox ride
+|image        = 
+|name         = Tai-Fun
+|park         = [[Prater]]
+|location     = Vienna, Vienna
+|country      = Austria
+|status       = defunct
+|opened       = 2015
+|closed       = 2016
+|cost         = 
+|manufacturer = [[Heinz Fähtz]]
+|builder      = 
+|designer     = 
+|product      = [[Matterhorn (Heinz Fähtz product)|Matterhorn]]
+|dimension1   = 18
+|dimension2   = 18.5
+|capacity     = 
+|riders/hour  = 
+|power        = 
+|height       = 
+|units=metric
+|category1    = Matterhorn
+}}{{infobox past
+ |park        = Sascha Ernst
+ |location    = Travelling
+ |country     = Germany
+ |opened      = 2011
+ |closed      = 2014
+ |cost        = 
+ |replaced    = 
+ |replacement = 
+}}
+{{infobox past
+ |park        = Hammer
+ |location    = Travelling
+ |country     = Germany
+ |opened      = 1992
+ |closed      = 2010
+ |cost        = 
+ |replaced    = 
+ |replacement = 
+}}
+{{infobox past
+ |park        = Eschenbacher
+ |location    = Travelling
+ |country     = Germany
+ |opened      = 1983
+ |closed      = 1991
+ |cost        = 
+ |replaced    = 
+ |replacement = 
+}}
+{{infobox past
+ |park        = Rosai
+ |location    = Travelling
+ |country     = Germany
+ |opened      = 1981
+ |closed      = 1983
+ |cost        = 
+ |replaced    = 
+ |replacement = 
+}}
+
+'''Tai-Fun''' was a [[Matterhorn]] built by German manufacturer [[Heinz Fähtz]] that was previously located at [[Prater]] in Vienna, Austria.
+{{Navplate park}}
+[[Category:Rides manufactured by Heinz Fähtz]]
+[[Category:Matterhorn (Heinz Fähtz product)]]
+[[Category:Matterhorn]]
+[[Category:Rides opened in 1981]]

@@ -1,0 +1,55 @@
+{{Infobox water slide
+|image        = Wet 'n' Wild Sydney 2015 04.jpg
+|video        = 
+|name         = Half Pipe
+|park         = [[Raging Waters Sydney]]
+|location     = Prospect, New South Wales
+|country      = Australia
+|coord_lat    = -33.807572
+|coord_long   = 150.912516
+|caption      = Half Pipe (right, blue and purple)
+|status       = operating
+|opened       = 12 December 2013
+|closed       = 
+|cost         = <!-- Units for height restrictions is inches (US), cm (everywhere else), input numbers only -->
+|min_height   = 110
+|min_height_unaccompanied = 
+|max_height   = 
+|manufacturer = [[WhiteWater West]]
+|yearbuilt    = 
+|class        = Tube
+|exit         = Runout
+|category1    = Wall
+|category2    = 
+|category3    = 
+|category4    = 
+|category5    = 
+|category6    = 
+|number_of_slides = 
+|environment  = Outdoors
+|containment  = Partially enclosed
+|serialnumber = 
+|builder      = 
+|designer     = 
+|product      = [[Boomerango (WhiteWater West product)|Boomerango]]
+|dimension1   = 
+|dimension2   = 
+|riders/tube  = 2
+|riders/hour  = 
+|power        = 
+|height       = 
+|diff_elevation = 
+|length       = 
+|animatronics = 
+|units        = metric
+}}
+
+'''Half Pipe''' is a [[WhiteWater West]] [[Boomerango (WhiteWater West product)|Boomerango]] [[tube]] [[wall]] water slide located at [[Raging Waters Sydney]] in Prospect, New South Wales, Australia.<ref name=":0">{{Cite news |last=Seifert |first=Jeffrey |date=September 2013 |title=Newsplash |pages=24 |work=Amusement Today |url=http://www.amusementtoday.com/backissues/at_september_2013_web.pdf |access-date=2024-06-21}}</ref><ref name=":1">{{Cite web |title=Half Pipe Info, Facts and Statistics |url=https://www.parkz.com.au/attraction/half-pipe |access-date=2024-06-23 |website=Parkz |language=en}}</ref> The ride opened on 12 December 2013.<ref name=":0" /><ref name=":1" />
+
+The ride shares a slide tower with [[Breakers]], [[Typhoon (Raging Waters Sydney)|Typhoon]], [[Aqua Tube (Raging Waters Sydney)|Aqua Tube]] and [[Tropical Cyclone (Raging Waters Sydney)|Tropical Cyclone]]. It has a blue-and-purple color scheme, beginning with a couple turns before a drop into a [[Boomerango (WhiteWater West product)|Boomerango]] element, followed by a small hill and the runout.
+
+==References==
+<references />{{Navplate park}}
+[[Category:Water slides manufactured by WhiteWater West]]
+[[Category:Water slides opened in 2013]]
+[[Category:Boomerango (WhiteWater West product)]]

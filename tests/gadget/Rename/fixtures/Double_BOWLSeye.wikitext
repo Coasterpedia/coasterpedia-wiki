@@ -1,0 +1,55 @@
+{{Infobox water slide
+|image        = Wet 'n' Wild Sydney 2015 03.jpg
+|video        = 
+|name         = Double BOWLSeye
+|park         = [[Raging Waters Sydney]]
+|location     = Prospect, New South Wales
+|country      = Australia
+|coord_lat    = -33.808683
+|coord_long   = 150.909815
+|caption      = Double BOWLSeye (left) next to [[Riptide (Raging Waters Sydney)|Riptide]] (middle), and [[Curler]] (right)
+|status       = operating
+|opened       = 12 December 2013
+|closed       = 
+|cost         = <!-- Units for height restrictions is inches (US), cm (everywhere else), input numbers only -->
+|min_height   = 110
+|min_height_unaccompanied = 122
+|max_height   = 
+|manufacturer = [[ProSlide]]
+|yearbuilt    = 
+|class        = Tube
+|exit         = Pool
+|category1    = Bowl
+|category2    = 
+|category3    = 
+|category4    = 
+|category5    = 
+|category6    = 
+|number_of_slides = 
+|environment  = Outdoors
+|containment  = Partially enclosed
+|serialnumber = 
+|builder      = 
+|designer     = 
+|product      = [[BehemothBOWL 40 (ProSlide product)|BehemothBOWL 40]]
+|dimension1   = 
+|dimension2   = 
+|riders/tube  = 4
+|riders/hour  = 
+|power        = 
+|height       = 
+|diff_elevation = 
+|length       = 123
+|animatronics = 
+|units        = metric
+}}
+
+'''Double BOWLSeye''' is a [[ProSlide]] [[tube]] [[bowl]] water slide located at [[Raging Waters Sydney]] in Prospect, New South Wales, Australia.<ref name=":0">{{Cite web |title=ProSlide - BehemothBOWL 40 Timeline |url=https://www.proslide.com/behemothbowl-40-timeline/ |access-date=2024-06-23 |website=ProSlide |language=en-US|archive-url=http://web.archive.org/web/20260317060734/https://www.proslide.com/behemothbowl-40-timeline/|archive-date=2026-03-17|url-status=dead}}</ref><ref name=":1">{{Cite web |title=Double Bowlseye Info, Facts and Statistics |url=https://www.parkz.com.au/attraction/double-bowlseye |access-date=2024-06-23 |website=Parkz |language=en|archive-url=http://web.archive.org/web/20251107035053/https://www.parkz.com.au/attraction/double-bowlseye|archive-date=2025-11-07|url-status=live}}</ref> The ride opened on 12 December 2013.<ref name=":0" /><ref name=":1" />
+
+The ride shares a slide tower with [[Curler]] and [[Riptide (Raging Waters Sydney)|Riptide]]. The slide features two separate [[BehemothBOWL 40 (ProSlide product)|BehemothBOWL 40]] [[bowl]] elements, and has a red-yellow color scheme.
+
+==References==
+<references />{{Navplate park}}
+[[Category:Water slides opened in 2013]]
+[[Category:Water slides manufactured by ProSlide]]
+[[Category:BehemothBOWL 40 (ProSlide product)]]

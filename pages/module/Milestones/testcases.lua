@@ -1,0 +1,257 @@
+-- Module:Milestones/testcases
+-- ScribuntoUnit test suite for Module:Milestones.
+
+local ScribuntoUnit = require("Module:ScribuntoUnit")
+local suite			= ScribuntoUnit.new()
+local Milestones	= require("Module:Milestones")
+local Scope			= require("Module:Scope")
+
+local realCargoQuery = mw.ext.cargo.query
+
+local function runWithMock(mockFn, fn)
+	mw.ext.cargo.query = mockFn
+	local ok, err = pcall(fn)
+	mw.ext.cargo.query = realCargoQuery
+	if not ok then error(err, 0) end
+end
+
+--- Answers each table's event query from `byTable`, the park-date lookup (the
+--- Amusement_Parks query with no Name in its SELECT) from `parkDates`, and a
+--- stint's current-table lookup (the one selecting _pageName) from `current`.
+local function mock(spec)
+	local state = { calls = {} }
+	state.fn = function(tables, fields, args)
+		table.insert(state.calls, { tables = tables, fields = fields, args = args })
+		if fields:find('_pageName=Page', 1, true) then
+			return (spec.current or {})[tables] or {}
+		end
+		if tables == 'Amusement_Parks' and not fields:find('Amusement_Parks.Name', 1, true) then
+			return spec.parkDates or {}
+		end
+		return (spec.byTable or {})[tables:match('^[^,]+')] or {}
+	end
+	return state
+end
+
+local function pages(rows)
+	local out = {}
+	for _, r in ipairs(rows) do table.insert(out, r.page) end
+	return table.concat(out, ',')
+end
+
+function suite:testParksAreAskedFirst()
+	local m = mock({})
+	runWithMock(m.fn, function()
+		Milestones.forScope(Scope.new(), { event = 'opened' })
+	end)
+	self:assertEquals('Amusement_Parks', m.calls[1].tables)
+	self:assertEquals(4, #m.calls)
+end
+
+function suite:testEqualDatesBreakOnPrecisionThenPage()
+	local m = mock({ byTable = {
+		Rides = { { PageTitle = 'B', SortDate = '2026-01-01', Prec = '1' } },
+		Roller_Coasters = {
+			{ PageTitle = 'A', SortDate = '2026-01-01', Prec = '3' },
+			{ PageTitle = 'C', SortDate = '2026-01-01', Prec = '1' },
+			{ PageTitle = 'D', SortDate = '2026-02-01', Prec = '1' },
+		},
+	} })
+	runWithMock(m.fn, function()
+		local rows = Milestones.forScope(Scope.new(), { event = 'opening', order = 'asc' })
+		-- The firm 1 January dates lead the year-only one stored as 1 January.
+		self:assertEquals('B,C,A,D', pages(rows))
+	end)
+end
+
+function suite:testCollapseIntoParkOnDateAndPrecision()
+	local m = mock({
+		byTable = {
+			Amusement_Parks = { { PageTitle = 'Waterpark', SortDate = '2026-09-04', Prec = '1' } },
+			Water_Slides = {
+				{ PageTitle = 'Slide A', Park = '[[Waterpark]]', SortDate = '2026-09-04', Prec = '1' },
+				{ PageTitle = 'Slide B', Park = '[[Waterpark|The park]]', SortDate = '2026-09-04', Prec = '1' },
+				{ PageTitle = 'Later', Park = '[[Waterpark]]', SortDate = '2026-09-05', Prec = '1' },
+			},
+			Rides = { { PageTitle = 'Vague', Park = '[[Waterpark]]', SortDate = '2026-09-04', Prec = '3' } },
+		},
+		parkDates = { { PageTitle = 'Waterpark', SortDate = '2026-09-04', Prec = '1' } },
+	})
+	runWithMock(m.fn, function()
+		local rows = Milestones.forScope(Scope.new(), { event = 'opened', collapseIntoPark = true })
+		self:assertEquals('Later,Waterpark,Vague', pages(rows))
+		for _, r in ipairs(rows) do
+			if r.page == 'Waterpark' then self:assertEquals(2, r.collapsed) end
+		end
+	end)
+end
+
+function suite:testLimitAppliesAfterTheCollapse()
+	local m = mock({
+		byTable = {
+			Amusement_Parks = { { PageTitle = 'P', SortDate = '2026-09-04', Prec = '1' } },
+			Rides = {
+				{ PageTitle = 'R1', Park = '[[P]]', SortDate = '2026-09-04', Prec = '1' },
+				{ PageTitle = 'R2', Park = '[[P]]', SortDate = '2026-09-04', Prec = '1' },
+				{ PageTitle = 'Other', Park = '[[Q]]', SortDate = '2026-09-01', Prec = '1' },
+			},
+		},
+		parkDates = { { PageTitle = 'P', SortDate = '2026-09-04', Prec = '1' } },
+	})
+	runWithMock(m.fn, function()
+		local rows = Milestones.forScope(Scope.new(), { event = 'opened', collapseIntoPark = true, limit = 2 })
+		self:assertEquals('P,Other', pages(rows))
+	end)
+end
+
+function suite:testWindowsAndPrecisionReachTheWhere()
+	local m = mock({})
+	runWithMock(m.fn, function()
+		Milestones.forScope(Scope.new(), { event = 'opened', when = 'past', withinYears = 2, precision = 'day' })
+		Milestones.forScope(Scope.new(), { event = 'closed', on = { month = 8, day = 19 } })
+	end)
+	local w = m.calls[2].args.where
+	self:assertStringContains('Roller_Coasters.Opened <= CURDATE()', w, true)
+	self:assertStringContains('INTERVAL 2 YEAR', w, true)
+	self:assertStringContains('Roller_Coasters.Opened__precision <= 1', w, true)
+	self:assertStringContains('_pageNamespace = 0', w, true)
+	local on = m.calls[6].args.where
+	self:assertStringContains('MONTH(Roller_Coasters.Closed) = 8 AND DAYOFMONTH(Roller_Coasters.Closed) = 19', on, true)
+end
+
+function suite:testFutureIsTheDatabaseClock()
+	local m = mock({})
+	runWithMock(m.fn, function()
+		Milestones.forScope(Scope.new(), { event = 'opening', when = 'future' })
+	end)
+	self:assertStringContains('Amusement_Parks.Opening >= CURDATE()', m.calls[1].args.where, true)
+end
+
+function suite:testSelectOmitsColumnsATableLacks()
+	local m = mock({})
+	runWithMock(m.fn, function()
+		Milestones.forScope(Scope.new(), { event = 'opened', stints = true })
+	end)
+	for _, call in ipairs(m.calls) do
+		if call.tables == 'Amusement_Parks' then
+			self:assertNotStringContains('.Park=', call.fields, true)
+		elseif call.tables == 'Roller_Coaster_Past_Locations' then
+			self:assertNotStringContains('.Image=', call.fields, true)
+		end
+	end
+end
+
+function suite:testCreatedJoinsPageDataAndAsksParksToo()
+	local m = mock({})
+	runWithMock(m.fn, function()
+		Milestones.forScope(Scope.new(), { event = 'created' })
+	end)
+	self:assertEquals(4, #m.calls)
+	self:assertEquals('Amusement_Parks,_pageData', m.calls[1].tables)
+	self:assertNotStringContains('.Park=', m.calls[1].fields, true)
+	self:assertStringContains('Amusement_Parks._pageNamespace = 0', m.calls[1].args.where, true)
+	self:assertEquals('Roller_Coasters,_pageData', m.calls[2].tables)
+	self:assertStringContains('_pageData._creationDate=SortDate', m.calls[2].fields, true)
+	self:assertNotStringContains('__precision', m.calls[2].fields, true)
+	self:assertStringContains('Roller_Coasters._pageNamespace = 0', m.calls[2].args.where, true)
+end
+
+function suite:testCreatedNeverCollapsesIntoPark()
+	local m = mock({ byTable = {
+		Amusement_Parks = { { PageTitle = 'Waterpark', SortDate = '2026-09-04 10:00:00' } },
+		Water_Slides = { { PageTitle = 'Slide A', Park = '[[Waterpark]]', SortDate = '2026-09-04 10:00:00' } },
+	} })
+	runWithMock(m.fn, function()
+		local rows = Milestones.forScope(Scope.new(), { event = 'created', collapseIntoPark = true })
+		self:assertEquals('Slide A,Waterpark', pages(rows))
+		self:assertEquals(nil, rows[2].collapsed)
+	end)
+	-- No park-date lookup either: Amusement_Parks has no _creationDate column.
+	self:assertEquals(4, #m.calls)
+end
+
+function suite:testStintsTakeTheirCurrentTableKindAndName()
+	local m = mock({
+		byTable = { Roller_Coaster_Past_Locations = {
+			{ PageTitle = 'Moved', Name = '', SortDate = '1990-05-01', Prec = '1' },
+		} },
+		current = { Rides = { { Page = 'Moved', Name = 'Moved Ride', X_Category1 = 'Carousel' } } },
+	})
+	runWithMock(m.fn, function()
+		local rows = Milestones.forScope(Scope.new(), {
+			event = 'opened', stints = true,
+			fields = function(t) return t == 'Rides' and { 'Category1' } or nil end,
+		})
+		self:assertEquals(1, #rows)
+		self:assertEquals(true, rows[1].stint)
+		self:assertEquals('ride', rows[1].kind)
+		self:assertEquals('Rides', rows[1].table)
+		self:assertEquals('Moved Ride', rows[1].name)
+		self:assertEquals('Carousel', rows[1].extra.Category1)
+	end)
+end
+
+function suite:testSafeSwallowsAFailingTable()
+	local calls = 0
+	runWithMock(function(tables)
+		calls = calls + 1
+		if tables == 'Rides' then error('boom') end
+		return {}
+	end, function()
+		self:assertEquals(0, #Milestones.forScope(Scope.new(), { event = 'opened', safe = true }))
+	end)
+	self:assertEquals(4, calls)
+end
+
+function suite:testUndatedCountsOnlyTheNamedStatuses()
+	local m = { calls = {} }
+	runWithMock(function(tables, fields, args)
+		table.insert(m.calls, { tables = tables, args = args })
+		return { { N = '2' } }
+	end, function()
+		self:assertEquals(8, Milestones.undated(Scope.new(), { statuses = { 'under construction' } }))
+	end)
+	local w = m.calls[1].args.where
+	self:assertStringContains('Status = "under construction"', w, true)
+	self:assertNotStringContains('standing but not operating', w, true)
+	self:assertStringContains('Opening IS NULL', w, true)
+end
+
+function suite:testCollapsedRowsAreKeptOnThePark()
+	local m = mock({
+		byTable = {
+			Amusement_Parks = { { PageTitle = 'Waterpark', SortDate = '2026-09-04', Prec = '1' } },
+			Water_Slides = {
+				{ PageTitle = 'Slide A', Park = '[[Waterpark]]', SortDate = '2026-09-04', Prec = '1' },
+				{ PageTitle = 'Slide B', Park = '[[Waterpark]]', SortDate = '2026-09-04', Prec = '1' },
+			},
+		},
+		parkDates = { { PageTitle = 'Waterpark', SortDate = '2026-09-04', Prec = '1' } },
+	})
+	runWithMock(m.fn, function()
+		local rows = Milestones.forScope(Scope.new(), { event = 'opened', collapseIntoPark = true })
+		self:assertEquals('Waterpark', pages(rows))
+		self:assertEquals('Slide A,Slide B', pages(rows[1].collapsedRows))
+	end)
+end
+
+function suite:testInYearReadsTheEventColumn()
+	local m = mock({})
+	runWithMock(m.fn, function()
+		Milestones.forScope(Scope.new(), { event = 'closed', inYear = 2023 })
+	end)
+	self:assertStringContains('YEAR(Amusement_Parks.Closed) = 2023', m.calls[1].args.where, true)
+	self:assertStringContains('YEAR(Roller_Coasters.Closed) = 2023', m.calls[2].args.where, true)
+end
+
+function suite:testTablesLimitsWhatIsAsked()
+	local m = mock({})
+	runWithMock(m.fn, function()
+		Milestones.forScope(Scope.new(), { event = 'opened', tables = { 'Rides', 'Amusement_Parks' } })
+	end)
+	self:assertEquals(2, #m.calls)
+	self:assertEquals('Amusement_Parks', m.calls[1].tables)
+	self:assertEquals('Rides', m.calls[2].tables)
+end
+
+return suite

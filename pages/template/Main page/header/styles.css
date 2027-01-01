@@ -1,0 +1,73 @@
+.home-header {
+	position: relative;
+	margin-top: -1rem;
+	margin-bottom: 2rem;
+	padding-top: 1rem;
+	line-height: 1.375;
+	text-align: center;
+}
+
+.home-header__pretitle {
+	margin-bottom: var( --space-xxs );
+    color: var( --color-subtle );
+	font-size: var( --font-size-small );
+	letter-spacing: 0.05em;
+}
+
+.home-header__title {
+	margin: 0;
+	font-size: 3rem;
+	line-height: 1;
+}
+
+.home-header__subtitle {
+	margin-top: var( --space-xxs );
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+.home-header__search {
+	padding: var( --space-md );
+	margin-top: var( --space-xl );
+	margin-left: auto;
+	margin-right: auto;
+	max-width: 600px;
+	border: var( --border-base );
+	border-radius: var( --border-radius-pill );
+	background-color: var( --color-surface-1 );
+	cursor: pointer;
+	font-size: var( --font-size-small );
+	font-weight: var( --font-weight-medium );
+	text-align: center;
+}
+
+.home-header__search .desktoponly {
+	margin-left: var( --space-xs );
+}
+
+.home-header__search:hover {
+	background: var(--color-surface-1--active);
+}
+
+.home-header__searchIcon img {
+	margin-right: var( --space-md );
+    opacity: var( --opacity-icon-base );
+}
+
+/* Fix vertical alignment problem */
+.home-header__search .keyboard-key {
+	display: inline;
+	padding-top: 0.1em;
+	padding-bottom: 0.1em;
+}
+
+.home-header:before,
+.home-header__searchIcon img {
+	filter: var( --filter-invert );
+}
+
+@media ( hover: none ) {
+	.home-header__search .desktoponly {
+		display: none;
+	}
+}

@@ -1,0 +1,51 @@
+{{Infobox water slide
+|image        = 
+|video        = 
+|name         = 360 Rush
+|park         = [[Raging Waters Sydney]]
+|location     = Prospect, New South Wales
+|country      = Australia
+|coord_lat    = -33.80557
+|coord_long   = 150.91004
+|status       = operating
+|opened       = 12 December 2013
+|closed       = 
+|cost         = <!-- Units for height restrictions is inches (US), cm (everywhere else), input numbers only -->
+|min_height   = 122
+|min_height_unaccompanied = 
+|max_height   = 
+|manufacturer = [[WhiteWater West]]
+|yearbuilt    = 
+|class        = Body
+|category1    = Trapdoor
+|category2    = Looping
+|category3    = 
+|category4    = 
+|category5    = 
+|category6    = 
+|number_of_slides = 2
+|environment  = Outdoors
+|containment  = Enclosed
+|serialnumber = 
+|builder      = 
+|designer     = 
+|product      = [[AquaLoop (WhiteWater West product)|AquaLoop]]
+|dimension1   = 
+|dimension2   = 
+|riders/tube  = 
+|riders/hour  = 
+|power        = 
+|height       = 
+|diff_elevation = 
+|length       = 
+|animatronics = 
+|units        = metric
+}}
+
+'''360 Rush''' are a pair of [[WhiteWater West]] [[AquaLoop (WhiteWater West product)|AquaLoop]] [[trapdoor]] / [[looping]] [[body]] water slides located at [[Raging Waters Sydney]] in Prospect, New South Wales, Australia.<ref name=":0">{{Cite news |last=Seifert |first=Jeffrey |date=September 2013 |title=Newsplash |pages=24 |work=Amusement Today |url=http://www.amusementtoday.com/backissues/at_september_2013_web.pdf |access-date=2024-06-21|archive-url=http://web.archive.org/web/20260422033635/https://www.amusementtoday.com/backissues/at_september_2013_web.pdf|archive-date=2026-04-22|url-status=live}}</ref><ref name=":1">{{Cite web |title=360Rush Info, Facts and Statistics |url=https://www.parkz.com.au/attraction/360rush |access-date=2024-06-23 |website=Parkz |language=en|archive-url=http://web.archive.org/web/20260208182500/https://www1.parkz.com.au/attraction/360rush|archive-date=2026-02-08|url-status=live}}</ref> The ride opened on 12 December 2013.<ref name=":0" /><ref name=":1" /> It originally consisted of four slides, two on either side of [[H2Go Racers]];<ref name=":0" /> however, in 2019, the blue and green slides were replaced by [[Whirlwind (Raging Waters Sydney)|Whirlwind]].<ref name=":02">{{Cite news |date=January 2021 |title=Water Parks Down Under |pages=38-39 |work=EAP Magazine |url=https://viewer.eap-magazin.de/en/profiles/0b7599ef9dd0/editions/316544275a48b9c2cf2b/pages/page/20 |access-date=2024-11-22}}</ref>
+
+==References==
+<references />{{Navplate park}}
+[[Category:Water slides manufactured by WhiteWater West]]
+[[Category:Water slides opened in 2013]]
+[[Category:AquaLoop (WhiteWater West product)]]

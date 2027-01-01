@@ -1,0 +1,118 @@
+{{Infobox amusement park
+|logo         =
+|image        =
+|name1        = Begemot Aquapark
+|location     = Gelendzhik, Krasnodar Krai
+|state        =
+|country      = Russia
+|coord_lat    =
+|coord_long   =
+|status       = defunct
+|opened       =
+|closed       = 2021
+|owner1       =
+|operator1    =
+|area         =
+|operatingseason =
+|website      = [https://web.archive.org/web/20190206204446/http://begemotaqua.su/#now http://begemotaqua.su] (archive link)
+}}
+'''Begemot Aquapark''' (English translation: Hippo Aquapark, Russian: Аквапарк «Бегемот») was a water park in Gelendzhik, Krasnodar Krai, Russia. The park closed in Autumn 2021 and was demolished in 2023.<ref>{{Cite web |date=2023-03-12 |title=В Геленджике начался снос аквапарка Бегемот |trans-title=The demolition of the Behemoth water park has begun in Gelendzhik |url=https://dzen.ru/a/ZA9kBUeYnzeYhjjM |access-date=2026-10-04 |website=Zen |language=ru}}</ref>
+
+==Operating water slides==
+{| class="wikitable sortable"
+!Name
+!Manufacturer
+!Class
+!Type
+!Opened
+|-
+|[[Black Hole (Begemot Aquapark)|Black Hole]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|-
+|[[Children's Multislide (Begemot Aquapark)|Children's Multislide]]
+|{{Unknown}}
+|[[Body]]
+|[[Kiddie Slide|Kiddie]] / [[Racer]]
+|{{Unknown}}
+|-
+|[[Children's Toboggan (red)]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|-
+|[[Children's Toboggan (yellow)]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|-
+|[[Cyclone (Begemot Aquapark)|Cyclone]]
+|{{Unknown}}
+|[[Body]]
+|[[Bowl]]
+|{{Unknown}}
+|-
+|[[Hydrotube (Begemot Aquapark)|Hydrotube]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|-
+|[[Incredible Aquatube]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|2018
+|-
+|[[Multifom (Begemot Aquapark)|Multifom]]
+|{{Unknown}}
+|[[Body]]
+|[[Racer]]
+|{{Unknown}}
+|-
+|[[Octopus (Begemot Aquapark)|Octopus]]
+|{{Unknown}}
+|[[Body]]
+|[[Kiddie Slide|Kiddie]]
+|{{Unknown}}
+|-
+|[[Pigtails]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|-
+|[[Space Flight (red)]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|-
+|[[Space Flight (yellow)]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|-
+|[[Toboggan (Begemot Aquapark)|Toboggan]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|-
+|[[Wide Slide (Begemot Aquapark)|Wide Slide]]
+|{{Unknown}}
+|[[Body]]
+|[[Wide]]
+|{{Unknown}}
+|}
+
+==References==
+<references />
+{{Park footer}}
+[[Category:Water parks]]
+[[Category:Amusement parks closed in 2021]]

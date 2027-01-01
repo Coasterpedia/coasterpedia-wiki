@@ -1,0 +1,4 @@
+<div class="cp-article-creator">
+{{Create header|new}}
+</div>
+[[Category:Article Creation]]

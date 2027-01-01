@@ -1,0 +1,908 @@
+/* Module:CountryPage/styles.css
+ *
+ * The scoped sections added 2026-09-12 (DR-004). Primitives and Citizen's
+ * tokens do the rest -- nothing here restates a token, and the type colours
+ * come from --t-type-* in the Common.css primitives block.
+ *
+ * TemplateStyles is prefixed .mw-parser-output, so these reach module output
+ * only. The records switcher is Module:Segmented's, styled there (DR-005). */
+
+/* ── Section heads ───────────────────────────────────────────────────────
+ * A link on its own line under the heading. It sits under the heading, not
+ * beside it: the heading row holds Citizen's collapse arrow, and wrapping the
+ * heading in a row splits its Parsoid section (see section_head). */
+.cp-country__head-aside {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var( --space-xs ) var( --space-md );
+	font-size: var( --font-size-medium );
+}
+
+.cp-country__head-note {
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+/* ── Cards ───────────────────────────────────────────────────────────────
+ * The count tiles, the map and the sparse page's two lists
+ * are framed as Module:PhotoGrid's park cards are, so the page reads as one set
+ * of objects: a border and a background step, the two rungs and no more.
+ * Anchored, so never blurred. */
+.cp-country__tile,
+.cp-country__leader,
+.cp-country__map,
+.cp-country__roster,
+.cp-country__gap-list {
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+	overflow: clip;
+	background-color: var( --color-surface-1 );
+}
+
+/* ── Counts ──────────────────────────────────────────────────────────────
+ * The rule is the type colour, which is the tile's only colour: the number
+ * and the label stay in the text colours so they keep their contrast. */
+.cp-country__counts {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( 160px, 1fr ) );
+	gap: var( --space-md );
+	margin: var( --space-xl ) 0;
+}
+
+.cp-country__tile {
+	padding: 0 var( --space-md ) var( --space-md );
+}
+
+/* A solid fill across the card's top, clipped to its corners. Pulled out to the
+ * card's edges past the padding. */
+.cp-country__tile-rule {
+	height: 4px;
+	margin: 0 calc( -1 * var( --space-md ) ) var( --space-md );
+}
+
+.cp-country__tile-n {
+	color: var( --color-emphasized );
+	font-size: 1.875rem;
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-country__tile-label {
+	margin-top: 2px;
+	font-size: var( --font-size-medium );
+}
+
+.cp-country__tile-detail {
+	margin-top: var( --space-xxs );
+	color: var( --color-subtle );
+	font-size: var( --font-size-x-small );
+	line-height: 1.375;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ── Records ─────────────────────────────────────────────────────────────
+ * The cards are Module:RankingsPortal's .cp-rank__card and .cp-rank__hero, drawn
+ * by Module:RankingsPortal/styles.css, which the module loads beside this one:
+ * the same object on both pages, so one stylesheet. Only the gap under the
+ * switcher is this page's. */
+.cp-country__records {
+	margin-top: var( --space-sm );
+}
+
+/* ── Manufacturers ───────────────────────────────────────────────────────
+ * One grid template shared by the header and every row, so the columns line
+ * up and the header says what each number is before the numbers are read. */
+
+.cp-country__maker {
+	display: grid;
+	grid-template-columns: minmax( 0, 1.6fr ) minmax( 0, 2fr ) 5em 5em 6em 5em;
+	align-items: center;
+	gap: var( --space-sm );
+	padding: 6px 0;
+	border-bottom: 1px solid var( --border-color-base );
+}
+
+.cp-country__maker > :nth-child( n + 3 ) {
+	text-align: right;
+}
+
+.cp-country__maker--head {
+	align-items: baseline;
+}
+
+.cp-country__maker--head > span {
+	color: var( --color-subtle );
+	font-size: var( --font-size-x-small );
+	line-height: 1.375;
+}
+
+.cp-country__swatch {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 5px;
+	border-radius: 2px;
+	vertical-align: 1px;
+}
+
+.cp-country__bar {
+	display: block;
+	height: 8px;
+	border-radius: 2px;
+	background-color: var( --color-surface-2 );
+	overflow: hidden;
+}
+
+.cp-country__bar-fill {
+	display: flex;
+	height: 8px;
+}
+
+.cp-country__seg {
+	display: block;
+	box-sizing: border-box;
+}
+
+/* Park and ride measure 1.13:1 against each other, so touching type fills
+ * need a hairline in the page ground to read as two (DR-001, 2026-09-12). */
+.cp-country__seg--divided {
+	border-right: 1px solid var( --color-surface-0 );
+}
+
+.cp-country__num {
+	font-size: var( --font-size-small );
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-country__num--none {
+	color: var( --color-subtle );
+}
+
+.cp-country__num--total {
+	color: var( --color-emphasized );
+	font-weight: var( --font-weight-medium );
+}
+
+/* The header names the columns on a wide screen, so the per-number word is
+ * only for the phone layout below. */
+.cp-country__num-word {
+	display: none;
+}
+
+/* Below the grid's comfortable width the manufacturer table stops being a
+ * table: name, then the bar full width, then one line of labelled numbers --
+ * "177 coasters  339 rides  516 total". The header is gone, so every number
+ * says what it counts, and an empty type is left out rather than shown as a
+ * dash nobody can place. */
+@media ( max-width: 640px ) {
+	.cp-country__maker {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var( --space-xxs ) var( --space-md );
+	}
+
+	.cp-country__maker--head {
+		display: none;
+	}
+
+	.cp-country__maker > :first-child,
+	.cp-country__bar {
+		flex-basis: 100%;
+	}
+
+	.cp-country__bar {
+		margin: var( --space-xxs ) 0;
+	}
+
+	.cp-country__maker > :nth-child( n + 3 ) {
+		text-align: left;
+	}
+
+	/* The maker rows only. The place index is a grid, where a hidden cell
+	 * slides every later number into the wrong column. */
+	.cp-country__maker .cp-country__num--none {
+		display: none;
+	}
+
+	.cp-country__num-word {
+		display: inline;
+		color: var( --color-subtle );
+		font-weight: normal;
+	}
+
+	.cp-country__num--total {
+		margin-left: auto;
+	}
+}
+
+/* ── Asides and the collapsed manufacturer tail ──────────────────────────*/
+.cp-country__aside {
+	margin-top: var( --space-md );
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+/* The tail carries no header of its own -- the open rows above it already
+ * name the columns, and repeating them would read as a second table. */
+.cp-country__makers-tail .cp-country__maker:first-child {
+	border-top: 0;
+}
+
+.cp-country__aside--lead {
+	margin: 0 0 var( --space-sm );
+}
+
+/* "Show all" is a button, not a bracketed link. It is ordered after the rows
+ * it reveals, so it stays below the list open or closed rather than ending up
+ * between row ten and eleven. */
+.cp-country__makers-tail.mw-made-collapsible {
+	display: flex;
+	flex-direction: column;
+}
+
+.cp-country__makers-tail > .mw-collapsible-toggle {
+	order: 1;
+	align-self: flex-start;
+	float: none;
+	margin-top: var( --space-md );
+	padding: 6px 14px;
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-base );
+	background-color: var( --color-surface-1 );
+	color: var( --color-base );
+	font-family: inherit;
+	font-size: var( --font-size-medium );
+	cursor: pointer;
+}
+
+.cp-country__makers-tail > .mw-collapsible-toggle::before,
+.cp-country__makers-tail > .mw-collapsible-toggle::after {
+	content: none;
+}
+
+.cp-country__makers-tail > .mw-collapsible-toggle:hover {
+	background-color: var( --color-surface-2 );
+	color: var( --color-emphasized );
+}
+
+.cp-country__makers-tail > .mw-collapsible-toggle:focus-visible {
+	outline: 2px solid var( --outline-color-progressive--focus );
+	outline-offset: 1px;
+}
+
+.cp-country__makers-tail .mw-collapsible-text {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* ── A taller map ────────────────────────────────────────────────────────
+ * The gadget sizes its canvas with a flex basis of 250px plus the height of
+ * its own filter bar. A country's worth of points deserves more room than an
+ * infobox's, so only the basis changes -- the --cp-imap-bar-h term stays,
+ * because dropping it collapses the canvas by exactly the bar. */
+.cp-country__map .cp-imap-canvas {
+	flex-basis: calc( 420px + var( --cp-imap-bar-h, 0px ) );
+}
+
+/* The USA's map is the atlas, whose own canvas is up to 720px: as tall as
+ * the other countries' maps instead, which still fits the lower 48 at the
+ * park tier. Not in fullscreen, where the canvas takes the overlay. */
+.cp-country__atlas .cp-atlas:not( .cp-map-is-fullscreen ) .cp-atlas-canvas {
+	height: 420px;
+}
+
+/* The world opens at a zoom that needs this to reach Argentina and New
+ * Zealand. A phone is too narrow to show them side by side anyway. */
+@media screen and ( min-width: 720px ) {
+	.cp-country__atlas--world .cp-atlas:not( .cp-map-is-fullscreen ) .cp-atlas-canvas {
+		height: 560px;
+	}
+}
+
+/* The firm's own country, beside its name. Subtle and small: it qualifies the
+ * name rather than competing with it. */
+.cp-country__maker-home {
+	margin-left: var( --space-xs );
+	color: var( --color-subtle );
+	font-size: var( --font-size-x-small );
+	white-space: nowrap;
+}
+
+/* ── Opening soon ────────────────────────────────────────────────────────
+ * Lead with the constant: every row here has a date, and the date is what the
+ * list is ordered by, so it is the left-most fixed-width column. The type is a
+ * dot AND a word -- colour never carries a type on its own. */
+.cp-country__coming {
+	display: grid;
+	grid-template-columns: 10px 7.5em minmax( 0, 1fr ) auto;
+	align-items: baseline;
+	gap: var( --space-sm );
+	padding: var( --space-xs ) 0;
+	border-bottom: 1px solid var( --border-color-base );
+}
+
+.cp-country__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 2px;
+	align-self: center;
+}
+
+.cp-country__coming-date {
+	color: var( --color-emphasized );
+	font-size: var( --font-size-small );
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.cp-country__coming-what {
+	font-size: var( --font-size-medium );
+	min-width: 0;
+}
+
+.cp-country__coming-park {
+	margin-left: var( --space-xs );
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+.cp-country__coming-type {
+	color: var( --color-subtle );
+	font-size: var( --font-size-x-small );
+	white-space: nowrap;
+}
+
+/* Phone-only parts: the stacked date and the type word inside the park line. */
+.cp-country__coming-date-stack,
+.cp-country__coming-kind {
+	display: none;
+}
+
+.cp-country__coming-park--kind-only {
+	display: none;
+}
+
+/* On a phone the row takes the main page's list layout (Main page/whatsnew):
+ * a narrow stacked date, then the name over "Type · Park". The full date and
+ * the type column took the width the name needed, squeezing it to a word per
+ * line. The dot goes with the type column; the word it reinforced is still
+ * there. Centred, so the date reads against the whole entry. */
+@media ( max-width: 640px ) {
+	.cp-country__coming {
+		grid-template-columns: 3.5rem minmax( 0, 1fr );
+		align-items: center;
+	}
+
+	.cp-country__dot,
+	.cp-country__coming-type,
+	.cp-country__coming-date-full {
+		display: none;
+	}
+
+	.cp-country__coming-date {
+		text-align: center;
+		white-space: normal;
+	}
+
+	.cp-country__coming-date-stack {
+		display: block;
+	}
+
+	.cp-country__coming-date-primary {
+		display: block;
+		font-size: var( --font-size-large );
+		font-weight: var( --font-weight-semi-bold );
+		line-height: 1.25;
+	}
+
+	.cp-country__coming-date-secondary {
+		display: block;
+		color: var( --color-subtle );
+		font-size: var( --font-size-x-small );
+		line-height: 1.25;
+		white-space: nowrap;
+	}
+
+	.cp-country__coming-park,
+	.cp-country__coming-park--kind-only {
+		display: block;
+		margin: var( --space-xxs ) 0 0;
+	}
+
+	.cp-country__coming-kind {
+		display: inline;
+	}
+}
+
+/* ── Biggest parks ───────────────────────────────────────────────────────
+ * The cards are Module:PhotoGrid; only the card width is this surface's
+ * business, because a park name runs longer than a product name. Four across
+ * at the widest rather than five. */
+@media screen and ( min-width: 1400px ) {
+	.cp-country__parks .cp-pgrid__card {
+		width: calc( 25% - var( --space-sm ) );
+	}
+}
+
+/* ── Sparse country ──────────────────────────────────────────────────────
+ * Under ten attractions the page lists entries instead of counting them.
+ * Each type's list is one card; rows inside it separate by space and one
+ * divider. The photo column is fixed-width and always rendered, so the names
+ * align whether or not a row has a picture. */
+
+.cp-country__entry {
+	display: grid;
+	grid-template-columns: 168px minmax( 0, 1fr );
+	align-items: start;
+	gap: var( --space-lg );
+	padding: var( --space-md );
+}
+
+.cp-country__entry + .cp-country__entry {
+	border-top: 1px solid var( --border-color-base );
+}
+
+.cp-country__entry-photo {
+	position: relative;
+	aspect-ratio: 4 / 3;
+	border-radius: var( --border-radius-base );
+	overflow: hidden;
+	background-color: var( --color-surface-2 );
+	--t-photo-placeholder-size: 34%;
+}
+
+.cp-country__entry-photo img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.cp-country__entry-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-xs ) var( --space-sm );
+}
+
+.cp-country__entry-name {
+	font-size: 1.25rem;
+	line-height: 1.3;
+}
+
+.cp-country__entry-where {
+	margin-top: var( --space-xxs );
+	color: var( --color-subtle );
+	font-size: var( --font-size-medium );
+}
+
+.cp-country__entry-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xs );
+	margin-top: var( --space-sm );
+}
+
+.cp-country__entry-missing {
+	margin-top: var( --space-md );
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+/* The jobs, one card. The action is something the reader operates, so it sits
+ * at 1rem. Dividers go between rows only: the card's border closes the last. */
+.cp-country__gap {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr ) auto;
+	align-items: center;
+	gap: var( --space-md );
+	padding: var( --space-sm ) var( --space-md );
+}
+
+.cp-country__gap + .cp-country__gap {
+	border-top: 1px solid var( --border-color-base );
+}
+
+.cp-country__gap-what {
+	color: var( --color-emphasized );
+	font-size: var( --font-size-medium );
+}
+
+.cp-country__gap-why {
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+.cp-country__gap-action {
+	font-size: var( --font-size-medium );
+	text-align: right;
+	white-space: nowrap;
+}
+
+@media ( max-width: 640px ) {
+	.cp-country__entry {
+		grid-template-columns: 96px minmax( 0, 1fr );
+		gap: var( --space-md );
+	}
+
+	.cp-country__entry-name {
+		font-size: var( --font-size-medium );
+	}
+
+	.cp-country__gap {
+		grid-template-columns: minmax( 0, 1fr );
+		gap: var( --space-xxs );
+	}
+
+	.cp-country__gap-action {
+		text-align: left;
+	}
+}
+
+/* ── On the road ─────────────────────────────────────────────────────────*/
+
+/* ── Place index: countries, and the USA's states ────────────────────────
+ * One grid template for the header and every row, as the manufacturer table.
+ * Two columns side by side; each keeps its own header so it reads alone. */
+.cp-country__index {
+	display: grid;
+	grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+	gap: 0 var( --space-xxl );
+}
+
+.cp-country__place {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr ) repeat( 4, 4.5em );
+	align-items: baseline;
+	gap: var( --space-xs );
+	padding: 5px 0;
+	border-bottom: 1px solid var( --border-color-base );
+}
+
+.cp-country__place > :nth-child( n + 2 ) {
+	text-align: right;
+}
+
+/* The headers sort (Gadget:PlaceFilter), so they are controls, and a control
+ * is 1rem. The swatch sits above the word, leaving the arrow room beside it,
+ * and the row aligns on the words. "Coasters" is 64px at 1rem, inside the
+ * 4.5em column. */
+.cp-country__place--head {
+	align-items: end;
+}
+
+.cp-country__place--head > span {
+	color: var( --color-subtle );
+	font-size: var( --font-size-medium );
+	line-height: 1.375;
+}
+
+.cp-country__place--head .cp-country__swatch {
+	display: block;
+	margin: 0 0 3px auto;
+}
+
+/* The gadget's button fills the cell and keeps its look. A number column's
+ * arrow joins the swatch on the line above the word, held to the swatch's
+ * height so the row does not grow when a column is picked. */
+.cp-country__sort {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	align-items: center;
+	column-gap: 4px;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	line-height: inherit;
+	text-align: inherit;
+	cursor: pointer;
+}
+
+.cp-country__sort .cp-country__swatch {
+	display: inline-block;
+	margin: 0 0 3px;
+}
+
+.cp-country__sort-label {
+	flex-basis: 100%;
+}
+
+.cp-country__sort--name {
+	justify-content: flex-start;
+	flex-wrap: nowrap;
+}
+
+.cp-country__sort--name .cp-country__sort-label {
+	flex-basis: auto;
+}
+
+.cp-country__sort-arrow {
+	height: 8px;
+	margin-bottom: 3px;
+	line-height: 8px;
+}
+
+.cp-country__sort--name .cp-country__sort-arrow {
+	height: auto;
+	margin-bottom: 0;
+	line-height: inherit;
+}
+
+.cp-country__sort:hover,
+.cp-country__sort--on {
+	color: var( --color-emphasized );
+}
+
+.cp-country__sort:focus-visible {
+	outline: 2px solid var( --color-progressive );
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+/* The flag box is a fixed 20x14 whatever the flag's own proportions -- a square
+ * Swiss flag centres in it -- so the names line up. The inset hairline keeps a
+ * mostly white flag from dissolving into the light ground. */
+.cp-country__place-flag {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 14px;
+	margin-right: var( --space-xs );
+	vertical-align: -2px;
+}
+
+.cp-country__place-flag img {
+	display: block;
+	outline: 1px solid var( --border-color-base );
+	outline-offset: -1px;
+}
+
+.cp-country__place-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: var( --font-size-medium );
+}
+
+/* The countries index by continent: a heading per group, and space between
+ * groups rather than a rule -- the heading already says where one begins. A
+ * gap rather than a sibling margin, so a group the filter hides leaves none. */
+.cp-country__groups {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xl );
+}
+
+.cp-country__group-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	column-gap: var( --space-sm );
+	margin-bottom: var( --space-xs );
+	color: var( --color-emphasized );
+	font-size: var( --font-size-large );
+	font-weight: var( --font-weight-semi-bold );
+}
+
+.cp-country__group-count {
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+	font-weight: var( --font-weight-normal );
+}
+
+/* ── Countries index head ────────────────────────────────────────────────
+ * The countries with the most attractions, as cards: a flag where the country
+ * page's tile has its type rule, then the tile's number and label. Only the
+ * name is a link, as on PhotoGrid's cards. */
+.cp-country__leaders {
+	display: grid;
+	grid-template-columns: repeat( 4, minmax( 0, 1fr ) );
+	gap: var( --space-md );
+	margin: var( --space-md ) 0 var( --space-xl );
+}
+
+.cp-country__leader {
+	padding: var( --space-md );
+}
+
+.cp-country__leader-name {
+	display: flex;
+	align-items: center;
+	gap: var( --space-sm );
+	margin-bottom: var( --space-sm );
+	font-size: var( --font-size-medium );
+	font-weight: var( --font-weight-semi-bold );
+}
+
+.cp-country__leader-name > a {
+	min-width: 0;
+}
+
+/* The index's flag box, larger: fixed, centred, and outlined so a mostly
+ * white flag keeps its edge. */
+.cp-country__leader-flag {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 22px;
+}
+
+.cp-country__leader-flag img {
+	display: block;
+	outline: 1px solid var( --border-color-base );
+	outline-offset: -1px;
+}
+
+.cp-country__leader-count {
+	display: flex;
+	flex-direction: column;
+}
+
+.cp-country__leader-detail {
+	margin-top: var( --space-xxs );
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+	font-variant-numeric: tabular-nums;
+}
+
+@media ( max-width: 720px ) {
+	.cp-country__leaders {
+		grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+		gap: var( --space-sm );
+	}
+}
+
+/* Compact on a phone, so the search box is not a screen away: the number
+ * beside its word, and the parks line left to the index row below. */
+@media ( max-width: 640px ) {
+	.cp-country__leader {
+		padding: var( --space-sm ) var( --space-md );
+	}
+
+	.cp-country__leader-name {
+		margin-bottom: var( --space-xxs );
+	}
+
+	.cp-country__leader-count {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var( --space-xs );
+	}
+
+	.cp-country__leader-count .cp-country__tile-n {
+		font-size: var( --font-size-x-large );
+	}
+
+	.cp-country__leader-detail {
+		display: none;
+	}
+}
+
+/* ── Place filter ────────────────────────────────────────────────────────
+ * Gadget:PlaceFilter fills the bar: a search box beside the switcher's slot,
+ * continent facets under them, and a match count. Without JS it is empty.
+ * The input is native rather than Codex -- Codex is ~69 KB for one box -- so
+ * it takes the geometry cp-codex-geometry.css gives the browser's search. */
+.cp-placefilter {
+	margin-bottom: var( --space-md );
+}
+
+.cp-placefilter__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var( --space-sm ) var( --space-md );
+}
+
+.cp-placefilter__search {
+	flex: 1 1 16em;
+	max-width: 28em;
+	min-width: 0;
+}
+
+.cp-placefilter__input {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 32px;
+	padding: 9px 8px;
+	border: 1px solid var( --border-color-interactive );
+	border-radius: var( --border-radius-base );
+	background-color: var( --background-color-base );
+	color: var( --color-base );
+	font-family: inherit;
+	font-size: var( --font-size-medium );
+	line-height: 1.375;
+}
+
+.cp-placefilter__input:focus {
+	border-color: var( --border-color-progressive--focus );
+	box-shadow: inset 0 0 0 1px var( --box-shadow-color-progressive--focus );
+	outline: 0;
+}
+
+.cp-placefilter__facets {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xs );
+	margin-top: var( --space-sm );
+}
+
+.cp-placefilter__status {
+	margin: var( --space-sm ) 0 0;
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+.cp-placefilter__status:empty {
+	display: none;
+}
+
+/* The filter hides with [hidden], which each of these would otherwise
+ * override with its own display. */
+.cp-country__groups > [hidden],
+.cp-country__index[hidden],
+.cp-country__index-col[hidden],
+.cp-country__place[hidden] {
+	display: none;
+}
+
+/* One column on a phone: the second header would restate the first. Narrower
+ * number columns, and names wrap rather than truncate. 4.25em holds
+ * "Coasters" at the header's 1rem (64px); the rest take 2.75em, which holds
+ * "Slides" (43px). The cost, measured on the USA page Oct 2026: 7 of 56
+ * state names take two lines at 390px, 24 at 360px. */
+@media ( max-width: 720px ) {
+	.cp-country__index {
+		grid-template-columns: minmax( 0, 1fr );
+	}
+
+	.cp-country__index-col + .cp-country__index-col .cp-country__place--head {
+		display: none;
+	}
+
+	.cp-country__place {
+		grid-template-columns: minmax( 0, 1fr ) 4.25em repeat( 3, 2.75em );
+	}
+
+	/* A row, so a long name wraps beside its flag rather than under it. */
+	.cp-country__place-name {
+		display: flex;
+		align-items: baseline;
+		white-space: normal;
+	}
+
+	.cp-country__place-flag {
+		flex: none;
+	}
+
+	.cp-country__place-name > a {
+		min-width: 0;
+		overflow-wrap: break-word;
+		hyphens: auto;
+	}
+}
+
+/* Below 360px the flag goes, every row alike, so the names still start level;
+ * the name needs the 24px more. What still does not fit is hyphenated. */
+@media ( max-width: 359px ) {
+	.cp-country__place-flag {
+		display: none;
+	}
+}

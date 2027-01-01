@@ -1,0 +1,87 @@
+{{Documentation}}
+The {{t|Prevnext}} template is used to provide a top navigation bar that shows the previous and next pages.
+
+==Examples==
+<code><nowiki>
+{{Prevnext|prev=ABC|prevDesc=Preceded by|next=DEF|nextDesc=GEH}}</nowiki></code> gives:
+
+{{Prevnext|prev=ABC|prevDesc=Preceded by|next=DEF|nextDesc=GEH}}
+
+<code><nowiki>
+{{Prevnext|title=Opened|desc=2022-10-06 - 7 days ago|prev=ABC|prevDesc=2022-07-28|next=DEF|nextDesc=2022-11-30}}</nowiki></code> gives:
+
+{{Prevnext|title=Opened|desc=2022-10-06 - 7 days ago|prev=ABC|prevDesc=2022-07-28|next=DEF|nextDesc=2022-11-30}}
+
+<code><nowiki>
+{{Prevnext|title=April|prev=March 1|prevTitle=Mar|next=May 1|nextTitle=May}}</nowiki></code> gives:
+
+{{Prevnext|title=April|prev=March 1|prevTitle=Mar|next=May 1|nextTitle=May}}
+
+==TemplateData==
+<templatedata>
+{
+	"params": {
+		"prev": {
+			"label": "Previous page name",
+			"description": "Page name of the previous page",
+			"type": "wiki-page-name",
+			"suggested": true
+		},
+		"prevDesc": {
+			"label": "Previous description text",
+			"description": "Optional description text for previous page",
+			"example": "Preceded by",
+			"type": "string",
+			"suggested": true
+		},
+		"title": {
+			"label": "Title text",
+			"description": "Optional title text shown in the middle of the navigation bar",
+			"type": "string",
+			"default": "Current page name"
+		},
+		"desc": {
+			"label": "Description text",
+			"description": "Optional description text shown in the middle of the navigation bar",
+			"type": "string"
+		},
+		"next": {
+			"label": "Next page name",
+			"description": "Page name of the next page",
+			"type": "wiki-page-name",
+			"suggested": true
+		},
+		"nextDesc": {
+			"label": "Next description text",
+			"description": "Optional description text for next page",
+			"example": "Succeed by",
+			"type": "wiki-page-name",
+			"suggested": true
+		},
+		"prevTitle": {
+			"label": "Previous title text",
+			"description": "Optional title text for previous page",
+			"type": "string",
+			"suggested": true
+		},
+		"nextTitle": {
+			"label": "Next title text",
+			"description": "Optional title text for next page",
+			"type": "string",
+			"suggested": true
+		}
+	},
+	"description": "Provide a top navigation bar that shows the previous and next pages",
+	"format": "block",
+	"paramOrder": [
+		"prev",
+		"prevTitle",
+		"prevDesc",
+		"title",
+		"desc",
+		"next",
+		"nextTitle",
+		"nextDesc"
+	]
+}
+</templatedata>

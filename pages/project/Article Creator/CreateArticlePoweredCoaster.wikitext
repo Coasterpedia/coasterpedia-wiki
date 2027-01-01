@@ -1,0 +1,18 @@
+<div class="cp-article-creator" data-kind="attraction" data-option="powered">
+{{create header|powered coaster|commonnames=yes}}
+<p style="text-align:center">'''What is the name of the powered coaster?'''</p>
+<inputbox>
+ type=create
+ break=no
+ preload=Template:CreateArticlePoweredCoaster
+ preloadparams[]=
+ preloadparams[]=
+ preloadparams[]=
+ preloadparams[]=
+ preloadparams[]=
+ preloadparams[]=metric
+ useve=true
+ summary=Created with Article Creator
+</inputbox>
+</div>
+[[Category:Article Creation]]

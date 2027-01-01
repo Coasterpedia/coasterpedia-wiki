@@ -1,0 +1,49 @@
+== Rankings ==
+<div class="guide-grid">
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Falcon's Flight (Six Flags Qidiya).jpg|frameless|499px|link=Falcon's Flight (Six Flags Qiddiya City)]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__label">[[Tallest roller coasters|Tallest]], [[Fastest roller coasters|Fastest]], [[Longest roller coasters|Longest]], [[Tallest roller coaster drops|Tallest drop]]</div>
+      <div class="guide-card__header">[[Falcon's Flight (Six Flags Qiddiya City)|Falcon's Flight]]</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:TMNT Shellraiser drop - red.jpg|frameless|500px|link=TMNT Shellraiser]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__label">[[Steepest roller coaster drops|Steepest]]</div>
+      <div class="guide-card__header">[[TMNT Shellraiser]]</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Smiler (Alton Towers) 2019 01.jpg|frameless|500px|link=The Smiler]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__label">[[Most inversions on a roller coaster|Most inversions]]</div>
+      <div class="guide-card__header">[[The Smiler]]</div>
+    </div>
+  </div>
+  <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Scenic Railway (Luna Park) 2009 01.jpg|frameless|500px|link=Scenic Railway (Luna Park)]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__label">[[Oldest roller coasters in operation|Oldest]]</div>
+      <div class="guide-card__header">[[Scenic Railway (Luna Park)|Scenic Railway]]</div>
+    </div>
+  </div>
+    <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:Stealth (Thorpe Park) 2006 02.jpg|frameless|500px|link=Stealth]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__label">[[Fastest launch accelerations|Fastest Acceleration]]</div>
+      <div class="guide-card__header">[[Stealth]]</div>
+    </div>
+  </div>
+      <div class="guide-card guide-card--col2 guide-card--row3">
+    <div class="guide-card__image">[[File:RIG 1938 (Meryal) 2024.jpg|frameless|500px|link=Vertigo (Meryal)]]</div>
+    <div class="guide-card__content">
+      <div class="guide-card__label">[[Tallest water slides|Tallest water slide]]</div>
+      <div class="guide-card__header">[[Vertigo (Meryal)|Vertigo]] / [[The Fractionator]]</div>
+    </div>
+  </div>
+</div>
+
+[[Rankings_portal|More rankings]]
+
+<templatestyles src="Template:Guide page/shared/styles.css" />

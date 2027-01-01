@@ -1,0 +1,74 @@
+{{documentation}}
+This template is added at the top section of an article that is about a water slide.
+{{template usage|
+<pre><nowiki>
+{{Infobox water slide
+|image        = 
+|video        = 
+|name         = 
+|park         = 
+|location     = 
+|country      = 
+|coord_lat    = 
+|coord_long   = 
+|status       = 
+|opened       = 
+|closed       = 
+|cost         = 
+<!-- Units for height restrictions is inches (US), cm (everywhere else), input numbers only -->
+|min_height   = 
+|min_height_unaccompanied = 
+|max_height   = 
+|manufacturer = 
+|yearbuilt    = 
+|class        = 
+|category1    = 
+|category2    = 
+|category3    = 
+|category4    = 
+|category5    = 
+|category6    = 
+|number_of_slides = 
+|environment  =
+|containment  =
+|serialnumber = 
+|exit         = 
+|builder      = 
+|designer     = 
+|product      = 
+|dimension1   = 
+|dimension2   = 
+|riders/tube  = 
+|riders/hour  = 
+|height       = 
+|diff_elevation =
+|length       = 
+|units        = 
+}}
+</nowiki></pre>}}
+{{clr}}
+==Parameters==
+{{#invoke:Infobox/water slide|templatedata}}
+
+
+==Auto-categorisation==
+All articles which include this template are [[:Category:Water slides by name]].
+
+The following parameters will auto-categorise the article:
+*<code>country</code>:
+**Example: if <code>|country=Netherlands</code>, article is added to [[:Category:Water slides in the Netherlands]]
+*<code>state</code>:
+**Example: if <code>|state=New Jersey</code>, article is added to [[:Category:Water slides in New Jersey]] (This overrides the <code>country</code> parameter)
+*<code>status</code>:
+**If <code>|status=operating</code>, article is added to [[:Category:Operating water slides]]
+**If <code>|status=defunct</code>, article is added to [[:Category:Defunct water slides]]
+**If <code>|status=under construction</code>, article is added to [[:Category:Under construction water slides]]
+**If <code>|status=under refurbishment</code>, article is added to [[:Category:Water slides under refurbishment]]
+**If <code>|status=in storage</code>, article is added to [[:Category:Dismantled water slides]]
+**If <code>|status=planned</code>, article is added to [[:Category:Planned water slides]]
+**If <code>|status=cancelled</code>, article is added to [[:Category:Cancelled water slides]]
+**If <code>|status=unknown</code>, article is added to [[:Category:Water slides whose status is unknown]]
+==Cargo==
+This template populates the <code>Water_Slides</code> Cargo table.
+{{Article templates}}
+[[Category:Template documentation]]

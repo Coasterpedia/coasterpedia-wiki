@@ -1,0 +1,1 @@
+{{manufacturer rides by product}}

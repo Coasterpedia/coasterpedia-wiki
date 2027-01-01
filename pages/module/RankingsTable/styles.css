@@ -1,0 +1,574 @@
+/* Module:RankingsTable/styles.css
+ *
+ * Layout only. Every colour, space and size is one of Citizen's tokens; the
+ * lifecycle colours are the --t-status-* set from the Common.css primitives
+ * block, which is the wiki's only vocabulary for "what state is this in".
+ *
+ * NO url(), NO attr(). TemplateStyles is sanitised: url() is held to Commons
+ * uploads and attr() is refused inside custom properties, so the narrow layout
+ * below reflows with grid areas rather than generated labels. That is also why
+ * the module emits a class on every cell -- the CSS needs something to place
+ * that is not a column position.
+ */
+
+.cp-rk {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-md );
+}
+
+/* ── The answer ───────────────────────────────────────────────────────────
+ * First thing on the page and complete on its own: roughly four in five
+ * readers arrive from a search engine, and this is the sentence their search
+ * engine quotes back at them.
+ *
+ * flex: 0 0 auto, and the basis matters: this sits in a COLUMN flex container,
+ * where a basis of 22rem is 22rem of HEIGHT. It carried one from when it was
+ * the head's own flex item, and a one-line sentence was 352px tall. */
+
+.cp-rk__lede {
+	flex: 0 0 auto;
+	margin-block: 0;
+	font-size: var( --font-size-medium );
+	line-height: var( --line-height-medium );
+	color: var( --color-base );
+}
+
+/* The way back to the portal, above everything: the first thing a reader who
+   wants a different ranking looks for. Reading size, because it is operated. */
+.cp-rk__back {
+	margin-block-end: calc( -1 * var( --space-xs ) );
+}
+
+/* ── Head ─────────────────────────────────────────────────────────────────
+ * The sentence and the switchers on the left, the record holder's photograph
+ * on the right. The hand-written pages float a [[File:…|thumb]], which cannot
+ * work here: .cp-rk is a flex column, and a float neither enters a flex
+ * container nor lets one wrap round it.
+ *
+ * THE TEXT COLUMN SETS THE HEIGHT, not the photograph. A 400px-wide portrait
+ * thumbnail over a one-line sentence left 180px of nothing under the sentence;
+ * the same photograph with the switchers moved out from under it left the hole
+ * in a different place. So the picture is narrow and cropped to a band, which
+ * bounds it at roughly what a sentence plus two rows of pills comes to — and
+ * the table then follows the switchers immediately, whatever the photograph
+ * would have wanted to be. */
+
+.cp-rk__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: var( --space-md );
+}
+
+.cp-rk__intro {
+	flex: 1 1 24rem;
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-md );
+}
+
+/* A thing, so it wears the card: border, medium radius, one background step.
+   The same frame the portal's cards and the country page's tiles wear. */
+.cp-rk__figure {
+	flex: 0 1 16rem;
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+	overflow: clip;
+	background-color: var( --color-surface-1 );
+}
+
+/* Cropped to a band rather than left at its own aspect: a portrait photograph
+   of a tall coaster is exactly the case that wrecks this layout, and it is
+   also the likeliest one. Centred, so the crop takes sky and ground rather
+   than one end of the ride. 16:9 at this width comes to about what a sentence
+   and two rows of pills do, which is the whole point of the number. */
+.cp-rk__figure-img {
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+}
+
+.cp-rk__figure-img img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+}
+
+/* The name, and only the name. Inside the card, so space separates it from
+   the photograph -- one frame deep, no rule of its own. */
+.cp-rk__figure-caption {
+	padding: var( --space-xs ) var( --space-sm );
+	font-size: var( --font-size-small );
+	line-height: var( --line-height-small );
+}
+
+/* ── Navigation ───────────────────────────────────────────────────────────
+ * The control is .t-pagenav, in Common.css: the portal draws the same one, and
+ * TemplateStyles reaches neither the other module's output nor a gadget's. All
+ * that belongs here is how several of them stack.
+ *
+ * They live in the head's text column, at the foot of it, so they finish
+ * directly above the table they apply to — which works only because the
+ * photograph beside them is bounded (see Head). */
+
+/* Rows sit further apart than a wrapped row's lines (Common.css gives those
+   no gap), so a continuation line cannot be mistaken for the next row. */
+.cp-rk__navs {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-md );
+}
+
+/* The label beside its options, in a column of its own so the options start
+   at one edge down the rows. Above them, four rows of label-then-options
+   pushed the table 250px down the page (Alex, 2026-10-05). The list keeps its
+   own wrap, so a long row of pills wraps under its first pill, not under the
+   label. The column fits "Shuttle coasters", the longest label. */
+.cp-rk .t-pagenav {
+	flex-wrap: nowrap;
+}
+
+.cp-rk .t-pagenav__label {
+	flex: 0 0 auto;
+	min-width: 6.5rem;
+}
+
+.cp-rk .t-pagenav__list {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+/* The continent that holds a country page: Europe, on the United Kingdom's.
+   A neutral tint says "you are inside this"; the accent fill stays for the
+   page itself, in the Country row below. Not an outline -- with the other
+   options bare, a lone outlined pill would read as a status. Still a link,
+   so it is the way up. */
+.cp-rk .t-pagenav__opt.cp-rk__opt--within {
+	background-color: var( --color-surface-3 );
+	font-weight: var( --font-weight-medium );
+}
+
+/* The two in-place switches share a row; the second's label sits where its
+   track starts, not in the column. */
+.cp-rk__switches {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-xs ) var( --space-xl );
+}
+
+.cp-rk__switches > .t-pagenav + .t-pagenav .t-pagenav__label {
+	min-width: 0;
+}
+
+/* On a phone a 6.5rem column would squeeze the pills into twice the lines, so
+   their label goes back above them. The two switches keep theirs beside the
+   track -- each fits a phone with its label -- and in the column, since on a
+   phone they no longer share a line. */
+@media screen and ( max-width: 640px ) {
+	.cp-rk .t-pagenav {
+		flex-wrap: wrap;
+	}
+
+	.cp-rk .t-pagenav__label {
+		flex-basis: 100%;
+		min-width: 0;
+	}
+
+	.cp-rk__switches .t-pagenav {
+		flex-wrap: nowrap;
+	}
+
+	.cp-rk__switches .t-pagenav__label,
+	.cp-rk__switches > .t-pagenav + .t-pagenav .t-pagenav__label {
+		flex-basis: auto;
+		min-width: 6.5rem;
+	}
+}
+
+/* ── The shuttle and units switches ───────────────────────────────────────
+ * The two controls on the page that are not links, and the only segmented
+ * ones. Everything beside them loads another article; these change the page
+ * under you. That is the whole reason they look different: a joined track
+ * promises an instant change, and separate pills promise a new page.
+ *
+ * Both are built in JS — MediaWiki's sanitiser strips <button> from wikitext,
+ * the same list that strips <thead>. Module:Segmented emits the shuttle
+ * answers as panels and an empty slot, which Gadget:Segmented fills; the
+ * units slot is Gadget:UnitSelect's, and without it nothing converts anyway.
+ *
+ * The row is a .t-pagenav so its label matches the rows above. The label is
+ * AFTER the slot in the markup and drawn first by `order`, which lets a
+ * sibling selector hide it while the slot is empty. WITHOUT THE GADGET the
+ * slot stays empty, the label goes with it and the row collapses; both
+ * answers then read in order under their own labels, which is
+ * Module:Segmented's own fallback. NO :has(): TemplateStyles renders it, but
+ * the save-time validator rejects it and reports an error on every save. */
+
+.cp-rk__toggle-label {
+	order: -1;
+}
+
+.cp-rk__toggle > .cp-segmented__slot:empty,
+.cp-rk__toggle > .cp-segmented__slot:empty ~ .cp-rk__toggle-label,
+.cp-rk__toggle > .cp-units__slot:empty,
+.cp-rk__toggle > .cp-units__slot:empty ~ .cp-rk__toggle-label {
+	display: none;
+}
+
+/* ── Table ──────────────────────────────────────────────────────────────── */
+
+.cp-rk__table {
+	width: 100%;
+	margin-block: 0;
+}
+
+/* Citizen's overflow wrapper is a flex row, so the box round the table sizes
+   to the table's content unless it is told to grow. The table's own
+   wikitable--fluid lifts the wrapper's max-content cap. */
+.cp-rk .citizen-overflow-content {
+	flex: 1 1 auto;
+}
+
+.cp-rk__c--rank,
+.cp-rk__c--value {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.cp-rk__c--value {
+	color: var( --color-emphasized );
+	font-weight: var( --font-weight-semi-bold );
+}
+
+/* The unit recedes, as it does in the infobox and on a portal card: the column
+   says "metres" twenty-five times and the numbers are what is being read. */
+.cp-rk__c--value .cp-unit {
+	color: var( --color-subtle );
+	font-size: var( --font-size-x-small );
+	font-weight: var( --font-weight-normal );
+}
+
+/* Several makers stack, as Cargo's <br> did. On a phone they run inline
+   instead (see Narrow). */
+.cp-rk__maker {
+	display: block;
+}
+
+/* The flag sits on the text's baseline and keeps its own space, so a country
+   with no flag file does not shift its neighbour's name. */
+.cp-rk__flag {
+	display: inline-block;
+	margin-inline-end: var( --space-xxs );
+	vertical-align: -0.15em;
+}
+
+.cp-rk__flag .flag-icon {
+	vertical-align: baseline;
+}
+
+.cp-rk__h--rank,
+.cp-rk__c--rank {
+	width: 4em;
+	text-align: start;
+}
+
+/* The photo column, first: square, 4px, because a photo is a thing. Fixed and
+   always drawn, the placeholder standing in, so the column never comes and
+   goes and the rank beside it starts at one edge --
+   the portal's shelf thumbnail, at the portal's size. Clips, so the site's
+   hover zoom stays inside it (Common.css, "Photo hover zoom"). */
+.cp-rk__c--thumb {
+	width: 4.5rem;
+	vertical-align: middle;
+}
+
+.cp-rk__thumb {
+	position: relative;
+	width: 4.5rem;
+	height: 3rem;
+	overflow: hidden;
+	border-radius: var( --border-radius-base );
+	background-color: var( --color-surface-2 );
+	--t-photo-placeholder-size: 50%;
+}
+
+.cp-rk__thumb > span,
+.cp-rk__thumb a {
+	display: block;
+	height: 100%;
+}
+
+.cp-rk__thumb img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* When it held the record: the field the history is ordered by. A header
+   cell, as the rank is, but at the row's weight -- a column of bold dates
+   would outshout the names. */
+.cp-rk__c--held {
+	width: 1%;
+	white-space: nowrap;
+	font-weight: var( --font-weight-normal );
+	font-variant-numeric: tabular-nums;
+	text-align: start;
+}
+
+/* The current holder. One channel -- a tint -- because the Record held column
+   already says "present" in words, and two properties for one state means
+   neither reads. */
+.cp-rk__row--current > * {
+	background-color: var( --background-color-progressive-subtle );
+}
+
+.cp-rk__row--unranked .cp-rk__c--rank {
+	color: var( --color-subtle );
+}
+
+/* The lifecycle, written out beside the name. The inline form of the status
+   primitive: a pill mid-cell is a box drawn round a word, and the colour
+   carries it on its own there. */
+.cp-rk__state {
+	display: block;
+	font-size: var( --font-size-small );
+	line-height: 1.375;
+	text-transform: lowercase;
+}
+
+.cp-rk__state::first-letter {
+	text-transform: uppercase;
+}
+
+/* An editor's note on the row: a sentence, so it reads at the table's own
+   size rather than a label's, under the name and any state.
+
+   It never sets its column's width by its whole sentence. An auto-layout
+   table sizes a column to its longest unwrapped line, so one note took the
+   Name column to half the table. 18rem with a 100% floor asks the column for
+   no more than a short paragraph's measure and still fills whatever it gets:
+   at zero, once the photo column came, the notes ran to seven lines. */
+.cp-rk__note {
+	display: block;
+	width: 18rem;
+	min-width: 100%;
+	margin-block-start: var( --space-xxs );
+	color: var( --color-subtle );
+}
+
+/* Which track of a duelling coaster the figure is (Module:CoasterTracks):
+   context beside the name, so it takes the row's weight, not the name's. */
+.cp-rk__track {
+	color: var( --color-subtle );
+	font-weight: var( --font-weight-normal );
+}
+
+.cp-rk__state--live { color: var( --t-status-live ); }
+.cp-rk__state--transit { color: var( --t-status-transit ); }
+.cp-rk__state--ended { color: var( --t-status-ended ); }
+
+/* ── Narrow ───────────────────────────────────────────────────────────────
+ * Six columns do not fit a phone, and the live pages already fight this by
+ * hiding city names per cell with .nomobile. Rather than dropping data, each
+ * row becomes a block of three lines: rank, name and figure; then the park;
+ * then the country and the maker, which share a line so a row is not four
+ * lines of the same small grey. Reading order is the table's, and the
+ * constant fields still line up down the list.
+ *
+ * Grid areas rather than ::before labels, because the cells carry their own
+ * meaning -- a park name needs no caption -- and because attr() is not
+ * available here anyway. */
+
+@media screen and ( max-width: 640px ) {
+	/* The photograph above the answer, full width. Beside the text it left a
+	   gutter down the right; under it, it stood between the switchers and the
+	   table they switch. */
+	.cp-rk__figure {
+		flex-basis: 100%;
+		order: -1;
+	}
+
+	.cp-rk__figure-img {
+		aspect-ratio: 5 / 2;
+	}
+
+	/* .cp-rk in front: Citizen's .citizen-overflow-content > .wikitable sets
+	   display: table at the same specificity as the bare class. */
+	.cp-rk .cp-rk__table,
+	.cp-rk__table tbody,
+	.cp-rk__table tr {
+		display: block;
+		width: 100%;
+	}
+
+	/* display:block would undo the clip above. */
+	.cp-rk__table .cp-rk__row--head {
+		display: none;
+	}
+
+	.cp-rk__table tr {
+		display: grid;
+		grid-template-columns: 4rem 2rem auto minmax( 0, 1fr ) auto;
+		grid-template-areas:
+			"thumb rank name name value"
+			"thumb rank park park park"
+			"thumb rank place maker maker";
+		gap: 2px var( --space-xs );
+		padding: var( --space-sm );
+		border-block-end: var( --border-base );
+	}
+
+	/* The dates lead, on the figure's line; then the row the ranking has. */
+	.cp-rk__table--history tr {
+		grid-template-columns: 4rem auto minmax( 0, 1fr ) auto;
+		grid-template-areas:
+			"thumb held held value"
+			"thumb name name name"
+			"thumb park park park"
+			"thumb place place place";
+	}
+
+	.cp-rk__table tr:last-child {
+		border-block-end: 0;
+	}
+
+	/* The tint on the row, not the cells: cells in a grid leave the gaps
+	   between them unpainted, so the current holder read as a patchwork. */
+	.cp-rk__table .cp-rk__row--current {
+		background-color: var( --background-color-progressive-subtle );
+	}
+
+	.cp-rk__table .cp-rk__c {
+		display: block;
+		width: auto;
+		border: 0;
+		padding: 0;
+		background-color: transparent;
+	}
+
+	.cp-rk__c--rank { grid-area: rank; }
+	.cp-rk__c--held { grid-area: held; }
+	.cp-rk__c--thumb { grid-area: thumb; align-self: start; }
+	.cp-rk__thumb { width: 4rem; }
+	.cp-rk__c--name { grid-area: name; min-width: 0; font-weight: var( --font-weight-semi-bold ); }
+	.cp-rk__c--value { grid-area: value; text-align: end; }
+	.cp-rk__c--park { grid-area: park; }
+	.cp-rk__c--place { grid-area: place; white-space: nowrap; }
+	.cp-rk__c--maker { grid-area: maker; min-width: 0; }
+
+	.cp-rk__c--park,
+	.cp-rk__c--place,
+	.cp-rk__c--maker {
+		font-size: var( --font-size-small );
+		color: var( --color-subtle );
+	}
+
+	/* The name's state line and note keep the row's reading weight, not the
+	   name's. The note takes the area's width: 18rem is wider than a phone's. */
+	.cp-rk__state,
+	.cp-rk__note {
+		font-weight: var( --font-weight-normal );
+	}
+
+	.cp-rk__note {
+		width: auto;
+	}
+
+	/* On one line with the country, so a second maker must not start a line
+	   of its own under the first. */
+	.cp-rk__maker {
+		display: inline;
+	}
+
+	.cp-rk__maker + .cp-rk__maker::before {
+		content: ', ';
+	}
+
+	/* Country · maker, the dot only where both are there. */
+	.cp-rk__c--place:not( :empty ) + .cp-rk__c--maker::before {
+		content: '·';
+		margin-inline-end: var( --space-xs );
+	}
+
+	/* An empty cell would otherwise leave a gap in the stack. */
+	.cp-rk__table .cp-rk__c:empty {
+		display: none;
+	}
+}
+
+/* ── History ──────────────────────────────────────────────────────────────
+ * The succession: who has held this record, and when. Computed by
+ * Module:Records.succession, which sweeps openings AND closings — a record is
+ * held by the tallest thing standing, so a demolition hands it back.
+ *
+ * Heading and table, in the ranking's columns. The canvas draws a shuttle
+ * tint, an aside and a caption around it; all three existed to explain why the
+ * list counted things the table above did not, and the list now uses the
+ * page's own definition, so there is nothing left for them to say.
+ *
+ * No rules above or below the heading: space separates the section from the
+ * table and the heading says what it is -- the lowest rung that works. */
+
+.cp-rk__history {
+	display: flex;
+	flex-direction: column;
+	margin-block-start: var( --space-xl );
+}
+
+/* A module cannot emit a wikitext heading without also emitting a section-edit
+   link that edits the wrong thing, so this is an <h2> in markup and takes the
+   type scale by hand rather than by tag. */
+.cp-rk__h2 {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: var( --font-size-x-large );
+	font-weight: var( --font-weight-semi-bold );
+	line-height: var( --line-height-x-large );
+}
+
+.cp-rk__table--history {
+	margin-block-start: var( --space-sm );
+}
+
+/* ── Incomplete ──────────────────────────────────────────────────────────
+ * The page talking about its own coverage takes the maintenance warning hue
+ * (DR-008), never the status or type colours. A background step under the
+ * lede, not a frame: it is part of the answer, not a thing beside it. */
+.cp-rk__incomplete {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xxs );
+	padding: var( --space-sm ) var( --space-md );
+	border-radius: var( --border-radius-medium );
+	background-color: var( --background-color-warning-subtle );
+	font-size: var( --font-size-medium );
+}
+
+.cp-rk__incomplete p {
+	margin: 0;
+}
+
+/* ── Feedback ─────────────────────────────────────────────────────────────
+ * Two sentences a reader acts on, so reading size and full contrast, not
+ * small print. The only word on where the figures come from: it replaced a
+ * line under the switchers saying the same. Space and a divider set it apart
+ * from the last section; no frame. */
+.cp-rk__feedback {
+	margin-block-start: var( --space-xl );
+	padding-block-start: var( --space-md );
+	border-block-start: var( --border-base );
+	font-size: var( --font-size-medium );
+}
+
+.cp-rk__feedback p {
+	margin: 0;
+}
+
+.cp-rk__feedback p + p {
+	margin-block-start: var( --space-xs );
+}

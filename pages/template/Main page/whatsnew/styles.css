@@ -1,0 +1,190 @@
+/* Styles for the main page's "what's new" band — Template:Main page/whatsnew.
+ *
+ * These rules only ADD to .home-card (Template:Main page/shared/styles.css);
+ * nothing here redeclares a property that sheet already sets. That matters
+ * because the main page injects the shared sheet last, so anything competing
+ * with it would lose. The list bleeds to the card edge by pulling the rows out
+ * over the card's own padding rather than by zeroing it.
+ */
+
+.home-whatsnew {
+	display: grid;
+	grid-template-columns: repeat( 3, 1fr );
+	grid-gap: var( --space-xs );
+	align-items: start;
+	margin-top: var( --space-xs );
+}
+
+@media screen and ( max-width: 1000px ) {
+	.home-whatsnew {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Rounded corners have to clip the full-bleed row hover. */
+.home-list-card {
+	overflow: hidden;
+}
+
+.home-list-card__header {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var( --space-xs );
+	padding-bottom: var( --space-md );
+}
+
+/* A control, not a label, so it sits at the reading size rather than the label
+ * step. Weight and colour are what separate it from the heading beside it. */
+.home-list-card__more {
+	font-size: var( --font-size-medium );
+	white-space: nowrap;
+}
+
+/* Bottom as well as the sides: the card's own padding would otherwise leave
+ * the last row floating clear of the card edge. Pulling the list over that
+ * padding beats overriding it — the shared sheet loads after this one and its
+ * `padding` shorthand would win. */
+.home-list {
+	margin-right: calc( -1 * var( --space-md ) );
+	margin-bottom: calc( -1 * var( --space-md ) );
+	margin-left: calc( -1 * var( --space-md ) );
+}
+
+/* The text block is what sets a row's height — two lines at the sizes below
+ * clear both the 44px thumbnail and this floor. The floor is for the rows that
+ * have neither a subtitle nor a photo, which would otherwise collapse to a
+ * single line and break the rhythm of the card.
+ *
+ * The vertical padding stays small on purpose: a taller row makes the target
+ * bigger and the text no easier to read, so the type does the growing. */
+.home-list__row {
+	position: relative;
+	display: flex;
+	align-items: center;
+	/* Wide enough that a title long enough to wrap still clears the date. */
+	gap: var( --space-sm );
+	min-height: 3.25rem;
+	padding: var( --space-xxs );
+	border-top: 1px solid var( --border-color-base );
+}
+
+.home-list__row:hover {
+	background: var( --color-surface-2 );
+}
+
+/* The date leads the row: it is the field every entry has and the one the card
+ * is ordered by, where a photo is missing from roughly four rows in five.
+ *
+ * The width is fixed so every title in the card starts at the same x whatever
+ * the date says, and it is set to hold the widest thing the column renders —
+ * "Aug 2025" on the second line of a day-precision date from a previous year.
+ * flex: 0 0 auto keeps a long title from squeezing it. */
+.home-list__date {
+	flex: 0 0 auto;
+	width: 3.5rem;
+	text-align: center;
+}
+
+/* The finest unit the date actually claims: a day number, or a month or year
+ * where that is all the wiki knows. One size for all three, so a firm date and
+ * a vague one carry the same weight in the scan — the difference between them
+ * is what is written, not how loudly. */
+.home-list__date-primary {
+	color: var( --color-emphasized );
+	font-weight: var( --font-weight-semi-bold );
+	font-size: var( --font-size-large );
+	line-height: 1.25;
+}
+
+/* Sentence case, no tracking: this is a label, and the size and the subtle
+ * colour already say so. Small caps or letter-spaced uppercase would only make
+ * three letters harder to read. */
+.home-list__date-secondary {
+	color: var( --color-subtle );
+	font-size: var( --font-size-x-small );
+	line-height: 1.25;
+	white-space: nowrap;
+}
+
+/* A fixed square the photo is cropped into, so ten rows of mixed portrait and
+ * landscape shots still line up. It trails the row, so a row without one simply
+ * gives the space back to the title rather than needing a placeholder tile to
+ * hold the column straight. flex: 0 0 auto keeps it from being squeezed by a
+ * long title. */
+.home-list__thumb {
+	flex: 0 0 auto;
+	/* Keep in step with the img rule below — the image is sized absolutely
+	   rather than at 100%, so the two have to agree. */
+	width: 44px;
+	height: 44px;
+	overflow: hidden;
+	border-radius: var( --border-radius-base );
+	background: var( --color-surface-2 );
+	line-height: 0;
+}
+
+/* MediaWiki wraps a file in a typeof="mw:File" span with a second span nested
+ * inside it (that inner one is the anchor when the image is linked). Descendant
+ * selectors, not child, so both are covered however deep the wrapping goes. */
+.home-list__thumb span,
+.home-list__thumb a {
+	display: block;
+}
+
+/* Sized in absolute px rather than 100%: a percentage height resolves against
+ * the containing block, and an inline wrapper span has no height of its own for
+ * it to resolve against. Absolute px is immune to how MediaWiki nests it. */
+.home-list__thumb img {
+	width: 44px;
+	height: 44px;
+	margin: 0;
+	object-fit: cover;
+	object-position: center;
+}
+
+/* min-width:0 is what lets the title and subtitle ellipsis instead of forcing
+ * the row wider than its column and pushing the thumbnail off the edge. */
+.home-list__text {
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+.home-list__title {
+	overflow: hidden;
+	color: var( --color-emphasized );
+	font-weight: var( --font-weight-semi-bold );
+	line-height: 1.25;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.home-list__title a {
+	color: inherit;
+}
+
+/* The row's single anchor, stretched over the whole row, so the location and
+ * the date are part of the click target without nesting a second link. */
+.home-list__title a::after {
+	position: absolute;
+	inset: 0;
+	content: '';
+}
+
+/* Park and maker are read, not glanced at like the month label above, so they
+ * sit a step up from 0.75rem. The contrast, not the size, is what marks them
+ * as secondary to the title. */
+.home-list__subtitle {
+	margin-top: var( --space-xxs );
+	overflow: hidden;
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+	line-height: 1.25;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.home-list__empty {
+	padding-top: var( --space-xs );
+	color: var( --color-subtle );
+}

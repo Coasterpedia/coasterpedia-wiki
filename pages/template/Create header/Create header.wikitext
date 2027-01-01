@@ -1,0 +1,50 @@
+{{#if:{{CURRENTLOGGEDUSER}}|
+;Attraction
+{{Navpills
+|text1 = Roller Coaster
+|page1 = Coasterpedia:CreateArticleRollerCoaster
+|text2 = Powered Coaster
+|page2 = Coasterpedia:CreateArticlePoweredCoaster
+|text3 = Alpine Coaster
+|page3 = Coasterpedia:CreateArticleAlpineCoaster
+|text4 = Ride
+|page4 = Coasterpedia:CreateArticleRide
+|text5 = Water Slide
+|page5 = Coasterpedia:CreateArticleWaterSlide
+}}
+;Park
+{{Navpills
+|text1 = Amusement Park
+|page1 = Coasterpedia:CreateArticleThemePark
+|text2 = Water Park
+|page2 = Coasterpedia:CreateArticlePark water park
+}}
+;Product
+{{Navpills
+|text1 = Roller Coaster
+|page1 = Coasterpedia:CreateArticleCoasterProduct
+|text2 = Ride
+|page2 = Coasterpedia:CreateArticleRideProduct
+|text3 = Water Slide
+|page3 = Coasterpedia:CreateArticleWaterSlideProduct
+}}
+;People & companies
+{{Navpills
+|text1 = Manufacturer
+|page1 = Coasterpedia:CreateArticleManufacturer
+|text2 = Person
+|page2 = Coasterpedia:CreateArticlePerson
+}}
+''Something else? [[Coasterpedia:CreateArticleOther|Create a plain article]].''
+
+{{#ifeq:{{{1}}}|new|To create a new page:
+*Follow one of the links above
+*Enter the name of the article into the box and click "Create Page"
+*To change to visual mode, click on the pencil icon in the top right.
+*For more details, see [[Help:Creating a page]]
+|Thank you for helping us build Coasterpedia! Please take note of the following before creating a page:{{#ifeq:{{{1}}}|manufacturer||{{#ifeq:{{{1}}}|person||
+*Generally, Coasterpedia only covers real, existing {{{1}}}s. Exceptions are sometimes made for well-sourced cancelled projects.}}}}
+*Please use the search function to check that there isn't already an article on this {{{1}}}{{#if:{{{commonnames|}}}|
+*For common names such as <code>Corkscrew</code>, add the park name in brackets like this: <code>Corkscrew (Cedar Point)</code>|}}
+The editor will open in [[Help:VisualEditor|visual mode]]. To switch to source code editing please press the pencil icon on the edit toolbar.}}|<p class="cp-create-login plainlinks">'''You need to log in to create an article.''' [{{fullurl:Special:UserLogin|returnto={{FULLPAGENAMEE}}}} Log in] or [{{fullurl:Special:CreateAccount|returnto={{FULLPAGENAMEE}}}} create an account], and you'll come back to this page.</p>
+}}

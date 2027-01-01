@@ -1,0 +1,327 @@
+{{Infobox amusement park
+|logo         = Zolotaya Bukhta Logo.webp
+|image        = 
+|name1        = Zolotaya Bukhta
+|location     = Gelendzhik, Krasnodar Krai
+|state        = 
+|country      = Russia
+|coord_lat    = 44.58893114455435
+|coord_long   = 38.03687728880737
+|status       = operating
+|opened       = ''2004 or earlier''
+|owner1       = 
+|operator1    = 
+|area         = 140,000 m²
+|operatingseason = 
+|website      = https://buhtagold.com
+}}
+'''Zolotaya Bukhta''' (Russian: Золотая Бухта, English: Golden Bay) is a water park in Gelendzhik, Krasnodar Krai, Russia. The park in 2011 claims to have opened in 2004,<ref name="gb-about-2011">{{Cite web |title=Об аквапарке /  Аквапарк Золотая Бухта |url=http://buhtagold.ru/content/1 |access-date=2026-10-03 |website=buhtagold.ru |language=en}}</ref><ref name="gb-novinki-2011">[https://web.archive.org/web/20110611001807/http://buhtagold.ru/content/24/item/218/ "Новинки 2011" (New for 2011)]. Aquapark "Golden Bay". Archived from the original on 11 June 2011 (Wayback Machine). Retrieved 3 October 2026.</ref> although other sources mention 2001<ref name="blooloop-2016">{{Cite web |last=Merlin |first=Lalla |title=Polin Waterparks' Sohret Pakis: 'Consumers are now shaping our designs.' {{!}} blooloop |url=https://blooloop.com/water-parks/in-depth/polin-waterslide-sohret-pakis-interview/ |access-date=2026-10-03 |website=blooloop.com |language=en}}</ref> or 2002,<ref name="pw-2010">{{Cite web |last=Issues |first={{!}} Back |last2=Editorial |last3=Profile |first3=Park |date=2010-03-09 |title=Golden Bay - Russia's largest waterpark - Park World Online |url=https://parkworld-online.com/golden-bay-russias-largest-waterpark/ |access-date=2026-10-03 |language=en-GB}}</ref> and Google Earth shows the park standing in 2003.<ref name="ge-2003">Google Earth satellite imagery, 2003. Retrieved 3 October 2026.</ref>
+
+==Operating water slides==
+{| class="wikitable sortable"
+!Name
+!Manufacturer
+!Class
+!Type
+!Opened
+|-
+|[[Black Hole (Zolotaya Bukhta)|Black Hole]]
+|{{unknown}}
+|[[Tube]]
+|{{N/A}}
+|''2004 or earlier''
+|-
+|[[Boomerang (Zolotaya Bukhta)|Boomerang]]
+|[[Polin Waterparks]]
+|[[Tube]]
+|[[Wall]]
+|2007
+|-
+|[[Cyclone (Zolotaya Bukhta)|Cyclone]]
+|{{unknown}}
+|[[Body]]
+|[[Bowl]]
+|''2004 or earlier''
+|-
+|[[Fortress Children's Toboggan]]
+|{{unknown}}
+|[[Body]]
+|[[Kiddie Slide|Kiddie]]
+|''2004 or earlier''
+|-
+|[[Fortress Ramslide 2]]
+|{{unknown}}
+|[[Body]]
+|[[Kiddie Slide|Kiddie]]
+|''2004 or earlier''
+|-
+|[[Fortress Ramslide 3]]
+|{{unknown}}
+|[[Body]]
+|[[Kiddie Slide|Kiddie]]
+|''2004 or earlier''
+|-
+|[[Fortress Wide Slide]]
+|{{unknown}}
+|[[Body]]
+|[[Kiddie Slide|Kiddie]] / [[Wide]]
+|''2004 or earlier''
+|-
+|[[Freefall (Zolotaya Bukhta; opened 2009)|Freefall]]
+|[[Polin Waterparks]]
+|[[Body]]
+|[[Speed Slide]]
+|2009
+|-
+|[[Hydropipe]]
+|{{unknown}}
+|[[Body]]
+|{{N/A}}
+|''2004 or earlier''
+|-
+|[[Kamikaze (Zolotaya Bukhta; opened 2009)|Kamikaze]]
+|[[Polin Waterparks]]
+|[[Body]]
+|{{N/A}}
+|2009
+|-
+|[[Kosichka]]
+|{{unknown}}
+|[[Body]]
+|{{N/A}}
+|''2004 or earlier''
+|-
+|[[Little Shark (Zolotaya Bukhta)|Little Shark]]
+|{{unknown}}
+|[[Body]]
+|[[Water Play Structure]]
+|2011
+|-
+|[[Magic Hole (Zolotaya Bukhta)|Magic Hole]]
+|[[Polin Waterparks]]
+|[[Tube]]
+|{{N/A}}
+|2007
+|-
+|[[Mammoth Tusks (Zolotaya Bukhta; opened 2011)|Mammoth Tusks]]
+|[[Polin Waterparks]]
+|[[Body]]
+|{{N/A}}
+|2011
+|-
+|[[Moryachok]]
+|{{unknown}}
+|[[Body]]
+|[[Kiddie Slide|Kiddie]]
+|''2004 or earlier''
+|-
+|[[Multislide (Zolotaya Bukhta)|Multislide]]
+|{{unknown}}
+|[[Body]]
+|[[Racer]]
+|''2004 or earlier''
+|-
+|[[Ostrov Aquatube 1]]
+|[[Polin Waterparks]]
+|[[Body]]
+|[[Kiddie Slide]]
+|2007
+|-
+|[[Ostrov Aquatube 2]]
+|[[Polin Waterparks]]
+|[[Body]]
+|[[Kiddie Slide]]
+|2007
+|-
+|[[Ostrov Compact Slide]]
+|[[Polin Waterparks]]
+|[[Body]]
+|[[Kiddie Slide]]
+|2007
+|-
+|[[Ostrov Kids Freefall 1]]
+|[[Polin Waterparks]]
+|[[Body]]
+|[[Kiddie Slide]]
+|2007
+|-
+|[[Ostrov Kids Freefall 2]]
+|[[Polin Waterparks]]
+|[[Body]]
+|[[Kiddie Slide]]
+|2007
+|-
+|[[Ostrov Wide Slide]]
+|[[Polin Waterparks]]
+|[[Body]]
+|[[Wide]]
+|2007
+|-
+|[[Pirate Ship Kids Freefall 1]]
+|[[Polin Waterparks]]
+|[[Body]]
+|[[Kiddie Slide|Kiddie]]
+|2008
+|-
+|[[Pirate Ship Kids Freefall 2]]
+|[[Polin Waterparks]]
+|[[Body]]
+|[[Kiddie Slide|Kiddie]]
+|2008
+|-
+|[[Pirate Ship Kids Freefall 3]]
+|[[Polin Waterparks]]
+|[[Body]]
+|[[Kiddie Slide|Kiddie]]
+|2008
+|-
+|[[Pirate Ship Kids Wide Slide]]
+|[[Polin Waterparks]]
+|[[Body]]
+|[[Kiddie Slide|Kiddie]] / [[Wide]]
+|2008
+|-
+|[[Raft Slide (Zolotaya Bukhta)|Raft Slide]]
+|{{unknown}}
+|[[Tube]]
+|{{N/A}}
+|''2004 or earlier''
+|-
+|[[Rainbow Aquatube]]
+|{{unknown}}
+|[[Body]]
+|{{N/A}}
+|2011
+|-
+|[[Rainbow Compact Slide]]
+|{{unknown}}
+|[[Body]]
+|{{N/A}}
+|2011
+|-
+|[[Rainbow Freefall Tunnel]]
+|{{unknown}}
+|[[Body]]
+|[[Speed Slide]]
+|2011
+|-
+|[[Rainbow Kids Body Slide]]
+|{{unknown}}
+|[[Body]]
+|[[Kiddie Slide|Kiddie]]
+|2011
+|-
+|[[Rainbow Wide Slide]]
+|{{unknown}}
+|[[Body]]
+|[[Wide]]
+|2011
+|-
+|[[Stealth (Zolotaya Bukhta)|Stealth]]
+|{{unknown}}
+|[[Tube]]
+|[[Half Pipe]]
+|''2004 or earlier''
+|-
+|[[Tabagan]]
+|{{unknown}}
+|[[Body]]
+|{{N/A}}
+|''2004 or earlier''
+|-
+|[[Tornado (Zolotaya Bukhta)|Tornado]]
+|[[ProSlide]]
+|[[Tube]]
+|[[Wall]] / [[Funnel]]
+|2018
+|-
+|[[Twin Slide (Zolotaya Bukhta)|Twin Slide]]
+|{{unknown}}
+|[[Body]]
+|[[Racer]]
+|''2004 or earlier''
+|-
+|[[Windigo (Zolotaya Bukhta)|Windigo]]
+|[[Polin Waterparks]]
+|[[Body]]
+|[[Racer]]
+|2018
+|-
+|[[Yunga Aquatube]]
+|[[Polin Waterparks]]
+|[[Body]]
+|{{N/A}}
+|''2004–2010''
+|-
+|[[Yunga Body Slide]]
+|[[Polin Waterparks]]
+|[[Body]]
+|{{N/A}}
+|''2004–2010''
+|-
+|[[Yunga Freefall Tunnel]]
+|[[Polin Waterparks]]
+|[[Body]]
+|[[Speed Slide]]
+|''2004–2010''
+|-
+|[[Yunga Multislide 1]]
+|[[Polin Waterparks]]
+|[[Body]]
+|[[Racer]]
+|''2004–2010''
+|-
+|[[Yunga Tunnel Body Slide]]
+|[[Polin Waterparks]]
+|[[Body]]
+|{{N/A}}
+|''2004–2010''
+|}
+
+==Former water slides==
+{| class="wikitable sortable"
+!Name
+!Manufacturer
+!Class
+!Type
+!Opened
+!Closed
+!Fate
+|-
+|[[Freefall (Zolotaya Bukhta; opened 2004 or earlier)|Freefall]]
+|{{unknown}}
+|[[Body]]
+|[[Speed Slide]]
+|''2004 or earlier''
+|2009
+|Replaced by [[Freefall (Zolotaya Bukhta; opened 2009)|Freefall]]
+|-
+|[[Kamikaze (Zolotaya Bukhta; opened 2004 or earlier)|Kamikaze]]
+|{{unknown}}
+|[[Body]]
+|{{N/A}}
+|''2004 or earlier''
+|2009
+|Replaced by [[Kamikaze (Zolotaya Bukhta; opened 2009)|Kamikaze]]
+|-
+|[[Mammoth Tusks (Zolotaya Bukhta; opened 2004 or earlier)|Mammoth Tusks]]
+|{{unknown}}
+|[[Body]]
+|{{N/A}}
+|''2004 or earlier''
+|2011
+|Replaced by [[Mammoth Tusks (Zolotaya Bukhta; opened 2011)|Mammoth Tusks]]
+|-
+|[[Multifom]]
+|{{unknown}}
+|[[Body]]
+|[[Racer]]
+|''2004 or earlier''
+|2018
+|Replaced by [[Windigo (Zolotaya Bukhta)|Windigo]]
+|}
+
+==References==
+<references />
+{{Park footer}}
+[[Category:Water parks]]

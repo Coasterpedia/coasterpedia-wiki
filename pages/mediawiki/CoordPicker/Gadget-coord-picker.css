@@ -1,0 +1,5 @@
+/* Gadget:CoordPicker. A row placed this visit: a state word where Place was. */
+
+.infobox__mapgaps-row--placed .infobox__mapgaps-edit {
+	color: var( --color-subtle );
+}

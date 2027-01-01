@@ -1,0 +1,55 @@
+{{Infobox water slide
+|image        = Wet 'n' Wild Sydney 2015 01.jpg
+|video        = InkzpSta1lo
+|name         = Tantrum
+|park         = [[Raging Waters Sydney]]
+|location     = Prospect, New South Wales
+|country      = Australia
+|coord_lat    = -33.806037
+|coord_long   = 150.909980
+|caption      = Tantrum (middle) between [[Bombora (Raging Waters Sydney)|Bombora]] (left) and [[T5]] (right)
+|status       = operating
+|opened       = 12 December 2013
+|closed       = 
+|cost         = <!-- Units for height restrictions is inches (US), cm (everywhere else), input numbers only -->
+|min_height   = 122
+|min_height_unaccompanied = 
+|max_height   = 
+|manufacturer = [[ProSlide]]
+|yearbuilt    = 
+|class        = Tube
+|exit         = Pool
+|category1    = Funnel
+|category2    = 
+|category3    = 
+|category4    = 
+|category5    = 
+|category6    = 
+|number_of_slides = 
+|environment  = Outdoors
+|containment  = Partially enclosed
+|serialnumber = 
+|builder      = 
+|designer     = 
+|product      = [[TORNADO 24 (ProSlide product)|TORNADO 24]]
+|dimension1   = 
+|dimension2   = 
+|riders/tube  = 4
+|riders/hour  = 
+|power        = 
+|height       = 
+|diff_elevation = 
+|length       = 
+|animatronics = 
+|units        = metric
+}}
+
+'''Tantrum''' is a [[ProSlide]] [[tube]] [[funnel]] water slide located at [[Raging Waters Sydney]] in Prospect, New South Wales, Australia.<ref>{{Cite web |title=ProSlide - Raging Waters Sydney |url=https://www.proslide.com/projects/raging-waters-sydney/ |access-date=2024-06-23 |website=ProSlide |language=en-US|archive-url=http://web.archive.org/web/20260214022550/https://www.proslide.com/projects/raging-waters-sydney/|archive-date=2026-02-14|url-status=live}}</ref><ref name=":0">{{Cite web |title=Bombora Info, Facts and Statistics |url=https://www.parkz.com.au/attraction/bombora |access-date=2024-06-23 |website=Parkz |language=en|archive-url=http://web.archive.org/web/20260711012927/https://www1.parkz.com.au/attraction/bombora|archive-date=2026-07-11|url-status=live}}</ref> The ride opened on 12 December 2013.<ref name=":0" /><ref>{{Cite web |title=ProSlide - TornadoWave Timeline |url=https://www.proslide.com/tornadowave-timeline/ |access-date=2024-06-23 |website=ProSlide |language=en-US|archive-url=http://web.archive.org/web/20260515104808/https://www.proslide.com/tornadowave-timeline/|archive-date=2026-05-15|url-status=dead}}</ref>
+
+The red-and-orange slide features three separate [[TORNADO 24 (ProSlide product)|TORNADO 24]] funnel sections, the last of which is enclosed. It shares a slide tower with [[Bombora (Raging Waters Sydney)|Bombora]] and [[T5]].[[T5|5]]
+
+==References==
+<references />{{Navplate park}}
+[[Category:Water slides opened in 2013]]
+[[Category:Water slides manufactured by ProSlide]]
+[[Category:TORNADO 24 (ProSlide product)]]

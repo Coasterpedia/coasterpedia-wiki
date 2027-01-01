@@ -1,0 +1,7 @@
+<includeonly>{{#invoke:YearInReview|main|year={{{1|}}}|type=water slides}}
+[[Category:Years]]</includeonly><noinclude>
+Draws a "water slides" year page, such as [[2023 in water slides]]: what opened for the first time, what moved, what was renamed and what closed. Usage: <code><nowiki>{{Water Slide In Year|2023}}</nowiki></code>. The year can be left out on a page titled "2023 in water slides".
+
+Built by [[Module:YearInReview]].
+[[Category:Year article templates]]
+</noinclude>

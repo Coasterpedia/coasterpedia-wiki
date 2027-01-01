@@ -1,0 +1,3 @@
+{{Documentation|fromWikipedia=true}}
+
+Implements {{Tl|Template link general}} and other templates in its family

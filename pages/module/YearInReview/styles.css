@@ -1,0 +1,466 @@
+/* Module:YearInReview/styles.css
+ *
+ * The year pages: "2023 in rides" and its siblings, and "2023". Summaries, not
+ * lists: every count links into the attractions browser for the full list.
+ * Primitives (t-pagenav, t-photo-placeholder) and Citizen's tokens do the
+ * rest; the type colours are --t-type-* from the Common.css primitives block.
+ * Nothing here restates a token.
+ *
+ * The bar chart is Module:YearInReview/chart.css, which the year hub loads too.
+
+/* ── Switchers ─────────────────────────────────────────────────────────── */
+.cp-yir__nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-sm ) var( --space-xxl );
+	margin-bottom: var( --space-lg );
+}
+
+.cp-yir__everything {
+	font-size: var( --font-size-small );
+}
+
+.cp-yir__lead {
+	max-width: 68ch;
+}
+
+/* ── Section heads ───────────────────────────────────────────────────────
+ * A heading with its count or link on its right. The heading is still
+ * wikitext. */
+.cp-yir__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	column-gap: var( --space-sm );
+}
+
+.cp-yir__head > .mw-heading {
+	flex: 0 1 auto;
+	min-width: 0;
+}
+
+.cp-yir__head-aside {
+	color: var( --color-subtle );
+	font-size: var( --font-size-medium );
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-yir__sub {
+	display: block;
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+	line-height: 1.375;
+}
+
+.cp-yir__flag {
+	display: inline-block;
+	margin-inline-end: var( --space-xxs );
+	vertical-align: -0.1em;
+}
+
+/* ── Cards ───────────────────────────────────────────────────────────────
+ * Tiles, ranked lists, record and park cards sit beside siblings in a grid,
+ * so each wears the card: one border, one background step. Anchored, never
+ * blurred. */
+.cp-yir__tile,
+.cp-yir__card,
+.cp-yir__pcard {
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+	overflow: clip;
+	background-color: var( --color-surface-1 );
+}
+
+.cp-yir__cards {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 280px, 1fr ) );
+	gap: var( --space-md );
+	margin-top: var( --space-sm );
+}
+
+.cp-yir__card {
+	display: flex;
+	flex-direction: column;
+	padding: var( --space-md );
+}
+
+.cp-yir__card-title {
+	margin-bottom: var( --space-xs );
+	color: var( --color-emphasized );
+	font-weight: var( --font-weight-medium );
+}
+
+/* The card's way on to the full list: last, whatever the card holds above. */
+.cp-yir__card-foot {
+	margin-top: auto;
+	padding-top: var( --space-sm );
+}
+
+/* ── Counts ──────────────────────────────────────────────────────────── */
+.cp-yir__tiles {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( 180px, 1fr ) );
+	gap: var( --space-md );
+	margin: var( --space-xl ) 0;
+}
+
+.cp-yir__tile {
+	padding: 0 var( --space-md ) var( --space-md );
+}
+
+/* The type fill across the card's top, clipped to its corners. The label
+ * names the type beside it, so the park green only accents. */
+.cp-yir__tile-rule {
+	height: 4px;
+	margin: 0 calc( -1 * var( --space-md ) ) var( --space-md );
+}
+
+.cp-yir__tile-rule--coaster { background-color: var( --t-type-coaster ); }
+.cp-yir__tile-rule--ride { background-color: var( --t-type-ride ); }
+.cp-yir__tile-rule--slide { background-color: var( --t-type-slide ); }
+.cp-yir__tile-rule--park { background-color: var( --t-type-park ); }
+
+.cp-yir__tile-number {
+	color: var( --color-emphasized );
+	font-size: 1.875rem;
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-yir__tile-label {
+	margin-top: 2px;
+	color: var( --color-emphasized );
+	font-size: var( --font-size-medium );
+}
+
+.cp-yir__tile-detail {
+	margin-top: var( --space-xxs );
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+	line-height: 1.375;
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-yir__tile-link {
+	margin-top: var( --space-sm );
+}
+
+/* ── Photos ──────────────────────────────────────────────────────────────
+ * A box that holds its space whether or not there is a photo, so a row of
+ * cards is one height. The box clips, so the site's hover zoom stays inside
+ * it (Common.css, "Photo hover zoom"). */
+.cp-yir__photo,
+.cp-yir__thumb {
+	position: relative;
+	overflow: hidden;
+	background-color: var( --color-surface-2 );
+}
+
+.cp-yir__photo {
+	aspect-ratio: 3 / 2;
+	--t-photo-placeholder-size: 20%;
+}
+
+.cp-yir__thumb {
+	width: 56px;
+	height: 56px;
+	border-radius: var( --border-radius-base );
+	--t-photo-placeholder-size: 50%;
+}
+
+.cp-yir__photo > span,
+.cp-yir__photo a,
+.cp-yir__thumb > span,
+.cp-yir__thumb a {
+	display: block;
+	height: 100%;
+}
+
+.cp-yir__photo img,
+.cp-yir__thumb img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* ── Photo cards: the strip, and the year page's parks ───────────────── */
+.cp-yir__strip {
+	display: grid;
+	/* Four across: the strip is eight, so it is two full rows. */
+	grid-template-columns: repeat( 4, minmax( 0, 1fr ) );
+	gap: var( --space-md );
+	margin-top: var( --space-sm );
+}
+
+.cp-yir__strip--rest {
+	margin-bottom: var( --space-md );
+}
+
+.cp-yir__pcard {
+	display: flex;
+	flex-direction: column;
+}
+
+.cp-yir__pcard-body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 2px;
+	padding: var( --space-sm ) var( --space-md ) var( --space-md );
+}
+
+.cp-yir__pcard-name {
+	display: block;
+	line-height: 1.35;
+}
+
+/* The park rule closes the photo, as on the infobox. */
+.cp-yir__park-rule {
+	height: 3px;
+	background-color: var( --t-type-park );
+}
+
+.cp-yir__park-top {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: var( --space-sm );
+}
+
+/* What else opened at a park: a type mark with its words, never the mark
+ * alone. */
+.cp-yir__with {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xxs ) var( --space-md );
+	margin-top: auto;
+	padding-top: var( --space-xs );
+}
+
+.cp-yir__with-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: var( --space-xs );
+	color: var( --color-emphasized );
+	font-size: var( --font-size-small );
+}
+
+.cp-yir__with-mark {
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+}
+
+.cp-yir__with-mark--coaster { background-color: var( --t-type-coaster ); }
+.cp-yir__with-mark--ride { background-color: var( --t-type-ride ); }
+.cp-yir__with-mark--slide { background-color: var( --t-type-slide ); }
+
+/* ── Ranked lists: where, who, what ──────────────────────────────────────
+ * Name, a bar, and the count, which is the link into the browser. */
+.cp-yir__rank {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr ) 5.5em 2.5em;
+	column-gap: var( --space-sm );
+	align-items: center;
+	padding: var( --space-xs ) 0;
+	border-top: var( --border-base );
+}
+
+.cp-yir__card-title + .cp-yir__rank {
+	border-top: 0;
+}
+
+.cp-yir__rank-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cp-yir__rank-track {
+	height: 8px;
+	overflow: hidden;
+	border-radius: 2px;
+	background-color: var( --color-surface-3 );
+}
+
+.cp-yir__rank-fill {
+	display: block;
+	height: 100%;
+}
+
+.cp-yir__rank-fill--coaster { background-color: var( --t-type-coaster ); }
+.cp-yir__rank-fill--ride { background-color: var( --t-type-ride ); }
+.cp-yir__rank-fill--slide { background-color: var( --t-type-slide ); }
+
+.cp-yir__rank-n {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+
+.cp-yir__split {
+	display: flex;
+	gap: var( --space-md );
+	margin-top: var( --space-sm );
+	padding-top: var( --space-sm );
+	border-top: var( --border-base );
+}
+
+.cp-yir__split > div {
+	flex: 1 1 0;
+}
+
+.cp-yir__split-n {
+	display: block;
+	color: var( --color-emphasized );
+	font-size: 1.25rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ── Biggest ─────────────────────────────────────────────────────────────
+ * A card per measure. The figure leads: it is what each list is ordered by. */
+.cp-yir__big {
+	display: grid;
+	grid-template-columns: 56px 5.5em minmax( 0, 1fr );
+	column-gap: var( --space-sm );
+	align-items: center;
+	padding: var( --space-xs ) 0;
+	border-top: var( --border-base );
+}
+
+.cp-yir__card-title + .cp-yir__big {
+	border-top: 0;
+}
+
+.cp-yir__big-value {
+	color: var( --color-emphasized );
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.cp-yir__big-value--lead {
+	font-size: 1.375rem;
+	letter-spacing: -0.01em;
+}
+
+/* ── Also in the year: a figure and what it counts ───────────────────── */
+.cp-yir__stat {
+	display: grid;
+	grid-template-columns: 5.5em minmax( 0, 1fr );
+	column-gap: var( --space-sm );
+	align-items: baseline;
+	padding: var( --space-xs ) 0;
+	border-top: var( --border-base );
+}
+
+.cp-yir__stat--wide {
+	grid-template-columns: minmax( 0, 1fr );
+}
+
+.cp-yir__card-title + .cp-yir__stat {
+	border-top: 0;
+}
+
+.cp-yir__stat-n {
+	color: var( --color-emphasized );
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-yir__stat-n--unknown {
+	color: var( --color-subtle );
+	font-weight: 400;
+}
+
+.cp-yir__stat-link {
+	display: block;
+	font-size: var( --font-size-small );
+}
+
+/* ── The year page's closed parks ────────────────────────────────────── */
+.cp-yir__closed-park {
+	display: grid;
+	grid-template-columns: 56px 7em minmax( 0, 1fr ) 5em;
+	column-gap: var( --space-md );
+	align-items: center;
+	padding: var( --space-xs ) 0;
+	border-top: var( --border-base );
+}
+
+.cp-yir__closed-park:first-child {
+	border-top: 0;
+}
+
+.cp-yir__date {
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+	white-space: nowrap;
+}
+
+/* Only the year is known: it reads quieter than a real date, and never as a
+ * 1 January. */
+.cp-yir__date--approx {
+	color: var( --color-subtle );
+}
+
+/* ── Show all ────────────────────────────────────────────────────────────
+ * A native <details>. Its summary is a control, so it keeps its own edge and
+ * reads at 1rem; the label swaps when open. */
+.cp-yir__more > summary {
+	display: inline-block;
+	margin: var( --space-sm ) 0;
+	padding: var( --space-xs ) var( --space-md );
+	border: var( --border-base );
+	border-radius: var( --border-radius-base );
+	background-color: var( --color-surface-1 );
+	color: var( --color-emphasized );
+	font-size: var( --font-size-medium );
+	list-style: none;
+	cursor: pointer;
+	transition: background-color var( --transition-hover );
+}
+
+.cp-yir__more > summary:hover {
+	background-color: var( --color-surface-2 );
+}
+
+.cp-yir__more-hide,
+.cp-yir__more[ open ] > summary .cp-yir__more-show {
+	display: none;
+}
+
+/* Open, the button moves below what it revealed. */
+.cp-yir__more[ open ] {
+	display: flex;
+	flex-direction: column;
+}
+
+.cp-yir__more[ open ] > summary {
+	order: 1;
+	align-self: flex-start;
+}
+
+.cp-yir__more[ open ] > summary .cp-yir__more-hide {
+	display: inline;
+}
+
+/* ── Narrow screens ──────────────────────────────────────────────────── */
+@media ( max-width: 719px ) {
+	.cp-yir__strip {
+		grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+	}
+
+	.cp-yir__closed-park {
+		grid-template-columns: 56px minmax( 0, 1fr ) auto;
+	}
+
+	.cp-yir__closed-park > .cp-yir__stat-n {
+		grid-column: 2;
+		grid-row: 2;
+	}
+}

@@ -1,0 +1,50 @@
+<includeonly>Seen at {{#if:{{{place|}}}|{{{place}}}|the park}}{{#if:{{{date|}}}|, {{{date}}}|, date not given}}{{#if:{{{photo|}}}|&#32;([[:File:{{PAGENAME:{{{photo}}}}}|photo]])}}.{{#if:{{{shows|}}}|&#32;{{{shows}}}}}</includeonly><noinclude>
+Something an editor saw in person, such as a manufacturer's plate, a sign or the ride itself. In the visual editor it's under Cite → Manual → Seen at the park.
+
+{{tl|Cite visit}} is stronger with a photo, because then everyone can see what you saw.
+
+== Example ==
+<pre>
+<ref>{{Cite visit |date=12 August 2026 |shows=The manufacturer's plate says Zamperla, 2003}}</ref>
+</pre>
+{{Cite visit |date=12 August 2026 |shows=The manufacturer's plate says Zamperla, 2003}}
+
+The year on a plate is usually when the ride was built. It may have opened at the park later than that.
+
+<templatedata>
+{
+	"description": "Something you saw in person, such as a manufacturer's plate or a sign.",
+	"format": "inline",
+	"params": {
+		"date": {
+			"label": "When you were there",
+			"description": "The month and year is enough",
+			"type": "string",
+			"example": "12 August 2026",
+			"required": true
+		},
+		"shows": {
+			"label": "What you saw",
+			"description": "If it was a plate or a sign, what it said",
+			"type": "string",
+			"example": "The manufacturer's plate says Zamperla, 2003",
+			"required": true
+		},
+		"photo": {
+			"label": "Photo",
+			"description": "A photo of it on Coasterpedia, if there is one",
+			"type": "wiki-file-name",
+			"suggested": true
+		},
+		"place": {
+			"label": "Where",
+			"description": "Only if it wasn't at the park the article is about",
+			"type": "string",
+			"default": "the park"
+		}
+	},
+	"paramOrder": [ "date", "shows", "photo", "place" ]
+}
+</templatedata>
+[[Category:Templates]]
+</noinclude>

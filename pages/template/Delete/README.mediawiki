@@ -1,0 +1,32 @@
+{{Documentation}}
+
+{{t|Delete}} nominates a page for deletion. It adds the page to [[:Category:Candidates for deletion]], and patrollers see it under Deletion in [[Coasterpedia:Patrol|the patrol tool]]. Always give a reason, because it's what they decide from.
+
+== Usage ==
+Put this at the top of the page:
+
+<pre>{{Delete|reason=It's the same ride as [[Le Cachot]]}}</pre>
+
+If the page is a duplicate, link to the page that should stay. The patrol tool then offers to redirect this one there.
+
+<code><nowiki>{{Delete|It's the same ride as [[Le Cachot]]}}</nowiki></code> works too, unless the reason has an equals sign in it, as many links do.
+
+== TemplateData ==
+<templatedata>
+{
+	"params": {
+		"reason": {
+			"label": "Reason",
+			"aliases": [ "1" ],
+			"description": "Why the page should be deleted. If it's a duplicate, link to the page that should stay",
+			"example": "It's the same ride as [[Le Cachot]]",
+			"type": "content",
+			"required": true
+		}
+	},
+	"description": "Nominates a page for deletion. Put it at the top of the page.",
+	"format": "inline"
+}
+</templatedata>
+
+<includeonly>[[Category:Maintenance templates|{{PAGENAME}}]]</includeonly>

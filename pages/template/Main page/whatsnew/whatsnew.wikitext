@@ -1,0 +1,5 @@
+<noinclude>{{/doc}}<!-- Preview wrapper; the band itself starts below. --></noinclude><div class="home-whatsnew">
+{{#invoke:NewAndUpcoming|recently_opened}}
+{{#invoke:NewAndUpcoming|opening_soon}}
+{{#invoke:NewAndUpcoming|recently_created}}
+</div><templatestyles src="Template:Main page/whatsnew/styles.css"/><noinclude><!-- For preview only --><templatestyles src="Template:Main page/shared/styles.css" /></noinclude>

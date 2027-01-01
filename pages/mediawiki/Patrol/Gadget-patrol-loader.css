@@ -1,0 +1,30 @@
+/* Gadget:Patrol. The one control the loader adds, above a diff. Plain markup,
+   not Codex: diff pages don't load Codex, and one button isn't worth it. */
+
+.pt-fixbar {
+	display: flex;
+	justify-content: flex-end;
+	margin: var( --space-sm ) 0;
+}
+
+.pt-fixbar__btn {
+	padding: var( --space-xs ) var( --space-md );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-base );
+	background-color: var( --color-surface-1 );
+	color: var( --color-emphasized );
+	font: inherit;
+	font-size: var( --font-size-medium );
+	cursor: pointer;
+	transition: var( --transition-hover );
+	transition-property: border-color;
+}
+
+.pt-fixbar__btn:hover {
+	border-color: var( --border-color-progressive );
+}
+
+.pt-fixbar__btn:focus-visible {
+	outline: 2px solid var( --outline-color-progressive--focus );
+	outline-offset: 1px;
+}

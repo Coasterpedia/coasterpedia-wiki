@@ -1,0 +1,93 @@
+.guide-grid {
+	display: grid;
+	grid: auto-flow dense/repeat( auto-fit, minmax( 9.375rem, 1fr ) );
+	grid-auto-rows: minmax( 3rem, auto );
+	grid-gap: var( --space-xs );
+}
+
+.guide-grid--col2 {
+	grid-template-columns: 1fr 1fr;
+}
+
+.guide-card {
+	position: relative;
+	background: var( --color-surface-1 );
+	border: 1px solid var( --border-color-base );
+	border-radius: 8px;
+	box-shadow: 0 3px 6px rgba( 0, 0, 0, 0.04 ), 0 3px 6px rgba( 0, 0, 0, 0.0575 );
+	font-size: 0.875rem;
+	overflow: hidden;
+}
+
+.guide-card--col2 {
+	grid-column: span 2;
+}
+
+.guide-card--row3 {
+	grid-row: span 3;
+}
+
+.guide-card--row4 {
+	grid-row: span 4;
+}
+
+.guide-card--row8 {
+	grid-row: span 8 / auto;
+}
+
+.guide-card__header {
+	color: var( --color-emphasized );
+	font-size: 1rem;
+	font-weight: var( --font-weight-semi-bold );
+	line-height: 1.25;
+}
+
+.guide-card__image {
+	height: 250px;
+	overflow: hidden;
+}
+
+.guide-card img {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	object-fit: cover;
+	object-position: center;
+	transition: transform var( --transition-duration-medium ) var( --transition-timing-function-ease );
+}
+
+.guide-card:hover img {
+	transform: scale( 1.1 );
+}
+
+.guide-card__content {
+	padding: var( --space-md );
+}
+
+/* A fact about the ride, so square: the round facets above filter by it. */
+.guide-card__tag {
+	background-color: var( --background-color-button-quiet--active );
+	display: inline-block;
+	padding: 0 0.6em;
+	border-radius: var( --border-radius-base );
+	border: 1px solid var( --border-color-base );
+	margin-top: 0.7em;
+	margin-right: 0.5em;
+}
+
+/* Gadget:RideTagFilter fills #tagSelector with these. */
+.guide-filter {
+	margin: var( --space-md ) 0;
+}
+
+.guide-filter__facets {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xs );
+}
+
+.guide-filter__status {
+	margin: var( --space-xs ) 0 0;
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}

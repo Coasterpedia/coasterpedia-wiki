@@ -1,0 +1,250 @@
+/* Module:YearInReview/chart.css
+ *
+ * Bars in the type colour, each carrying its count, over one axis that says
+ * which is which, once, underneath. One row on a type page; a row per type,
+ * each named in words, on the "2023" page and the year hub. Loaded by
+ * Module:YearInReview and Module:YearHub.
+ *
+ * What has not opened yet is still the type's fill, hatched, and stacked on
+ * top of what has. A fill, because type is a fill; an outline would read as
+ * a status. A key names both, since hatching alone says nothing.
+ *
+ * It holds fills that need an edge, so it wears the card. Anchored, never
+ * blurred. */
+.cp-yir__chart {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-lg ) var( --space-xxl );
+	margin-top: var( --space-sm );
+	padding: var( --space-lg );
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+	background-color: var( --color-surface-1 );
+}
+
+.cp-yir__chart-plot {
+	flex: 1 1 360px;
+	min-width: 0;
+}
+
+/* Rows are told apart by space; each names its type above its bars. */
+.cp-yir__chart-row + .cp-yir__chart-row {
+	margin-top: var( --space-lg );
+}
+
+.cp-yir__chart-label {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 var( --space-sm );
+	margin-bottom: var( --space-xs );
+}
+
+.cp-yir__chart-name {
+	font-weight: var( --font-weight-medium );
+}
+
+.cp-yir__chart-aside {
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+/* As many columns as the axis has: twelve months, or a run of years. */
+.cp-yir__bars,
+.cp-yir__axis {
+	display: grid;
+	grid-auto-columns: minmax( 0, 1fr );
+	grid-auto-flow: column;
+	column-gap: var( --space-xs );
+}
+
+/* The baseline is each row's own, so a row reads on its own. */
+.cp-yir__bars {
+	height: 160px;
+	align-items: end;
+	border-bottom: var( --border-base );
+}
+
+.cp-yir__chart--rows .cp-yir__bars {
+	height: 100px;
+}
+
+.cp-yir__bar {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-end;
+	height: 100%;
+}
+
+.cp-yir__bar-n {
+	margin-bottom: var( --space-xxs );
+	color: var( --color-emphasized );
+	font-size: var( --font-size-small );
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-yir__bar-fill {
+	width: 100%;
+	max-width: 44px;
+	min-height: 3px;
+	border-radius: 3px 3px 0 0;
+}
+
+.cp-yir__bar-fill--coaster {
+	border-color: var( --t-type-coaster );
+	background-color: var( --t-type-coaster );
+}
+
+.cp-yir__bar-fill--ride {
+	border-color: var( --t-type-ride );
+	background-color: var( --t-type-ride );
+}
+
+.cp-yir__bar-fill--slide {
+	border-color: var( --t-type-slide );
+	background-color: var( --t-type-slide );
+}
+
+/* The count of what is still due sits above the opened one, as the stack
+ * does, and lighter, as its fill is. */
+.cp-yir__bar-n--due {
+	margin-bottom: 0;
+	color: var( --color-subtle );
+	font-weight: var( --font-weight-normal );
+}
+
+.cp-yir__bar-n--due + .cp-yir__bar-fill {
+	margin-top: var( --space-xxs );
+}
+
+/* Hatched in the card's own ground, painted as currentColor so no var()
+ * sits inside the gradient; the type-coloured edge keeps the shape. */
+.cp-yir__bar-fill--due,
+.cp-yir__chart-key-mark--due {
+	box-sizing: border-box;
+	border-style: solid;
+	border-width: 2px 2px 0;
+	color: var( --color-surface-1 );
+	background-image: repeating-linear-gradient( 135deg, currentColor 0, currentColor 3px, transparent 3px, transparent 6px );
+}
+
+/* Where the two touch: a 1px gap of ground, and one rounded top between them. */
+.cp-yir__bar-fill--due + .cp-yir__bar-fill {
+	margin-top: 1px;
+	border-radius: 0;
+}
+
+.cp-yir__chart-key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xs ) var( --space-lg );
+	margin-top: var( --space-md );
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+.cp-yir__chart-key-item {
+	display: inline-flex;
+	align-items: center;
+	gap: var( --space-xs );
+}
+
+/* Neutral: the key tells the fills apart, not the types. */
+.cp-yir__chart-key-mark {
+	width: 14px;
+	height: 14px;
+	border-color: var( --color-subtle );
+	border-radius: 2px;
+	background-color: var( --color-subtle );
+}
+
+.cp-yir__chart-key-mark--due {
+	border-width: 2px;
+}
+
+.cp-yir__chart-key + .cp-yir__chart-foot {
+	margin-top: var( --space-xs );
+}
+
+.cp-yir__axis {
+	margin-top: var( --space-xs );
+}
+
+.cp-yir__axis > span {
+	color: var( --color-subtle );
+	font-size: var( --font-size-x-small );
+	font-weight: var( --font-weight-medium );
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+}
+
+/* "so far", under the year still running. */
+.cp-yir__axis-note {
+	display: block;
+	font-weight: var( --font-weight-normal );
+}
+
+.cp-yir__chart-foot {
+	margin: var( --space-md ) 0 0;
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+/* A long axis: a strip at a fixed pitch that scrolls sideways. Row-reverse
+ * makes it open on its end, the newest column, with no script; the body
+ * inside still reads left to right. A three-digit count needs about 32px. */
+.cp-yir__scroll {
+	display: flex;
+	flex-direction: row-reverse;
+	overflow-x: auto;
+	padding-bottom: var( --space-sm );
+}
+
+.cp-yir__scroll:focus-visible {
+	outline: 2px solid var( --outline-color-progressive--focus );
+	outline-offset: 2px;
+}
+
+.cp-yir__scroll-body {
+	flex: 1 0 auto;
+	min-width: 100%;
+}
+
+.cp-yir__chart--scroll .cp-yir__bars,
+.cp-yir__chart--scroll .cp-yir__axis {
+	grid-auto-columns: 2.25rem;
+	column-gap: var( --space-xxs );
+}
+
+/* A row's name stays in view however far back the strip is. */
+.cp-yir__chart--scroll .cp-yir__chart-label {
+	position: sticky;
+	left: 0;
+	width: fit-content;
+}
+
+/* Decades, for the eye to find its place while scrolling. */
+.cp-yir__axis-major {
+	color: var( --color-emphasized );
+}
+
+/* What the plot leaves unexplained: a count with no column to go in. */
+.cp-yir__chart-side {
+	display: flex;
+	flex: 0 1 200px;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: var( --space-md );
+	padding-left: var( --space-lg );
+	border-left: var( --border-base );
+}
+
+@media ( max-width: 719px ) {
+	.cp-yir__chart-side {
+		padding: var( --space-md ) 0 0;
+		border-left: 0;
+		border-top: var( --border-base );
+	}
+}

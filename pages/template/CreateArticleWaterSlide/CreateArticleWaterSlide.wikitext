@@ -1,0 +1,50 @@
+<includeonly>{{Infobox water slide
+|image        =
+|video        =
+|name         = $1
+|park         = $2
+|location     = $3
+|state        = $4
+|country      = $5
+|coord_lat    =
+|coord_long   =
+|status       =
+|opened       =
+|closed       =
+|cost         =
+<!-- Units for height restrictions is inches (US), cm (everywhere else), input numbers only -->
+|min_height   =
+|min_height_unaccompanied =
+|max_height   =
+|manufacturer =
+|class        =
+|category1    =
+|category2    =
+|category3    =
+|category4    =
+|category5    =
+|category6    =
+|number_of_slides =
+|environment  =
+|containment  =
+|exit         =
+|serialnumber =
+|builder      =
+|designer     =
+|product      =
+|dimension1   =
+|dimension2   =
+|riders/tube  =
+|riders/hour  =
+|height       =
+|diff_elevation =
+|length       =
+|units        = $6
+}}
+Start writing your article here. Select the infobox to start adding information! Please ensure all information is backed up by a reliable source and cite all sources in your article. Thanks!
+
+==References==
+<references />
+
+{{Navplate park}}</includeonly>
+<noinclude>{{/doc}}[[Category:Article creation templates]]</noinclude>

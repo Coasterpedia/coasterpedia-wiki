@@ -1,0 +1,54 @@
+{{Infobox water slide
+|image        = H2Go Racers (Wet 'n' Wild Sydney) 2015 01.jpg
+|video        = 
+|name         = H2Go Racers
+|park         = [[Raging Waters Sydney]]
+|location     = Prospect, New South Wales
+|country      = Australia
+|coord_lat    = -33.805402
+|coord_long   = 150.910027
+|status       = operating
+|opened       = 12 December 2013
+|closed       = 
+|cost         = <!-- Units for height restrictions is inches (US), cm (everywhere else), input numbers only -->
+|min_height   = 110
+|min_height_unaccompanied = 
+|max_height   = 
+|manufacturer = [[WhiteWater West]]
+|yearbuilt    = 
+|class        = Mat
+|exit         = Runout
+|category1    = Racer
+|category2    = 
+|category3    = 
+|category4    = 
+|category5    = 
+|category6    = 
+|number_of_slides = 8
+|environment  = Outdoors
+|containment  = Partially enclosed
+|serialnumber = 
+|builder      = 
+|designer     = 
+|product      = [[Whizzard (WhiteWater West product)|Whizzard]]
+|dimension1   = 
+|dimension2   = 
+|riders/tube  = 
+|riders/hour  = 
+|power        = 
+|height       = 
+|diff_elevation = 
+|length       = 
+|animatronics = 
+|units        = metric
+}}
+
+'''H2Go Racers''' is an 8-lane [[WhiteWater West]] [[Whizzard (WhiteWater West product)|Whizzard]] [[mat]] [[racer]] water slide located at [[Raging Waters Sydney]] in Prospect, New South Wales, Australia.<ref name=":0">{{Cite news |last=Seifert |first=Jeffrey |date=September 2013 |title=Newsplash |pages=24 |work=Amusement Today |url=http://www.amusementtoday.com/backissues/at_september_2013_web.pdf |access-date=2024-06-21|archive-url=http://web.archive.org/web/20260422033635/https://www.amusementtoday.com/backissues/at_september_2013_web.pdf|archive-date=2026-04-22|url-status=live}}</ref><ref name=":1">{{Cite web |title=H2Go Racer Info, Facts and Statistics |url=https://www.parkz.com.au/attraction/h2go-racer |access-date=2024-06-21 |website=Parkz |language=en|archive-url=http://web.archive.org/web/20260315180103/https://www1.parkz.com.au/attraction/h2go-racer|archive-date=2026-03-15|url-status=live}}</ref> The ride opened on 12 December 2013.<ref name=":0" /><ref name=":1" />
+
+The slides begin with a braided element where the tubes effectively swap places; this is followed by a helix, and then the final drop into the runout. It shares a slide tower with [[360 Rush]] and [[Whirlwind (Raging Waters Sydney)|Whirlwind]].
+
+==References==
+<references />{{Navplate park}}
+[[Category:Water slides manufactured by WhiteWater West]]
+[[Category:Water slides opened in 2013]]
+[[Category:Whizzard (WhiteWater West product)]]

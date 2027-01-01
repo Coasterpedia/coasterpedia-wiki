@@ -1,0 +1,105 @@
+{{Infobox ride
+|image        = 
+|name         = Airgate
+|park         = Louis Fischer & Soehne
+|location     = Travelling
+|country      = Germany
+|status       = operating
+|opened       = 2023
+|closed       = 
+|cost         = 
+|manufacturer = [[Heinz Fähtz]]
+|builder      = 
+|designer     = 
+|product      = [[Hollywood Star]] (converted to [[Waveswinger]])
+|dimension1   = 
+|dimension2   = 
+|capacity     = 
+|riders/hour  = 
+|height       = 
+|category1    = Waveswinger
+|category2    = Paratrooper
+}}Airgate is a former [[Paratrooper]] converted to a [[Waveswinger]] built by German manufacturer [[Heinz Fähtz]] currently owned and travelled by German showmen Louis Fischer & Soehne.{{infobox past
+ |park        = Schauerjans
+ |location    = Travelling
+ |country     = Germany
+ |opened      = 2015
+ |closed      = 2022
+ |cost        = 
+ |replaced    = 
+ |replacement = 
+ |name        = Airgate
+}}{{infobox past
+ |park        = Christian Welte
+ |location    = Travelling
+ |country     = Germany
+ |opened      = June 2012
+ |closed      = 2014
+ |cost        = 
+ |replaced    = 
+ |replacement = 
+ |name        = Airgate
+}}{{infobox past
+ |park        = Ahrend
+ |location    = Travelling
+ |country     = Germany
+ |opened      = 2007
+ |closed      = May 2012
+ |cost        = 
+ |replaced    = 
+ |replacement = 
+ |name        = Airgate
+}}{{infobox past
+ |park        = Kleußler
+ |location    = Travelling
+ |country     = Germany
+ |opened      = 2002/03
+ |closed      = 2002/03
+ |cost        = 
+ |replaced    = 
+ |replacement = 
+ |name        = Popstar
+}}{{infobox past
+ |park        = Hardt
+ |location    = Travelling
+ |country     = Germany
+ |opened      = Unknown
+ |closed      = Unknown
+ |cost        = 
+ |replaced    = 
+ |replacement = 
+ |name        = Dancing Queen
+}}{{infobox past
+ |park        = Wagner
+ |location    = Travelling
+ |country     = Germany
+ |opened      = Unknown
+ |closed      = Unknown
+ |cost        = 
+ |replaced    = 
+ |replacement = 
+ |name        = Dancing Queen
+}}{{infobox past
+ |park        = Spangenberger
+ |location    = Travelling
+ |country     = Germany
+ |opened      = Unknown
+ |closed      = Unknown
+ |cost        = 
+ |replaced    = 
+ |replacement = 
+ |name        = Dancing Queen
+}}{{infobox past
+ |park        = Borho
+ |location    = Travelling
+ |country     = Germany
+ |opened      = Unknown
+ |closed      = Unknown
+ |cost        = 
+ |replaced    = 
+ |replacement = 
+ |name        = Dancing Queen
+}}
+{{Navplate park}}
+[[Category:Paratrooper]]
+[[Category:Hollywood Star (Heinz Fähtz product)]]

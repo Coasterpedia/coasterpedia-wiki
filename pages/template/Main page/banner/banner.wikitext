@@ -1,0 +1,1 @@
+{{#invoke:SiteYear|card|year=2026}}<noinclude><!-- The year banner. On the main page from 1 to 31 January 2027; on 1 February put back an empty banner. --></noinclude>

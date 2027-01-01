@@ -1,0 +1,36 @@
+<includeonly>{{Infobox ride product
+|name         = $1
+|image        = 
+|caption      = 
+|status       = 
+|type         = 
+|manufacturer = $2
+|designer     = 
+|introduced   = 
+|discontinued = 
+|restraints   = 
+<!-- Specifications: fill these in only if the product has a single configuration. -->
+|height       = 
+|diameter     = 
+|speed        = 
+|sweep        = 
+|cabins       = 
+|riders/train = 
+|riders/hour  = 
+|capacity     = 
+|duration     = 
+|dimension1   = 
+|dimension2   = 
+|cost         = 
+|power        = 
+|units        = 
+}}
+Start writing your article here. Select the infobox to add information. Back up everything with a reliable source, and cite each source in the article.
+
+==Installations==
+{{Attractions by product|Type=Ride}}
+
+==References==
+<references />
+{{Product footer}}</includeonly>
+<noinclude>{{/doc}}[[Category:Article creation templates]]</noinclude>

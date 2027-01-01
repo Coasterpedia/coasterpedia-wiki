@@ -1,0 +1,52 @@
+<includeonly>Satellite image{{#if:{{{date|}}}|&#32;dated {{{date}}}|, date not given}} ({{#if:{{{provider|}}}|{{{provider}}}|Google Earth}}).{{#if:{{{not-in|}}}|&#32;Not there in the image dated {{{not-in}}}.}}{{#if:{{{shows|}}}|&#32;{{{shows}}}}}</includeonly><noinclude>
+A satellite or aerial image used as a source. In the visual editor it's under Cite → Manual → Satellite image.
+
+{{tl|Cite satellite}} needs the date of the image, because that's what lets someone else find it again. If you give the last image without the ride as well, the two together show when it arrived.
+
+== Example ==
+<pre>
+<ref>{{Cite satellite |date=May 2023 |not-in=June 2022 |shows=The ride is next to the entrance}}</ref>
+</pre>
+{{Cite satellite |date=May 2023 |not-in=June 2022 |shows=The ride is next to the entrance}}
+
+These two images would support "opened in 2022 or 2023". One image by itself supports "2023 or earlier".
+
+<templatedata>
+{
+	"description": "A satellite or aerial image, such as one from Google Earth.",
+	"format": "inline",
+	"params": {
+		"date": {
+			"label": "Date of the image",
+			"description": "As Google Earth shows it",
+			"type": "string",
+			"example": "May 2023",
+			"required": true
+		},
+		"shows": {
+			"label": "What it shows",
+			"description": "What you can see in the image",
+			"type": "string",
+			"example": "The ride is next to the entrance",
+			"required": true
+		},
+		"not-in": {
+			"label": "Last image without it",
+			"description": "The date of an earlier image where it isn't there yet",
+			"type": "string",
+			"example": "June 2022",
+			"suggested": true
+		},
+		"provider": {
+			"label": "Where the image is from",
+			"description": "Leave empty for Google Earth",
+			"type": "string",
+			"default": "Google Earth",
+			"suggestedvalues": [ "Google Earth", "Google Maps", "Apple Maps", "Bing Maps" ]
+		}
+	},
+	"paramOrder": [ "date", "shows", "not-in", "provider" ]
+}
+</templatedata>
+[[Category:Templates]]
+</noinclude>

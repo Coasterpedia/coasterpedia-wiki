@@ -1,0 +1,142 @@
+<table class="toccolours vevent mw-content-en" style="width: 100%; direction: ltr;" cellpadding="4">
+<!-- Description -->
+{{#if:{{{description|{{{Description|}}}}}}|
+<tr style="vertical-align: top">
+<td id="fileinfotpl_desc" class="fileinfo-paramfield">Description<span class="summary fn" style="display:none">{{PAGENAME}}</span><!-- required for hCalendar and hProduct microformat; though hMedia would be more appropriate --></td>
+<td class="description">
+{{{description|{{{Description|}}}}}}
+</td>
+</tr>
+}}
+<!-- Attraction -->
+{{#if:{{{attraction|{{{Attraction|}}}}}}|
+<tr style="vertical-align: top">
+<td class="fileinfo-paramfield">Attraction</td>
+<td>{{#invoke:LinkList|linkList|input={{{attraction|{{{Attraction|}}}}}}|delimiter=#}}</td>
+</tr>
+}}
+<!-- Park -->
+{{#if:{{{park|{{{Park|}}}}}}|
+<tr style="vertical-align: top">
+<td class="fileinfo-paramfield">Park</td>
+<td>[[{{{park|{{{Park|}}}}}}]]</td>
+</tr>
+}}
+{{#if:{{{operator|{{{Operator|}}}}}}|
+<tr style="vertical-align: top">
+<td class="fileinfo-paramfield">Operator</td>
+<td>{{{operator|{{{Operator|}}}}}}</td>
+</tr>
+}}
+{{#if:{{{subject|{{{Subject|}}}}}}|
+<tr style="vertical-align: top">
+<td class="fileinfo-paramfield">Subject</td>
+<td>{{{subject|{{{Subject|}}}}}}</td>
+</tr>
+}}
+<!-- Type -->
+{{#if:{{{type|{{{Type|}}}}}}|
+<tr style="vertical-align: top">
+<td class="fileinfo-paramfield">Type</td>
+<td>{{#invoke:String|replace|source={{{type|{{{Type|}}}}}}|pattern=#|replace=,&#32;}}</td>
+</tr>
+}}
+<!-- Date -->
+{{#if:{{{date|{{{Date|}}}}}}|
+<tr style="vertical-align: top">
+<td id="fileinfotpl_date" class="fileinfo-paramfield">Date</td>
+<td>{{{date|{{{Date|}}}}}}</td>
+</tr>
+}}
+<!-- Source: the label, then the link the uploader gave. url= is written by the
+     image wizard for sources with no card of their own ("Other / not listed"). -->
+{{#if:{{{source|{{{Source|}}}}}}{{{url|}}}|
+<tr style="vertical-align: top">
+<td id="fileinfotpl_src" class="fileinfo-paramfield">Source</td>
+<td>{{{source|{{{Source|}}}}}}{{#if:{{{url|}}}|{{#if:{{{source|{{{Source|}}}}}}|<br>}}{{{url}}}}}{{#if:{{{archive-url|}}}|<br><span class="plainlinks">[{{{archive-url}}} Archived copy]{{#if:{{{archive-date|}}}|&#32;({{{archive-date}}})}}</span>}}</td>
+</tr>
+}}
+<!-- Author -->
+{{#if:{{{author|{{{Author|}}}}}}|
+<tr style="vertical-align: top">
+<td id="fileinfotpl_aut" class="fileinfo-paramfield">Author</td>
+<td>{{{author|{{{Author|}}}}}}</td>
+</tr>
+}}
+<!-- License -->
+{{#if:{{{license|{{{License|}}}}}}|
+<tr style="vertical-align: top">
+<td class="fileinfo-paramfield">License</td>
+<td><span class="licensetpl"><span class="licensetpl_short>{{{license|{{{License|}}}}}}</span></span></td>
+</tr>
+}}
+</table>{{#ifeq:{{NAMESPACENUMBER}}|6|<div class="imageDocEdit plainlinks">[{{fullurl:{{FULLPAGENAME}}|action=edit}} Edit file details]</div>|}}
+{{#ifeq:{{{author|}}}|Stevie Gould|{{Stevie Gould}}|}}<includeonly>{{#ifeq:{{NAMESPACENUMBER}}|6|{{#cargo_store:_table=Images
+|Attraction={{{attraction|{{{Attraction|}}}}}}
+|Operator={{{operator|{{{Operator|}}}}}}
+|Park={{{park|{{{Park|}}}}}}
+|Type={{{type|{{{Type|}}}}}}
+|Subject={{{subject|{{{Subject|}}}}}}
+|Source={{{source|{{{Source|}}}}}}
+|SourceUrl={{{url|}}}
+|Author={{{author|{{{Author|}}}}}}
+|Licence={{{license|{{{License|}}}}}}
+|Coordinates={{#if:{{{latitude|}}}{{{longitude|}}}|{{{latitude|}}}, {{{longitude|}}}|}}
+|Heading={{{heading|{{{Heading|}}}}}}
+|Date={{{date|{{{Date|}}}}}}
+|Description={{{description|{{{Description|}}}}}}
+}}|}}</includeonly><noinclude>
+{{#cargo_declare:_table=Images
+|Attraction=List (#) of Page
+|Operator=String
+|Park=Page
+|Subject=Page
+|Type=List (#) of String
+|Source=String
+|SourceUrl=URL
+|Author=String
+|Licence=String
+|Coordinates=Coordinates
+|Heading=Float
+|Date=Date
+|Description=Wikitext
+}}
+Used to describe an image or other type of file, when it was taken/produced and where it came from.
+[[Category:Image notice templates| ]]<templatedata>
+{
+	"params": {
+		"description": {},
+		"attraction": {},
+		"park": {},
+		"operator": {},
+		"subject": {},
+		"type": {
+			"suggestedvalues": [
+				"Park",
+				"Roller coaster",
+				"Ride",
+				"Water slide"
+			]
+		},
+		"date": {},
+		"source": {},
+		"url": {
+			"description": "Link to where the file was found, for a source with no notice card of its own to carry it.",
+			"type": "url"
+		},
+		"author": {},
+		"archive-url": {
+			"description": "Wayback Machine snapshot of the source, taken around upload time by ArchiveBot to preserve the licence it was shown under.",
+			"type": "url"
+		},
+		"archive-date": {
+			"description": "Date the source was archived.",
+			"type": "date"
+		},
+		"license": {},
+		"latitude": {},
+		"longitude": {},
+		"heading": {}
+	}
+}
+</templatedata></noinclude>

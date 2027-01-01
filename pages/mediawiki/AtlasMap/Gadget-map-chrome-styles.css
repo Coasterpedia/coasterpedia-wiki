@@ -1,0 +1,290 @@
+/*
+ * map-chrome-styles.css  →  MediaWiki:Gadget-map-chrome-styles.css (packaged)
+ *
+ * The parts of the map surface that Coasterpedia:Map and the infobox map share,
+ * because map-chrome.js drives both of them: the fullscreen overlay, Leaflet's
+ * own controls pulled onto the wiki's surfaces, and the tooltip.
+ *
+ * Everything here is either unprefixed chrome (.cp-map-*) or scoped to BOTH map
+ * roots. A rule that belongs to only one of them belongs in that map's own
+ * stylesheet -- atlas-map-styles.css or infobox-map-styles.css.
+ *
+ * Colour is Citizen's throughout. The overlay in particular sits outside both
+ * map roots, on document.body, which is why its colours have to be :root tokens
+ * rather than anything a map declares for itself.
+ */
+
+/* ── The type palette ─────────────────────────────────────────────────────
+   The one private palette either map keeps: three colours sampled from the
+   wiki's own map icons (Coaster Map Pin, Ride Map Icon, Slide Map Icon) so a
+   dot matches the pin it replaces, and mode-invariant for the same reason.
+
+   The orange sits brighter than a chart palette normally allows, and that is
+   deliberate: the brightness is what separates it from the red for
+   deuteranopes (dE 13.6). Darkening it to sit alongside the others collapses
+   that to 5.8. Do not tone it down.
+
+   A park takes --color-progressive instead -- Citizen's, not ours -- and is
+   drawn as a square, because that green cannot be told from the orange by
+   colour alone (DR-001). */
+.cp-atlas,
+.cp-imap {
+	--cp-atlas-coaster: #e73235;
+	--cp-atlas-ride: #f38f1a;
+	--cp-atlas-slide: #3b6db4;
+}
+
+/* ── The detail basemap's dark treatment ──────────────────────────────────
+   Past map-chrome.js's DETAIL_MIN_ZOOM the basemap becomes OSM's standard
+   style, which is the only source that draws coaster tracks, the monorail and
+   the buildings -- and which has no dark variant. Dark mode is therefore made
+   by inverting the tiles.
+
+   The filter is on the TILE PANE and nowhere else. On the map container it
+   would invert the markers too, and the pins would render in the complement of
+   the colours chosen for them -- the red coaster would come out cyan.
+
+   The recipe is deliberately muted. A plain invert + hue-rotate leaves OSM's
+   greens and pinks louder than anything in Citizen's palette; this basemap is
+   the backdrop for the pins, not the subject, so saturation and brightness are
+   pulled down until it sits about where the Canvas dark basemap does. Raising
+   either is what makes the map compete with its own data. */
+.cp-map-tiles-inverted .leaflet-tile-pane {
+	filter: invert( 1 ) hue-rotate( 180deg ) saturate( 0.55 ) brightness( 0.85 );
+}
+
+/* ── Fullscreen ───────────────────────────────────────────────────────────
+   Shared with the infobox map: map-chrome.js drives both, so these four
+   classes carry the cp-map- prefix rather than this file's. They live here
+   because both stylesheets ship in the same gadget package.
+
+   The map is re-parented into this overlay on document.body, because
+   `position: fixed` on the map in place is captured by a transformed ancestor
+   in the Citizen content wrapper and stays inside the article column. The
+   overlay sits outside the map root, which is exactly why its colours have to
+   be Citizen tokens declared on :root rather than anything scoped to a map. */
+.cp-map-fs-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	display: none;
+	background: var( --color-surface-0 );
+}
+
+.cp-map-fs-overlay.is-visible {
+	display: block;
+}
+
+body.cp-map-fs-lock {
+	overflow: hidden;
+}
+
+.leaflet-bar.cp-map-fs a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.leaflet-bar.cp-map-fs svg {
+	fill: currentcolor;
+}
+
+/* ── Leaflet chrome, pulled onto the wiki's surfaces ──────────────────────── */
+
+/* ── The canvas's focus ring ───────────────────────────────────────────────
+   Leaflet gives the map container tabindex="0" so the map can be panned from
+   the keyboard, and clicking any control inside it focuses that container.
+   Safari then paints its NATIVE focus ring, which is why a thin line appeared
+   over the top of the map on the first click after a load: the macOS accent
+   colour, blue on a wiki whose own focus colour is green, gone again the moment
+   anything else took focus, and absent entirely once the map had been zoomed
+   because it was already focused by then.
+
+   It is also why nothing in the DOM accounted for it. The ring is the
+   browser's, not an outline any element reports.
+
+   :focus-visible is exactly the split this needs: the ring stays for keyboard
+   focus, where it is the only thing telling a reader the map can be panned, and
+   goes for the mouse click that never needed it. Chromium already applies that
+   heuristic itself, which is why this only ever showed in Safari. */
+
+.cp-atlas-canvas:focus:not( :focus-visible ),
+.cp-imap-canvas:focus:not( :focus-visible ) {
+	outline: none;
+}
+
+/* ── The map-key toggle ────────────────────────────────────────────────────
+   Third button in the top-left stack, under zoom and fullscreen. Square among
+   squares, which is the family it belongs to: it decides what the map shows
+   you, the way they do, rather than filtering the data the way the pills it
+   hides do.
+
+   Off is --color-subtle rather than a filled state: the effect is the block
+   appearing and disappearing, so the button only has to say which way it is
+   pointing, not shout it. */
+
+.leaflet-bar.cp-map-legend a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.leaflet-bar.cp-map-legend svg {
+	fill: currentcolor;
+}
+
+.leaflet-bar.cp-map-legend.is-off a {
+	color: var( --color-subtle );
+}
+
+.cp-atlas .leaflet-container,
+.cp-imap .leaflet-container {
+	background: var( --color-surface-0 );
+	/* NOT `font: inherit` -- that also drops Leaflet's own font-size: 0.75rem,
+	   and the attribution then renders at the article's body size. The
+	   attribution is a credit line, which is one of the things 0.75rem is
+	   actually for. */
+	font-family: inherit;
+	font-size: var( --font-size-x-small );
+	line-height: 1.5;
+}
+
+.cp-atlas .leaflet-bar a,
+.cp-imap .leaflet-bar a {
+	background: var( --color-surface-2 );
+	color: var( --color-base );
+	border-bottom-color: var( --border-color-base );
+}
+
+.cp-atlas .leaflet-bar a:hover,
+.cp-imap .leaflet-bar a:hover {
+	background: var( --color-surface-1 );
+}
+
+.cp-atlas .leaflet-container .leaflet-bar a.leaflet-disabled,
+.cp-imap .leaflet-container .leaflet-bar a.leaflet-disabled {
+	background: var( --color-surface-1 );
+	color: var( --color-placeholder );
+}
+
+/* Scoped through .leaflet-container deliberately. Leaflet's own rule is
+   `.leaflet-container .leaflet-control-attribution`, which is also two classes,
+   so a `.cp-atlas .leaflet-control-attribution` override only TIES on
+   specificity -- and loses on source order, because ensureLeaflet() appends
+   leaflet.css after ResourceLoader has already put this file in the head. The
+   third class is what actually wins it. Same reason the touch variant
+   (`.leaflet-touch .leaflet-control-attribution`) is covered here too. */
+.cp-atlas .leaflet-container .leaflet-control-attribution,
+.cp-imap .leaflet-container .leaflet-control-attribution {
+	background: color-mix( in srgb, var( --color-surface-0 ) 82%, transparent );
+	color: var( --color-placeholder );
+}
+
+.cp-atlas .leaflet-container .leaflet-control-attribution a,
+.cp-imap .leaflet-container .leaflet-control-attribution a {
+	color: var( --color-subtle );
+}
+
+/* ── Tooltip ─────────────────────────────────────────────────────────────
+   A popover over the map, so it frosts rather than sitting opaque. Leaflet
+   appends it to the map pane, which is inside .cp-atlas, but the colours are
+   :root tokens either way. */
+
+.leaflet-tooltip.cp-map-tip {
+	background: color-mix( in srgb, var( --color-surface-1 ) 82%, transparent );
+	backdrop-filter: blur( 16px ) saturate( 140% );
+	-webkit-backdrop-filter: blur( 16px ) saturate( 140% );
+	border: 1px solid var( --border-color-base );
+	color: var( --color-base );
+	border-radius: var( --border-radius-medium );
+	box-shadow: 0 6px 20px rgba( 0, 0, 0, 0.28 );
+	font-size: var( --font-size-small );
+	padding: var( --space-xs ) var( --space-sm );
+	min-width: 170px;
+	/* Leaflet's own .leaflet-tooltip is white-space: nowrap, so a long title --
+	   "Holiday World & Splashin' Safari" -- made a single-line box wider than a
+	   340px map, and the infobox clips it (overflow: hidden), taking the first
+	   few characters of every line off the left edge. Wrapping, with a width it
+	   cannot exceed, keeps it inside whatever the map is. */
+	max-width: 220px;
+	white-space: normal;
+}
+
+.leaflet-tooltip.cp-map-tip::before {
+	display: none;
+}
+
+/* ── Popup ───────────────────────────────────────────────────────────────
+   What a click on a mark opens, and the only way from a mark to its article:
+   a phone has no hover, so a mark that navigated on click could never be read
+   there. Frosts like the tooltip. The title is the link, at 1rem because it is
+   the thing the reader operates.
+
+   Three classes throughout, to beat leaflet.css, which ensureLeaflet() appends
+   after this file. */
+
+.leaflet-popup.cp-map-pop .leaflet-popup-content-wrapper {
+	background: color-mix( in srgb, var( --color-surface-1 ) 82%, transparent );
+	backdrop-filter: blur( 16px ) saturate( 140% );
+	-webkit-backdrop-filter: blur( 16px ) saturate( 140% );
+	border: 1px solid var( --border-color-base );
+	color: var( --color-base );
+	border-radius: var( --border-radius-medium );
+	box-shadow: 0 6px 20px rgba( 0, 0, 0, 0.28 );
+	padding: 0;
+}
+
+/* Right margin clears the close button. */
+.leaflet-popup.cp-map-pop .leaflet-popup-content {
+	margin: var( --space-xs ) var( --space-xxl ) var( --space-xs ) var( --space-sm );
+	font-size: var( --font-size-small );
+	line-height: 1.5;
+}
+
+/* The tip would be a second, unfrosted shape hanging off a frosted one. */
+.leaflet-popup.cp-map-pop .leaflet-popup-tip-container {
+	display: none;
+}
+
+.leaflet-popup.cp-map-pop .cp-map-pop__title {
+	display: block;
+	font-size: var( --font-size-medium );
+	font-weight: var( --font-weight-medium );
+	color: var( --color-link );
+}
+
+.leaflet-popup.cp-map-pop a.leaflet-popup-close-button {
+	width: 32px;
+	height: 32px;
+	font-size: 1.25rem;
+	line-height: 32px;
+	color: var( --color-subtle );
+}
+
+.leaflet-popup.cp-map-pop a.leaflet-popup-close-button:hover {
+	color: var( --color-emphasized );
+}
+
+/* A dropped backdrop-filter fails silently to a near-transparent box, so the
+   flat fallback is not optional. prefers-reduced-transparency, which is the
+   query this rule should always have been under. */
+@media ( prefers-reduced-transparency: reduce ) {
+	.leaflet-tooltip.cp-map-tip,
+	.leaflet-popup.cp-map-pop .leaflet-popup-content-wrapper {
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+		background: var( --color-surface-1 );
+	}
+}
+
+@supports not ( ( backdrop-filter: blur( 1px ) ) or ( -webkit-backdrop-filter: blur( 1px ) ) ) {
+	.leaflet-tooltip.cp-map-tip,
+	.leaflet-popup.cp-map-pop .leaflet-popup-content-wrapper {
+		background: var( --color-surface-1 );
+	}
+}
+
+.leaflet-tooltip.cp-map-tip .meta,
+.leaflet-popup.cp-map-pop .meta {
+	color: var( --color-subtle );
+}

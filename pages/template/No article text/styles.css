@@ -1,0 +1,59 @@
+.noarticletext-header {
+	padding: var(--space-xxl);
+	text-align: center;
+	line-height: 1.375;
+}
+
+.noarticletext-404 {
+	color: var(--color-subtle);
+	font-size: 15vh;
+	font-weight: var(--font-weight-semi-bold);
+	line-height: 1;
+	letter-spacing: 0.05em;
+}
+
+.noarticletext {
+	margin-block: var(--space-md);
+	border: 1px solid var(--border-color-base);
+	border-radius: var(--border-radius-large);
+}
+
+.noarticletext-title {
+	color: var(--color-emphasized);
+	font-weight: var(--font-weight-semi-bold);
+	font-size: var(--font-size-large);
+}
+
+.noarticletext .t-card {
+	border: 0;
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+}
+
+.noarticletext .t-card-content {
+	padding: var(--space-xl);
+}
+
+.noarticletext-title .byline {
+    color: var( --color-subtle );
+    font-size: 0.825rem;
+}
+
+.noarticletext-title .headline {
+    margin-top: 0;
+    line-height: 1.2;
+}
+
+.subheader {
+    display: block !important;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.subheader+.card-container {
+    margin-top: 0.8rem !important;
+}
+
+.external::after {
+	display: none !important;
+}

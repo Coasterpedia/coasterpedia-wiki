@@ -1,0 +1,3 @@
+{{Documentation}}
+
+This module is used to generate a table of content consists of functions of a [[Coasterpedia:Lua|Lua]] module. See [https://runescape.wiki/w/Module:Module_toc Module:Module toc] on RuneScape Wiki for more details.

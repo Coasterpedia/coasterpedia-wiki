@@ -1,0 +1,1347 @@
+/**
+ * MediaWiki:Gadget-image-wizard-styles.css
+ *
+ * Chrome for the image-upload wizard gadget. Codex components bring their own
+ * theming; this styles only the custom wrapper elements (root, stepper, drop
+ * zone, queue), and takes shared appearance from Gadget-cp-primitives.css
+ * (t-segmented, t-facet) rather than restating it.
+ *
+ * NO `var( --token, #hex )` FALLBACKS. Every token used here was checked to
+ * resolve on the live wiki. The fallbacks this file used to carry were not
+ * insurance -- they were Vector defaults that quietly rendered the wrong
+ * thing, and in the case of the Codex `--spacing-*` scale, which Citizen does
+ * NOT ship, they were the only reason the wizard had any padding at all. Use
+ * Citizen's own `--space-*` scale: xxs 4px, xs 8px, sm 12px, md 16px,
+ * lg 20px, xl 24px, xxl 32px. A value off that ladder stays a literal, so it
+ * is visible as one rather than hidden behind a token that does not exist.
+ */
+
+/* Stepper ----------------------------------------------------------------- */
+.iw-stepper {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-lg );
+	list-style: none;
+	margin: var(--space-lg) 0;
+	padding: 0;
+}
+.iw-stepper__step {
+	display: inline-flex;
+	align-items: center;
+	gap: var( --space-xxs );
+	color: var( --color-placeholder );
+}
+.iw-stepper__dot {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 1.5em;
+	block-size: 1.5em;
+	border-radius: 50%;
+	background-color: var( --background-color-interactive );
+	color: var( --color-subtle );
+	font-size: 0.8em;
+}
+.iw-stepper__step--active {
+	color: var( --color-emphasized );
+	font-weight: var( --font-weight-bold );
+}
+.iw-stepper__step--active .iw-stepper__dot {
+	background-color: var( --color-progressive );
+	color: var( --color-inverted-fixed );
+}
+.iw-stepper__step--done .iw-stepper__dot {
+	background-color: var( --background-color-progressive-subtle );
+	color: var( --color-progressive );
+}
+
+.iw-back {
+	margin-bottom: var( --space-xs );
+}
+
+/* Stage scaffolding ------------------------------------------------------- */
+.iw-stage {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-md );
+}
+.iw-stage__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: var( --space-xs );
+	margin-top: var( --space-xs );
+}
+.iw-stage__todo {
+	color: var( --color-subtle );
+	font-style: italic;
+}
+
+/* Entry gate --------------------------------------------------------------
+   Shown instead of the stepper and stages when the user can't upload (a block,
+   in practice — the gadget only loads for accounts holding upload). Reads as
+   an explanation, not an error box: measured line length, normal body colour,
+   no alarm styling — the refusal is routine, and the copy is doing the work. */
+.iw-gate {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xs );
+	max-inline-size: 42em;
+	padding: var( --space-xs ) 0;
+}
+.iw-gate__title {
+	margin: 0;
+	color: var( --color-emphasized );
+}
+.iw-gate__body {
+	margin: 0;
+	color: var( --color-base );
+	line-height: 1.6;
+}
+
+/* The brief in-flight moment before the gate resolves. Deliberately renders
+   SOMETHING rather than collapsing to nothing, so the card doesn't jump. */
+.iw-card--checking {
+	padding: var( --space-md ) 0;
+}
+
+/* Upload: drop zone + link row -------------------------------------------- */
+.iw-upload-inputs {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xs );
+}
+.iw-dropzone {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var( --space-xxs );
+	padding: var( --space-xxl ) var( --space-xl );
+	border: 1px dashed var( --border-color-interactive );
+	border-radius: var( --border-radius-base );
+	background-color: var( --background-color-interactive-subtle );
+	color: var( --color-subtle );
+	cursor: pointer;
+	text-align: center;
+	transition: var( --transition-hover );
+	transition-property: background-color, border-color;
+	height: 40vh;
+	min-block-size: 8em;
+}
+.iw-dropzone:hover,
+.iw-dropzone--over {
+	border-color: var( --border-color-progressive );
+	background-color: var( --background-color-progressive-subtle );
+}
+/* Above a list of the photos it takes, so it keeps to its own height. */
+.iw-dropzone--compact {
+	height: auto;
+	padding: var( --space-md );
+}
+.iw-dropzone__icon {
+	color: var( --color-progressive );
+	width: 30px;
+	height: 30px;
+}
+.iw-dropzone__input {
+	display: none;
+}
+
+.iw-linkrow {
+	display: flex;
+	gap: var( --space-xxs );
+	align-items: flex-start;
+	margin-top: var(--space-lg);
+}
+.iw-linkrow__input {
+	flex: 1 1 auto;
+}
+.iw-linkrow__hint {
+	margin: 0;
+	font-size: var( --font-size-medium );
+	color: var( --color-placeholder );
+}
+
+/* Queue ------------------------------------------------------------------- */
+.iw-queue {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xs );
+}
+/* ONE bordered list with dividers, the .iw-listbox shape. A border per row is
+   a frame per row -- the thumbnails earn the list an edge, not each file. */
+.iw-queue__list,
+.iw-finish__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+	overflow: clip;
+	background-color: var( --background-color-base );
+}
+.iw-queue__item,
+.iw-finish__item {
+	display: flex;
+	align-items: center;
+	gap: var( --space-xs );
+	padding: var( --space-xxs ) 6px;
+	border-block-end: 1px solid var( --border-color-subtle );
+}
+.iw-queue__item:last-child,
+.iw-finish__item:last-child { border-block-end: 0; }
+.iw-queue__thumb {
+	inline-size: 3.5em;
+	block-size: 3.5em;
+	object-fit: cover;
+	border-radius: var( --border-radius-base );
+	flex: 0 0 auto;
+}
+.iw-queue__name {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: var( --font-size-medium );
+}
+.iw-queue__album {
+	margin-bottom: var( --space-xxs );
+}
+
+.iw-upload-inputs--busy {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+/* Flickr's small copies, waiting for their originals (Source, and the page that
+   replaces files already on the wiki) --------------------------------------- */
+.iw-originals {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-sm );
+}
+.iw-originals__item { gap: var( --space-sm ); padding: var( --space-xs ) var( --space-sm ); }
+.iw-originals__what {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	display: flex;
+	flex-direction: column;
+}
+.iw-originals__name { overflow-wrap: anywhere; font-weight: var( --font-weight-medium ); }
+.iw-originals__note { color: var( --color-subtle ); }
+.iw-originals__note--error { color: var( --color-destructive ); }
+.iw-replace { display: flex; flex-direction: column; gap: var( --space-md ); }
+.iw-replace__drop { display: flex; flex-direction: column; gap: var( --space-sm ); }
+.iw-replace__count { margin: 0; }
+@media only screen and ( max-width: 640px ) {
+	.iw-originals__item { flex-wrap: wrap; }
+	.iw-originals__what { flex-basis: 60%; }
+}
+
+/* Inline stash progress --------------------------------------------------- */
+.iw-progress {
+	display: flex;
+	align-items: center;
+	gap: var( --space-xs );
+}
+.iw-progress__text {
+	flex: 0 0 auto;
+	font-size: var( --font-size-medium );
+	color: var( --color-subtle );
+}
+.iw-progress .cdx-progress-bar {
+	flex: 1 1 auto;
+}
+
+/* Cull stage: album/category thumbnail grid -------------------------------
+   Same idea as UploadWizard's Flickr selection grid (mw.FlickrChecker) — a
+   wrapping grid of hotlinked source-CDN thumbnails, click-to-toggle. */
+.iw-cull__toolbar {
+	display: flex;
+	align-items: center;
+	gap: var( --space-xs );
+	margin-bottom: var( --space-xs );
+}
+.iw-cull__count {
+	font-size: var( --font-size-medium );
+	color: var( --color-subtle );
+	margin-inline-end: auto;
+}
+.iw-cullgrid {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 6.5em, 1fr ) );
+	/* Size implicit rows to their content, never squeezing them. Without this a
+	   large album (many rows) sitting in a height-constrained flex ancestor lets
+	   the square aspect-ratio thumbs collapse to slivers to fit max-height,
+	   instead of the grid scrolling. Small albums never hit the cap, so the bug
+	   only showed up past ~a screenful of photos. */
+	grid-auto-rows: max-content;
+	gap: 6px;
+	max-height: 28em;
+	overflow-y: auto;
+}
+.iw-cullgrid__item {
+	position: relative;
+	cursor: pointer;
+	border: 2px solid transparent;
+	border-radius: var( --border-radius-base );
+	overflow: hidden;
+	line-height: 0;
+}
+.iw-cullgrid__item:hover {
+	border-color: var( --border-color-interactive );
+}
+.iw-cullgrid__item--selected {
+	border-color: var( --border-color-progressive );
+}
+/* At the per-upload limit: unpicked tiles read as unavailable rather than
+   silently swallowing the click. Deselecting a picked one re-enables them. */
+.iw-cullgrid__item--blocked {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+.iw-cullgrid__item--blocked:hover {
+	border-color: transparent;
+}
+.iw-cullgrid__thumb {
+	inline-size: 100%;
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
+	display: block;
+	background-color: var( --background-color-interactive-subtle );
+}
+.iw-cullgrid__tick {
+	position: absolute;
+	inset-block-start: 4px;
+	inset-inline-end: 4px;
+	color: var( --color-success );
+	background-color: var( --background-color-base );
+	border-radius: 50%;
+	padding: 1px;
+}
+.iw-cullgrid__caption {
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline: 0;
+	margin: 0;
+	padding: 2px 4px;
+	font-size: var( --font-size-x-small );
+	line-height: 1.2;
+	color: #fff;
+	background: linear-gradient( to top, rgba( 0, 0, 0, 0.65 ), transparent );
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Subject stage ----------------------------------------------------------- */
+.iw-cascade {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-md );
+}
+.iw-cascade__label {
+	margin: 0;
+	color: var( --color-emphasized );
+	font-size: var( --font-size-medium );
+	font-weight: var( --font-weight-medium );
+}
+/* Was a parenthetical inside the question. A parenthesis is where writing goes
+   to be ignored; this is the help for the question, so it gets its own line. */
+.iw-cascade__hint {
+	margin: 2px 0 var( --space-xs );
+	color: var( --color-subtle );
+}
+
+.iw-parkpicker,
+.iw-ridepicker {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xs );
+}
+.iw-selected__tick { color: var( --color-success ); }
+.iw-selected__name { flex: 1 1 auto; }
+.iw-selected__new { color: var( --color-subtle ); }
+
+.iw-suggestions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-xxs );
+}
+.iw-suggestions__label {
+	font-size: var( --font-size-small );
+	color: var( --color-subtle );
+}
+/* A suggestion is a link-styled action, so it needs room between siblings and
+   its pin held on the text baseline. */
+.iw-suggestions { gap: var( --space-xxs ) var( --space-sm ); }
+.iw-suggestions__pick {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+}
+.iw-manual,
+.iw-unsure {
+	display: flex;
+	gap: var( --space-xxs );
+}
+
+/* .iw-ridelist and its children are gone: the ride picker renders .iw-listbox,
+   and only .iw-ridelist__loading was ever emitted -- see the listbox block. */
+
+/* Details stage ----------------------------------------------------------- */
+.iw-details {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-sm );
+}
+.iw-details__copyall {
+	margin-block-start: 2px;
+}
+.iw-details__titleloading {
+	display: flex;
+	align-items: center;
+	max-inline-size: 32em;
+	min-block-size: 2em;
+}
+.iw-details__conflicts {
+	margin-block-end: var( --space-xs );
+}
+.iw-details__conflictlist {
+	margin: var( --space-xxs ) 0 0;
+	padding-inline-start: var( --space-sm );
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	font-size: var( --font-size-medium );
+}
+.iw-details__conflictwhy {
+	color: var( --color-subtle );
+	margin-inline-start: var( --space-xxs );
+}
+.iw-details__gatemsg {
+	margin-inline-end: var( --space-xs );
+}
+/* Latitude / longitude / heading. Grid rather than flex: a Codex text input
+   carries an intrinsic width, and in a flex row three of them push past a
+   narrow container (the dialog) instead of sharing it. auto-fit + minmax drops
+   to two columns, then one, and cannot overflow at any width. */
+.iw-coordrow {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( 7.5rem, 1fr ) );
+	gap: var( --space-xxs );
+}
+.iw-coordrow > * {
+	min-inline-size: 0;
+}
+.iw-coordrow__item {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xxs );
+}
+/* Names the box under the field's own label, so small and subtle; the field
+   label above is still the heading. */
+.iw-coordrow__label {
+	font-size: var( --font-size-small );
+	color: var( --color-subtle );
+}
+
+/* Finish stage ------------------------------------------------------------ */
+.iw-finish {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xs );
+}
+/* .iw-finish__list and __item share the queue's list rules above. */
+.iw-finish__meta {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-inline-size: 0;
+}
+.iw-finish__title {
+	font-size: var( --font-size-medium );
+	word-break: break-word;
+}
+.iw-finish__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xs );
+	font-size: var( --font-size-medium );
+}
+.iw-finish__err {
+	font-size: var( --font-size-medium );
+	color: var( --color-destructive );
+}
+.iw-finish__skip {
+	font-size: var( --font-size-medium );
+	color: var( --color-subtle );
+}
+.iw-finish__renamed {
+	font-size: var( --font-size-medium );
+	color: var( --color-warning );
+}
+
+/* Source stage ------------------------------------------------------------ */
+.iw-source__note {
+	margin: 0;
+	font-size: var( --font-size-medium );
+	color: var( --color-base );
+}
+.iw-source__photos {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xxs );
+}
+/* The heading for the per-photo fields, with its shortcut beside it. Same shape
+   as .iw-source__perphotohead, one rung down: space and alignment separate the
+   pair from the list, and nothing draws a box. The shortcut used to sit here on
+   its own, flush right against nothing (DR-002 s7.3). */
+.iw-source__bulkhead {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px var( --space-sm );
+	align-items: baseline;
+	justify-content: space-between;
+	margin-block-end: var( --space-xxs );
+}
+
+.iw-source__bulktitle {
+	margin: 0;
+	font-size: var( --font-size-medium );
+	font-weight: var( --font-weight-medium );
+	color: var( --color-emphasized );
+}
+/* Upload: duplicate list -------------------------------------------------- */
+.iw-dupe-list {
+	margin: 2px 0 0;
+	padding-inline-start: 1.2em;
+}
+.iw-dupe-list li {
+	font-size: var( --font-size-medium );
+}
+
+/* ============================================================================
+ * Presentation: custom selectors, contrast, spacing, larger media.
+ *
+ * This used to be a second stratum that redeclared nine selectors from above
+ * rather than editing them, so reading a rule in the first half told you the
+ * wrong thing. Those nine are merged and the halves no longer overlap — this
+ * is a section divider now, not a seam. Keep it that way: edit the rule where
+ * it lives.
+ * ==========================================================================*/
+
+/* Stage headings ---------------------------------------------------------- */
+.iw-stage__head { margin-bottom: var( --space-xxs ); }
+.iw-stage__title {
+	margin: 0;
+	font-size: 1.4em;
+	font-weight: var( --font-weight-bold );
+	color: var( --color-emphasized );
+}
+.iw-stage__sub {
+	margin: 2px 0 0;
+	color: var( --color-subtle );
+}
+.iw-source__mixnote {
+	margin-top: var( --space-md );
+}
+
+/* Option list (type / source / licence) -----------------------------------
+   ONE bordered list, not a stack of bordered cards. Six cards plus the accent
+   rail was seven borders doing one job; this is one border with hairline
+   dividers inside it. The rows got BIGGER as the boxes went -- 13px of padding
+   and a 1rem label -- because the answer to "hard to read" is size and
+   contrast, never more padding around the same small text. */
+.iw-optionlist {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+	overflow: clip;
+}
+/* The break between the combinable attraction kinds and the whole-photo
+   answers, which replace them. A row INSIDE the list rather than a gap between
+   two lists: it reads as a break in one set of six, which is what it is. */
+.iw-cascade__or {
+	display: flex;
+	align-items: center;
+	gap: var( --space-xs );
+	margin: 0;
+	padding: 6px var( --space-md );
+	border-block-end: 1px solid var( --border-color-subtle );
+	background-color: var( --color-surface-2 );
+	font-size: var( --font-size-small );
+	color: var( --color-subtle );
+}
+.iw-cascade__or::before,
+.iw-cascade__or::after {
+	content: '';
+	flex: 1;
+	block-size: 1px;
+	background-color: var( --border-color-subtle );
+}
+.iw-option {
+	display: block;
+	inline-size: 100%;
+	text-align: start;
+	padding: 13px var( --space-md );
+	border: 0;
+	border-block-end: 1px solid var( --border-color-subtle );
+	background-color: transparent;
+	color: var( --color-base );
+	cursor: pointer;
+	transition: var( --transition-hover );
+	transition-property: background-color;
+}
+.iw-option:last-child { border-block-end: 0; }
+.iw-option:hover { background-color: var( --color-surface-2 ); }
+/* One channel: the fill. The border-colour and the inset shadow it moved as
+   well were the same edge stated twice, and that edge no longer exists. */
+.iw-option--selected { background-color: var( --background-color-progressive-subtle ); }
+.iw-option__label {
+	display: block;
+	color: var( --color-emphasized );
+	font-size: var( --font-size-medium );
+}
+.iw-option--selected .iw-option__label {
+	color: var( --color-progressive );
+	font-weight: var( --font-weight-medium );
+}
+.iw-option__desc {
+	display: block;
+	margin-block-start: 2px;
+	font-size: var( --font-size-medium );
+	color: var( --color-subtle );
+}
+
+
+/* Chips ------------------------------------------------------------------- */
+.iw-chipgroup { margin-block-end: 6px; }
+/* The heading over a group of source facets. Sentence case at --font-size-small
+   rather than 0.75rem all-caps: size and --color-subtle already say "label",
+   and the wizard has no case where caps is the right answer. */
+.iw-chipgroup__label {
+	margin: 0 0 2px;
+	font-size: var( --font-size-small );
+	font-weight: var( --font-weight-bold );
+	color: var( --color-subtle );
+}
+.iw-chiprow { display: flex; flex-wrap: wrap; gap: var( --space-xxs ); }
+/* .iw-chip is deleted: the chosen rides and the source picker are both t-facet
+   now, and the park suggestions are .iw-linkbtn actions (DR-002 §4.3). The row
+   below is layout and stays. */
+
+/* Link-style secondary action (readable in dark, unlike quiet Codex btns) -- */
+/* A control, so 1rem: "Other ride", "I'm not sure which ride" and "Back to
+   search" are things the reader operates, and the answer to a hard-to-hit,
+   hard-to-read action is size, never more room around the same small text. */
+.iw-linkbtn {
+	background: none;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	font: inherit;
+	font-size: var( --font-size-medium );
+	color: var( --color-link );
+	cursor: pointer;
+}
+.iw-linkbtn:hover { text-decoration: underline; }
+/* Vue drops the space between a link and the button after it. */
+.iw-dupe-list .iw-linkbtn { margin-inline-start: var( --space-sm ); }
+.iw-altrow { display: flex; flex-wrap: wrap; gap: var( --space-md ); margin-block-start: 6px; }
+
+/* List box (ride roster) --------------------------------------------------
+   ONE bordered list with hairline dividers, the same shape as .iw-optionlist
+   above and .ab-results-list in the browser. It used to be a stack of
+   individually-bordered rows sitting inside the scroller: a border per row
+   PLUS the scroll edge is two rungs of the separation ladder doing one job,
+   and sixty of them is what made the roster read as a widget bolted into the
+   stage rather than part of it. */
+.iw-listbox {
+	display: flex;
+	flex-direction: column;
+	max-height: 26em;
+	overflow-y: auto;
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-base );
+	background-color: var( --background-color-base );
+}
+/* Group heading ("At this park", "Formerly here") — a row inside the list, the
+   way .iw-cascade__or is a row inside the option list, and sticky because the
+   roster of a big park scrolls its heading away in the first flick. At
+   --font-size-small, not 0.75rem: the same call .iw-chipgroup__label makes,
+   for the same reason -- size and --color-subtle already say "label". */
+.iw-listbox__group {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 1;
+	margin: 0;
+	padding: 4px var( --space-sm );
+	border-block-end: 1px solid var( --border-color-subtle );
+	background-color: var( --color-surface-2 );
+	font-size: var( --font-size-small );
+	font-weight: var( --font-weight-bold );
+	color: var( --color-subtle );
+}
+.iw-listbox__empty { font-style: italic; color: var( --color-subtle ); }
+/* "there are more matches than this" — sits at the foot of a capped result list,
+   so it reads as a note about the rows above rather than as another row. */
+.iw-listbox__note {
+	margin: 0;
+	border-block-start: 1px solid var( --border-color-subtle );
+	font-size: var( --font-size-medium );
+	font-style: italic;
+	color: var( --color-subtle );
+}
+/* Prose that lives INSIDE the box takes the rows' inset; the same two classes
+   are also used loose in the no-park and manual-entry branches, where they
+   are ordinary paragraphs and must not be indented. */
+.iw-listbox > .iw-listbox__empty,
+.iw-listbox > .iw-listbox__note,
+.iw-listbox > .iw-ridelist__loading {
+	padding: var( --space-xs ) var( --space-sm );
+}
+.iw-listrow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var( --space-sm );
+	inline-size: 100%;
+	text-align: start;
+	padding: var( --space-xs ) var( --space-sm );
+	border: 0;
+	border-block-end: 1px solid var( --border-color-subtle );
+	background-color: transparent;
+	color: var( --color-base );
+	cursor: pointer;
+	transition: var( --transition-hover );
+	transition-property: background-color;
+}
+.iw-listrow:last-child { border-block-end: 0; }
+/* Hover is one background step. It used to be the accent border and the accent
+   fill -- the exact two declarations .iw-listrow--selected sets -- so a row
+   under the pointer was indistinguishable from a row already chosen. Two
+   independent states cannot share a channel, let alone both of them. */
+.iw-listrow:hover { background-color: var( --color-surface-2 ); }
+
+/* Ride picker: search + sort toolbar ------------------------------------- */
+.iw-ridepicker__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-xs );
+	margin-block-end: var( --space-xxs );
+}
+.iw-ridepicker__search { flex: 1 1 12em; min-inline-size: 8em; }
+/* No-park mode: the search box is the whole step (no sort chips beside it), so
+   it stacks rather than sharing a toolbar row. */
+.iw-ridepicker__searchmode {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xxs );
+}
+.iw-ridepicker__searchmode .iw-ridepicker__search { flex: 0 0 auto; }
+/* Sort order is t-segmented: one of a short fixed set, so round, and the
+   selected weight drops from 700 to the primitive's 500. cp-primitives has no
+   disabled state for an option -- Distance is unavailable on a photo with no
+   GPS -- so that one rule is scoped here rather than added to the bare class.
+   Promote it if a second surface needs it. */
+.iw-ridepicker__toolbar .t-segmented__option:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+.iw-ridepicker__toolbar .t-segmented__option:disabled:hover {
+	color: var( --color-subtle );
+}
+
+/* Ride row: name + status on the left, distance + tick on the right ------- */
+.iw-listrow__main {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	text-align: start;
+}
+/* The name is the thing the contributor is reading down the list, so it sits at
+   1rem like .iw-option__label and .ab-result-row__title, not at the 0.875 the
+   whole row used to run at. Bigger means type: the padding barely moved. */
+.iw-listrow__name {
+	font-size: var( --font-size-medium );
+	font-weight: var( --font-weight-medium );
+	color: var( --color-emphasized );
+}
+/* The neutral second line: a search hit's context ("at Alton Towers · now
+   Nemesis Reborn"), or "Relocated" on a formerly-here row. NOT lifecycle --
+   neither is a status name, and "Relocated" would fold to `ended` red -- so
+   this stays grey and the roster's real status uses .t-status below. */
+.iw-listrow__note {
+	font-size: var( --font-size-small );
+	color: var( --color-subtle );
+}
+/* A roster row's status IS lifecycle, so it is said in the reserved colour with
+   the shared primitive, exactly as the browser's result rows say it. The
+   --text modifier drops the pill's box: sixty boxed words down a scrolling
+   list is a box around a word. It inherits its size, so the size is set here
+   -- a secondary fact beside a 1rem name, matching .ab-result-row__subtitle. */
+.iw-ridepicker .t-status--text {
+	font-size: var( --font-size-small );
+}
+.iw-listrow--former .iw-listrow__name { color: var( --color-subtle ); }
+
+/* "Earlier owners": the disclosure under a search hit, and the spells it opens.
+   Both are inset from the rows above them so a stint reads as belonging to the
+   hit rather than as another attraction in the list. The inset is padding, not
+   a margin: the dividers run full-bleed across the box now, so a margin would
+   notch the row out of the list instead of indenting its text. */
+.iw-stintbtn {
+	align-self: start;
+	padding: 4px var( --space-sm ) 4px var( --space-xl );
+	text-align: start;
+}
+.iw-listrow--nested { padding-inline-start: var( --space-xl ); }
+/* Scoped past the .iw-listbox > .iw-listbox__empty inset above, which is the
+   more specific of the two and would otherwise flatten the indent. */
+.iw-listbox > .iw-listbox__empty--nested { padding-inline-start: var( --space-xl ); }
+.iw-listrow__side {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex: 0 0 auto;
+}
+.iw-listrow__dist {
+	font-size: var( --font-size-small );
+	color: var( --color-subtle );
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.iw-listrow__tick { color: var( --color-progressive ); font-weight: var( --font-weight-bold ); }
+
+/* Country picker + stacked manual entry ---------------------------------- */
+.iw-countrypicker { display: block; }
+.iw-manual--stack { flex-direction: column; align-items: stretch; }
+.iw-unsure--stack { flex-direction: column; align-items: stretch; }
+
+/* One channel: the fill, as .iw-option--selected. The border said it twice. */
+.iw-selected {
+	display: flex;
+	align-items: center;
+	gap: var( --space-xs );
+	padding: 6px var( --space-xs );
+	border-radius: var( --border-radius-base );
+	background-color: var( --background-color-progressive-subtle );
+}
+
+/* Bigger media ------------------------------------------------------------ */
+.iw-dropzone__text { font-size: 1.05em; }
+
+/* Details: fields ---------------------------------------------------------- */
+.iw-details .cdx-text-input, .iw-details .cdx-text-area { max-inline-size: 32em; }
+
+/* Source: fields ---------------------------------------------------------- */
+.iw-source__field { display: flex; flex-direction: column; gap: 2px; }
+.iw-source__flabel { font-size: var( --font-size-small ); color: var( --color-subtle ); }
+
+/* Gallery ----------------------------------------------------------------- */
+.iw-subject__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	/* Two actions side by side need more than a word gap to read as two. */
+	gap: var( --space-xs ) var( --space-md );
+	margin-bottom: var( --space-xs );
+}
+.iw-gallery {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 9em, 1fr ) );
+	gap: var( --space-sm );
+}
+/* Untagged and selected are independent, so they make four combinations --
+   more than one border can carry. The tag chip owns attention, the ring owns
+   selection, and all four read at a glance. */
+.iw-gcard {
+	position: relative;
+	padding: 0;
+	border: 0;
+	border-radius: var( --border-radius-medium );
+	background-color: var( --background-color-neutral-subtle );
+	cursor: pointer;
+	overflow: clip;
+	aspect-ratio: 4 / 3;
+}
+.iw-gcard__img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+.iw-gcard--selected { box-shadow: 0 0 0 2px var( --color-progressive ); }
+.iw-gcard:focus-visible { outline: 2px solid var( --outline-color-progressive--focus ); outline-offset: 2px; }
+.iw-gcard__tag {
+	position: absolute;
+	inset-inline: 0;
+	inset-block-end: 0;
+	padding: 3px var( --space-xxs );
+	background-color: var( --color-surface-3 );
+	color: var( --color-base );
+	font-size: var( --font-size-small );
+	font-weight: var( --font-weight-medium );
+	text-align: start;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+/* The word beats the outline: once the chip says "Untagged" the ring never has
+   to. --color-warning is hsl( 48 100% 60% ) and is the SAME in both themes,
+   which is why the ink on it can be a literal -- do not swap that for a token
+   that flips, because white on this yellow measures under 2:1. */
+.iw-gcard--untagged .iw-gcard__tag {
+	background-color: var( --color-warning );
+	color: oklch( 25% 0.05 70 );
+}
+
+/* "Set a park for all" ----------------------------------------------------
+   A prompt, not an object: a heading and its picker, separated from the rest
+   by space alone. It used to be a bordered, progressive-tinted card -- two top
+   rungs of the ladder for one step, in a hue that is neither chrome nor a link
+   (DR-002 s2.4). This is also the single declaration now; the v1 copy above is
+   deleted rather than left to be overridden. */
+.iw-setpark {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xs );
+}
+.iw-setpark__label { margin: 0; font-weight: var( --font-weight-bold ); color: var( --color-emphasized ); }
+
+/* Tagging the current selection. A layout wrapper only -- the box it replaced
+   is gone with .iw-panel. */
+.iw-tagging {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xs );
+}
+.iw-tagging__heading { margin: 0; font-weight: var( --font-weight-bold ); color: var( --color-emphasized ); }
+
+/* Selected ride rows ------------------------------------------------------
+   The accent fill plus the tick in .iw-listrow__side, and nothing else. The
+   accent BORDER that used to be here is gone twice over: the rows have no
+   border of their own any more, and it was the same declaration :hover set, so
+   the two states cancelled each other out. The label deliberately does NOT
+   recolour to --color-progressive the way .iw-option__label does -- that pair
+   measures 2.44:1 in the light theme (see .t-facet in cp-primitives), and one
+   fill plus one glyph already carries the state. */
+.iw-listrow--selected {
+	background-color: var( --background-color-progressive-subtle );
+}
+/* The remove glyph inside a chosen ride. Decorative -- the whole chip is the
+   button and carries the "Remove <ride>" label -- so this is a span, mirroring
+   AttractionBrowser's .ab-active-chip__remove. */
+.iw-ridepicker__remove {
+	padding-inline-start: 2px;
+	font-size: 1.1em;
+	line-height: 1;
+	opacity: 0.7;
+}
+.iw-ridepicker__chosen { margin-block-end: var( --space-xs ); }
+
+/* Continue warning -------------------------------------------------------- */
+.iw-stage__warn {
+	margin-inline-end: auto;
+	align-self: center;
+	color: var( --color-warning );
+	font-size: var( --font-size-medium );
+}
+
+/* Collapsed licence line ("I took this myself" default) ------------------- */
+.iw-licsummary {
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var( --space-xxs ) var( --space-xs );
+	color: var( --color-base );
+}
+.iw-licsummary__name { font-weight: var( --font-weight-bold ); color: var( --color-emphasized ); }
+
+/* Custom "I took this" licence template ----------------------------------- */
+/* Follows the answer it depends on; space says so, no box (depth becomes sequence). */
+.iw-source__field--custom {
+	margin-block-start: var( --space-sm );
+}
+.iw-source__hint { margin: 0; font-size: var( --font-size-medium ); color: var( --color-subtle ); }
+
+/* Licence preview — trigger button (dialog body styled by CdxDialog) ------- */
+.iw-source__inputrow { display: flex; gap: 6px; align-items: flex-start; }
+.iw-source__inputrow > .cdx-text-input { flex: 1 1 auto; min-inline-size: 0; }
+.iw-source__previewrow { margin-block-start: var( --space-xs ); }
+.iw-licprev { display: inline-flex; align-items: center; }
+.iw-licprev__btn { white-space: nowrap; }
+.iw-licprev__loading { min-block-size: 2em; }
+.iw-licprev__render { font-size: var( --font-size-medium ); }
+
+/* Shared split-view photo row (Details list, Source per-photo licence) ----- */
+/* No gap: the rows carry their own padding and a divider between them, so a
+   gap on top of that would put twice as much air above each line as below it.
+   Every photo-row list in the wizard uses this container -- Details, and both
+   of the Source stage's per-photo lists. */
+.iw-details-list { display: flex; flex-direction: column; }
+/* A row in a list, not a card: the fixed-width thumbnail keeps every field at a
+   constant x down the list, so a divider between rows is enough to separate
+   them (ladder rung 3). The border + radius + fill it used to carry was two
+   rungs and a card's worth of chrome per photo, on a list that can run to 100
+   (DR-002 §2.3). Padding stays -- it is what gives the error fill room. */
+.iw-photorow {
+	display: flex;
+	gap: var( --space-sm );
+	align-items: flex-start;
+	padding: var( --space-sm );
+}
+.iw-photorow + .iw-photorow {
+	border-block-start: 1px solid var( --border-color-subtle );
+}
+.iw-photorow__media { flex: 0 0 auto; }
+/* Red and the bin icon: Upload's own remove controls already look like this. */
+.iw-photorow__remove { display: flex; margin-block-start: var( --space-xs ); }
+.iw-photorow__img {
+	inline-size: 8em;
+	block-size: 8em;
+	object-fit: cover;
+	border-radius: var( --border-radius-base );
+	display: block;
+}
+.iw-photorow__noimg {
+	inline-size: 8em;
+	block-size: 8em;
+	border-radius: var( --border-radius-base );
+	background-color: var( --background-color-neutral );
+}
+/* One channel. It used to move border-colour, an inset shadow and the fill --
+   the first two being the same edge twice. A fill alone reads down a long list,
+   which is what this state is for. */
+.iw-photorow--error {
+	background-color: var( --background-color-destructive-subtle );
+	border-radius: var( --border-radius-medium );
+}
+.iw-photorow--flash {
+	animation: iw-photorow-flash 1.2s ease-out;
+}
+/* Fades to nothing rather than to an inset ring: the error state no longer
+   carries one, so landing on it would leave a stray edge behind. */
+@keyframes iw-photorow-flash {
+	0%, 40% { box-shadow: 0 0 0 3px var( --border-color-destructive ); }
+	100% { box-shadow: 0 0 0 0 var( --border-color-destructive ); }
+}
+/* Citizen zeroes animations under reduced motion and in its performance mode
+   (on by default here), both with !important, which removed the cue outright.
+   It marks the row the reader asked to be taken to, so it stays, as a still
+   ring for as long as the script keeps the class (DR-007). */
+.citizen-feature-performance-mode-clientpref-1 .iw-photorow--flash { box-shadow: 0 0 0 3px var( --border-color-destructive ); }
+@media ( prefers-reduced-motion: reduce ) {
+	.iw-photorow--flash { box-shadow: 0 0 0 3px var( --border-color-destructive ); }
+}
+.iw-photorow__body { flex: 1 1 auto; min-inline-size: 0; }
+/* The row's own name -- a filename, not a heading. Medium is the weight this
+   system gives emphasis; bold is reserved for real headings, and a run of bold
+   filenames down a list would outrank the stage's own title. */
+.iw-photorow__heading { margin: 0 0 6px; font-weight: var( --font-weight-medium ); color: var( --color-emphasized ); }
+
+@media only screen and ( max-width: 640px ) {
+	.iw-photorow { flex-direction: column; }
+	.iw-photorow__img, .iw-photorow__noimg { inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; }
+}
+
+/* Per-photo licence mode (Source · "I took this") ------------------------- */
+.iw-source__perphotorow { margin-block-start: var( --space-xs ); }
+.iw-source__perphotohead {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px var( --space-sm );
+	align-items: baseline;
+	justify-content: space-between;
+	margin-block-end: var( --space-xs );
+}
+.iw-source__perphotoactions { display: flex; gap: var( --space-sm ); flex-wrap: wrap; }
+
+/* Source picker wrapper (batch + per-photo rows) -------------------------- */
+/* Space is the only separator between a question, its answer and its follow-up
+   -- rung one of the ladder. The .iw-panel that used to draw a border round the
+   revealed half is deleted (DR-002 s2.2). */
+.iw-srcpick { display: flex; flex-direction: column; gap: var( --space-sm ); }
+
+/* An answered question, collapsed. Reads as the heading for what sits under it,
+   so it takes no border, no fill and no size of its own -- the value is content
+   and stays at 1rem. */
+.iw-answer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var( --space-xs );
+	margin: 0;
+}
+.iw-answer__label { color: var( --color-subtle ); }
+.iw-answer__value {
+	font-weight: var( --font-weight-bold );
+	color: var( --color-emphasized );
+}
+
+/* In-place journey: the dialog and what changes inside it ------------------ */
+
+/* Wide enough for the Details rows (title + description + a three-up coord
+   row) without becoming a second page; full-bleed on a phone, where a centred
+   card with margins would just be a smaller version of the same problem.
+   Codex puts a passed-through class on the dialog element itself rather than on
+   a wrapper, so both forms are matched — otherwise this silently does nothing
+   and the dialog sits at Codex's default 32em, which is where the coord row
+   started overflowing. The wizard's own card chrome is dropped: the dialog IS
+   the card here. */
+.iw-dialog.cdx-dialog,
+.iw-dialog .cdx-dialog {
+	max-inline-size: 880px;
+	inline-size: min( 880px, calc( 100vw - 2 * var( --space-lg ) ) );
+}
+
+.iw-dialog .iw-card {
+	border: 0;
+	padding: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+/* The preset subject, stated once on Details with its way out. Quiet: it is
+   right nearly always, and reading as a challenge would undo the point of not
+   having asked. */
+.iw-details__subject {
+	margin: var( --space-xxs ) 0 0;
+	color: var( --color-subtle );
+}
+.iw-details__subject .iw-linkbtn {
+	margin-inline-start: var( --space-xxs );
+}
+
+/* Relocated-ride location picker: a batch-level question at the top of
+   Details, answered on the wizard's own option list. Kept visually distinct
+   from the per-photo fields below (it governs all of them) by the rule under
+   it. */
+.iw-details__locations {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xs );
+	margin-block-end: var( --space-sm );
+	padding-block-end: var( --space-md );
+	border-block-end: 1px solid var( --border-color-subtle );
+}
+.iw-details__locations-label {
+	margin: 0;
+	color: var( --color-subtle );
+	font-weight: var( --font-weight-bold );
+}
+
+/* Details, given room. One photo's fields stacked in a single column wastes
+   most of an 880px dialog and buries the coordinates below the fold; pairing
+   the two short fields and letting the long ones span puts a whole photo on
+   one screen. Scoped to the dialog — the full wizard's own page is a different
+   width problem and is left alone. */
+@media only screen and ( min-width: 720px ) {
+	.iw-dialog .iw-details {
+		display: grid;
+		grid-template-columns: minmax( 0, 1fr ) minmax( 0, 1fr );
+		gap: var( --space-sm ) var( --space-md );
+		align-items: start;
+	}
+	.iw-dialog .iw-details__field--description,
+	.iw-dialog .iw-details__field--categories,
+	.iw-dialog .iw-details__field--coords {
+		grid-column: 1 / -1;
+	}
+	/* The 32em cap is there to stop a full-width input becoming an unreadable
+	   ruler; inside a grid column the column already does that job. */
+	.iw-dialog .iw-details .cdx-text-input,
+	.iw-dialog .iw-details .cdx-text-area {
+		max-inline-size: none;
+	}
+	/* A bigger thumbnail earns its space here — it is the only way to tell which
+	   photo a block of fields belongs to. */
+	.iw-dialog .iw-photorow__img,
+	.iw-dialog .iw-photorow__noimg {
+		inline-size: 11em;
+		block-size: 11em;
+	}
+}
+
+@media only screen and ( max-width: 640px ) {
+	.iw-dialog.cdx-dialog,
+	.iw-dialog .cdx-dialog {
+		inline-size: 100vw;
+		max-inline-size: 100vw;
+		max-block-size: 100vh;
+		border-radius: 0;
+	}
+}
+
+/* ── File-page editor ──────────────────────────────────────────────────────
+   The trigger {{Image documentation}} renders under its info table. Styled as
+   a quiet link until the gadget has bound it, then as a button — so the
+   affordance only looks clickable-as-a-button once it actually is one, and a
+   page where the gadget failed to load still shows an honest edit link. */
+.imageDocEdit {
+	margin: var( --space-xxs ) 0 var( --space-xs );
+	font-size: var( --font-size-medium );
+}
+.imageDocEdit--ready a {
+	display: inline-block;
+	padding: 2px var( --space-xs );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-base );
+	background-color: var( --background-color-interactive-subtle );
+	color: var( --color-base );
+	text-decoration: none;
+}
+.imageDocEdit--ready a:hover {
+	background-color: var( --background-color-button-quiet--hover );
+	text-decoration: none;
+}
+
+/* The subject cascade sits straight on top of the detail fields with no heading
+   of its own, so it needs a rule to read as a separate question rather than as
+   part of the form below it. */
+.iw-docedit__details {
+	margin-block-start: var( --space-sm );
+	padding-block-start: var( --space-sm );
+	border-block-start: 1px solid var( --border-color-subtle );
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-sm );
+}
+.iw-docedit .iw-stage {
+	padding: 0;
+}
+.iw-docedit__error {
+	margin-block-end: var( --space-xs );
+}
+
+/* Suggestions — the auto title, the park's category. Deliberately chips rather
+   than prefilled values: this editor never changes anything the user did not
+   change, so a computed answer is offered to be clicked, not applied. */
+/* The suggestions are .iw-linkbtn actions, not chips (DR-002 §4.3), so they
+   need more than a chip's gap to read as separate links. */
+.iw-docedit__suggest {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var( --space-xxs ) var( --space-sm );
+	margin-block-start: var( --space-xxs );
+}
+.iw-docedit__suggest-label {
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+.iw-catpicker__new {
+	margin-block-start: var( --space-xxs );
+}
+
+/* ── "From link" split on the gallery's upload buttons ────────────────────
+   image-wizard-inplace.js wraps each "Upload a photo" button and adds a chevron
+   toggle; the two halves share one edge. Here, not in the gallery's
+   TemplateStyles, because only this gadget's users ever see it. */
+.iw-split {
+	display: inline-flex;
+	align-items: stretch;
+	flex: none;
+}
+/* The upload half is a link wrapping a fake button, the toggle a real <button>
+   with Codex's min-height, which left it a pixel taller. The link half sets the
+   height; the toggle drops its minimum and stretches to match. */
+.iw-split > .t-button,
+.iw-split > .t-button > a {
+	display: flex;
+}
+.iw-split > .t-button .cdx-button {
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
+.iw-split > .iw-split__toggle {
+	min-height: 0;
+	margin-inline-start: -1px;
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+}
+/* Its whole border shows on hover and focus, not the half the neighbour covers. */
+.iw-split > .iw-split__toggle:hover,
+.iw-split > .iw-split__toggle:focus-visible {
+	position: relative;
+	z-index: 1;
+}
+/* Codex's expand icon, painted in the button's colour. A URL can live here, as
+   it cannot in the gallery's module stylesheet. */
+.iw-split__chevron {
+	display: inline-block;
+	width: 1rem;
+	height: 1rem;
+	background-color: currentColor;
+	-webkit-mask: url( "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m17.5 4.75-7.5 7.5-7.5-7.5L1 6.25l9 9 9-9z'/%3E%3C/svg%3E" ) center / contain no-repeat;
+	mask: url( "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m17.5 4.75-7.5 7.5-7.5-7.5L1 6.25l9 9 9-9z'/%3E%3C/svg%3E" ) center / contain no-repeat;
+}
+
+/* Floating, so it frosts. Appended to <body> and placed by script. */
+.iw-splitmenu {
+	position: fixed;
+	z-index: 1000;
+	min-width: 10rem;
+	padding: var( --space-xxs );
+	background: color-mix( in srgb, var( --color-surface-1 ) 82%, transparent );
+	backdrop-filter: blur( 16px ) saturate( 140% );
+	-webkit-backdrop-filter: blur( 16px ) saturate( 140% );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+	box-shadow: 0 6px 20px rgba( 0, 0, 0, 0.28 );
+}
+.iw-splitmenu[ hidden ] {
+	display: none;
+}
+.iw-splitmenu__item {
+	display: flex;
+	align-items: center;
+	gap: var( --space-xs );
+	width: 100%;
+	padding: var( --space-xs ) var( --space-sm );
+	border: 0;
+	border-radius: var( --border-radius-base );
+	background: transparent;
+	color: var( --color-base );
+	font: inherit;
+	font-size: var( --font-size-medium );
+	text-align: start;
+	cursor: pointer;
+	transition: background-color var( --transition-hover );
+}
+.iw-splitmenu__item:hover,
+.iw-splitmenu__item:focus-visible {
+	background-color: var( --background-color-button-quiet--hover );
+}
+.iw-splitmenu__icon {
+	flex: none;
+	width: 1.25rem;
+	height: 1.25rem;
+	fill: currentColor;
+}
+
+@media ( prefers-reduced-transparency: reduce ) {
+	.iw-splitmenu {
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+		background: var( --color-surface-1 );
+	}
+}
+@supports not ( ( backdrop-filter: blur( 1px ) ) or ( -webkit-backdrop-filter: blur( 1px ) ) ) {
+	.iw-splitmenu {
+		background: var( --color-surface-1 );
+	}
+}

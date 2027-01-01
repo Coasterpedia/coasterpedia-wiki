@@ -1,0 +1,1 @@
+<noinclude>{{documentation}}</noinclude><includeonly><div class="cp-module-page"><div class="cpAtlasMap" data-status="{{{status|operating}}}"></div></div></includeonly>

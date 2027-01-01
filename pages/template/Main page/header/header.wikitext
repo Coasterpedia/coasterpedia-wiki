@@ -1,0 +1,6 @@
+<div class="home-header">
+<div class="home-header__pretitle">Welcome to</div>
+<h1 class="home-header__title">Coasterpedia</h1>
+<div class="home-header__subtitle">{{Main page/settings|subtitle}}</div>
+<div class="home-header__search citizen-search-trigger" role="button"><span class="home-header__searchIcon">[[File:WikimediaUI-Search.svg|16px|link=|alt=]]</span><span class="home-header__searchText">Search Coasterpedia</span></div>
+</div><templatestyles src="Template:Main page/header/styles.css"/>

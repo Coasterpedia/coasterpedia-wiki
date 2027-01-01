@@ -1,0 +1,77 @@
+<includeonly>{{Infobox water slide product
+|name           = $1
+|image          = 
+|caption        = 
+|status         = 
+|manufacturer   = $2
+|designer       = 
+|introduced     = 
+|discontinued   = 
+|class1         = 
+|class2         = 
+|type1          = 
+|type2          = 
+|containment    = 
+|slide_material = 
+|riders/tube1   = 
+|riders/tube2   = 
+|units          = 
+}}
+{{Infobox water slide product variant
+|name                = 
+|group               = 
+|image               = 
+|introduced          = 
+|discontinued        = 
+|number_of_slides    = 
+|length              = 
+|height              = 
+|drop                = 
+|diff_elevation      = 
+|angle               = 
+|max_weight          = 
+|max_weight_per_tube = 
+|riders/hour         = 
+|capacity            = 
+|duration            = 
+|dimension1          = 
+|dimension2          = 
+|cost                = 
+|power               = 
+|units               = 
+}}
+{{Infobox water slide product variant
+|name                = 
+|group               = 
+|image               = 
+|introduced          = 
+|discontinued        = 
+|number_of_slides    = 
+|length              = 
+|height              = 
+|drop                = 
+|diff_elevation      = 
+|angle               = 
+|max_weight          = 
+|max_weight_per_tube = 
+|riders/hour         = 
+|capacity            = 
+|duration            = 
+|dimension1          = 
+|dimension2          = 
+|cost                = 
+|power               = 
+|units               = 
+}}
+Start writing your article here. Add specifications to the variant infoboxes, not the main infobox, and copy the variant infobox once for each variant. Back up everything with a reliable source, and cite each source in the article.
+
+==Variants==
+{{Product variant table}}
+
+==Installations==
+{{Attractions by product|Type=Water Slide|Variant=yes}}
+
+==References==
+<references />
+{{Product footer}}</includeonly>
+<noinclude>{{/doc}}[[Category:Article creation templates]]</noinclude>

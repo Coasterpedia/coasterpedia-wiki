@@ -1,0 +1,79 @@
+{{Infobox amusement park
+|logo         = 
+|image        = 
+|name1        = Atlantis Marmaris Water Park
+|location     = Marmaris, Mugla
+|state        = 
+|country      = Turkey
+|coord_lat    = 36.843689450359854
+|coord_long   = 28.25442117572655
+|status       = operating
+|opened       = 
+|owner1       = 
+|operator1    = 
+|area         = 
+|operatingseason = 
+|website      = https://www.marmariswaterpark.com
+}}
+'''Atlantis Marmaris Water Park''' is a water park in Marmaris, Mugla, Turkey.
+
+==Operating water slides==
+{| class="wikitable sortable"
+!Name
+!Manufacturer
+!Class
+!Type
+!Opened
+|-
+|[[Black Hole (Atlantis Marmaris Waterpark)|Black Hole]]
+|{{Unknown}}
+|[[Tube]]
+|{{N/A}}
+|{{Unknown}}
+|-
+|[[Free Fall (Atlantis Marmaris Waterpark)|Free Fall]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|-
+|[[Kamikaze Slide (Atlantis Marmaris Water Park)|Kamikaze Slide]]
+|{{Unknown}}
+|[[Body]]
+|[[Speed Slide]]
+|{{Unknown}}
+|-
+|[[Rainbow Slide (Atlantis Marmaris Water Park)|Rainbow Slide]]
+|{{Unknown}}
+|[[Body]]
+|[[Racer]]
+|{{Unknown}}
+|-
+|[[Space Bowl (Atlantis Marmaris Waterpark)|Space Bowl]]
+|{{Unknown}}
+|[[Body]]
+|[[Bowl]]
+|{{Unknown}}
+|-
+|[[Splash Boat Run]]
+|{{Unknown}}
+|[[Tube]]
+|{{N/A}}
+|{{Unknown}}
+|-
+|[[Super Slide (Atlantis Marmaris Waterpark)|Super Slide]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|-
+|[[Wild River (Atlantis Marmaris Water Park)|Wild River]]
+|{{Unknown}}
+|[[Tube]]
+|{{N/A}}
+|{{Unknown}}
+|}
+
+==References==
+<references />
+{{Park footer}}

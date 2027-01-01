@@ -1,0 +1,29 @@
+{{Infobox water slide product
+|name         = Nautilus
+|image        = 
+|caption      = 
+|status       = in production
+|manufacturer = [[WhiteWater West]]
+|designer     = 
+|introduced   = 
+|discontinued = 
+|class1       = Tube
+|class2       = 
+|type1        = Half Pipe
+|type2        = 
+|containment  = 
+|slide_material = Plastic
+|riders/tube1 = 
+|riders/tube2 = 
+|units        = metric
+}}
+
+'''Nautilus''' is a [[tube]] [[half pipe]] [[water slide]] product manufactured by [[WhiteWater West]]. It is marketed as a sharp right turn.<ref>{{Cite web |last=Liau |first=Harmony |date=2024-12-04 |title=Two Brass Ring Awards for WhiteWater and a Slate of Exciting New Products |url=https://www.whitewaterwest.com/insights-and-events/news/whitewater-celebrates-brass-ring-awards-and-innovative-new-products/ |access-date=2026-09-08 |website=WhiteWater |language=en-US|archive-url=http://web.archive.org/web/20260520164553/https://www.whitewaterwest.com/insights-and-events/news/whitewater-celebrates-brass-ring-awards-and-innovative-new-products/|archive-date=2026-05-20|url-status=live}}</ref>
+
+== Installations ==
+{{Attractions by product}}
+
+== References ==
+<references />
+{{Product footer}}
+[[Category:Products manufactured by WhiteWater West]]

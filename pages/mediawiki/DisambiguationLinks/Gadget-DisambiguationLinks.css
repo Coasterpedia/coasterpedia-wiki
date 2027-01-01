@@ -1,0 +1,7 @@
+/**
+ * Display links to disambiguation pages in orange
+ * @revision 1.0 (2015-05-27)
+ * @author Kaldari
+ * source: https://en.wikipedia.org/wiki/MediaWiki:Gadget-DisambiguationLinks.css
+ */
+a.mw-disambig { color: #f17600; }

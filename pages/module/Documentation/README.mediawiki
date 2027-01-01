@@ -1,0 +1,4 @@
+{{Documentation}}
+'''Module:Documentation''' implements [[Template:Documentation]] for templates and modules.
+
+This module is based on [https://starcitizen.tools/Module:Documentation Module:Documentation from Star Citizen Wiki] and has been adapted for use on Coasterpedia.

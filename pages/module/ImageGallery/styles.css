@@ -1,0 +1,300 @@
+.template-image-gallery {
+	overflow: hidden;
+}
+
+.template-image-gallery__card {
+	margin: 0;
+}
+
+.template-image-gallery__card .template-image-gallery__grid {
+	padding: var( --space-sm );
+}
+
+.template-image-gallery__upload {
+	display: inline-flex;
+	flex: none;
+}
+
+.template-image-gallery__era {
+	margin-left: var( --space-xs );
+	white-space: nowrap;
+	font-size: var( --font-size-x-small );
+	padding: 2px var( --space-xs );
+	border-radius: var( --border-radius-base );
+	color: var( --color-subtle );
+	background-color: var( --color-surface-2 );
+}
+
+.template-image-gallery__era--current {
+	color: var( --color-progressive );
+}
+
+.template-image-gallery__grid {
+	display: grid;
+	gap: var( --space-xs );
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.template-image-gallery__cell {
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	border-radius: var( --border-radius-medium );
+	background-color: var( --color-surface-2 );
+}
+
+.template-image-gallery__cell a,
+.template-image-gallery__cell span[ typeof~='mw:File' ] {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.template-image-gallery__cell img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.template-image-gallery__cell--more {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var( --space-xs );
+	text-align: center;
+	padding: var( --space-xs );
+	border: 1px solid var( --border-color-base );
+	background-color: var( --background-color-interactive );
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+	cursor: pointer;
+}
+
+.template-image-gallery__more-icon {
+	opacity: var( --opacity-icon-base );
+}
+
+.template-image-gallery--prompt {
+	border: 1px dashed var( --color-progressive );
+	border-radius: var( --border-radius-medium );
+	padding: var( --space-sm ) var( --space-md );
+}
+
+.template-image-gallery--prompt.imageWizardDrop--over {
+	border-style: solid;
+	background: var( --color-surface-2 );
+}
+
+.template-image-gallery__prompt {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var( --space-sm ) var( --space-md );
+}
+
+.template-image-gallery__prompt-icon {
+	flex: none;
+	color: var( --color-progressive );
+}
+
+.template-image-gallery__prompt-text {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.template-image-gallery__prompt-title {
+	color: var( --color-emphasized );
+	font-weight: var( --font-weight-semi-bold );
+}
+
+.template-image-gallery__prompt-sub {
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+.template-image-gallery__prompt .t-button {
+	flex: none;
+	margin-left: auto;
+}
+
+/* ---- Park gallery ------------------------------------------------------
+   One tile per subject: its newest photo from this park, then its name and
+   count. The tiles share the grid and its column steps; a caption needs more
+   room between rows than a bare cell does. */
+
+.template-image-gallery__card-meta {
+	margin-left: var( --space-xs );
+	color: var( --color-subtle );
+	font-weight: var( --font-weight-normal );
+}
+
+.template-image-gallery__grid--tiles {
+	row-gap: var( --space-sm );
+}
+
+.template-image-gallery__tile {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.template-image-gallery__tile-name {
+	color: var( --color-emphasized );
+	font-weight: var( --font-weight-semi-bold );
+	line-height: var( --line-height-small );
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.template-image-gallery__tile-meta {
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+	line-height: var( --line-height-small );
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+/* The park's own tile with no photo of the park behind it: the cell IS the drop
+   zone, so it wears the gap chip's dashed edge rather than a thumbnail, and
+   fills while a file is over it. */
+.template-image-gallery__cell--add {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var( --space-xs );
+	text-align: center;
+	padding: var( --space-xs );
+	border: 1px dashed var( --color-progressive );
+	background-color: transparent;
+	font-size: var( --font-size-small );
+	transition: var( --transition-hover );
+	transition-property: background-color, border-color;
+}
+
+.template-image-gallery__cell--add.imageWizardDrop {
+	cursor: pointer;
+}
+
+.template-image-gallery__cell--add.imageWizardDrop:hover,
+.template-image-gallery__cell--add.imageWizardDrop--over {
+	border-style: solid;
+	background-color: var( --color-surface-2 );
+}
+
+.template-image-gallery__add-icon {
+	flex: none;
+	color: var( --color-progressive );
+}
+
+/* The summary lines under the tiles: a divider, then a disclosure per line.
+   Ladder rung three inside the card's one frame. */
+.template-image-gallery__gaps {
+	margin: 0 var( --space-sm );
+	border-top: var( --border-subtle );
+}
+
+.template-image-gallery__gapline + .template-image-gallery__gapline {
+	border-top: var( --border-subtle );
+}
+
+/* A core collapsible toggle drawn as the <summary> it replaced. The child
+   combinator outranks core's float: right and Citizen.css's white toggle. */
+.template-image-gallery__gapline > .template-image-gallery__gapline-summary {
+	display: list-item;
+	float: none;
+	list-style: disclosure-open inside;
+	padding: var( --space-sm ) 0;
+	cursor: pointer;
+	color: var( --color-base );
+}
+
+.template-image-gallery__gapline.mw-collapsed > .template-image-gallery__gapline-summary {
+	list-style-type: disclosure-closed;
+}
+
+.template-image-gallery__gapline-summary b {
+	color: var( --color-emphasized );
+	font-variant-numeric: tabular-nums;
+}
+
+.template-image-gallery__gapline-body {
+	padding-bottom: var( --space-sm );
+}
+
+.template-image-gallery__gapchips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xs );
+}
+
+/* A gap is a drop zone, so it keeps its own edge: dashed like the empty
+   gallery's prompt, solid while a file is over it. */
+.template-image-gallery__gap {
+	display: inline-flex;
+	align-items: center;
+	gap: var( --space-xs );
+	padding: 4px var( --space-sm );
+	border: 1px dashed var( --color-progressive );
+	border-radius: var( --border-radius-base );
+	font-size: var( --font-size-medium );
+	line-height: var( --line-height-small );
+	transition: var( --transition-hover );
+	transition-property: background-color, border-color;
+}
+
+.template-image-gallery__gap.imageWizardDrop:hover,
+.template-image-gallery__gap.imageWizardDrop--over {
+	border-style: solid;
+	background-color: var( --color-surface-2 );
+}
+
+.template-image-gallery__gap.imageWizardDrop {
+	cursor: pointer;
+}
+
+.template-image-gallery__gap-icon {
+	flex: none;
+	color: var( --color-progressive );
+}
+
+.template-image-gallery__gap-era {
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+.template-image-gallery__hint {
+	margin: 0 0 var( --space-xs );
+	color: var( --color-subtle );
+}
+
+.template-image-gallery__gapline .template-image-gallery__grid {
+	padding: 0;
+}
+
+/* An unplaced photo: the cell's box, but a plain link to its File page. */
+.template-image-gallery__unplaced {
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	border-radius: var( --border-radius-medium );
+	background-color: var( --color-surface-2 );
+}
+
+.template-image-gallery__unplaced a,
+.template-image-gallery__unplaced span[ typeof~='mw:File' ] {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.template-image-gallery__unplaced img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}

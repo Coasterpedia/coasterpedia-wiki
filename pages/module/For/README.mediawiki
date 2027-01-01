@@ -1,0 +1,3 @@
+{{Documentation|fromWikipedia=true}}
+
+'''Module:For''' implements the {{tl|For}} template.

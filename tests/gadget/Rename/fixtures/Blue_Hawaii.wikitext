@@ -1,0 +1,41 @@
+{{Infobox ride
+|image        = 
+|name         = Blue Hawaii
+|park         = Reinhold Pistorius
+|location     = Travelling
+|country      = Germany
+|status       = operating
+|opened       = c.2013
+|closed       = 
+|cost         = 
+|manufacturer = [[Heinz Fähtz]]
+|builder      = 
+|designer     = 
+|product      = [[Twister (Heinz Fähtz product)|Twister]]
+|dimension1   = 
+|dimension2   = 
+|capacity     = 28 per cycle
+|riders/hour  = 
+|height       = 
+|category1    = Paratrooper
+}}{{infobox past
+ |park        = [[Walygator Grand Est|Walygator Parc]]
+ |location    = Maizières-les-Metz, Grand Est
+ |country     = France
+ |opened      = 2008
+ |closed      = 2012
+ |cost        = 
+ |replaced    = 
+ |replacement = 
+}}
+
+'''Blue Hawaii''' is a [[Paratrooper|Lifting Paratrooper]] built by German manufacturer [[Heinz Fähtz]] currently owned and travelled by German showman Reinhold Pistorius.
+
+==History==
+The ride is believed to have originated in an unknown location before opening at [[Walygator Grand Est|Walygator Parc]] in 2008. 
+
+{{Navplate park}}
+[[Category:Paratrooper]]
+[[Category:Lifting Paratrooper]]
+[[Category:Rides manufactured by Heinz Fähtz]]
+[[Category:Twister (Heinz Fähtz product)]]

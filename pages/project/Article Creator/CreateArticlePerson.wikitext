@@ -1,0 +1,13 @@
+<div class="cp-article-creator" data-kind="people" data-option="person">
+{{create header|person}}
+<p style="text-align:center">'''What is the name of the person?'''</p>
+<inputbox>
+ type=create
+ break=no
+ preload=Template:CreateArticlePerson
+ preloadparams[]=
+ useve=true
+ summary=Created with Article Creator
+</inputbox>
+</div>
+[[Category:Article Creation]]

@@ -1,0 +1,19 @@
+{{documentation}}
+These templates are pre-loaded by the [[Coasterpedia:Article Creator|Article Creator]] and by links above the editor when creating a new page.
+*[[Template:CreateArticleCoaster]]
+*[[Template:CreateArticleAlpineCoaster]]
+*[[Template:CreateArticlePoweredCoaster]]
+*[[Template:CreateArticleRide]]
+*[[Template:CreateArticleWaterSlide]]
+*[[Template:CreateArticlePark]]
+*[[Template:CreateArticlePark water park]]
+*[[Template:CreateArticleManufacturer]]
+*[[Template:CreateArticlePerson]]
+*[[Template:CreateArticleCoasterProduct]] ([[Template:CreateArticleCoasterProductVariants|with variants]])
+*[[Template:CreateArticleRideProduct]] ([[Template:CreateArticleRideProductVariants|with variants]])
+*[[Template:CreateArticleWaterSlideProduct]] ([[Template:CreateArticleWaterSlideProductVariants|with variants]])
+
+A product is created from one of two templates. The plain one carries the product infobox's
+specification parameters, for a product with a single configuration; the ''with variants''
+one omits them and seeds two variant blocks, a {{tl|Product variant table}} and a variant
+column on the installation table. Specifications live in one place or the other, never both.

@@ -1,0 +1,102 @@
+/**
+ * Coasterpedia Fullscreen Map Gadget — styles
+ * MediaWiki:Gadget-fullscreenMap.css
+ */
+
+/* ------------------------------------------------------------------
+ * Overlay — three states, so the fade has a frame to start from:
+ *   (no classes)                       → display:none
+ *   .cp-map-fs-visible                 → display:flex, opacity:0
+ *   .cp-map-fs-visible.cp-map-fs-open  → opacity:1
+ * Opacity only: the overlay entering is the change, and a scale would be
+ * decoration (DR-007). The script releases on a timer, never transitionend.
+ * ------------------------------------------------------------------ */
+
+#cp-map-overlay {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	background: var( --color-surface-0 );
+	flex-direction: column;
+	opacity: 0;
+	pointer-events: none;
+	transition: var( --transition-menu );
+	transition-property: opacity;
+}
+
+#cp-map-overlay.cp-map-fs-visible {
+	display: flex;
+}
+
+#cp-map-overlay.cp-map-fs-open {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+/* Inner wrapper — Leaflet fills this entirely */
+.cp-map-fs-inner {
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+
+/* ------------------------------------------------------------------
+ * Infobox expand button wrapper
+ * Inherits .leaflet-bar and .leaflet-touch .leaflet-bar styles from
+ * Leaflet's own stylesheet. Only margin override needed here.
+ * ------------------------------------------------------------------ */
+
+.leaflet-control.cp-map-fs-control {
+	margin-top: 10px !important;
+	margin-right: 10px !important;
+}
+
+/* ------------------------------------------------------------------
+ * Both buttons — sized to the touch variant (30×30) which is always
+ * active. Hard-reset browser/skin defaults then apply Leaflet values.
+ * Light in both themes on purpose: they sit beside Leaflet's own zoom
+ * bar, which these legacy Cargo maps never theme.
+ * ------------------------------------------------------------------ */
+
+.cp-map-fs-btn {
+	-webkit-appearance: none;
+	appearance: none;
+	box-sizing: content-box;
+	display: block;
+	margin: 0;
+	padding: 0;
+	background-color: #fff;
+	border: 2px solid rgba(0, 0, 0, 0.2);
+	border-radius: 4px;
+	text-align: center;
+	color: black;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.cp-map-fs-btn:hover {
+	background-color: #f4f4f4;
+}
+
+/* Icon — 7px margin on all sides gives 30×30 total (16px icon + 7×2) */
+.cp-map-fs-btn svg {
+	width: 16px;
+	height: 16px;
+	display: block;
+	margin: 7px;
+	fill: #444;
+	stroke: none;
+}
+
+/* ------------------------------------------------------------------
+ * Fullscreen close button — positioning only; all other styles
+ * are shared with .cp-map-fs-btn above.
+ * ------------------------------------------------------------------ */
+
+.cp-map-fs-close-btn {
+	position: fixed;
+	top: 10px;
+	right: 10px;
+	z-index: 10000;
+}

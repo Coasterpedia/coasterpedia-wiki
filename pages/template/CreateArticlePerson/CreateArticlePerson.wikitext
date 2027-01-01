@@ -1,0 +1,15 @@
+<includeonly>{{Infobox person
+|image=
+|name=$1
+|company=
+|born=
+|died=
+|nationality=
+|active=
+|knownfor=
+}}
+Write the text of your article here. Select the green infobox to start adding information!
+
+==References==
+<references />
+[[Category:People]]</includeonly><noinclude>{{/doc}}[[Category:Article creation templates]]</noinclude>

@@ -1,0 +1,69 @@
+{{Infobox amusement park
+|logo         = 
+|image        = 
+|name1        = Happy Land
+|location     = Basra, Basra
+|country      = Iraq
+|coord_lat    = 30.523171096240006
+|coord_long   = 47.84031955518706
+|status       = operating
+|opened       = 
+|owner1       = 
+|operator1    = 
+|area         = 
+|operatingseason = 
+|website      = 
+}}
+'''Happy Land''' is an amusement park in Basra, Basra, Iraq.
+
+==Operating coasters==
+{| class= "wikitable sortable"
+! Name
+! Manufacturer
+! Type
+! Opened
+|-
+|[[Futeyoule]]
+|[[Wuhan Fute Amusement Rides]]
+|
+|2023
+|}
+
+==Operating rides==
+{{Expand list}}
+{| class="wikitable sortable"
+!Name
+!Manufacturer
+!Type
+!Opened
+|-
+|[[Discovery (Happy Land Basra)|Discovery]]
+|{{unknown}}
+|[[Frisbee]]
+|{{unknown}}
+|}
+
+==Defunct coasters==
+{| class= "wikitable sortable"
+|-
+!Class
+! Name
+! Manufacturer
+! Type
+! Opened
+! Closed
+! Fate
+|-
+|Powered
+|[[Kiddie Coaster (Happy Land Basra)|Kiddie Coaster]]
+|{{unknown}}
+|''2010 or earlier''
+|2016
+|{{unknown}}
+|}
+
+==References==
+<references />
+==External links==
+{{RCDB|link=https://rcdb.com/22270.htm}}
+{{Park footer}}

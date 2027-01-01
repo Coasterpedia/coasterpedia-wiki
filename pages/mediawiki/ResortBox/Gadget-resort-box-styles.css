@@ -1,0 +1,137 @@
+/* Gadget:ResortBoxDialog. Styles only markup this gadget's own JS creates. */
+
+.rb-dialog.cdx-dialog {
+	max-width: 44rem;
+}
+
+.rb-status,
+.rb-intro {
+	margin: 0 0 var( --space-md );
+}
+
+.rb-status,
+.rb-hint {
+	color: var( --color-subtle );
+}
+
+.rb-dialog .t-segmented {
+	margin-bottom: var( --space-xs );
+}
+
+.rb-field {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xxs );
+	margin-top: var( --space-md );
+}
+
+.rb-field.cdx-field {
+	display: block;
+}
+
+.rb-field__label {
+	font-weight: var( --font-weight-semi-bold );
+}
+
+.rb-message {
+	margin-top: var( --space-md );
+}
+
+/* A list the reader edits: one edge round it, dividers between rows, never
+   an edge per row. */
+.rb-parks {
+	margin: var( --space-xs ) 0 0;
+	padding: 0;
+	list-style: none;
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+}
+
+.rb-park {
+	margin: 0;
+	padding: var( --space-sm );
+}
+
+.rb-park + .rb-park {
+	border-top: var( --border-width-base ) solid var( --border-color-subtle );
+}
+
+.rb-park__line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-xs ) var( --space-sm );
+}
+
+.rb-park__name {
+	flex: 1 1 12rem;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.rb-park__label.cdx-text-input {
+	flex: 1 1 10rem;
+	min-width: 8rem;
+}
+
+.rb-park__tools {
+	display: flex;
+	flex: 0 0 auto;
+}
+
+.rb-park__plan {
+	display: flex;
+	align-items: baseline;
+	gap: var( --space-md );
+	margin-top: var( --space-xxs );
+}
+
+.rb-park__plan > :first-child {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.rb-check.cdx-checkbox {
+	margin: 0;
+}
+
+.rb-state {
+	flex: 0 1 auto;
+	max-width: 50%;
+	color: var( --color-subtle );
+	text-align: end;
+}
+
+.rb-state--done {
+	color: var( --color-success );
+}
+
+.rb-state--failed {
+	color: var( --color-error );
+}
+
+.rb-state--waiting {
+	color: var( --color-warning );
+}
+
+.rb-add.cdx-lookup {
+	margin-top: var( --space-sm );
+}
+
+.rb-more {
+	margin-top: var( --space-md );
+}
+
+.rb-more__summary {
+	color: var( --color-subtle );
+	cursor: pointer;
+}
+
+.rb-code {
+	margin: var( --space-xs ) 0 0;
+	padding: var( --space-sm );
+	background: var( --color-surface-2 );
+	border-radius: var( --border-radius-base );
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}

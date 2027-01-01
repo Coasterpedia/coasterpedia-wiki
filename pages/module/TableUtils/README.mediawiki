@@ -1,0 +1,3 @@
+{{documentation}}
+
+'''Module:TableUtils''' provides common functions used when rendering tables using [[Module:Tables]]. It is a meta-module, meant for use by other modules, and should not be called from #invoke directly.

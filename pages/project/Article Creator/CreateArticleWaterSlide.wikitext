@@ -1,0 +1,19 @@
+<div class="cp-article-creator" data-kind="attraction" data-option="slide">
+{{create header|water slide|commonnames=yes}}
+
+<p style="text-align:center">'''What is the name of the water slide?'''</p>
+<inputbox>
+ type=create
+ break=no
+ preload=Template:CreateArticleWaterSlide
+ preloadparams[]=
+ preloadparams[]=
+ preloadparams[]=
+ preloadparams[]=
+ preloadparams[]=
+ preloadparams[]=
+ useve=true
+ summary=Created with Article Creator
+</inputbox>
+</div>
+[[Category:Article Creation]]

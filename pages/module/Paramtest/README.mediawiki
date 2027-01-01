@@ -1,0 +1,3 @@
+{{Documentation}}
+
+'''Module:Paramtest''' is a helper module to be used by other modules. See [https://runescape.wiki/w/Module:Paramtest Module:Paramtest] on RuneScape Wiki for more details.

@@ -1,0 +1,195 @@
+/* Gadget:CoordPickerDialog. Styles only markup this gadget's own JS creates. */
+
+.cpk-dialog.cdx-dialog {
+	max-width: 48rem;
+}
+
+.cpk-intro {
+	margin: 0 0 var( --space-sm );
+	font-size: var( --font-size-medium );
+}
+
+.cpk-message {
+	margin-bottom: var( --space-sm );
+}
+
+/* The map is media, so it takes an edge; the dialog is a new ground, so this
+   is the first frame inside it (one frame deep). */
+/* Short enough on a phone that the readout under it stays in view. */
+.cpk-stage {
+	position: relative;
+	height: clamp( 14rem, 50vh, 28rem );
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+	overflow: hidden;
+}
+
+/* z-index 0 makes the map its own stacking context, so Leaflet's panes
+   (400 and up) stay under the cross and the basemap switch. */
+.cpk-map {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	background-color: var( --color-surface-2 );
+}
+
+/* Fixed rgba, like .t-segmented--on-image: it has to read over any imagery in
+   either theme. A gap at the centre so the spot itself stays visible. */
+.cpk-cross {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	z-index: 1;
+	width: 40px;
+	height: 40px;
+	margin: -20px 0 0 -20px;
+	pointer-events: none;
+	fill: none;
+	stroke-linecap: round;
+}
+
+.cpk-cross__halo {
+	stroke: rgba( 0, 0, 0, 0.72 );
+	stroke-width: 4;
+}
+
+.cpk-cross__line {
+	stroke: #fff;
+	stroke-width: 2;
+}
+
+.cpk-cross__dot {
+	fill: #fff;
+	stroke: rgba( 0, 0, 0, 0.72 );
+	stroke-width: 1;
+}
+
+/* Two classes: MediaWiki:Common.css's .t-segmented { position: relative }
+   loads after gadget styles and would win a tie, dropping the switch into
+   the top-left corner over the zoom buttons. */
+.cpk-stage .cpk-basemap {
+	position: absolute;
+	top: var( --space-sm );
+	right: var( --space-sm );
+	z-index: 1;
+}
+
+/* The park's other attractions: labels over imagery, so the on-image
+   treatment. Hidden while zoomed out, where they would pile up. */
+.cpk-map .leaflet-tooltip.cpk-label {
+	padding: 1px 6px;
+	border: 0;
+	border-radius: var( --border-radius-base );
+	background-color: rgba( 0, 0, 0, 0.68 );
+	box-shadow: none;
+	color: #fff;
+	font-family: inherit;
+	font-size: var( --font-size-small );
+}
+
+.cpk-map .leaflet-tooltip.cpk-label::before {
+	display: none;
+}
+
+.cpk-map:not( .cpk-map--labels ) .cpk-label:not( .cpk-label--subject ) {
+	display: none;
+}
+
+/* The page's own pin names itself at every zoom. */
+.cpk-map .leaflet-tooltip.cpk-label--subject {
+	font-weight: var( --font-weight-medium );
+}
+
+/* Leaflet's credit line, over imagery rather than beside it. Leaflet's own
+   stylesheet arrives after this one, hence the extra class. */
+.cpk-stage .cpk-map .leaflet-control-attribution {
+	background-color: rgba( 0, 0, 0, 0.55 );
+	color: rgba( 255, 255, 255, 0.85 );
+}
+
+.cpk-stage .cpk-map .leaflet-control-attribution a {
+	color: #fff;
+}
+
+/* Historic: which capture is showing. A row under the map, not a control
+   over it: it is a follow-up to choosing Historic (depth becomes sequence). */
+.cpk-history {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-xs ) var( --space-sm );
+	margin-top: var( --space-sm );
+	font-size: var( --font-size-medium );
+	transition: opacity var( --transition-hover );
+}
+
+.cpk-history__label,
+.cpk-history__note {
+	color: var( --color-subtle );
+}
+
+.cpk-history .cpk-history__select {
+	min-width: 12rem;
+}
+
+/* Another area's list on its way: inert at once, dim past 200ms (DR-007). */
+.cpk-history--busy {
+	pointer-events: none;
+}
+
+.cpk-history--dim {
+	opacity: 0.6;
+}
+
+.cpk-readout {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-xs ) var( --space-md );
+	min-height: 1.5em;
+	margin: var( --space-sm ) 0 0;
+	font-size: var( --font-size-medium );
+}
+
+/* One click selects the pair, for pasting by hand when this can't save. */
+.cpk-coords {
+	color: var( --color-emphasized );
+	font-variant-numeric: tabular-nums;
+	user-select: all;
+}
+
+.cpk-readout__hint {
+	margin-inline-start: auto;
+	color: var( --color-subtle );
+}
+
+.cpk-readout .cpk-copy {
+	margin-inline-start: calc( -1 * var( --space-sm ) );
+}
+
+/* Out to other maps. A label and a run of links: space, not boxes. */
+.cpk-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var( --space-xs ) var( --space-md );
+	margin-top: var( --space-sm );
+	font-size: var( --font-size-medium );
+}
+
+.cpk-links__label {
+	color: var( --color-subtle );
+}
+
+.cpk-links__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xs ) var( --space-md );
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cpk-links__list li {
+	margin: 0;
+}

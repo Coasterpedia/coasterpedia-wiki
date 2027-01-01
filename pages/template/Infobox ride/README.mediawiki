@@ -1,0 +1,69 @@
+{{clr}}
+{{documentation}}
+This template is added at the top section of an article that is about an amusement ride.
+{{template usage|
+<pre><nowiki>
+{{Infobox ride
+|image        = 
+|video        = 
+|name         = 
+|park         = 
+|location     = 
+|country      = 
+|status       = 
+|opened       = 
+|closed       = 
+|cost         = 
+|theme        = 
+<!-- Units for height restrictions is inches (US), cm (everywhere else), input numbers only -->
+|min_height   = 
+|min_height_unaccompanied = 
+|max_height   = 
+|manufacturer = 
+|yearbuilt    = 
+|category1    = 
+|category2    = 
+|category3    = 
+|category4    = 
+|serialnumber = 
+|builder      = 
+|designer     = 
+|product      = 
+|dimension1   = 
+|dimension2   = 
+|capacity     = 
+|riders/hour  = 
+|power        = 
+|height       = 
+|diff_elevation =
+|track_length = 
+|animatronics = 
+|units        = 
+}}
+</nowiki></pre>}}
+{{clr}}
+==Parameters==
+{{#invoke:Infobox/ride|templatedata}}
+
+==Auto-categorisation==
+All articles which include this template are [[:Category:Rides by name]].
+
+The following parameters will auto-categorise the article:
+*<code>country</code>:
+**Example: if <code>|country=Netherlands</code>, article is added to [[:Category:Rides in the Netherlands]]
+*<code>state</code>:
+**Example: if <code>|state=New Jersey</code>, article is added to [[:Category:Rides in New Jersey]] (This overrides the <code>country</code> parameter)
+*<code>status</code>:
+**If <code>|status=operating</code>, article is added to [[:Category:Operating rides]]
+**If <code>|status=defunct</code>, article is added to [[:Category:Defunct rides]]
+**If <code>|status=under construction</code>, article is added to [[:Category:Under construction rides]]
+**If <code>|status=under refurbishment</code>, article is added to [[:Category:Rides under refurbishment]]
+**If <code>|status=in storage</code>, article is added to [[:Category:Dismantled rides]]
+**If <code>|status=planned</code>, article is added to [[:Category:Planned rides]]
+**If <code>|status=cancelled</code>, article is added to [[:Category:Cancelled rides]]
+**If <code>|status=unknown</code>, article is added to [[:Category:Rides whose status is unknown]]
+
+==Cargo==
+This template populates the <code>Rides</code> Cargo table.
+{{Article templates}}
+[[Category:Template documentation]]

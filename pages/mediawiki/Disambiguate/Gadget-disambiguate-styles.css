@@ -1,0 +1,161 @@
+/* Gadget:DisambiguateDialog. Styles only markup this gadget's own JS creates. */
+
+.dg-dialog.cdx-dialog {
+	max-width: 44rem;
+}
+
+.dg-status,
+.dg-intro {
+	margin: 0 0 var( --space-md );
+}
+
+.dg-status,
+.dg-hint {
+	color: var( --color-subtle );
+}
+
+.dg-field {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xxs );
+}
+
+.dg-field__label {
+	font-size: var( --font-size-small );
+	color: var( --color-subtle );
+}
+
+.dg-problem {
+	color: var( --color-error );
+}
+
+.dg-message {
+	margin-top: var( --space-md );
+}
+
+.dg-message__line {
+	margin: 0 0 var( --space-xs );
+}
+
+/* What will happen, in order. Sequence, not boxes: space and a divider
+   between steps (DR-001 ladder); the dialog is the one frame. */
+.dg-steps {
+	margin: var( --space-lg ) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.dg-step {
+	margin: 0;
+	padding: var( --space-sm ) 0;
+}
+
+.dg-step + .dg-step {
+	border-top: var( --border-width-base ) solid var( --border-color-subtle );
+}
+
+.dg-step__line {
+	display: flex;
+	align-items: baseline;
+	gap: var( --space-md );
+}
+
+.dg-step__text {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.dg-step > .dg-hint {
+	margin: var( --space-xxs ) 0 0;
+}
+
+.dg-state {
+	flex: 0 1 auto;
+	max-width: 50%;
+	color: var( --color-subtle );
+	text-align: end;
+}
+
+.dg-state--done {
+	color: var( --color-success );
+}
+
+.dg-state--failed {
+	color: var( --color-error );
+}
+
+.dg-state--warn,
+.dg-state--waiting {
+	color: var( --color-warning );
+}
+
+.dg-more {
+	margin-top: var( --space-xs );
+}
+
+.dg-more__summary {
+	color: var( --color-progressive );
+	cursor: pointer;
+}
+
+.dg-names {
+	margin: var( --space-xs ) 0 0;
+	color: var( --color-subtle );
+}
+
+/* A list the reader picks from: one edge round it, dividers between rows,
+   never an edge per row. */
+.dg-list {
+	margin: var( --space-xs ) 0 0;
+	padding: 0;
+	list-style: none;
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+}
+
+.dg-item {
+	display: flex;
+	align-items: baseline;
+	gap: var( --space-md );
+	margin: 0;
+	padding: var( --space-xs ) var( --space-sm );
+}
+
+.dg-item + .dg-item {
+	border-top: var( --border-width-base ) solid var( --border-color-subtle );
+}
+
+.dg-item__check.cdx-checkbox {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
+}
+
+.dg-item__why,
+.dg-change {
+	display: block;
+	overflow-wrap: anywhere;
+}
+
+.dg-change code {
+	white-space: normal;
+}
+
+.dg-leftover {
+	margin: 0 0 var( --space-xs );
+}
+
+.dg-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var( --color-progressive );
+	font: inherit;
+	cursor: pointer;
+}
+
+.dg-link:disabled {
+	color: var( --color-disabled );
+	cursor: default;
+}

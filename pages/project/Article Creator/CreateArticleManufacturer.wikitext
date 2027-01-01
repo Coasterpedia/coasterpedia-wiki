@@ -1,0 +1,12 @@
+<div class="cp-article-creator" data-kind="people" data-option="manufacturer">
+{{create header|manufacturer}}
+<p style="text-align:center">'''What is the name of the Manufacturer?'''</p>
+<inputbox>
+ type=create
+ break=no
+ preload=Template:CreateArticleManufacturer
+ useve=true
+ summary=Created with Article Creator
+</inputbox>
+</div>
+[[Category:Article Creation]]

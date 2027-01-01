@@ -1,0 +1,18 @@
+<div class="cp-article-creator" data-kind="attraction" data-option="roller">
+{{create header|roller coaster|commonnames=yes}}
+<p style="text-align:center">'''What is the name of the roller coaster?'''</p>
+<inputbox>
+ type=create
+ break=no
+ preload=Template:CreateArticleCoaster
+ preloadparams[]=
+ preloadparams[]=
+ preloadparams[]=
+ preloadparams[]=
+ preloadparams[]=
+ preloadparams[]=metric
+ useve=true
+ summary=Created with Article Creator
+</inputbox>
+</div>
+[[Category:Article Creation]]

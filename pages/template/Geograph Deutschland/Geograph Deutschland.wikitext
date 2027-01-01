@@ -1,0 +1,4 @@
+{{License card
+|image   = [[File:Geograph-Germany.png|40px|link=]]
+|text         = This file was taken from [https://geo-en.hlipp.de/ Geograph Deutschland] and is licensed for reuse under the [http://creativecommons.org/licenses/by-sa/2.0/deed.en Creative Commons Attribution-ShareAlike 2.0] license. The original photograph can be seen [{{{1}}} here]. {{#if:{{{photographer|}}}|It was taken by {{{photographer}}}.}}
+}}<includeonly>[[Category:Pictures taken from Geograph Germany Project]][[Category:Images licensed under CC-BY-SA]]</includeonly><noinclude>[[Category:Image notice templates]]</noinclude>

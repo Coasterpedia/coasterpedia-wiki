@@ -1,0 +1,1 @@
+Unit Selector: Adds unit selector to preferences panel

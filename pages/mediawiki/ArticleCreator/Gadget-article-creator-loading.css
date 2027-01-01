@@ -1,0 +1,23 @@
+/*
+ * Gadget:ArticleCreatorStyles — a styles-only peer of Gadget:ArticleCreator.
+ *
+ * A peer arrives in the page head, so this applies from the first paint, for
+ * exactly the readers the gadget will replace the fallback for (same
+ * conditions as the main gadget). Without it the fallback grid shows until
+ * the script loads, then vanishes.
+ *
+ * The fallback keeps its space while hidden. If the script never mounts, it
+ * comes back after 4s rather than leaving a blank page. The reveal is a delay,
+ * not motion: reduced motion and performance mode zero durations, and the
+ * delay survives (DR-007).
+ */
+.client-js .cp-article-creator:not( [ data-cp-mounted ] ) > * {
+	visibility: hidden;
+	animation: cp-article-creator-reveal 0s 4s forwards;
+}
+
+@keyframes cp-article-creator-reveal {
+	to {
+		visibility: visible;
+	}
+}

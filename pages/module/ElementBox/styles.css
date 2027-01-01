@@ -1,0 +1,80 @@
+/* Sizing only. The card shell (border, surface, header, padding) comes from
+ * Module:Card/styles.css and Module:CollapsibleCard/styles.css; this file
+ * reproduces the geometry of the table the box replaced: shrink-to-fit width,
+ * never floated, with the same 180px / 300px floors and right+bottom gutter. */
+
+.t-elementbox {
+	width: fit-content;
+	max-width: 100%;
+	min-width: 180px;
+	margin: 0 10px 10px 0;
+}
+
+/* wide=yes, and twin-track boxes implicitly, for long element names. */
+.t-elementbox--wide {
+	min-width: 300px;
+}
+
+/* Editors keep writing plain wikitext bullets; they render as separated rows
+   rather than a bulleted list, following the same pattern as the navplate
+   (Module:Navplate/styles.css) -- one item per row, hairline rule between
+   siblings, no rule above the first or below the last. The card's content
+   padding is zeroed so the rules run edge to edge; each row supplies its own
+   padding instead. */
+.t-elementbox .t-card__content {
+	padding: 0;
+}
+
+.t-elementbox .t-card__content ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.t-elementbox .t-card__content li {
+	padding: var( --space-xxs ) var( --space-sm );
+}
+
+.t-elementbox .t-card__content li + li {
+	border-top: 1px solid var( --border-color-base );
+}
+
+/* A leading line that isn't a bullet -- typically a twin-track column's title,
+   "'''Red''':" -- parses as a paragraph rather than a list item, so it needs the
+   row padding applied explicitly or it sits flush against the card edge while
+   everything below it is indented. Rule underneath so it reads as a header for
+   the rows it introduces. */
+.t-elementbox .t-card__content > p,
+.t-elementbox__track > p {
+	margin: 0;
+	padding: var( --space-xs ) var( --space-sm );
+	border-bottom: 1px solid var( --border-color-base );
+}
+
+/* Sub-bullets stay subordinate to their parent row: indented, and sharing the
+   row rather than starting a new one. */
+.t-elementbox .t-card__content li ul {
+	padding-left: var( --space-md );
+}
+
+.t-elementbox .t-card__content li li {
+	padding-right: 0;
+}
+
+/* Twin-track coasters: one element list per track, side by side, divided by the
+   same hairline as the rows. Auto columns rather than a fixed 1fr 1fr, so a box
+   given only track1 renders as one full-width column instead of half a box
+   sitting next to a divider and empty space. */
+.t-elementbox__tracks {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
+}
+
+.t-elementbox__track {
+	min-width: 0;
+}
+
+.t-elementbox__track + .t-elementbox__track {
+	border-left: 1px solid var( --border-color-base );
+}

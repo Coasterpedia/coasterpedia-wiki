@@ -1,0 +1,130 @@
+==Defunct water slides==
+{| class="wikitable sortable"
+!Name
+!Manufacturer
+!Class
+!Type
+!Opened
+!Closed
+!Fate
+|-
+|[[Aqua Tower (Begemot Aquapark)|Aqua Tower]]
+|{{Unknown}}
+|[[Body]]
+|[[Water Play Structure]]
+|{{Unknown}}
+|2021
+|Demolished
+|-
+|[[Black Hole (Begemot Aquapark)|Black Hole]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|2021
+|Demolished
+|-
+|[[Children's Multislide (Begemot Aquapark)|Children's Multislide]]
+|{{Unknown}}
+|[[Body]]
+|[[Kiddie Slide|Kiddie]] / [[Racer]]
+|{{Unknown}}
+|2021
+|Demolished
+|-
+|[[Children's Toboggan (red)]]
+|{{Unknown}}
+|[[Body]]
+|[[Kiddie Slide|Kiddie]]
+|{{Unknown}}
+|2021
+|Demolished
+|-
+|[[Children's Toboggan (yellow)]]
+|{{Unknown}}
+|[[Body]]
+|[[Kiddie Slide|Kiddie]]
+|{{Unknown}}
+|2021
+|Demolished
+|-
+|[[Cyclone (Begemot Aquapark)|Cyclone]]
+|{{Unknown}}
+|[[Body]]
+|[[Bowl]]
+|{{Unknown}}
+|2021
+|Demolished
+|-
+|[[Hydrotube (Begemot Aquapark)|Hydrotube]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|2021
+|Demolished
+|-
+|[[Incredible Aquatube]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|2018
+|2021
+|Demolished
+|-
+|[[Multifom (Begemot Aquapark)|Multifom]]
+|{{Unknown}}
+|[[Body]]
+|[[Racer]]
+|{{Unknown}}
+|2021
+|Demolished
+|-
+|[[Octopus (Begemot Aquapark)|Octopus]]
+|{{Unknown}}
+|[[Body]]
+|[[Kiddie Slide|Kiddie]]
+|{{Unknown}}
+|2021
+|Demolished
+|-
+|[[Pigtails]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|2021
+|Demolished
+|-
+|[[Space Flight (red)]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|2021
+|Demolished
+|-
+|[[Space Flight (yellow)]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|2021
+|Demolished
+|-
+|[[Toboggan (Begemot Aquapark)|Toboggan]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|2021
+|Demolished
+|-
+|[[Wide Slide (Begemot Aquapark)|Wide Slide]]
+|{{Unknown}}
+|[[Body]]
+|[[Wide]] / [[Kiddie Slide|Kiddie]]
+|{{Unknown}}
+|2021
+|Demolished
+|}

@@ -1,0 +1,3 @@
+{{Documentation|fromWikipedia=true}}
+
+'''Module:Shortcut''' makes a box showing the shortcut links to a page.

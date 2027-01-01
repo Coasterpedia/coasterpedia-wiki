@@ -1,0 +1,27 @@
+.template-pagetabs {
+    display: flex;
+    border-bottom: var(--border-base);
+    white-space: nowrap;
+    user-select: none;
+}
+
+.template-pagetabs > a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    color: var(--color-emphasized);
+    text-decoration: none;
+}
+
+.template-pagetabs > a:hover {
+    color: var(--color-progressive--hover);
+    box-shadow: 0 -2px 0 var(--border-color-interactive) inset;
+}
+
+.template-pagetabs > a:active {
+    color: var(--color-progressive--active);
+}
+
+.template-pagetabs > a.selflink {
+    color: var(--color-progressive);
+    box-shadow: 0 -2px 0 var(--color-progressive) inset;
+}

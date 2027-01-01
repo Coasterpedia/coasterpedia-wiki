@@ -1,0 +1,9 @@
+<includeonly>{{#if:{{{1|}}}
+|{{#switch:{{{1}}}
+<!-- Configuration starts here -->
+<!-- Header -->
+| subtitle = The amusement ride wiki
+<!-- Featured -->
+| featured = Dragon in Clouds
+| featured_image = Dragon in Clouds (Happy Valley Chengdu) 2011 01.jpg
+}}}}</includeonly>

@@ -1,0 +1,429 @@
+/* Gadget:AddAttractionsDialog. Styles only markup this gadget's own JS creates.
+   The map's own chrome (stage, basemap switch, pin labels) is
+   coord-picker-styles.css, listed on this gadget's line too. */
+
+.aa-dialog.cdx-dialog {
+	max-width: 72rem;
+}
+
+.aa-message {
+	margin-bottom: var( --space-sm );
+}
+
+.aa-status {
+	margin: 0;
+	color: var( --color-subtle );
+}
+
+/* The list and the map side by side; on a phone the map goes first, so the
+   pin and the row being placed are both in reach. */
+.aa-layout {
+	display: grid;
+	grid-template-columns: minmax( 22rem, 2fr ) minmax( 0, 3fr );
+	gap: var( --space-md );
+	align-items: start;
+}
+
+.aa-map-col {
+	position: sticky;
+	top: 0;
+}
+
+.aa-stage.cpk-stage {
+	height: clamp( 16rem, 62vh, 40rem );
+}
+
+.aa-stage--placing .leaflet-container {
+	cursor: crosshair;
+}
+
+.aa-map .leaflet-tooltip.aa-label--on {
+	outline: 2px solid #fff;
+}
+
+.aa-readout {
+	min-height: 1.5em;
+	margin: var( --space-xs ) 0 0;
+	color: var( --color-subtle );
+}
+
+@media ( max-width: 720px ) {
+	.aa-layout {
+		grid-template-columns: minmax( 0, 1fr );
+	}
+
+	.aa-map-col {
+		position: static;
+		order: -1;
+	}
+
+	.aa-stage.cpk-stage {
+		height: clamp( 14rem, 40vh, 22rem );
+	}
+}
+
+/* A list the reader picks from: one edge round it, dividers between rows,
+   never an edge per row. The open row steps its background. */
+.aa-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+	overflow: hidden;
+}
+
+.aa-list[ aria-busy='true' ] {
+	cursor: progress;
+}
+
+.aa-row {
+	margin: 0;
+}
+
+.aa-row + .aa-row {
+	border-top: var( --border-base );
+}
+
+.aa-row--open {
+	background-color: var( --color-surface-2 );
+}
+
+.aa-row__summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 var( --space-sm );
+	width: 100%;
+	padding: var( --space-sm ) var( --space-md );
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+	transition: background-color var( --transition-hover );
+}
+
+.aa-row__summary:hover {
+	background-color: var( --background-color-button-quiet--hover );
+}
+
+.aa-row__name {
+	color: var( --color-emphasized );
+	font-weight: var( --font-weight-semi-bold );
+}
+
+.aa-row__facts {
+	color: var( --color-subtle );
+}
+
+.aa-row__state {
+	margin-inline-start: auto;
+	font-size: var( --font-size-small );
+	color: var( --color-subtle );
+}
+
+.aa-row__state--done {
+	color: var( --color-success );
+}
+
+.aa-row__state--warn {
+	color: var( --color-warning );
+}
+
+.aa-row__body {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-sm );
+	margin: 0;
+	padding: 0 var( --space-md ) var( --space-md );
+}
+
+.aa-row__error {
+	margin: 0;
+	padding: 0 var( --space-md ) var( --space-sm );
+}
+
+.aa-field {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xxs );
+	min-width: 0;
+}
+
+.aa-field__label {
+	font-size: var( --font-size-small );
+	color: var( --color-subtle );
+}
+
+.aa-placeholder.cdx-checkbox {
+	margin: 0;
+}
+
+.aa-optional {
+	color: var( --color-placeholder );
+}
+
+.aa-segmented {
+	align-self: flex-start;
+	flex-wrap: wrap;
+}
+
+.aa-pair {
+	display: grid;
+	grid-template-columns: 1fr 7rem;
+	align-items: start;
+	gap: var( --space-sm );
+}
+
+/* Codex gives a text input a 256px floor: wider than the narrow column, and
+   than the whole list on a phone. */
+.aa-row__body .cdx-text-input,
+.aa-row__body .cdx-select-vue {
+	min-width: 0;
+}
+
+.aa-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var( --space-xxs ) var( --space-sm );
+}
+
+.aa-title > .aa-field {
+	flex: 1 1 100%;
+}
+
+.aa-title__text {
+	color: var( --color-emphasized );
+	overflow-wrap: anywhere;
+}
+
+.aa-hint {
+	color: var( --color-subtle );
+}
+
+.aa-problem {
+	flex-basis: 100%;
+	color: var( --color-error );
+}
+
+.aa-place {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var( --space-xs ) var( --space-sm );
+	margin: 0;
+}
+
+.aa-coords {
+	color: var( --color-emphasized );
+	font-variant-numeric: tabular-nums;
+}
+
+/* A text button, for the small actions beside a value. */
+.aa-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var( --color-progressive );
+	font: inherit;
+	cursor: pointer;
+}
+
+.aa-link:disabled {
+	color: var( --color-disabled );
+	cursor: default;
+}
+
+.aa-remove {
+	align-self: flex-start;
+}
+
+.aa-add {
+	margin-top: var( --space-sm );
+}
+
+.aa-done {
+	padding-top: 0;
+}
+
+/* More details: one line saying what is set, the fields below it. Depth
+   becomes sequence, so no box round the open part. */
+.aa-more__summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 var( --space-sm );
+	cursor: pointer;
+}
+
+.aa-more__label {
+	color: var( --color-progressive );
+}
+
+.aa-more__facts {
+	color: var( --color-subtle );
+	overflow-wrap: anywhere;
+}
+
+.aa-more__body {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-sm );
+	padding-top: var( --space-sm );
+}
+
+.aa-product {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr ) auto;
+	align-items: end;
+	gap: var( --space-xs ) var( --space-sm );
+}
+
+.aa-product > .aa-field--narrow {
+	grid-column: 1;
+}
+
+.aa-product__remove {
+	grid-row: 1;
+	grid-column: 2;
+	align-self: end;
+	padding-bottom: var( --space-xs );
+}
+
+.aa-product__add,
+.aa-type__add {
+	align-self: flex-start;
+}
+
+/* Types stack in the wide column, beside Lanes. */
+.aa-types {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xs );
+	min-width: 0;
+}
+
+.aa-type {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr ) auto;
+	align-items: end;
+	gap: var( --space-sm );
+}
+
+.aa-type__remove {
+	padding-bottom: var( --space-xs );
+}
+
+.aa-source {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xs );
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.aa-source > legend {
+	padding: 0;
+	margin-bottom: var( --space-xxs );
+}
+
+.aa-row__body .cdx-lookup {
+	min-width: 0;
+}
+
+/* Closed before Fate, as the table has them: the date takes the narrow column. */
+.aa-pair--date-first {
+	grid-template-columns: 7rem 1fr;
+}
+
+.aa-pair--even {
+	grid-template-columns: 1fr 1fr;
+}
+
+.aa-pair--three {
+	grid-template-columns: 1fr 6rem 7rem;
+}
+
+/* Measurements: as many narrow boxes to a line as fit. */
+.aa-facts {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 7rem, 1fr ) );
+	align-items: end;
+	gap: var( --space-sm );
+}
+
+.aa-source__pick {
+	align-self: stretch;
+}
+
+/* Copy to other slides: the same one-line opener as More details, the
+   choices below it. */
+.aa-copy__summary {
+	display: flex;
+	color: var( --color-progressive );
+	cursor: pointer;
+}
+
+.aa-copy__body {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var( --space-sm );
+	padding-top: var( --space-sm );
+}
+
+.aa-copy__fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xs ) var( --space-md );
+}
+
+.aa-copy__fields .cdx-checkbox {
+	margin: 0;
+}
+
+.aa-copy__quick {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xs ) var( --space-md );
+}
+
+/* A list the reader picks from: one edge round it, dividers between rows. */
+.aa-copy__targets {
+	align-self: stretch;
+	max-height: 14rem;
+	overflow-y: auto;
+	margin: 0;
+	padding: 0;
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+	list-style: none;
+}
+
+.aa-copy__targets > li {
+	margin: 0;
+	padding: var( --space-xs ) var( --space-sm );
+}
+
+.aa-copy__targets > li + li {
+	border-top: var( --border-base );
+}
+
+.aa-copy__targets .cdx-checkbox {
+	margin: 0;
+}
+
+@media ( max-width: 639px ) {
+	.aa-pair--three {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.aa-pair--three > :first-child {
+		grid-column: 1 / -1;
+	}
+}

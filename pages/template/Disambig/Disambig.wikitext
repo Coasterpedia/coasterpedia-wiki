@@ -1,0 +1,6 @@
+{{#invoke:Mbox|main
+|icon=WikimediaUI-ArticleDisambiguation-ltr.svg
+|title=This page is used to distinguish between articles with similar names.
+|text=The following is a list of links to pages that might share the same title. Please follow one of the disambiguation links below or [[Special:Search|search]] to find the page you were looking for if it is not listed. If an [[Special:Whatlinkshere/{{FULLPAGENAME}}|internal link]] led you here, you may wish to change the link to point directly to the intended article.
+}}<includeonly>{{Short description|Provides links to topics that could be referred to by the same search term}}[[Category:Disambiguations]]__DISAMBIG__</includeonly><noinclude>
+{{/doc}}</noinclude>

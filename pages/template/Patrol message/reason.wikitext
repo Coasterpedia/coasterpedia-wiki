@@ -1,0 +1,19 @@
+<includeonly>{{#if:{{{2|}}}|{{{2}}}|{{#switch:{{{1|}}}
+|citation=the citation needs formatting. Please use a normal <nowiki><ref></nowiki> with {{tl|Cite web}}; [[Help:Cite]] has examples
+|parameter=one of the infobox values is in the wrong form or the wrong field
+|type=the type or product doesn't match the ride. It's an easy one to mix up, so it's worth checking the manufacturer's product name
+|source=it needs a reliable source. Put it in the article text next to the fact it supports
+|unconfirmed=it includes something that isn't confirmed yet, so it needs a source before it can stay
+|wikitext=the wikitext or a table needs tidying
+|test=it looked like a test edit. The [[Coasterpedia:Sandbox|sandbox]] or your personal sandbox is the place for trying things out
+|wrongride=it's tagged as the wrong ride
+|blurry=it's blurry or too low in resolution to use
+|watermark=it has a watermark over it, and we can't use watermarked photos
+|copyright=it looks like it may have been published elsewhere first, and we can only use photos you took yourself or that carry a free licence
+|edited=it's heavily edited, and we keep photos close to how they were taken
+|#default=it needs a little work
+}}}}</includeonly><noinclude>
+The reason phrase used by [[Template:Patrol message]]. One line per reason key from [[MediaWiki:Gadget-patrol-reasons.json]]; no full stop, the caller adds it. A second parameter, the patroller's own words for an "Other" reason, replaces the phrase.
+
+[[Category:Maintenance templates|{{PAGENAME}}]]
+</noinclude>

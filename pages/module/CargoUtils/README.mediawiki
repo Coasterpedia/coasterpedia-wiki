@@ -1,0 +1,313 @@
+{{documentation}}
+
+'''Module:CargoUtils''' provides common functions used when handling Cargo data and wikitext values pulled from Cargo fields. It is a '''meta-module''', meant for use by other Lua modules via <code>require</code>, and should not be called from <code><nowiki>{{#invoke:}}</nowiki></code> directly.
+
+<syntaxhighlight lang="lua">
+local cargoUtils = require('Module:CargoUtils')
+</syntaxhighlight>
+
+Functions in this module have no dependency on any particular Cargo table's schema beyond the generic, wiki-wide <code>_pageData</code> table, so they're safe to use from any consumer module regardless of which attraction/park/product table it queries.
+
+== Dates ==
+
+=== format_date ===
+<code>cargoUtils.format_date(datevalue, precision)</code>
+
+Formats a Cargo date value according to its stored precision.
+
+{| class="wikitable"
+! Parameter !! Type !! Description
+|-
+| <code>datevalue</code> || string || Cargo date value (e.g. <code>"2020-01-15"</code>)
+|-
+| <code>precision</code> || string || Cargo precision flag: <code>'1'</code> = full day, <code>'2'</code> = month, <code>'3'</code> = year
+|}
+
+'''Returns:''' the formatted date string, or <code>nil</code> if <code>precision</code> isn't one of the three recognised values.
+
+<syntaxhighlight lang="lua">
+cargoUtils.format_date('2020-01-15', '1')  --> "15 January 2020"
+cargoUtils.format_date('2020-01-15', '2')  --> "January 2020"
+cargoUtils.format_date('2020-01-15', '3')  --> "2020"
+</syntaxhighlight>
+
+== Wikilink parsing ==
+
+These functions handle Cargo field values that may contain wikitext <code><nowiki>[[links]]</nowiki></code> &mdash; the everyday case of pulling a <code>Park</code>, <code>Manufacturer</code>, or similar field out of a query result and needing either its display text or its underlying page title.
+
+A field consisting of exactly one wikilink plus other surrounding text &mdash; for example a <code>Manufacturer</code> field reading <code><nowiki>[[Vekoma]] (formerly Intamin, per source)</nowiki></code>, where an editor has added a trailing citation or qualifier alongside the link &mdash; is treated the same as a field containing only that link: the surrounding text doesn't stop the link from being recognised. A field containing '''two or more''' wikilinks is treated differently, since there's no single correct choice of which link to prefer; see each function below for exactly how that case is handled.
+
+=== stripLink ===
+<code>cargoUtils.stripLink(text)</code>
+
+Returns the best plain-text representation of a value: the display text of a piped link, the target of an unpiped link, or the original text unchanged if it contains no wikilink (or more than one).
+
+If <code>text</code> consists of exactly one wikilink plus surrounding text, the link's markup is replaced by its display text (or target, if unpiped) in place, and the surrounding text is kept &mdash; so <code><nowiki>[[Vekoma]] (formerly Intamin)</nowiki></code> becomes <code>Vekoma (formerly Intamin)</code>. Text containing two or more wikilinks is returned completely unchanged.
+
+Use this when you want something a person should '''read''' &mdash; chart labels, table cells, anywhere display text takes priority over the underlying page title.
+
+{| class="wikitable"
+! Parameter !! Type !! Description
+|-
+| <code>text</code> || string or nil || A Cargo field value, possibly containing one or more wikilinks
+|}
+
+'''Returns:''' a string, or <code>nil</code> if <code>text</code> was <code>nil</code>.
+
+<syntaxhighlight lang="lua">
+cargoUtils.stripLink('[[Alton Towers]]')                          --> "Alton Towers"
+cargoUtils.stripLink('[[Alton Towers|the resort]]')               --> "the resort"
+cargoUtils.stripLink('[[Vekoma]] (formerly Intamin)')              --> "Vekoma (formerly Intamin)"
+cargoUtils.stripLink('Just text')                                  --> "Just text"
+cargoUtils.stripLink('[[Vekoma]] and [[Intamin]] both bid')        --> "[[Vekoma]] and [[Intamin]] both bid"
+cargoUtils.stripLink(nil)                                          --> nil
+</syntaxhighlight>
+
+=== extractLinkTarget ===
+<code>cargoUtils.extractLinkTarget(text)</code>
+
+Returns the page-title target of a wikilink, ignoring any display text. Returns <code>nil</code> if <code>text</code> is <code>nil</code>, empty, contains no wikilink, or contains two or more wikilinks.
+
+Use this when you need something resolvable '''as a page title''' &mdash; typically right before calling [[#resolvePageTitle|resolvePageTitle]] &mdash; as opposed to display text.
+
+{| class="wikitable"
+! Parameter !! Type !! Description
+|-
+| <code>text</code> || string or nil || A Cargo field value, possibly containing one or more wikilinks
+|}
+
+'''Returns:''' the link target as a string, or <code>nil</code>.
+
+<syntaxhighlight lang="lua">
+cargoUtils.extractLinkTarget('[[Alton Towers]]')                          --> "Alton Towers"
+cargoUtils.extractLinkTarget('[[Alton Towers|the resort]]')               --> "Alton Towers"
+cargoUtils.extractLinkTarget('[[Vekoma]] (formerly Intamin, per source)') --> "Vekoma"
+cargoUtils.extractLinkTarget('formerly known as [[Alton Towers]]')        --> "Alton Towers"
+cargoUtils.extractLinkTarget('Just text')                                 --> nil
+cargoUtils.extractLinkTarget('[[Vekoma]][[Intamin]]')                     --> nil  (more than one link)
+</syntaxhighlight>
+
+=== extractLinkTargets ===
+<code>cargoUtils.extractLinkTargets(text)</code>
+
+Returns an array of page-title targets from a field value that may contain zero, one, or several concatenated <code><nowiki>[[wikilink]]</nowiki></code>s &mdash; as produced by a Cargo <code>LIST OF (Page)</code> field, or by hand-concatenated wikitext (e.g. the <code>" / "</code>-separated multi-product convention used in some infoboxes). Plain, non-bracketed text is returned as a single-element array containing the trimmed original text, so it's safe to call on fields that are sometimes plain strings and sometimes wikilinks without checking first.
+
+Unlike [[#stripLink|stripLink]] and [[#extractLinkTarget|extractLinkTarget]], this function doesn't have a separate "one link plus surrounding text" case &mdash; any text outside the <code><nowiki>[[...]]</nowiki></code> markup (other than the trim) is simply not part of the returned array. Does '''not''' strip bold/italic/HTML markup or parenthetical asides; callers needing that level of cleanup (e.g. building user-facing filter options from messy data) should layer their own normalisation on top of this.
+
+{| class="wikitable"
+! Parameter !! Type !! Description
+|-
+| <code>text</code> || string or nil || A Cargo field value, possibly containing zero or more wikilinks
+|}
+
+'''Returns:''' an array of strings (possibly empty).
+
+<syntaxhighlight lang="lua">
+cargoUtils.extractLinkTargets('[[Vekoma]][[Intamin]]')                           --> { "Vekoma", "Intamin" }
+cargoUtils.extractLinkTargets('[[Vekoma|Vekoma Rides]] / [[Intamin|Intamin AG]]') --> { "Vekoma", "Intamin" }
+cargoUtils.extractLinkTargets('Vekoma')                                          --> { "Vekoma" }
+cargoUtils.extractLinkTargets(nil)                                               --> {}
+</syntaxhighlight>
+
+== Query building ==
+
+These functions help build Cargo <code>WHERE</code> clause fragments for matching against page titles, with consistent SQL- and pattern-escaping.
+
+=== escapeSql ===
+<code>cargoUtils.escapeSql(str, quoteChar)</code>
+
+Escapes a string for safe interpolation inside a single- or double-quoted Cargo/SQL string literal, so that a quote character occurring naturally in the value (e.g. an apostrophe in <code>"O'Brien"</code>, or a park named with a literal double quote) can't prematurely terminate the literal and produce a malformed query.
+
+This guards against ordinary data containing a quote character; it is not intended as a defence against a deliberate SQL injection attempt, and does not attempt to validate or restrict the value's contents beyond that. It also does not escape <code>LIKE</code> wildcard characters &mdash; see [[#escapeLikePattern|escapeLikePattern]] if the value is going inside a <code>LIKE</code> pattern rather than an exact-match clause.
+
+{| class="wikitable"
+! Parameter !! Type !! Description
+|-
+| <code>str</code> || string || The value to escape
+|-
+| <code>quoteChar</code> || string or nil || The delimiter the value will be wrapped in: <code>'"'</code> (default) or <code>"'"</code>
+|}
+
+'''Returns:''' the escaped string.
+
+<syntaxhighlight lang="lua">
+cargoUtils.escapeSql('Towers "Resort" Park')     --> 'Towers \"Resort\" Park'
+cargoUtils.escapeSql("O'Brien")                  --> "O'Brien"        (unchanged -- apostrophe is not the delimiter in double-quote mode)
+cargoUtils.escapeSql("O'Brien", "'")              --> "O\'Brien"       (escaped -- apostrophe IS the delimiter in single-quote mode)
+</syntaxhighlight>
+
+=== escapeLikePattern ===
+<code>cargoUtils.escapeLikePattern(str, quoteChar)</code>
+
+Escapes a string for safe use as a literal fragment inside a SQL <code>LIKE</code> pattern, in addition to the quote/backslash escaping [[#escapeSql|escapeSql]] already does. <code>%</code> and <code>_</code> are wildcard characters to <code>LIKE</code> &mdash; <code>%</code> matches any sequence of characters and <code>_</code> matches any single character &mdash; so a value containing either character literally (e.g. a ride named <code>"100% Wooden"</code>, or <code>"Go_Kart Track"</code>) would otherwise have that character silently reinterpreted as a wildcard rather than matched as itself, with no error and no visible sign anything went wrong.
+
+This is a separate function from <code>escapeSql</code>, not a flag on it, because the two are appropriate in different contexts: an exact-match clause (<code>Column = "value"</code>) has no pattern-matching happening at all, so escaping <code>%</code> or <code>_</code> there would be pointless rather than a correctness fix. Only use this for the literal-value portion of a <code>LIKE</code> pattern (e.g. the part going inside <code>LIKE "%value%"</code>), not for wildcard characters you've deliberately added yourself as part of the pattern.
+
+{| class="wikitable"
+! Parameter !! Type !! Description
+|-
+| <code>str</code> || string || The literal value to embed in a LIKE pattern
+|-
+| <code>quoteChar</code> || string or nil || The delimiter the value will be wrapped in: <code>'"'</code> (default) or <code>"'"</code>
+|}
+
+'''Returns:''' the escaped string, with quote/backslash escaping from <code>escapeSql</code> applied first, then <code>%</code> and <code>_</code> escaped to <code>\%</code> and <code>\_</code>.
+
+<syntaxhighlight lang="lua">
+cargoUtils.escapeLikePattern('100% Wooden')     --> "100\% Wooden"
+cargoUtils.escapeLikePattern('Go_Kart Track')   --> "Go\_Kart Track"
+cargoUtils.escapeLikePattern('Alton Towers')    --> "Alton Towers"
+</syntaxhighlight>
+
+=== buildWikilinkMatchClause ===
+<code>cargoUtils.buildWikilinkMatchClause(column, titles)</code>
+
+Builds a <code>WHERE</code> clause fragment matching rows where <code>column</code> contains a wikilink to any of the given page titles, as either a plain <code><nowiki>[[Title]]</nowiki></code> link or a piped <code><nowiki>[[Title|Display]]</nowiki></code> link. Matches anywhere within the field, so it's safe to use on columns that may contain other text or multiple concatenated links. Each title is escaped with [[#escapeLikePattern|escapeLikePattern]], so a title containing a literal <code>%</code> or <code>_</code> is matched as itself rather than as a wildcard.
+
+The column is wrapped in <code>COALESCE(column, "")</code> before each comparison. Without this, a <code>NULL</code> column value compared with <code>LIKE</code> resolves to SQL's <code>NULL</code> (the third value in three-valued logic) rather than a clean false &mdash; which is harmless in a plain <code>WHERE</code> clause, but becomes a subtle bug if a caller later negates the result with <code>NOT(...)</code>: <code>NOT (NULL)</code> is itself <code>NULL</code> rather than <code>true</code>, so rows with no value in the column would be silently excluded from a negated filter rather than correctly passing through it.
+
+<code>titles</code> is typically the result of [[#findAllTitlesForPage|findAllTitlesForPage]], so the match set includes a page's redirects, not just its canonical title &mdash; a Cargo field can legitimately link to either.
+
+{| class="wikitable"
+! Parameter !! Type !! Description
+|-
+| <code>column</code> || string || Cargo column name (e.g. <code>"Park"</code>)
+|-
+| <code>titles</code> || array of strings || Page titles to match against
+|}
+
+'''Returns:''' a <code>WHERE</code> clause fragment as a string, already wrapped in parentheses; or <code>nil</code> if <code>titles</code> is empty or <code>nil</code>, so callers can skip adding this to their query entirely rather than handling a vacuous fragment.
+
+<syntaxhighlight lang="lua">
+cargoUtils.buildWikilinkMatchClause('Park', { 'Alton Towers' })
+--> '(COALESCE(Park,"") LIKE "%[[Alton Towers]]%" OR COALESCE(Park,"") LIKE "%[[Alton Towers|%")'
+
+cargoUtils.buildWikilinkMatchClause('Park', { 'Alton Towers', 'Alton Towers Resort' })
+--> '(COALESCE(Park,"") LIKE "%[[Alton Towers]]%" OR COALESCE(Park,"") LIKE "%[[Alton Towers|%"
+--   OR COALESCE(Park,"") LIKE "%[[Alton Towers Resort]]%" OR COALESCE(Park,"") LIKE "%[[Alton Towers Resort|%")'
+
+cargoUtils.buildWikilinkMatchClause('Park', { '100% Wooden' })
+--> '(COALESCE(Park,"") LIKE "%[[100\% Wooden]]%" OR COALESCE(Park,"") LIKE "%[[100\% Wooden|%")'
+
+cargoUtils.buildWikilinkMatchClause('Park', {})
+--> nil
+</syntaxhighlight>
+
+=== buildValueMatchClause ===
+<code>cargoUtils.buildValueMatchClause(column, value)</code>
+
+Builds a <code>WHERE</code> clause fragment matching rows where <code>column</code> equals <code>value</code> as a plain string, a bare <code><nowiki>[[value]]</nowiki></code> wikilink, or a piped <code><nowiki>[[value|...]]</nowiki></code> wikilink.
+
+The wiki uses <code>utf8mb4_unicode_ci</code> collation, which makes both <code>=</code> and <code>LIKE</code> case-insensitive for character columns &mdash; so no <code>LOWER()</code> is needed. Callers should still pass a lowercased value for status-style fields as a matter of convention, since the stored plain-text form is always lowercase.
+
+This is the right function for '''single-value fields''' like <code>Status</code>, where the entire field value is one of: plain text, <code><nowiki>[[Link]]</nowiki></code>, or <code><nowiki>[[Link|Display]]</nowiki></code>. Unlike [[#buildWikilinkMatchClause|buildWikilinkMatchClause]] (which uses leading/trailing <code>%</code> wildcards to find a link '''anywhere''' in the field), this function expects the field to contain the value or a single wikilink to it, and does not use <code>COALESCE</code>. Use <code>buildWikilinkMatchClause</code> for columns that may contain multiple concatenated links or links alongside other text, such as <code>Park</code> or <code>Manufacturer</code>.
+
+When matching multiple status values, call this function for each and <code>OR</code> the results together:
+
+<syntaxhighlight lang="lua">
+-- Single value
+cargoUtils.buildValueMatchClause('Status', 'operating')
+--> '(Status = "operating" OR Status LIKE "[[operating]]" OR Status LIKE "[[operating|%")'
+
+-- Multi-value (defunct section in CountryPage)
+local statusParts = {}
+for _, s in ipairs({ 'defunct', 'standing but not operating' }) do
+    table.insert(statusParts, cargoUtils.buildValueMatchClause('Status', s))
+end
+where = where .. ' AND (' .. table.concat(statusParts, ' OR ') .. ')'
+</syntaxhighlight>
+
+{| class="wikitable"
+! Parameter !! Type !! Description
+|-
+| <code>column</code> || string || Cargo column name (e.g. <code>'Status'</code>)
+|-
+| <code>value</code> || string || The value to match; should be lowercased for status/type fields
+|}
+
+'''Returns:''' a <code>WHERE</code> clause fragment as a string, wrapped in parentheses.
+
+<syntaxhighlight lang="lua">
+cargoUtils.buildValueMatchClause('Status', 'defunct')
+--> '(Status = "defunct" OR Status LIKE "[[defunct]]" OR Status LIKE "[[defunct|%")'
+
+cargoUtils.buildValueMatchClause('Status', 'standing but not operating')
+--> '(Status = "standing but not operating" OR Status LIKE "[[standing but not operating]]" OR Status LIKE "[[standing but not operating|%")'
+
+-- A value containing a LIKE wildcard: % is only escaped in the two LIKE clauses,
+-- not in the equality clause (where it's a plain SQL character in a string literal)
+cargoUtils.buildValueMatchClause('Status', '100% confirmed')
+--> '(Status = "100% confirmed" OR Status LIKE "[[100\% confirmed]]" OR Status LIKE "[[100\% confirmed|%")'
+</syntaxhighlight>
+
+== Redirect resolution ==
+
+These functions work with the wiki-wide <code>_pageData</code> table's <code>_pageNameOrRedirect</code> field, which Cargo maintains automatically to track redirects. Together they cover both directions of the redirect relationship: resolving a possibly-redirected title down to its canonical page, and finding every title that redirects up to a given page.
+
+=== resolvePageTitle ===
+<code>cargoUtils.resolvePageTitle(pageTitle)</code>
+
+Resolves a bare page title (no wikitext markup &mdash; see [[#extractLinkTarget|extractLinkTarget]] if you're starting from a wikilink) to its canonical title, following redirects. If the page has no row in <code>_pageData</code> at all (never indexed, or the title is simply wrong), the input is returned unchanged rather than erroring.
+
+{| class="wikitable"
+! Parameter !! Type !! Description
+|-
+| <code>pageTitle</code> || string || A bare page title, with no wikitext markup
+|}
+
+'''Returns:''' the canonical page title as a string. Always returns something, even on a lookup miss.
+
+<syntaxhighlight lang="lua">
+-- assuming "Alton Towers Resort" is a redirect to "Alton Towers"
+cargoUtils.resolvePageTitle('Alton Towers Resort')  --> "Alton Towers"
+cargoUtils.resolvePageTitle('Some Unindexed Page')  --> "Some Unindexed Page"
+</syntaxhighlight>
+
+=== findAllTitlesForPage ===
+<code>cargoUtils.findAllTitlesForPage(pageName)</code>
+
+The reverse of [[#resolvePageTitle|resolvePageTitle]]: returns every page title that resolves '''to''' <code>pageName</code> &mdash; that is, <code>pageName</code> itself plus any redirects pointing at it.
+
+Useful when matching a Cargo field that stores a wikilink (<code>Park</code>, <code>Operator</code>, <code>Manufacturer</code>, etc.) against a known page, since the field may link to any of that page's redirects rather than its canonical title. Pass the result to [[#buildWikilinkMatchClause|buildWikilinkMatchClause]] to build a <code>WHERE</code> clause that checks every alias, not just <code>pageName</code> on its own.
+
+{| class="wikitable"
+! Parameter !! Type !! Description
+|-
+| <code>pageName</code> || string || A canonical (or any) page title
+|}
+
+'''Returns:''' an array of strings. If <code>pageName</code> has no rows in <code>_pageData</code> at all, returns a one-element array containing <code>pageName</code> unchanged, so the result is always safe to iterate without a separate empty-list check.
+
+<syntaxhighlight lang="lua">
+-- assuming "Alton Towers Resort" and "Alton Towers Theme Park" both redirect to "Alton Towers"
+cargoUtils.findAllTitlesForPage('Alton Towers')
+--> { "Alton Towers", "Alton Towers Resort", "Alton Towers Theme Park" }
+</syntaxhighlight>
+
+=== cleanParameter ===
+<code>cargoUtils.cleanParameter(parameter)</code>
+
+Extracts the target of a wikilink parameter and resolves it to its canonical (non-redirect) page title in one step &mdash; equivalent to calling [[#extractLinkTarget|extractLinkTarget]] followed by [[#resolvePageTitle|resolvePageTitle]], and so inherits <code>extractLinkTarget</code>'s tolerance for a single link plus surrounding text.
+
+{| class="wikitable"
+! Parameter !! Type !! Description
+|-
+| <code>parameter</code> || string or nil || A Cargo field value, possibly containing a wikilink
+|}
+
+'''Returns:''' the resolved page title as a string, or <code>nil</code> if <code>parameter</code> is <code>nil</code>, empty, or doesn't contain exactly one wikilink.
+
+<syntaxhighlight lang="lua">
+-- assuming "Alton Towers Resort" is a redirect to "Alton Towers"
+cargoUtils.cleanParameter('[[Alton Towers Resort]]')             --> "Alton Towers"
+cargoUtils.cleanParameter('[[Alton Towers Resort|the resort]]')  --> "Alton Towers"
+cargoUtils.cleanParameter('Alton Towers')                         --> nil  (no wikilink)
+cargoUtils.cleanParameter(nil)                                    --> nil
+</syntaxhighlight>
+
+== See also ==
+* [[Module:CargoUtils/testcases]] &mdash; ScribuntoUnit test suite covering the behaviour documented above
+* [[Module:Navplate/Park]] &mdash; an example consumer of <code>cleanParameter</code> and <code>findAllTitlesForPage</code>
+* [[Module:AttractionBrowser/Enricher/ParkCounts]] &mdash; an example consumer of <code>findAllTitlesForPage</code>, <code>buildWikilinkMatchClause</code>, and <code>extractLinkTarget</code> together
+* [[Module:AttractionBrowser]] &mdash; consumer of <code>buildValueMatchClause</code> (status filter and <code>buildFormerStatusClause</code>)
+* [[Module:CountryPage]] &mdash; consumer of <code>buildValueMatchClause</code> (operating/defunct status clauses)

@@ -1,0 +1,36 @@
+<includeonly>{{#if:{{{also|}}}|{{#switch:{{{kind|}}}
+|revert=I've also undone your edit to [[{{{page}}}]]
+|fix=I've also made a small correction to [[{{{page}}}]]
+|delete=I've also removed [[{{{page}}}]]
+|redirect=I've also made [[{{{page}}}]] a redirect to [[{{{target}}}]]
+|draft=I've also moved [[{{{page}}}]] to [[Draft:{{{page}}}]]
+|file=I've also removed your upload [[:{{{page}}}]]
+|#default=[[{{{page}}}]] needs a little finishing too
+}}{{#ifeq:{{{also|}}}|same|, for the same reason.|{{#switch:{{{kind|}}}|delete={{#if:{{{why|}}}|&#58; {{{why}}}}}.|draft|redirect=.|#default=&#58; {{Patrol message/reason|{{{reason|}}}|{{{why|}}}}}.}}}}{{#if:{{{note|}}}|&#32;{{{note}}}}}|{{#switch:{{{kind|}}}
+|revert=Hi {{{user}}}, I've undone your edit to [[{{{page}}}]]: {{Patrol message/reason|{{{reason|}}}|{{{why|}}}}}.{{#if:{{{note|}}}|&#32;{{{note}}}}}{{#switch:{{{reason|}}}|source|unconfirmed=&#32;Once you have a source, you're welcome to make the change again.}} If anything's unclear, reply here.
+|fix=Hi {{{user}}}, thanks for your edit to [[{{{page}}}]]. I've made a small correction: {{Patrol message/reason|{{{reason|}}}|{{{why|}}}}}.{{#if:{{{note|}}}|&#32;{{{note}}}}} Nothing else needed from you.
+|delete=Hi {{{user}}}, {{#switch:{{{reason|}}}
+ |duplicate=thanks for writing about this. We already have an article on it, [[{{{target}}}]], so I've removed [[{{{page}}}]].{{#if:{{{note|}}}|&#32;{{{note}}}}} Anything else in your version that's missing there would be very welcome. Reply here if you'd like your text back.
+ |little=thanks for starting [[{{{page}}}]]. I've removed it for now because there wasn't enough there yet, and nothing to back it up. The [[Coasterpedia:Article Creator|Article Creator]] is the easiest way to start one again, with a source for what it says.
+ |scope=thanks for starting [[{{{page}}}]]. I've removed it because it's outside what Coasterpedia covers.{{#if:{{{note|}}}|&#32;{{{note}}}}} If you have any questions, reply here.
+ |early=thanks for starting [[{{{page}}}]]. I've removed it for now because nothing about it is confirmed yet. It's very welcome back once there's an announcement to cite.
+ |#default=I've removed [[{{{page}}}]]{{#if:{{{why|}}}|&#58; {{{why}}}}}.{{#if:{{{note|}}}|&#32;{{{note}}}}} If you have any questions, reply here.
+}}
+|redirect=Hi {{{user}}}, thanks for writing about this. We already have an article on it, [[{{{target}}}]], so I've made [[{{{page}}}]] a redirect there.{{#if:{{{note|}}}|&#32;{{{note}}}}} {{#if:{{{revision|}}}|[[Special:PermanentLink/{{{revision}}}|Your version]]|Your version}} is still in the page history, and anything in it that's missing from [[{{{target}}}]] would be very welcome.
+|draft=Hi {{{user}}}, thanks for starting [[{{{page}}}]]. I've moved it to [[Draft:{{{page}}}]] so it can be finished before it goes live.{{#if:{{{note|}}}|&#32;It needs: {{{note}}}}} Everything you wrote is still there. Reply here if you'd like a hand.
+|file=Hi {{{user}}}, I've removed your upload [[:{{{page}}}]]: {{Patrol message/reason|{{{reason|}}}|{{{why|}}}}}.{{#if:{{{note|}}}|&#32;{{{note}}}}} Thanks for sharing it, and if you have other photos of the ride, we'd love them.
+|#default=Hi {{{user}}}, thanks for your edit to [[{{{page}}}]]. It needs a little finishing: {{Patrol message/reason|{{{reason|}}}|{{{why|}}}}}.{{#if:{{{note|}}}|&#32;{{{note}}}}} I've left a note on the article so anyone can help. If you're not sure how, reply here and I'll help.
+}}}}</includeonly><noinclude>
+The starting wording for the patrol tool's messages to editors. The tool expands this to fill its message box; the patroller can change anything before it sends, and adds the signature. Parser functions trim spaces, so a space that has to survive one is written <code>&amp;#32;</code>; and output that starts with a colon is pushed onto a new line, so that colon is written <code>&amp;#58;</code>. The tool turns both back into plain characters. Edit the wording here and every new draft follows.
+
+; kind : <code>needs-work</code> (default), <code>revert</code>, <code>fix</code>, <code>delete</code>, <code>redirect</code> (a duplicate turned into a redirect), <code>draft</code>, <code>file</code>
+; reason : A reason key; the phrase for it is in [[Template:Patrol message/reason]].
+; why : The patroller's own words when the reason is "Other". Used in place of the reason's phrase (and, for a deleted page, after "I've removed [[Example]]"), so write it to follow a colon: "it repeats what the History section already says".
+; user, page : Who, and which page.
+; note : The patroller's own sentence, added as written.
+; target : For a duplicate, the article it duplicates.
+; revision : For <code>redirect</code>, the last revision before the redirect, so the message can link the editor's version.
+; also : Set by the tool when the message joins one sent earlier in the same session, in the same section: <code>same</code> when the reason matches the one before it, <code>yes</code> when it doesn't. The greeting and sign-off were said in the first message, so a follow-up is one line: "I've also undone your edit to [[Example]], for the same reason."
+
+[[Category:Maintenance templates|{{PAGENAME}}]]
+</noinclude>

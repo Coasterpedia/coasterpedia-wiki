@@ -1,0 +1,20 @@
+{{documentation}}
+
+<pre><nowiki>
+{{infobox past
+ |park        = 
+ |location    = 
+ |state       = 
+ |country     = 
+ |coord_lat   = 
+ |coord_long  = 
+ |opened      = 
+ |closed      = 
+ |cost        = 
+ |replaced    = 
+ |replacement = 
+ |name        = 
+}}</nowiki></pre>
+{{clr}}
+==Parameters==
+{{#invoke:Infobox/past location|templatedata}}

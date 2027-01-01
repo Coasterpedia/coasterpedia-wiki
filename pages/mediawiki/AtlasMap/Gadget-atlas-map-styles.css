@@ -1,0 +1,280 @@
+/*
+ * atlas-map-styles.css  →  MediaWiki:Gadget-atlas-map-styles.css (packaged)
+ *
+ * Coasterpedia:Map's own layout. The fullscreen overlay, Leaflet's controls and
+ * the tooltip are shared with the infobox map and live in map-chrome-styles.css.
+ *
+ * Layout only. The two controls are the shared primitives --
+ * .t-facet for the type filters, .t-segmented for the status choice -- from
+ * ext.gadget.cp-primitives. Everything this file says about them is scoped
+ * under .cp-atlas, so it wins on specificity without touching the bare class.
+ *
+ * Colour is Citizen's. The three type colours are shared with the infobox map
+ * and are declared in map-chrome-styles.css.
+ */
+.cp-atlas {
+	/* The halo behind a map label is the ground, not ink, and Citizen has no
+	   token for "the opposite of the text colour". Light is the default and
+	   dark opts in below, matching the rest of the skin. */
+	--cp-atlas-halo: #fff;
+	overflow: hidden;
+	background: var( --color-surface-0 );
+	color: var( --color-base );
+}
+
+:root.skin-theme-clientpref-night .cp-atlas,
+:root.skin-theme-clientpref-black .cp-atlas {
+	--cp-atlas-halo: #000;
+}
+
+@media screen and ( prefers-color-scheme: dark ) {
+	:root.skin-theme-clientpref-os .cp-atlas {
+		--cp-atlas-halo: #000;
+	}
+}
+
+/* ── The chrome band ───────────────────────────────────────────────────────
+   Two rows above the map: the top one is for choosing, the second for reading.
+   Neither takes a background step. The rows separate from each other by space
+   alone, and the band separates from the map by a single divider, which lives
+   on the canvas so it lands correctly whatever sits above it -- the two lowest
+   rungs of the ladder that work here. A step would also be inert in the light
+   theme, where Citizen puts surface-0 and surface-1 both at pure white. */
+
+.cp-atlas-bar-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-xs );
+	padding-bottom: var( --space-sm );
+}
+
+.cp-atlas-spacer {
+	flex: 1;
+}
+
+/* Type filters are independent on/off facets and carry their own counts, so
+   the separate colour key underneath is gone: the chip is the key. */
+.cp-atlas-swatch {
+	width: 10px;
+	height: 10px;
+	flex: none;
+	/* A disc, like the marks it keys on the map -- the same shape as
+	   .cp-imap-swatch. The composition bar has its label beside it. */
+	border-radius: 50%;
+}
+
+.cp-atlas .t-facet[ aria-pressed='false' ] .cp-atlas-swatch {
+	opacity: 0.35;
+}
+
+/* The component animates a chip between its old and new width. The primitive's
+   own transitions are restated because this shorthand replaces them. Overflow
+   hidden would otherwise let a crowded row shrink a chip below its text. */
+.cp-atlas-bar-row > .t-facet {
+	flex-shrink: 0;
+	box-sizing: border-box;
+	overflow: hidden;
+	white-space: nowrap;
+	transition:
+		width var( --transition-duration-medium ) var( --transition-timing-function-ease ),
+		border-color var( --transition-hover ),
+		color var( --transition-hover ),
+		background-color var( --transition-hover );
+}
+
+/* ── The stats line ───────────────────────────────────────────────────────
+   Total first, then the composition that sums to it. Both are sentences and
+   sit at reading size. */
+
+.cp-atlas-stats-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-xs ) var( --space-md );
+	padding-bottom: var( --space-xs );
+}
+
+/* Reloading with numbers already shown: they stay, and dim only once the fetch
+   has run 200ms, so a quick one changes nothing but the values. */
+.cp-atlas-stats-row,
+.cp-atlas .t-facet__count {
+	transition: opacity var( --transition-hover );
+}
+
+.cp-atlas--stale .cp-atlas-stats-row,
+.cp-atlas--stale .t-facet__count {
+	opacity: 0.45;
+	transition: opacity var( --transition-hover ) 200ms;
+}
+
+.cp-atlas-readout {
+	font-size: var( --font-size-medium );
+	color: var( --color-subtle );
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-atlas-readout b {
+	color: var( --color-emphasized );
+	font-weight: var( --font-weight-medium );
+}
+
+.cp-atlas-composition {
+	display: flex;
+	align-items: center;
+	gap: var( --space-xs );
+}
+
+/* Part-to-whole that has to be read precisely is a stacked bar, not a pie.
+   2px between segments so adjacent fills stay separable. */
+.cp-atlas-bar {
+	display: flex;
+	gap: 2px;
+	height: 8px;
+	border-radius: var( --border-radius-base );
+	overflow: hidden;
+}
+
+.cp-atlas-bar.lg {
+	width: 190px;
+}
+
+.cp-atlas-bar i {
+	display: block;
+	height: 100%;
+	border-radius: 2px;
+	/* Segments grow and shrink into a new status or view, so the change in mix
+	   is seen rather than inferred from two snapshots. */
+	transition: flex-grow var( --transition-duration-medium ) var( --transition-timing-function-ease );
+}
+
+/* Neutral on purpose: this reports the state of the document, not the state
+   of a ride, so it takes none of the reserved lifecycle colours. */
+.cp-atlas-error {
+	padding: 0 var( --space-sm ) var( --space-xs );
+	font-size: var( --font-size-medium );
+	color: var( --color-subtle );
+}
+
+.cp-atlas-canvas {
+	height: min( 70vh, 720px );
+	border-top: 1px solid var( --border-color-base );
+	background: var( --color-surface-0 );
+	border-radius: var( --border-radius-medium );
+}
+
+/* Fullscreen itself is map-chrome-styles.css; what the atlas does with the
+   space it gains is here. */
+.cp-atlas.cp-map-is-fullscreen {
+	height: 100%;
+	border-radius: 0;
+	border: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.cp-atlas.cp-map-is-fullscreen .cp-atlas-canvas {
+	flex: 1;
+	height: auto;
+}
+
+/* The top row is chips plus the status control on desktop; on a phone that row
+   overflows, so the composition drops to its own line underneath rather than
+   competing with the readout for space. Nothing shrinks: a control that is
+   hard to hit or hard to read is not fixed by making it smaller. */
+@media ( max-width: 720px ) {
+	.cp-atlas-bar-row {
+		gap: var( --space-xxs ) var( --space-xs );
+	}
+
+	.cp-atlas-stats-row {
+		gap: var( --space-xxs ) var( --space-xs );
+	}
+
+	/* The spacer would strand the status control on a line of its own; let the
+	   controls simply wrap in order instead. */
+	.cp-atlas-spacer {
+		display: none;
+	}
+
+	.cp-atlas-composition {
+		width: 100%;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var( --space-xxs );
+	}
+
+	.cp-atlas-bar.lg {
+		width: auto;
+	}
+
+	.cp-atlas-readout {
+		width: 100%;
+	}
+}
+
+/* ── Map labels ──────────────────────────────────────────────────────────
+   A place name pinned to a bubble is a label, so 0.75rem is the right size
+   here. The count under it is not: <small> would take it to about 0.6rem, so
+   it is held at the label size and separated by weight and colour instead. */
+
+.cp-atlas-label {
+	color: var( --color-base );
+	font-size: var( --font-size-x-small );
+	font-weight: var( --font-weight-medium );
+	/* The halo is the ground colour, not black: on the light basemap a black
+	   glow around dark text just makes a smudge. */
+	text-shadow:
+		0 1px 3px var( --cp-atlas-halo ),
+		0 0 8px var( --cp-atlas-halo ),
+		0 0 2px var( --cp-atlas-halo );
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+.cp-atlas-label small {
+	display: block;
+	font-size: inherit;
+	font-weight: var( --font-weight-normal );
+	color: var( --color-subtle );
+	font-variant-numeric: tabular-nums;
+}
+
+/* The composition bar reappears inside the tooltip, where it needs breathing
+   room the chrome band's copy does not. */
+.leaflet-tooltip.cp-map-tip .cp-atlas-bar {
+	margin: var( --space-xxs ) 0;
+}
+
+.cp-atlas-tally .row {
+	display: flex;
+	align-items: center;
+	gap: var( --space-xxs );
+	padding: 1px 0;
+}
+
+.cp-atlas-tally i {
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+	display: inline-block;
+	flex: none;
+}
+
+.cp-atlas-tally .nm {
+	flex: 1;
+	color: var( --color-subtle );
+}
+
+.cp-atlas-tally b {
+	color: var( --color-emphasized );
+	font-weight: var( --font-weight-medium );
+	font-variant-numeric: tabular-nums;
+}
+
+/* "of 2,465" is context for the number beside it, not a number in its own
+   right, so it takes secondary ink and normal weight. */
+.cp-atlas-tally b .of {
+	color: var( --color-subtle );
+	font-weight: var( --font-weight-normal );
+}

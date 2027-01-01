@@ -1,0 +1,90 @@
+/* Module:DependencyList's rows, inside a Module:Mbox. Layout adapted from the
+   Star Citizen Wiki's Module:Dependencies.
+   Copyright (c) 2026 StarCitizen.tools, MIT licence:
+   https://github.com/StarCitizenTools/wiki-tools/blob/main/LICENSE */
+
+/* The facts sit at the far end of the header, or under the title when they
+   don't fit beside it. */
+.dependency-list__summary {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0 var( --space-md );
+}
+
+.dependency-list__facts {
+	color: var( --color-subtle );
+	font-weight: var( --font-weight-normal );
+}
+
+.dependency-list-box > .t-mbox__text {
+	border-top: var( --border-base );
+	padding-block: 0;
+}
+
+.dependency-list__row {
+	display: grid;
+	grid-template-columns: 8rem minmax( 0, 1fr );
+	gap: var( --space-md );
+	padding-block: var( --space-sm );
+}
+
+.dependency-list__row + .dependency-list__row {
+	border-top: var( --border-base );
+}
+
+.dependency-list__label {
+	display: flex;
+	align-items: center;
+	align-self: start;
+	gap: var( --space-xs );
+	color: var( --color-subtle );
+}
+
+.dependency-list__icon {
+	flex-shrink: 0;
+}
+
+.dependency-list__groups {
+	display: grid;
+	grid-template-columns: 9rem minmax( 0, 1fr );
+	gap: var( --space-xs ) var( --space-md );
+}
+
+.dependency-list__sublabel,
+.dependency-list__note,
+.dependency-list__line {
+	color: var( --color-subtle );
+}
+
+.dependency-list__row .dependency-list__items {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var( --space-md );
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.dependency-list__row .dependency-list__items > li {
+	min-width: 0;
+	margin: 0;
+	overflow-wrap: break-word;
+}
+
+.dependency-list__items--code {
+	font-family: var( --font-family-monospace );
+}
+
+/* A phone stacks each label above what it names. */
+@media ( max-width: 639px ) {
+	.dependency-list__row,
+	.dependency-list__groups {
+		grid-template-columns: minmax( 0, 1fr );
+		gap: var( --space-xxs );
+	}
+
+	.dependency-list__sublabel {
+		margin-top: var( --space-xxs );
+	}
+}

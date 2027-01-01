@@ -1,0 +1,2 @@
+{{documentation|fromWikipedia=true}}
+This module implements {{lt|For loop}}. Please see the template page for documentation.

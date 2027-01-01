@@ -1,0 +1,9 @@
+<includeonly>{{#invoke:Mbox|main
+|icon=WikimediaUI-Logo-Wikipedia.svg
+|title=This template is imported from Wikipedia.
+|text=Although the visual appearance might be different, the functionality is identical. Please refer to the [[Wikipedia:{{FULLPAGENAME}}|{{FULLPAGENAME}}]] page on the English Wikipedia for detailed documentation.
+}}<!--
+
+Check if the page is a documentation page
+-->{{#ifeq:{{SUBPAGENAME}}|doc||[[Category:Templates imported from Wikipedia|{{PAGENAME}}]]}}</includeonly><noinclude>
+{{/doc}}</noinclude>

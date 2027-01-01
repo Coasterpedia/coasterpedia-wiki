@@ -1,0 +1,37 @@
+<includeonly>{{Infobox ride
+|units        = $6 <!-- Switch this to "imperial" for US rides only -->
+|image        =
+|name         = $1
+|park         = $2
+|location     = $3
+|state        = $4
+|country      = $5
+|coord_lat    =
+|coord_long   =
+|status       =
+|opened       =
+|closed       =
+|replaced     =
+|replacement  =
+|cost         =
+|min_height   =
+|min_height_unaccompanied =
+|max_height   =
+|manufacturer =
+|builder      =
+|designer     =
+|product      =
+|category1    =
+|dimension1   =
+|dimension2   =
+|capacity     =
+|riders/hour  =
+|height       =
+}}
+Delete this text and replace it with your article. Select the infobox to start adding information!
+
+==References==
+<references />
+
+{{Navplate park}}</includeonly>
+<noinclude>{{/doc}}[[Category:Article creation templates]]</noinclude>

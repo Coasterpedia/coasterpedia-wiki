@@ -1,0 +1,77 @@
+{{documentation|fromStarCitizen=true}}
+
+Renders an inline '''icon and text''' pair: a small icon followed by a text label, neither of which links anywhere. The icon is inert decoration (rendered with an empty <code><nowiki>link=</nowiki></code>) and the label is plain text. Suited to compact inline metadata — a clock beside a duration, a map pin beside a location, a status glyph beside a label.
+
+For an icon and label that both link to a page, use [[Module:IconLink]] instead.
+
+== Usage ==
+
+From wikitext, via the [[Template:IconText]] wrapper:
+
+<syntaxhighlight lang="wikitext">
+{{IconText|5 minutes|icon=CdxIconClock.svg}}
+</syntaxhighlight>
+
+Or call the module directly with <code><nowiki>#invoke</nowiki></code>:
+
+<syntaxhighlight lang="wikitext">
+{{#invoke:IconText|main|icon=CdxIconClock.svg|text=5 minutes}}
+</syntaxhighlight>
+
+From another Lua module via the <code><nowiki>_main</nowiki></code> entry point:
+
+<syntaxhighlight lang="lua">
+local iconText = require( 'Module:IconText' )
+
+local html = iconText._main( {
+    icon = 'CdxIconClock.svg',
+    text = '5 minutes',
+} )
+</syntaxhighlight>
+
+<code><nowiki>_main</nowiki></code> returns a string: a <code><nowiki><templatestyles></nowiki></code> tag for <code><nowiki>Module:IconText/styles.css</nowiki></code> followed by the markup. It raises an error if <code><nowiki>icon</nowiki></code> or <code><nowiki>text</nowiki></code> is missing.
+
+== Data Reference ==
+
+{| class="wikitable"
+|-
+! Field !! Type !! Required !! Default !! Description
+|-
+| <code><nowiki>icon</nowiki></code> || <code><nowiki>string</nowiki></code> || Yes || || File name of the icon (without the <code><nowiki>File:</nowiki></code> prefix). Rendered with <code><nowiki>class=metadata</nowiki></code> and no link.
+|-
+| <code><nowiki>text</nowiki></code> || <code><nowiki>string</nowiki></code> || Yes || || Visible label. Also accepted as the first positional argument (<code><nowiki>args[1]</nowiki></code>); the named <code><nowiki>text</nowiki></code> wins if both are given.
+|-
+| <code><nowiki>iconTitle</nowiki></code> || <code><nowiki>string</nowiki></code> || No || || Tooltip shown when hovering the icon; also used as the icon's <code><nowiki>alt</nowiki></code> text. When omitted, the icon is purely decorative with no tooltip.
+|-
+| <code><nowiki>size</nowiki></code> || <code><nowiki>string</nowiki></code> || No || <code><nowiki>20px</nowiki></code> || Icon size, as a MediaWiki image size (e.g. <code><nowiki>16px</nowiki></code>).
+|-
+| <code><nowiki>mask</nowiki></code> || <code><nowiki>boolean</nowiki></code> || No || <code><nowiki>false</nowiki></code> || Render the icon as a recolorable CSS mask (filled with <code><nowiki>background-color: currentColor</nowiki></code>) instead of an <code><nowiki><img></nowiki></code>, so it matches the surrounding text color. Best with a single-color icon.
+|-
+| <code><nowiki>class</nowiki></code> || <code><nowiki>string</nowiki></code> || No || || Extra CSS class appended to the root <code><nowiki><span></nowiki></code>.
+|}
+
+== Examples ==
+
+=== Duration label ===
+
+<syntaxhighlight lang="wikitext">
+{{#invoke:IconText|main|icon=CdxIconClock.svg|text=5 minutes}}
+</syntaxhighlight>
+
+=== Location label at a smaller size ===
+
+<syntaxhighlight lang="wikitext">
+{{#invoke:IconText|main|icon=CdxIconMapPin.svg|text=Stanton|size=16px}}
+</syntaxhighlight>
+
+=== Icon with a hover tooltip ===
+
+<syntaxhighlight lang="wikitext">
+{{#invoke:IconText|main|icon=CdxIconClock.svg|text=5 minutes|iconTitle=Estimated time}}
+</syntaxhighlight>
+
+=== Recolorable mask icon ===
+
+<syntaxhighlight lang="wikitext">
+{{#invoke:IconText|main|icon=CdxIconClock.svg|text=5 minutes|mask=yes}}
+</syntaxhighlight>

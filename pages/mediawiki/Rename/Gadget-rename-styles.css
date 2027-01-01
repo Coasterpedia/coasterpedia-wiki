@@ -1,0 +1,238 @@
+/* Gadget:RenameDialog. Styles only markup this gadget's own JS creates. */
+
+.rn-dialog.cdx-dialog {
+	max-width: 48rem;
+}
+
+.rn-status,
+.rn-intro,
+.rn-summary {
+	margin: 0 0 var( --space-md );
+}
+
+.rn-status,
+.rn-hint {
+	color: var( --color-subtle );
+}
+
+.rn-hint,
+.rn-problem {
+	display: block;
+}
+
+.rn-problem {
+	color: var( --color-error );
+}
+
+/* What every rename shares: one column of fields, spaced, no box. */
+.rn-shared {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-md );
+	margin-bottom: var( --space-lg );
+}
+
+.rn-field,
+.rn-source {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xs );
+}
+
+.rn-source {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.rn-field__label {
+	padding: 0;
+	font-size: var( --font-size-small );
+	color: var( --color-subtle );
+}
+
+.rn-source__pair {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var( --space-xs );
+}
+
+.rn-check.cdx-checkbox {
+	margin: 0;
+}
+
+/* The sentence as the article will have it: quoted, a step in from the
+   field it comes from. */
+.rn-preview {
+	margin: 0;
+	padding-left: var( --space-md );
+	border-left: 3px solid var( --border-color-subtle );
+}
+
+/* The park's own row, then the attractions: two lists, told apart by a
+   label and the space between them. */
+.rn-group {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xs );
+	margin-bottom: var( --space-lg );
+}
+
+.rn-group-label {
+	display: block;
+	margin-bottom: var( --space-xs );
+}
+
+/* A list the reader fills in: one edge round it, dividers between rows. */
+.rn-rows {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+}
+
+.rn-row {
+	display: grid;
+	grid-template-columns: minmax( 0, 2fr ) minmax( 0, 3fr );
+	gap: var( --space-md );
+	align-items: baseline;
+	margin: 0;
+	padding: var( --space-sm ) var( --space-md );
+}
+
+.rn-row + .rn-row {
+	border-top: var( --border-width-base ) solid var( --border-color-subtle );
+}
+
+.rn-row__old {
+	overflow-wrap: anywhere;
+}
+
+.rn-row__status {
+	display: block;
+	font-size: var( --font-size-small );
+	color: var( --color-subtle );
+}
+
+.rn-row__new {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xs );
+	min-width: 0;
+}
+
+.rn-row__new .rn-hint {
+	overflow-wrap: anywhere;
+}
+
+@media ( max-width: 480px ) {
+	.rn-row {
+		grid-template-columns: minmax( 0, 1fr );
+		gap: var( --space-xs );
+	}
+
+	.rn-source__pair {
+		grid-template-columns: minmax( 0, 1fr );
+	}
+}
+
+.rn-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var( --color-progressive );
+	font: inherit;
+	cursor: pointer;
+}
+
+.rn-link:disabled {
+	color: var( --color-disabled );
+	cursor: default;
+}
+
+.rn-more {
+	margin-top: var( --space-sm );
+}
+
+/* What will happen, in order. Sequence, not boxes: space and a divider
+   between steps; the dialog is the one frame. */
+.rn-steps {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rn-step {
+	margin: 0;
+	padding: var( --space-sm ) 0;
+}
+
+.rn-step + .rn-step {
+	border-top: var( --border-width-base ) solid var( --border-color-subtle );
+}
+
+.rn-step__line {
+	display: flex;
+	align-items: baseline;
+	gap: var( --space-md );
+}
+
+.rn-step__text {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.rn-state {
+	flex: 0 1 auto;
+	max-width: 50%;
+	color: var( --color-subtle );
+	text-align: end;
+}
+
+.rn-state--done {
+	color: var( --color-success );
+}
+
+.rn-state--failed {
+	color: var( --color-error );
+}
+
+.rn-state--warn,
+.rn-state--waiting,
+.rn-warn {
+	color: var( --color-warning );
+}
+
+.rn-changes {
+	margin: var( --space-xs ) 0 0;
+	padding-left: var( --space-lg );
+	overflow-wrap: anywhere;
+}
+
+.rn-changes li {
+	margin: var( --space-xxs ) 0 0;
+}
+
+.rn-changes code {
+	white-space: normal;
+}
+
+.rn-message {
+	margin-top: var( --space-md );
+}
+
+.rn-leftover {
+	margin-top: var( --space-md );
+}
+
+.rn-leftover__intro {
+	margin: 0 0 var( --space-xs );
+}
+
+.rn-leftover__list {
+	margin: 0;
+	overflow-wrap: anywhere;
+}

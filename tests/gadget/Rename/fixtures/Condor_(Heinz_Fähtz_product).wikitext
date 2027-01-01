@@ -1,0 +1,30 @@
+{{Infobox ride product
+|image        = 
+|name         = Condor
+|status       = discontinued
+|introduced   = 
+|discontinued = 
+|cost         = 
+|manufacturer = [[Heinz Fähtz]]
+|designer     = 
+|type         = Enterprise
+|dimension1   = 
+|dimension2   = 
+|riders/train = 
+|riders/hour  = 
+|height       = 
+|speed        = 
+|length       = 
+|duration     = 
+|power        = 
+}}
+'''Condor''', also referred to as ''Enterprise'' was an [[Enterprise]] product previously built by German firm [[Heinz Fähtz]].<ref>{{cite web |title=Heinz Fähtz 1979 IAAPA Advertisement|url=https://www.themeparkreview.com/parks/photo.php?pageid=189&linkid=12227&pageno=2 |website=Theme Park Review |accessdate=2025-06-10|archive-url=http://web.archive.org/web/20260430131237/https://www.themeparkreview.com/parks/photo.php?pageno=2&pageid=189&linkid=12227|archive-date=2026-04-30|url-status=live}}</ref>
+
+==Completed attractions==
+{{attractions by product|Type=Ride}}
+
+==References==
+<references/>
+{{Product footer}}
+[[Category:Products manufactured by Heinz Fähtz]]
+[[Category:Enterprise products]]

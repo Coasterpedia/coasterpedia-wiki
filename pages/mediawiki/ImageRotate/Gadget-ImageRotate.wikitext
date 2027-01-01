@@ -1,0 +1,1 @@
+Image Rotate: Adds "Rotate 90°/180°" actions to File pages. Saves a new version of the file.

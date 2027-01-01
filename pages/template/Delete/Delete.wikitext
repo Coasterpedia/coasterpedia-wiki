@@ -1,0 +1,7 @@
+{{#invoke:Mbox|main
+|type=error
+|icon=WikimediaUI-Trash.svg
+|open=yes
+|title=This page is being considered for deletion.
+|text={{#if:{{{reason|}}}{{{1|}}}|The specific reason is: '''{{#if:{{{reason|}}}|{{{reason}}}|{{{1}}}}}'''|No reason has been specified}}. To discuss or object to this deletion, please visit [[Coasterpedia:Articles for deletion]]. Remember to check [[Special:Whatlinkshere/{{FULLPAGENAME}}|what links here]] and [{{fullurl:{{FULLPAGENAME}}|action=history}} the page history] before deleting. ''Do not'' remove this tag until this issue has been resolved.
+}}<includeonly>[[Category:Candidates for deletion]]</includeonly><noinclude>{{/doc}}</noinclude>

@@ -1,0 +1,26 @@
+{{Infobox ride product
+|image        = 
+|name         = Musik Express
+|status       = discontinued
+|introduced   = 
+|discontinued = 
+|cost         = 
+|manufacturer = [[Heinz Fähtz]]
+|designer     = 
+|type         = Musik Express
+|dimension1   = 
+|dimension2   = 
+|riders/train = 
+|riders/hour  = 
+|height       = 
+|speed        = 
+|length       = 
+|duration     = 
+|power        = 
+}}
+'''Musik Express''' was a [[Musik Express]] previously built by German firm [[Heinz Fähtz]].
+
+==Completed attractions==
+{{attractions by product|Type=Ride}}
+{{Product footer}}
+[[Category:Products manufactured by Heinz Fähtz]]

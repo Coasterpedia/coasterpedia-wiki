@@ -1,0 +1,11 @@
+{
+  "name": "imagewizard-harness",
+  "private": true,
+  "description": "Offline tests for the ImageWizard gadget. Nothing here is deployed to the wiki.",
+  "scripts": {
+    "test": "node tests/templates.js && node tests/api.js && node tests/components.js && node tests/flickr.js && node tests/docedit.js"
+  },
+  "devDependencies": {
+    "vue": "^3.5.0"
+  }
+}

@@ -1,0 +1,3 @@
+{{Documentation|fromStarCitizen=true}}
+
+'''Module:Navplate''' implements the {{t|navplate}} template.

@@ -1,0 +1,7 @@
+<includeonly>{{#invoke:YearInReview|main|year={{{1|}}}|type=rides}}
+[[Category:Years]]</includeonly><noinclude>
+Draws a "rides" year page, such as [[2023 in rides]]: what opened for the first time, what moved, what was renamed and what closed. Usage: <code><nowiki>{{Ride In Year|2023}}</nowiki></code>. The year can be left out on a page titled "2023 in rides".
+
+Built by [[Module:YearInReview]].
+[[Category:Year article templates]]
+</noinclude>

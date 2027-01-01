@@ -1,0 +1,30 @@
+{{Infobox ride product
+|image        = 
+|name         = Round-Up
+|status       = discontinued
+|introduced   = 
+|discontinued = 
+|cost         = 
+|manufacturer = [[Heinz Fähtz]]
+|designer     = 
+|type         = Round-Up
+|dimension1   = 
+|dimension2   = 
+|riders/train = 
+|riders/hour  = 
+|height       = 
+|speed        = 
+|length       = 
+|duration     = 
+|power        = 
+}}
+'''Round-Up''' was a [[Round-Up]] product previously built by German firm [[Heinz Fähtz]]. The ride was offered in different sizes, including ''Round-Up 36'' with 36 passengers.<ref>{{cite web |title=Intamin Ride Catalog |url=https://www.themeparkreview.com/parks/p_189_12227_iaapa_trade_show_1979_iaapa_guide_and_manual |website=Theme Park Review |accessdate=2025-06-10|archive-url=https://web.archive.org/web/20260430131223/https://www.themeparkreview.com/parks/p_189_12227_iaapa_trade_show_1979_iaapa_guide_and_manual|archive-date=2026-04-30|url-status=live}}</ref>
+
+==Completed attractions==
+{{attractions by product|Type=Ride}}
+
+==References==
+<references/>
+{{Product footer}}
+[[Category:Products manufactured by Heinz Fähtz]]
+[[Category:Round-Up products]]

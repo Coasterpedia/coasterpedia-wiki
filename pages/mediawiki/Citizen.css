@@ -1,0 +1,548 @@
+:root {
+	--color-visited: #36c;
+}
+
+.external-link-rcdb {
+	filter: var(--filter-invert);
+}
+
+/* --- Colours ------------------------------------------------------------
+   Citizen derives everything from two ramps, so without this the wiki turns
+   Citizen blue. Its tokens are light-dark() pairs, so one value covers Dark,
+   Automatic and Black.
+
+   The citizen-v4 class is on <html> for the whole of Citizen 4 and goes in
+   Citizen 5: drop it from every selector in this file before that upgrade. */
+:root.citizen-v4 {
+	/* The hue of the ramps: tints, and the faint green in greys and text */
+	--color-primary-oklch__h: 135.19;
+
+	/* The brand green, the same in every theme. Citizen reads fills and
+	   borders from its darker -700 stop, so each is pointed back here. */
+	--color-progressive: oklch( 68.11% 0.1827 135.19 );
+	--color-progressive--hover: oklch( 72.11% 0.1827 135.19 );
+	--color-progressive--active: oklch( 64.11% 0.1827 135.19 );
+	--color-progressive--focus: var( --color-progressive );
+	--background-color-progressive: var( --color-progressive );
+	--background-color-progressive--hover: var( --color-progressive--hover );
+	--background-color-progressive--active: var( --color-progressive--active );
+	--background-color-progressive--focus: var( --color-progressive );
+	--border-color-progressive: var( --color-progressive );
+	--border-color-progressive--hover: var( --color-progressive--hover );
+	--border-color-progressive--active: var( --color-progressive--active );
+
+	/* Selected rows and Codex menus. Dark's active step stops at 32%: our green
+	   ink holds 4.62:1 on it, and falls to 3.92:1 at 36%. DR-009 section 7a has
+	   the separate contrast problem in light mode. */
+	--background-color-progressive-subtle: light-dark( oklch( 96% 0.04 135.19 ), oklch( 24% 0.045 135.19 ) );
+	--background-color-progressive-subtle--hover: light-dark( oklch( 90% 0.04 135.19 ), oklch( 30% 0.045 135.19 ) );
+	--background-color-progressive-subtle--active: light-dark( oklch( 84% 0.04 135.19 ), oklch( 32% 0.045 135.19 ) );
+
+	/* The focus ring. The accent on white is 2.71:1, under the 3:1 a focus
+	   indicator needs; 52% gives 5.17:1. On a dark surface it is already 7.18:1.
+	   Only these three, which nothing but focus indicators reads. Do NOT darken
+	   --color-progressive instead: it is a FILL in eleven places, the header
+	   included, and darkening it turns the brand green muddy. */
+	--border-color-progressive--focus: light-dark( oklch( 52% 0.1827 135.19 ), var( --color-progressive ) );
+	--box-shadow-color-progressive--focus: light-dark( oklch( 52% 0.1827 135.19 ), var( --color-progressive ) );
+	--outline-color-progressive--focus: light-dark( oklch( 52% 0.1827 135.19 ), var( --color-progressive ) );
+
+	/* Citizen 4's own is 3.45:1 on our dark page. This one is 5.01:1. */
+	--color-placeholder: light-dark( var( --color-neutral-500 ), oklch( 60% 0.03 135.19 ) );
+}
+
+/* Untinted page and cards. Set on the ramp, not on --color-surface-*, because
+   Codex and extensions read the ramp directly. Black has a ramp of its own. */
+:root.citizen-v4:not( .skin-theme-clientpref-black ) {
+	--color-neutral-50: oklch( 98% 0 0 );
+	--color-neutral-100: oklch( 94% 0 0 );
+	--color-neutral-800: oklch( 22% 0 0 );
+	--color-neutral-900: oklch( 18% 0 0 );
+	--color-neutral-1000: oklch( 16% 0 0 );
+}
+
+a {
+    /* Make links blue */
+    --color-link: #36c;
+}
+
+.mw-logo-icon {
+	/* Temp fix to icon aspect ratio until it is fixed upstream */
+	height: auto;
+}
+
+.citizen-header {
+    /* Change header color */
+    background-color: var( --color-progressive ) !important;
+}
+
+/* Below 1120px Citizen frosts the header with a surface-coloured ::after,
+   which would cover the green */
+.citizen-header::after {
+	display: none;
+}
+
+.infobox__snippet::-webkit-details-marker, .template-navplate__header::-webkit-details-marker {
+  display: none;
+} 
+
+.citizen-header .cdx-button:hover {
+	background-color: var(--background-color-progressive--hover) !important;
+}
+
+/* Tweak header icon to work better with primary color header */
+.mw-header .cdx-button--icon-only svg,
+#pt-notifications-alert > a,
+#pt-notifications-notice > a,
+#pt-notifications-alert .citizen-ui-icon,
+.citizen-header__logo > a:hover > span,
+#pt-notifications-notice .citizen-ui-icon,
+#pt-notifications-alert .mw-echo-notifications-badge,
+#pt-notifications-notice .mw-echo-notifications-badge,
+.citizen-notifications-button .citizen-ui-icon {
+    /* Make icon always solid */
+    --opacity-icon-base: 1;
+    color: var( --color-surface-0 );
+}
+
+#footer-sitetitle {
+	content: url(https://images.coasterpedia.net/8/8c/Coasterpedia_with_circle.png);
+	height: 54px;
+	width: 152px;
+}
+
+.mw-collapsible-toggle {
+	color: white;
+}
+
+.infobox-video th {
+	color: white;
+}
+
+/* Merge navplates & infoboxes */
+.template-navplate ~ .template-navplate, 
+.infobox ~ .infobox {
+	border-top: 0 !important;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+	border-top-left-radius: 0 !important;
+	border-top-right-radius: 0 !important;
+}
+
+.template-navplate:has(~ .template-navplate),
+.infobox:has(~ .infobox) {
+	margin-bottom: 0 !important;
+	border-bottom-left-radius: 0 !important;
+	border-bottom-right-radius: 0 !important;
+}
+
+.infobox:not(:has(~ .infobox)) {
+	margin-bottom: var(--space-md) !important;
+}
+
+/* --- Menu and layout -----------------------------------------------------
+   Citizen's main menu pins itself beside the page from 1400px, and starts open
+   because MediaWiki:Citizen-preferences.json says so.
+
+   Its contents button only shows in the phone toolbar, and on desktop the
+   outline takes a column beside the article. We keep the button at every
+   width and give the article that column. Last checked against 4.0.0.
+   Without JavaScript nothing could open the list, so those readers keep
+   Citizen's column. */
+@media screen and ( min-width: 1120px ) {
+	:root.citizen-v4.client-js .citizen-page-aside-enabled {
+		--width-page: var( --width-layout );
+	}
+
+	:root.citizen-v4.client-js .citizen-page-aside-enabled .citizen-body-container {
+		grid-template-areas: 'content' 'footer';
+		grid-template-columns: minmax( 0, var( --width-layout ) );
+	}
+
+	/* No box of their own: the list opens in the browser's top layer */
+	:root.citizen-v4.client-js .citizen-page-aside,
+	:root.citizen-v4.client-js .citizen-page-aside__sticky,
+	:root.citizen-v4.client-js .citizen-toc {
+		display: contents;
+	}
+
+	/* Last modified has no column to sit in, and the button is the heading */
+	:root.citizen-v4.client-js .citizen-page-aside .citizen-panel:not( .citizen-toc ),
+	:root.citizen-v4.client-js .citizen-toc > .citizen-panel__heading {
+		display: none;
+	}
+
+	/* The toolbar, with only the contents button in it */
+	:root.citizen-v4 .citizen-dock__toolbar {
+		display: flex;
+	}
+
+	:root.citizen-v4 .citizen-dock__end,
+	:root.citizen-v4 .citizen-back-to-top {
+		display: none;
+	}
+
+	:root.citizen-v4 .citizen-dock__start {
+		display: flex;
+		flex: 1 1 0;
+		justify-content: flex-end;
+	}
+
+	:root.citizen-v4 .citizen-dock__toc {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-width: var( --height-dock );
+		/* Mobile caps this by viewport; here a measure is enough */
+		max-width: 40ch;
+		height: var( --height-dock );
+		padding: 0;
+		overflow: hidden;
+		font: inherit;
+		color: var( --color-base );
+		cursor: pointer;
+		background-color: var( --color-surface-1 );
+		border: var( --border-base );
+		border-radius: var( --border-radius-medium );
+		box-shadow: var( --box-shadow-large );
+	}
+
+	:root.citizen-v4 .citizen-dock__toc:hover {
+		background: linear-gradient( var( --background-color-button-quiet--hover ), var( --background-color-button-quiet--hover ) ) var( --color-surface-1 );
+	}
+
+	:root.citizen-v4 .citizen-dock__toc:active,
+	:root.citizen-v4 .citizen-dock__toc.cdx-button--is-active {
+		background: linear-gradient( var( --background-color-button-quiet--active ), var( --background-color-button-quiet--active ) ) var( --color-surface-1 );
+	}
+
+	:root.citizen-v4 .citizen-dock__toc.citizen-toc--tracking {
+		padding-inline: var( --space-sm );
+	}
+
+	:root.citizen-v4 .citizen-dock__toc.citizen-toc--tracking > .citizen-ui-icon {
+		display: none;
+	}
+
+	/* The current section's name on the button. Citizen styles this below
+	   1120px only. */
+	.citizen-toc-current {
+		display: none;
+	}
+
+	.citizen-toc--tracking .citizen-toc-current {
+		display: flex;
+		gap: var( --space-xs );
+		align-items: center;
+		min-width: 0;
+	}
+
+	.citizen-toc--tracking .citizen-toc-current > .citizen-ui-icon {
+		flex: 0 0 auto;
+	}
+
+	.citizen-toc-current__track {
+		position: relative;
+		flex: 0 1 auto;
+		min-width: 0;
+		height: 1lh;
+		overflow: hidden;
+		font-size: var( --font-size-small );
+		font-weight: var( --font-weight-semi-bold );
+		line-height: 1lh;
+		color: var( --color-emphasized );
+		text-align: start;
+		white-space: nowrap;
+	}
+
+	.citizen-toc-current__line {
+		display: block;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.citizen-toc-current__line.is-leaving {
+		position: absolute;
+		inset: 0;
+	}
+
+	.citizen-toc-current__line.is-entering-below {
+		animation: citizen-toc-line-in-below var( --transition-duration-medium ) var( --transition-timing-function-ease-out );
+	}
+
+	.citizen-toc-current__line.is-entering-above {
+		animation: citizen-toc-line-in-above var( --transition-duration-medium ) var( --transition-timing-function-ease-out );
+	}
+
+	.citizen-toc-current__line.is-leaving-above {
+		animation: citizen-toc-line-out-above var( --transition-duration-medium ) var( --transition-timing-function-ease-out ) forwards;
+	}
+
+	.citizen-toc-current__line.is-leaving-below {
+		animation: citizen-toc-line-out-below var( --transition-duration-medium ) var( --transition-timing-function-ease-out ) forwards;
+	}
+
+	/* The list. Citizen places it by the button that opened it; this only turns
+	   it into a card again, opening upwards. */
+	:root.citizen-v4.client-js .citizen-toc .citizen-toc-card {
+		position-area: top span-left;
+		align-self: end;
+		width: max-content;
+		max-height: calc( var( --header-card-maxheight ) - 8rem );
+		--citizen-clip-closed: var( --citizen-clip-expand-up );
+		--citizen-translate-closed: var( --citizen-translate-expand-up );
+	}
+
+	:root.citizen-v4.client-js .citizen-toc .citizen-toc-card:not( :popover-open ) {
+		display: none;
+	}
+
+	:root.citizen-v4.client-js .citizen-toc .citizen-toc-card:popover-open,
+	:root.citizen-v4.client-js .citizen-toc .citizen-toc-card .citizen-menu__card-content {
+		display: block;
+	}
+
+	:root.citizen-v4.client-js .citizen-toc .citizen-toc-card .citizen-menu__card-content {
+		padding: var( --space-xs );
+	}
+
+	/* The gaps in the outline's rail are painted in the ground behind them */
+	:root.citizen-v4.client-js .citizen-toc .citizen-toc-level-1:has( > .citizen-toc-toggle )::before {
+		background-color: var( --color-surface-1 );
+	}
+}
+
+/* Header buttons on the green. Only the buttons: the cards they open are inside
+   the same boxes, on the page's own ground. */
+:root.citizen-v4 .citizen-header__item > .cdx-button .citizen-ui-icon {
+	--opacity-icon-base: 1;
+	color: var( --color-surface-0 );
+}
+
+/* The line that sets off the logo: under it, or beside it on a phone. Citizen's
+   border grey is for the page's ground and is near-black on the green. */
+:root.citizen-v4 .citizen-header__logo {
+	border-color: color-mix( in oklab, var( --color-progressive ), var( --color-emphasized ) 15% );
+}
+
+/* Citizen's grey for a pressed button hides a white icon. This moves away from
+   the icon's colour in either theme. */
+:root.citizen-v4 .citizen-header__item > .cdx-button--is-active {
+	background-color: color-mix( in oklab, var( --color-progressive ), var( --color-emphasized ) 25% ) !important;
+}
+
+/* --- Main menu -----------------------------------------------------------
+   Its items are in MediaWiki:Citizen-main-menu.json. */
+
+/* The page you are on, and the group that holds it. Citizen writes the label
+   in the accent, which is 2.44:1 on its own tint in light mode, so the fill
+   and the weight mark it and the label stays in ink. */
+.citizen-main-menu .mw-list-item a[ aria-current='page' ],
+.citizen-main-menu .citizen-menu__branch--current > .citizen-menu__branch-label {
+	color: var( --color-emphasized );
+}
+
+.citizen-main-menu .citizen-menu__branch--current > .citizen-menu__branch-label:not( :hover, [ aria-expanded='true' ] ) {
+	background-color: var( --background-color-progressive-subtle );
+}
+
+/* Discord and Donate: the menu's last section, kept in view at its foot as two
+   buttons. A group opened in the menu's place hides it. */
+.client-js .citizen-main-menu:not( .citizen-main-menu--behind ) {
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+}
+
+.client-js #p-connect {
+	position: sticky;
+	bottom: 0;
+	margin: auto calc( var( --space-xs ) * -1 ) calc( var( --space-xs ) * -1 );
+	padding: var( --space-xs );
+	background-color: var( --color-surface-0 );
+	border-top: var( --border-base );
+}
+
+.client-js #p-connect .citizen-menu__content-list {
+	display: flex;
+	gap: var( --space-xs );
+}
+
+.client-js #p-connect .mw-list-item {
+	flex: 1;
+}
+
+.client-js #p-connect .mw-list-item a {
+	justify-content: center;
+	background-color: var( --color-surface-2 );
+}
+
+.client-js #p-connect .mw-list-item a:hover {
+	background-color: var( --color-surface-3 );
+}
+
+/* Discord's own colour, as on the main page. White on it is 4.6:1. */
+.client-js #p-connect #n-connect-discord a {
+	color: #fff;
+	background-color: #5865f2;
+}
+
+.client-js #p-connect #n-connect-discord a:hover {
+	background-color: #4752c4;
+}
+
+/* Template styles */
+.navbox-subheader {
+    background-color: var( --color-surface-3 );
+}
+
+.infobox-new {
+	border: 1px solid var( --border-color-base ) !important;
+}
+
+.infobox-new td {
+	border-bottom: 1px solid var( --border-color-base );
+}
+
+.table-unknown,
+.table-na,
+.infobox-new,
+.double-image {
+	background-color: var( --color-surface-2 ) !important;
+}
+
+.nav-card__foreground {
+	background: color-mix( in oklch, var( --color-progressive ) 80%, transparent );
+}
+
+.oo-ui-windowManager-modal > .oo-ui-dialog {
+	z-index:500;
+}
+
+@media screen and (max-width: 720px){
+.action-edit .mw-page-title-main,
+.action-edit .infobox-video__content {
+	display:none;
+}
+.citizen-header .oo-ui-popupWidget {
+	z-index:300; /* more than the header (200) but less than the windows in the VisualEditor (500) */
+}
+.ve-init-mw-desktopArticleTarget-toolbar > .oo-ui-toolbar-bar > .oo-ui-toolbar-tools:first-child {
+	display:inline;
+}
+}
+
+/* VisualEditor below 400px wide: an inspector (citation, link) is 400px, so
+   OOUI makes it full-size, height 100% of a popup that takes its height from
+   the inspector, and it collapses to its title bar. A floor breaks the loop;
+   the inspector's body scrolls inside it. */
+.ve-ui-desktopContext .oo-ui-windowManager-fullscreen > .oo-ui-window > .oo-ui-window-frame {
+	min-height: min( 24em, 60vh );
+}
+
+/* VE places its popups against the window edge, unaware of the bottom bar,
+   and can't lift them over it: .citizen-body is a z-index: 1 layer. So the
+   bar and the floating buttons step aside while VE is open. */
+@media screen and ( max-width: 1119.98px ) {
+	.ve-active .citizen-header,
+	.ve-active .citizen-page-actions,
+	.ve-active .citizen-dock,
+	.ve-active .citizen-toc {
+		display: none;
+	}
+
+	/* Citizen hides Format paragraph and Style text below 1120px, leaving no
+	   way to make a heading or bold text in VE on a phone. Bring them back and
+	   let the tools wrap, which puts insert and Ω beside Save on the second row. */
+	.ve-ui-toolbar-group-format,
+	.ve-ui-toolbar-group-style {
+		display: inline-block;
+	}
+
+	.ve-init-mw-desktopArticleTarget-toolbar > .oo-ui-toolbar-bar > .oo-ui-toolbar-tools:first-child {
+		white-space: normal;
+	}
+}
+
+.permissions-errors {
+	list-style: none;
+	margin: 0;
+}
+
+.permissions-errors li {
+	margin-bottom: 1em;
+}
+
+/*
+ * Footer icons
+ * We use custom footer icons so we need to fine tune it
+*/
+#footer-icons a {
+	border: 0;
+	padding: 0;
+	background: transparent;
+	opacity: var( --opacity-icon-base );
+	transition: var( --transition-hover );
+	transition-property: opacity;
+}
+
+#footer-icons a:hover {
+	opacity: var( --opacity-icon-base--hover );
+}
+
+#footer-icons a:active {
+	opacity: var( --opacity-icon-base--selected );
+}
+
+/* More space between icons */
+#footer-icons ul,
+#footer-icons li {
+	gap: var( --space-md );
+}
+
+#footer-icons img {
+	width: auto;
+	height: 32px;
+}
+
+/* The badges are white; darken them on a light theme */
+:root.skin-theme-clientpref-day #footer-icons a {
+	filter: invert( 1 ) hue-rotate( 180deg );
+}
+
+@media screen and ( prefers-color-scheme: light ) {
+	:root.skin-theme-clientpref-os #footer-icons a {
+		filter: invert( 1 ) hue-rotate( 180deg );
+	}
+}
+
+.citizen-footer {
+	padding-bottom: 0;
+	margin-bottom: 0;
+}
+
+/* Below 1120px the header bar and the page actions / TOC toolbar float over
+   the page foot. Citizen only clears the bar, and only with autohide off (the
+   default is on), so the footer icons sat under both. Clear the whole stack:
+   Citizen's toolbar offset, plus the toolbar, plus a gap. Padding, not margin,
+   so the footer's own ground runs under the bar. :root matches the specificity
+   of Citizen's autohide-off margin rule, which this replaces. */
+@media screen and ( max-width: 1119.98px ) {
+	:root .citizen-footer {
+		padding-bottom: calc( var( --header-size-block-end ) + max( env( safe-area-inset-bottom ), var( --space-xs ) ) + var( --toolbar-size ) + var( --border-width-base ) * 2 + var( --space-md ) );
+		margin-bottom: 0;
+	}
+}
+
+.citizen-main-menu .citizen-keyboard-hint-key {
+	display: none;
+}
+
+/* Hide secure login button on login */
+.mw-secure {
+	display: none !important;
+}
+
+.ve-ui-toolbar {
+	z-index: 50 !important;
+}

@@ -1,0 +1,13 @@
+<div class="cp-article-creator" data-kind="park" data-option="amusement">
+{{create header|amusement park}}
+<p style="text-align:center">'''What is the name of the theme park?'''</p>
+<inputbox>
+ type=create
+ break=no
+ preload=Template:CreateArticlePark
+ preloadparams[]=
+ useve=true
+ summary=Created with Article Creator
+</inputbox>
+</div>
+[[Category:Article Creation]]

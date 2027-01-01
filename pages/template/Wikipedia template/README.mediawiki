@@ -1,0 +1,4 @@
+{{Documentation}}
+This template is used to indicate a template is imported from [https://en.wikipedia.org English Wikipedia]. It should be placed at the top of the template documentation page.
+
+<includeonly>[[Category:Article management templates|{{PAGENAME}}]]</includeonly><noinclude></noinclude>

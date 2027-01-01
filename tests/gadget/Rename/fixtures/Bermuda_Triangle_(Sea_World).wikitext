@@ -1,0 +1,65 @@
+{{Infobox ride
+|units        = metric
+|image        = Bermuda triangle ride.jpg
+|name         = Lasseter's Lost Mine
+|name1From    = 1987
+|name1To      = 1993
+|name2        = Bermuda Triangle
+|name2From    = 1994
+|name2To      = 2010
+|park         = [[Sea World]]
+|location     = Surfers Paradise, Queensland
+|country      = Australia
+|state        = 
+|coord_lat    = -27.95680
+|coord_long   = 153.42546
+|caption      = The ride in 2008, alongside [[Sea Viper (Sea World)|Corkscrew]] in the background
+|status       = defunct
+|video        = 1NHVcVn28hw
+|opened       = 1987
+|closed       = 18 October 2010
+|replaced     = Bumper Boats
+|replacement  = [[Storm Coaster]]
+|cost         = A$10,000,000
+|min_height   = 
+|min_height_unaccompanied = 
+|max_height   = 
+|manufacturer = 
+|builder      = [[Sea World]]
+|designer     = Sanderson Group
+|product      = 
+|category1    = Shoot The Chute
+|dark_ride    = yes
+|dimension1   = 
+|dimension2   = 
+|capacity     = 13 research probes seating 16 guests each
+|riders/hour  = 1080
+|height       = 12
+|drop         = 12
+|speed        = 40
+|track_length = 500
+}}
+
+'''Bermuda Triangle''', formerly known as '''Lasseter's Lost Mine''', was a [[Shoot The Chute]]-[[Dark Ride]] hybrid formerly located at [[Sea World]] in Surfers Paradise, Queensland, Australia. It closed in 2010, and it's building was re used to make way for [[Storm Coaster]].
+
+== History ==
+In 1987, the Bumper Boats were removed to make way for Lasseter's Lost Mine, an innovative [[Boat Ride]] built in-house by the park. Costing A$3,000,000, the ride was themed to a collapsing mine. However, it would only last 6 years, closing down in 1993.
+
+In 1994, it would re-open as Bermuda Triangle. The new setpieces and animatronics would be provided by Showtronix and the Sanderson group<ref>{{Cite web |date=2005-12-11 |title=SANDERSON GROUP |url=https://web.archive.org/web/20051211091424/http://www.sandersongroup.com.au/asandframes.htm |access-date=2025-03-28 |website=web.archive.org}}</ref>. It also incorporated a new pre-show, a new theme about the Bermuda Triangle and Aliens, and an erupting volcano at the end of the ride. It was a success for the park and what was needed for Sea World to get crowds.<ref>{{Cite web |date=2010-11-22 |title=WebCite query result |url=https://archive.ph/20240525023520/https://www.webcitation.org/5uQA379ge?url=http://seaworld.com.au/en/Excursions/Project-Information/History-and-Development-of-Sea-World.aspx |access-date=2025-03-28 |website=archive.ph|url-status=dead}}{{Dead link}}</ref>
+
+By the end of its lifespan, though, the ride was getting too costly to maintain. The original revolving load platform was discontinued circa 2005.<ref>{{Citation |last=Sjaak van Horne |title=SW Aus Onride 2006 SvH 2013HD |date=2013-12-10 |url=https://www.youtube.com/watch?v=01lF2QVYdg0 |access-date=2025-03-28}}</ref> around 2008, the volcanoes' fire effects were deactivated, believed to be in part due to nearby construction of [[Jet Rescue]],<ref>{{Citation |last=Maloney's Coasters |title=The story of Australia's best ever ride... and its replacement... |date=2023-05-14 |url=https://www.youtube.com/watch?v=KfvHcrfzHQs&t=17s |access-date=2025-03-28}}</ref> although nothing has come up other than rumors to prove this.
+
+On 18 October 2010, the ride closed for routine maintenance. Sea World would then release the following statement:<ref>{{Cite web |date=2010-12-18 |title=Attractions Maintenance {{!}} Sea World |url=https://web.archive.org/web/20101218184159/http://seaworld.myfun.com.au/Attractions/Attractions-Maintenance.aspx |access-date=2025-03-28 |website=web.archive.org}}</ref>
+
+"Bermuda Triangle is presently closed while we continue to develop new and exciting attractions at Sea World."
+
+However, the ride never re-opened, and instead sat [[Standing but not operating]], with the interior of the show building and volcanoes being demolished in 2012 to be replaced by [[Storm Coaster]].<ref>{{Cite web |url=https://cogc.cloud.infor.com/ePathway/epthprod/Web/GeneralEnquiry/EnquiryLists.aspx?ModuleCode=LAP |access-date=2025-03-28 |website=cogc.cloud.infor.com|archive-url=http://web.archive.org/web/20260512004703/https://cogc.cloud.infor.com/ePathway/ePthProd/Web/GeneralEnquiry/EnquiryLists.aspx?ModuleCode=LAP|archive-date=2026-05-12|url-status=live}}</ref>
+
+== Similar rides ==
+[[Area 51 - Top Secret]], located at [[Movie Park Germany]], is a near replica of the former ride but operates with a different theme which it received in 2019.
+
+== References ==
+<references />
+{{Navplate park}}
+[[Category:Rides opened in 1987]]
+[[Category:Rides closed in 2010]]

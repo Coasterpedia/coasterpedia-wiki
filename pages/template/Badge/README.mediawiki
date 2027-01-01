@@ -1,0 +1,108 @@
+{{documentation|fromStarCitizen=true}}
+
+Renders an inline badge — a single icon-led fact, such as a measurement or a
+manufacturer. Square-cornered on purpose: full radius is reserved for controls
+that answer ''which'' or ''what state'' (see [[Module:Status]] for lifecycle),
+and 4px marks a thing. Wraps [[Module:Badge]]; see the module page for
+rendering details.
+
+== Usage ==
+
+The first positional argument is the badge text. <code>icon</code> adds a 16px
+image before it. <code>color</code>/<code>bg</code> write literal CSS onto the
+element and are the one way out of the design system — use them only for a
+colour the subject genuinely owns, such as a manufacturer's brand colour, and
+never to encode meaning.
+
+{| class="wikitable"
+|-
+! Wikitext
+! Result
+|-
+| <syntaxhighlight inline lang="wikitext">{{Badge|Text}}</syntaxhighlight>
+| {{Badge|Text}}
+|-
+| <syntaxhighlight inline lang="wikitext">{{Badge|30 km/h|icon=TI-Gauge.svg}}</syntaxhighlight>
+| {{Badge|30 km/h|icon=TI-Gauge.svg}}
+|-
+| <syntaxhighlight inline lang="wikitext">{{Badge|Intamin|bg=#c8102e|color=#fff}}</syntaxhighlight>
+| {{Badge|Intamin|bg=#c8102e|color=#fff}}
+|}
+
+== Parameters ==
+
+<templatedata>
+{
+    "description": "Renders an inline badge — a single icon-led fact, such as a measurement or a manufacturer. Wraps Module:Badge; see the module page for rendering details.",
+    "params": {
+        "1": {
+            "label": "Text",
+            "description": "Badge label. Wikitext is allowed.",
+            "type": "string",
+            "required": true,
+            "example": "New"
+        },
+        "icon": {
+            "label": "Icon",
+            "description": "File name (without the `File:` prefix) of an icon rendered before the text at 16px.",
+            "type": "wiki-file-name",
+            "required": false,
+            "example": "Sparkle.svg"
+        },
+        "mask": {
+            "label": "Mask icon",
+            "description": "Render the icon as a currentColor mask instead of a thumbnail, so it takes the badge's text colour.",
+            "type": "boolean",
+            "required": false
+        },
+        "link": {
+            "label": "Link",
+            "description": "Wrap the whole badge in a single link to this page, so all of it is clickable rather than just the text.",
+            "type": "wiki-page-name",
+            "required": false
+        },
+        "color": {
+            "label": "Text color",
+            "description": "Literal CSS colour for the badge text. For a colour the subject owns; never for one that encodes meaning.",
+            "type": "string",
+            "required": false,
+            "example": "#fff"
+        },
+        "bg": {
+            "label": "Background color",
+            "description": "Literal CSS background colour. Same rule as `color`. Alias: `backgroundColor`.",
+            "type": "string",
+            "required": false,
+            "example": "#c8102e"
+        },
+        "class": {
+            "label": "CSS class",
+            "description": "Extra class appended to the badge root.",
+            "type": "string",
+            "required": false,
+            "example": "my-badge"
+        }
+    },
+    "paramOrder": ["1", "icon", "mask", "link", "color", "bg", "class"],
+    "format": "inline"
+}
+</templatedata>
+
+== Behavior ==
+
+* Appearance comes from <code>.t-badge</code> in
+  [[MediaWiki:Gadget-cp-primitives.css]], which loads on every page. The
+  template ships no stylesheet.
+* There are no <code>variant</code> presets. <code>error</code>,
+  <code>success</code> and <code>warning</code> were removed: a tint like that
+  describes the ''document'' rather than its subject, and that job belongs to
+  [[Template:Mbox]] and the infobox indicators. A <code>variant=</code> passed
+  anyway is ignored rather than producing a broken class.
+* The icon image is rendered with <code>class=metadata|link=</code> so it is
+  excluded from MultimediaViewer and is not clickable — the badge reads as
+  inert unless <code>link</code> is set.
+
+== See also ==
+
+* [[Module:Badge]] — implementation.
+* [[Module:Status]] — lifecycle state, which is a pill and not a badge.

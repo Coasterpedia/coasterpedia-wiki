@@ -1,0 +1,90 @@
+{
+	"category": "Articles needing work",
+	"reviewing": "Being reviewed",
+	"reasons": [
+		{
+			"key": "citation",
+			"label": "Citation formatting"
+		},
+		{
+			"key": "parameter",
+			"label": "Parameter issue"
+		},
+		{
+			"key": "type",
+			"label": "Type or product mismatch"
+		},
+		{
+			"key": "source",
+			"label": "No source or poor-quality source"
+		},
+		{
+			"key": "unconfirmed",
+			"label": "Unconfirmed or speculative"
+		},
+		{
+			"key": "wikitext",
+			"label": "Wikitext or table formatting"
+		},
+		{
+			"key": "other",
+			"label": "Other"
+		}
+	],
+	"revertOnly": [
+		{
+			"key": "test",
+			"label": "Test edit"
+		},
+		{
+			"key": "vandalism",
+			"label": "Vandalism",
+			"silent": true
+		}
+	],
+	"deleteArticle": [
+		{
+			"key": "duplicate",
+			"label": "Duplicate of an existing article"
+		},
+		{
+			"key": "little",
+			"label": "Too little to keep, and no sources"
+		},
+		{
+			"key": "scope",
+			"label": "Outside what Coasterpedia covers"
+		},
+		{
+			"key": "early",
+			"label": "Too early: nothing confirmed yet"
+		},
+		{
+			"key": "vandalism",
+			"label": "Test or vandalism",
+			"silent": true
+		}
+	],
+	"deleteFile": [
+		{
+			"key": "wrongride",
+			"label": "Wrong ride"
+		},
+		{
+			"key": "blurry",
+			"label": "Blurry or low resolution"
+		},
+		{
+			"key": "watermark",
+			"label": "Watermark"
+		},
+		{
+			"key": "copyright",
+			"label": "Possible copyright"
+		},
+		{
+			"key": "edited",
+			"label": "Heavily edited"
+		}
+	]
+}

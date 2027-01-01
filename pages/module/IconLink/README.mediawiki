@@ -1,0 +1,72 @@
+{{documentation|fromStarCitizen=true}}
+
+Renders an inline '''icon link''': a small icon followed by a text label, where both the icon and the label link to the same wiki page. Suited to compact, scannable references — a ship with a thumbnail, a manufacturer with its logo, a location with a map pin — anywhere a plain wikilink reads better with a leading glyph.
+
+For an icon paired with plain, non-linking text, use [[Module:IconText]] instead.
+
+== Usage ==
+
+From wikitext, via the [[Template:IconLink]] wrapper:
+
+<syntaxhighlight lang="wikitext">
+{{IconLink|Aurora MR|icon=CdxIconArticle.svg}}
+</syntaxhighlight>
+
+Or call the module directly with <code><nowiki>#invoke</nowiki></code>:
+
+<syntaxhighlight lang="wikitext">
+{{#invoke:IconLink|main|link=Aurora MR|icon=CdxIconArticle.svg|text=Aurora}}
+</syntaxhighlight>
+
+From another Lua module via the <code><nowiki>_main</nowiki></code> entry point:
+
+<syntaxhighlight lang="lua">
+local iconLink = require( 'Module:IconLink' )
+
+local html = iconLink._main( {
+    icon = 'CdxIconArticle.svg',
+    link = 'Aurora MR',
+    text = 'Aurora',
+} )
+</syntaxhighlight>
+
+<code><nowiki>_main</nowiki></code> returns a string: a <code><nowiki><templatestyles></nowiki></code> tag for <code><nowiki>Module:IconLink/styles.css</nowiki></code> followed by the markup. It raises an error if <code><nowiki>icon</nowiki></code> is missing, or if no <code><nowiki>link</nowiki></code> (positional or named) is provided.
+
+== Data Reference ==
+
+{| class="wikitable"
+|-
+! Field !! Type !! Required !! Default !! Description
+|-
+| <code><nowiki>icon</nowiki></code> || <code><nowiki>string</nowiki></code> || Yes || || File name of the icon (without the <code><nowiki>File:</nowiki></code> prefix). Rendered with <code><nowiki>class=metadata</nowiki></code> and linked to the target page.
+|-
+| <code><nowiki>link</nowiki></code> || <code><nowiki>string</nowiki></code> || Yes || || Target wiki page. Also accepted as the first positional argument (<code><nowiki>args[1]</nowiki></code>); the named <code><nowiki>link</nowiki></code> wins if both are given.
+|-
+| <code><nowiki>text</nowiki></code> || <code><nowiki>string</nowiki></code> || No || (the link) || Visible label. Defaults to the link target.
+|-
+| <code><nowiki>size</nowiki></code> || <code><nowiki>string</nowiki></code> || No || <code><nowiki>20px</nowiki></code> || Icon size, as a MediaWiki image size (e.g. <code><nowiki>16px</nowiki></code>).
+|-
+| <code><nowiki>mask</nowiki></code> || <code><nowiki>boolean</nowiki></code> || No || <code><nowiki>false</nowiki></code> || Render the icon as a recolorable CSS mask (filled with <code><nowiki>background-color: currentColor</nowiki></code>) instead of an <code><nowiki><img></nowiki></code>, so it matches the linked text color. The masked icon stays linked to the target page. Best with a single-color icon.
+|-
+| <code><nowiki>class</nowiki></code> || <code><nowiki>string</nowiki></code> || No || || Extra CSS class appended to the root <code><nowiki><span></nowiki></code>.
+|}
+
+== Examples ==
+
+=== Icon link with default label ===
+
+<syntaxhighlight lang="wikitext">
+{{#invoke:IconLink|main|link=Aurora MR|icon=CdxIconArticle.svg}}
+</syntaxhighlight>
+
+=== Custom label and icon size ===
+
+<syntaxhighlight lang="wikitext">
+{{#invoke:IconLink|main|link=Stanton system|text=Stanton|icon=CdxIconMapPin.svg|size=16px}}
+</syntaxhighlight>
+
+=== Recolorable mask icon ===
+
+<syntaxhighlight lang="wikitext">
+{{#invoke:IconLink|main|link=Aurora MR|icon=CdxIconArticle.svg|mask=yes}}
+</syntaxhighlight>

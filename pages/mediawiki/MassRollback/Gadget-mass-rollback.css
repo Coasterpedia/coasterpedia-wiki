@@ -1,0 +1,62 @@
+/**
+ * mass-rollback.css — MediaWiki:Gadget-mass-rollback.css
+ *
+ * Gadget CSS, not TemplateStyles, so there is no .mw-parser-output prefix and
+ * nothing is sanitised — which is what lets this reach Special:Contributions'
+ * own markup at all.
+ *
+ * Citizen's tokens throughout; nothing here is a literal. The button takes
+ * --border-radius-base (4px) because a button is an object, not a state, and
+ * --font-size-medium (1rem) because it is operated rather than read past. The
+ * row annotations inherit their row's size so a result never disagrees with the
+ * line it is attached to.
+ *
+ * No prefers-reduced-motion block: Citizen already zeroes every transition under
+ * both the media query and .citizen-feature-performance-mode-clientpref-1 with
+ * !important, and a rule here could only loosen that.
+ */
+
+.cp-massrollback {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-xs );
+	margin-block: var( --space-sm );
+}
+
+.cp-massrollback__button {
+	padding: var( --space-xs ) var( --space-sm );
+	font-family: inherit;
+	font-size: var( --font-size-medium );
+	color: var( --color-emphasized );
+	cursor: pointer;
+	background-color: var( --background-color-interactive-subtle );
+	border: var( --border-base );
+	border-radius: var( --border-radius-base );
+	transition: background-color var( --transition-hover );
+}
+
+.cp-massrollback__button:hover:not( [ disabled ] ) {
+	background-color: var( --background-color-interactive );
+}
+
+/* Progress is in the label, so the disabled state only has to stop reading as
+   pressable. */
+.cp-massrollback__button[ disabled ] {
+	color: var( --color-subtle );
+	cursor: progress;
+}
+
+.cp-massrollback__note {
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+.cp-massrollback__result {
+	margin-inline-start: var( --space-xs );
+	color: var( --color-subtle );
+}
+
+.cp-massrollback__result--error {
+	color: var( --color-destructive );
+}

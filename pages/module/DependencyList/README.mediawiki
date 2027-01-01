@@ -1,0 +1,3 @@
+{{Documentation|fromStarCitizen=true}}
+
+'''Module:DependencyList''' generates a list of dependency used by template and module documentation.

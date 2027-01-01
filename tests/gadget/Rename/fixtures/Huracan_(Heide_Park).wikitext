@@ -1,0 +1,35 @@
+{{Infobox ride
+|video        = EWQ1vweMaTk <!--Youtube video code-->
+|image        = Huracan (Heide Park) 2014 02.jpg
+|name         = Huracan
+|park         = [[Heide Park Resort]]
+|location     = Soltau, Lower Saxony 
+|country      = Germany
+|state        = 
+|status       = defunct
+|opened       = 1983
+|closed       = 2018
+|replaced     = 
+|replacement  = 
+|cost         = 
+|units        = metric
+|manufacturer = [[Heinz Fähtz]]
+|builder      = 
+|designer     = 
+|product      = [[Round-Up (Heinz Fähtz product)|Round-Up]]
+|dimension1   = 
+|dimension2   = 
+|capacity     = 36 per cycle
+|riders/hour  = 
+|height       = 11
+|category1    = Round-Up
+}}
+[[File:Huracan (Heide Park) 2014 01.jpg|thumb|left]]
+'''Huracan''' was a [[Round-Up]] built by German manufacturer [[Heinz Fähtz]] that was previously located at [[Heide Park Resort]] in Soltau, Lower Saxony, Germany.
+
+{{Navplate park}}
+[[Category:Round-Up (Heinz Fähtz product)]]
+[[Category:Round-Up]]
+[[Category:Rides manufactured by Heinz Fähtz]]
+[[Category:Rides opened in 1983]]
+[[Category:Rides closed in 2018]]

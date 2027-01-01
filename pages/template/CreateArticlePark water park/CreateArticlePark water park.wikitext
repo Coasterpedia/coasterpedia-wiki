@@ -1,0 +1,44 @@
+<includeonly>{{Infobox amusement park
+|logo            =
+|image           =
+|name1           = $1
+|location        =
+|state           =
+|country         =
+|coord_lat       =
+|coord_long      =
+|status          =
+|opened          =
+|owner1          =
+|operator1       =
+|area            =
+|operatingseason =
+|website         =
+}}
+Start writing your article here. Select the infobox to start adding information!
+
+==Operating water slides==
+{| class="wikitable sortable"
+!Name
+!Manufacturer
+!Class
+!Type
+!Opened
+|-
+|}
+
+==Former water slides==
+{| class="wikitable sortable"
+!Name
+!Manufacturer
+!Class
+!Type
+!Opened
+!Closed
+!Fate
+|-
+|}
+
+==References==
+<references />
+{{Park footer}}</includeonly><noinclude>{{/doc}}[[Category:Article creation templates]]</noinclude>

@@ -1,0 +1,13 @@
+.nav-card__background:after {
+	background: none;
+}
+
+.nav-card__foreground {
+	top: auto;
+	padding: var(--space-sm);
+	text-align: center;
+}
+
+.nav-card {
+	padding: 4em;	
+}

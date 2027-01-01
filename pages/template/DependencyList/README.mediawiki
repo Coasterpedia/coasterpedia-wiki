@@ -1,0 +1,17 @@
+{{Documentation|fromStarCitizen=true}}
+This template is meant to be used on module documentations.
+
+{{T|DependencyList|<Module name>|category=<true/false>|compact=<true/false>}}
+
+All parameters are optional. If <code>Module name</code> is omitted the page name will be used instead; <code>/doc</code> is automatically removed. 
+
+If <code>category</code> is <code>false</code> then no categories will be added to the page, the default value is <code>true</code>.
+
+If <code>compact</code> is <code>true</code> links will be separated by commas instead of every link on a new line.
+
+==Examples==
+{{T|DependencyList|Module:For}}
+{{DependencyList|Module:For|category=false}}
+
+{{T|DependencyList|Module:Infobox|compact=true}}
+{{DependencyList|Module:Infobox|compact=true|category=false}}

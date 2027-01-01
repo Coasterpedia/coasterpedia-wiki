@@ -1,0 +1,142 @@
+/* Module:PhotoGrid/styles.css
+ *
+ * A grid of photo-led cards. The layout is the product grid's, tuned on the
+ * manufacturer pages, and two things about it are load-bearing:
+ *
+ * - Cards are inline boxes with percentage widths, not a CSS grid. Inline
+ *   content wraps around a float a line at a time, so beside an infobox the
+ *   cards run three across and below it five. A grid container is its own
+ *   formatting context: it would sit beside the infobox as one narrow box and
+ *   stay three across all the way down.
+ * - The body reserves three lines, so every card in a grid is one height
+ *   whether or not its meta or foot is present. Nothing may add a line to one
+ *   card and not its neighbours -- which is why status is a corner label. */
+
+.cp-pgrid {
+	display: block;
+	margin-block: var( --space-sm );
+	/* Takes back the right margin of the last card on each line. */
+	margin-right: calc( -1 * var( --space-sm ) );
+}
+
+.cp-pgrid__card {
+	display: inline-flex;
+	flex-direction: column;
+	vertical-align: top;
+	width: calc( 50% - var( --space-sm ) );
+	margin: 0 var( --space-sm ) var( --space-sm ) 0;
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+	overflow: clip;
+	background-color: var( --color-surface-1 );
+}
+
+@media screen and ( min-width: 600px ) {
+	.cp-pgrid__card {
+		width: calc( 33.333% - var( --space-sm ) );
+	}
+}
+
+@media screen and ( min-width: 1000px ) {
+	.cp-pgrid__card {
+		width: calc( 25% - var( --space-sm ) );
+	}
+}
+
+@media screen and ( min-width: 1400px ) {
+	.cp-pgrid__card {
+		width: calc( 20% - var( --space-sm ) );
+	}
+}
+
+/* A subject whose story has ended. Opacity, not a colour: the lifecycle hues
+   are an outline on a status pill and must not be restated as a card tint. */
+.cp-pgrid__card--muted .cp-pgrid__photo img {
+	opacity: 0.6;
+}
+
+/* The box holds its space whether or not there is a photo, so a row of cards
+   is one height. */
+.cp-pgrid__photo {
+	position: relative;
+	aspect-ratio: 3 / 2;
+	overflow: hidden;
+	background-color: var( --color-surface-2 );
+	--t-photo-placeholder-size: 20%;
+}
+
+.cp-pgrid__photo img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+/* Neutral on purpose: a t-status outline over a photograph cannot be read, and
+   the word carries the state. Round, because it answers "what state". */
+.cp-pgrid__status {
+	position: absolute;
+	top: var( --space-xs );
+	right: var( --space-xs );
+	padding: 1px var( --space-xs );
+	border-radius: var( --border-radius-pill );
+	border: 1px solid var( --border-color-base );
+	background-color: var( --color-surface-3 );
+	color: var( --color-subtle );
+	font-size: var( --font-size-x-small );
+	font-weight: var( --font-weight-normal );
+	line-height: 1.375;
+	white-space: nowrap;
+}
+
+.cp-pgrid__body {
+	margin-top: auto;
+	min-height: calc( 3 * var( --line-height-small ) + 2 * var( --space-sm ) + 4px );
+	padding: var( --space-sm );
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.cp-pgrid__title {
+	font-weight: var( --font-weight-semi-bold );
+	color: var( --color-emphasized );
+	line-height: var( --line-height-small );
+}
+
+@media screen and ( min-width: 600px ) {
+	.cp-pgrid__title {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
+
+/* The park band's headline figure. Every card in that band has one, so the
+   band stays one height; it is simply taller than a product card. */
+.cp-pgrid__lead {
+	color: var( --color-emphasized );
+	font-size: 1.5rem;
+	font-weight: 600;
+	line-height: 1.15;
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-pgrid__meta {
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+	line-height: var( --line-height-small );
+}
+
+.cp-pgrid__foot {
+	font-size: var( --font-size-small );
+	line-height: var( --line-height-small );
+}
+
+/* Plain text where a link would lead nowhere -- "No installations listed". */
+.cp-pgrid__quiet {
+	color: var( --color-subtle );
+}

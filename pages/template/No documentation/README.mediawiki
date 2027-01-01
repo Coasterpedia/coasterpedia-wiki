@@ -1,0 +1,4 @@
+{{Documentation}}
+Place {{T|No documentation}} at the top of the documentation page.
+
+This template should be used when there is no documentation for a Module. The template will attempt to auto detect and link the <code>require()</code>/<code>mw.loadData()</code> depedency list. If you want to supress the auto generated dependency list, use {{t|No documentation|DependencyList=no}}

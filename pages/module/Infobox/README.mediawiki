@@ -1,0 +1,337 @@
+{{Documentation}}
+
+This module is used by [[Coasterpedia:Lua|Lua]] modules to build infobox.
+
+== Components ==
+{{#invoke:Infobox/example|makeComponentsExample}}
+
+=== Image ===
+<syntaxhighlight lang="lua">
+infobox:renderImage( 'Pico at New Babbage 1 1.jpg' )
+</syntaxhighlight>
+
+=== Indicator ===
+{| class="wikitable"
+! Parameter !! Description !! Type !! Status
+|-
+| <code>data</code> || Data of the indicator || string || '''required'''
+|-
+| <code>desc</code> || Description of the indicator || string || optional
+|-
+| <code>class</code> || HTML classes to be added to the indicator || string || optional
+|}
+
+<syntaxhighlight lang="lua">
+infobox:renderIndicator( {
+	data = 'Indicator'
+} )
+</syntaxhighlight>
+
+=== Header ===
+{| class="wikitable"
+! Parameter !! Description !! Type !! Status
+|-
+| <code>title</code> || Title of the infobox || string || '''required'''
+|-
+| <code>subtitle</code> || Subtitle of the infobox || string || optional
+|-
+| <code>badge</code> || Image or flag displayed beside the title (vertical mode only) || string || optional
+|-
+| <code>status</code> || Status pill text displayed below the subtitle || string || optional
+|-
+| <code>statusColor</code> || Colour of the status pill: <code>green</code>, <code>red</code>, <code>yellow</code>, or <code>grey</code> (default). Applies the <code>infobox__status--*</code> CSS class. || string || optional
+|-
+| <code>image</code> || Filename of the cover image shown at the left of the header. Horizontal mode only. || string || optional
+|}
+
+<syntaxhighlight lang="lua">
+-- Vertical mode
+infobox:renderHeader( {
+	title = 'Title',
+	subtitle = 'Subtitle'
+} )
+
+-- Vertical mode with status pill
+infobox:renderHeader( {
+	title       = 'Title',
+	subtitle    = 'Subtitle',
+	status      = 'Operating',
+	statusColor = 'green',
+} )
+
+-- Horizontal mode
+infobox:renderHeader( {
+	title       = 'Title',
+	subtitle    = 'Subtitle',
+	status      = 'In production',
+	statusColor = 'green',
+	image       = 'Example.jpg',
+} )
+</syntaxhighlight>
+
+=== Column ===
+Wraps content into a flex column for use in horizontal infoboxes. Two or more columns passed to <code>renderInfobox</code> produce a side-by-side layout.
+
+Columns can be nested: a column whose content includes other columns lays those sub-columns out horizontally, while non-column children (such as a header) always span the full column width. This allows a header row to sit above a pair of data sub-columns without any additional wrapper element.
+
+This method does '''not''' insert into the infobox's internal entries list — the return value must be passed explicitly to <code>renderInfobox</code> or to another <code>renderColumn</code>.
+
+While primarily intended for horizontal infoboxes, <code>renderColumn</code> can also be used in vertical infoboxes to produce a multi-column section layout.
+
+{| class="wikitable"
+! Parameter !! Description !! Type !! Status
+|-
+| <code>content</code> || Content of the column || string or table of strings || '''required'''
+|-
+| <code>class</code> || Extra CSS class to add to the column element || string || optional
+|-
+| <code>narrow</code> || If <code>true</code>, applies a fixed width suitable for a map panel || boolean || optional
+|}
+
+<syntaxhighlight lang="lua">
+box:renderColumn( {
+	content = { section1, section2 }
+} )
+
+-- Narrow column (map panel)
+box:renderColumn( {
+	narrow  = true,
+	content = box:renderMap( { content = mapHTML } ),
+} )
+</syntaxhighlight>
+
+=== Message ===
+This is a shortcut way to create a message wrapped in a section.
+
+{| class="wikitable"
+! Parameter !! Description !! Type !! Status
+|-
+| <code>title</code> || Title of the message || string || '''required'''
+|-
+| <code>desc</code> || Description of the message || string || optional
+|}
+
+<syntaxhighlight lang="lua">
+infobox:renderMessage( {
+	title = 'Message title',
+	desc = 'Message description'
+} )
+</syntaxhighlight>
+
+=== Item ===
+{| class="wikitable"
+! Parameter !! Description !! Type !! Status
+|-
+| <code>data</code> || Data of the item || string || '''required'''
+|-
+| <code>label</code> || Label of the item || string || optional
+|-
+| <code>desc</code> || Description of the item || string || optional
+|-
+| <code>row</code> || Whether to display the item in a row || boolean || optional
+|-
+| <code>spacebetween</code> || Whether to put space between elements in the item || boolean || optional
+|-
+| <code>colspan</code> || Number of columns that the item spans || int || optional
+|}
+
+<syntaxhighlight lang="lua">
+infobox:renderItem( {
+	label = 'Item label',
+	data = 'Item data'
+} )
+</syntaxhighlight>
+
+=== Section ===
+This is used to wrap items into a section.
+
+{| class="wikitable"
+! Parameter !! Description !! Type !! Status
+|-
+| <code>content</code> || Content of the section || string || '''required'''
+|-
+| <code>title</code> || Title of the section || string || optional
+|-
+| <code>subtitle</code> || Subtitle of the section || string || optional
+|-
+| <code>col</code> || Number of columns in the section || int || optional
+|-
+| <code>class</code> || HTML classes to be added to the section || string || optional
+|}
+
+When composing a horizontal infobox, pass <code>true</code> as the second argument to prevent the section from being added to the internal entries list.
+
+<syntaxhighlight lang="lua">
+-- Vertical mode
+infobox:renderSection( {
+	title = 'Section title',
+	content = table.concat( sectionTable ),
+	col = 3
+} )
+
+-- Horizontal mode (noInsert = true)
+local section = infobox:renderSection( {
+	title = 'Section title',
+	content = table.concat( sectionTable ),
+	col = 3
+}, true )
+</syntaxhighlight>
+
+== Layout ==
+=== Row ===
+{{#invoke:Infobox/example|makeRowSection}}
+<syntaxhighlight lang="lua">
+-- Create items
+sectionTable = {
+	infobox:renderItem( {
+		label = 'Bacon',
+		data = 'Good',
+		row = true,
+		spacebetween = true
+	} ),
+	infobox:renderItem( {
+		label = 'Pancetta',
+		data = 'Great',
+		row = true,
+		spacebetween = true
+	} ),
+	infobox:renderItem( {
+		label = 'Prosciutto',
+		data = 'Wonderful',
+		row = true,
+		spacebetween = true
+	} )
+}
+
+-- Create section with items
+infobox:renderSection( {
+	title = 'Row layout',
+	subtitle = 'This is an example of the row layout.',
+	content = table.concat( sectionTable )
+} )
+</syntaxhighlight>
+
+=== List ===
+{{#invoke:Infobox/example|makeListSection}}
+<syntaxhighlight lang="lua">
+-- Create items
+sectionTable = {
+	infobox:renderItem( {
+		data = 'Bacon is good',
+		desc = 'Bacon ipsum dolor amet burgdoggen boudin spare ribs pork pork chop drumstick beef. Jowl turkey pork, kevin shankle shank shoulder. ',
+	} ),
+	infobox:renderItem( {
+		data = 'Pancetta is great',
+		desc = 'Kevin pig fatback, alcatra pancetta sirloin venison tri-tip shankle kielbasa meatloaf spare ribs beef. Corned beef salami kielbasa tenderloin swine spare ribs andouille.',
+	} ),
+	infobox:renderItem( {
+		data = 'Prosciutto is wonderful',
+		desc = 'Venison chicken meatloaf, ground round swine short ribs shankle short loin tenderloin jerky capicola. Prosciutto venison sirloin beef brisket pancetta.',
+	} )
+}
+
+-- Create section with items
+infobox:renderSection( {
+	title = 'List layout',
+	subtitle = 'This is an example of the list layout.',
+	content = table.concat( sectionTable )
+} )
+</syntaxhighlight>
+
+=== Grid ===
+{{#invoke:Infobox/example|makeGridSection}}
+<syntaxhighlight lang="lua">
+-- Create items
+sectionTable = {
+	infobox:renderItem( {
+		label = 'Bacon',
+		data = 'Good'
+	} ),
+	infobox:renderItem( {
+		label = 'Pancetta',
+		data = 'Great'
+	} ),
+	infobox:renderItem( {
+		label = 'Prosciutto',
+		data = 'Wonderful'
+	} ),
+	infobox:renderItem( {
+		label = 'Capicola',
+		data = 'Delightful'
+	} )
+}
+
+-- Create section with items
+infobox:renderSection( {
+	title = '2 col grid layout',
+	subtitle = 'This is an example of the two column grid layout.',
+	content = table.concat( sectionTable ),
+	col = 2
+} )
+
+infobox:renderSection( {
+	title = '3 col grid layout',
+	subtitle = 'This is an example of the three column grid layout.',
+	content = table.concat( sectionTable ),
+	col = 3
+} )
+
+infobox:renderSection( {
+	title = '4 col grid layout',
+	subtitle = 'This is an example of the four column grid layout.',
+	content = table.concat( sectionTable ),
+	col = 4
+} )
+</syntaxhighlight>
+
+== Horizontal layout ==
+A horizontal infobox lays its content in columns side by side rather than stacking vertically. It is used for wide summary boxes such as manufacturer product pages.
+
+Pass <code>horizontal = true</code> to <code>Infobox.new</code> to enable the layout. Content is then composed explicitly using <code>renderColumn</code> and passed as a string to <code>renderInfobox</code>, rather than relying on the internal entries list that vertical infoboxes use.
+
+{{#invoke:Infobox/example|makeHorizontalExample}}
+
+The typical structure is an outer content column containing a full-width header and one or more inner data columns, placed beside a narrow map column:
+
+<syntaxhighlight lang="lua">
+local box = require( 'Module:Infobox' ):new( { horizontal = true } )
+
+-- Build sections with noInsert = true so they are not added to the
+-- internal entries list (which is unused in horizontal mode).
+local detailsSection = box:renderSection( {
+	title   = 'Details',
+	content = sectionTable,
+	col     = 3,
+}, true )
+
+local unitsSection = box:renderSection( {
+	title   = 'Units on Coasterpedia',
+	content = unitsTable,
+	col     = 3,
+}, true )
+
+-- Content column: full-width header above inner data sub-column.
+local contentColumn = box:renderColumn( {
+	content = {
+		box:renderHeader( {
+			title       = 'Product name',
+			subtitle    = 'Product subtitle',
+			status      = 'In production',
+			statusColor = 'green',
+			image       = 'Example.jpg',
+		} ),
+		box:renderColumn( {
+			content = { detailsSection, unitsSection },
+		} ),
+	},
+} )
+
+-- Narrow map column: fills the full height of the infobox.
+local mapColumn = box:renderColumn( {
+	narrow  = true,
+	content = box:renderMap( { content = mapHTML } ),
+} )
+
+-- Pre-concatenate columns into a string and pass to renderInfobox.
+return box:renderInfobox( contentColumn .. mapColumn )
+</syntaxhighlight>

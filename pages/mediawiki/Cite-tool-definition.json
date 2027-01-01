@@ -1,0 +1,41 @@
+[
+	{
+		"name": "web",
+		"icon": "ref-cite-web",
+		"template": "Cite web"
+	},
+	{
+		"name": "photo",
+		"icon": "image",
+		"title": "Photo on a website",
+		"template": "Cite photo"
+	},
+	{
+		"name": "news",
+		"icon": "ref-cite-news",
+		"template": "Cite news"
+	},
+	{
+		"name": "book",
+		"icon": "ref-cite-book",
+		"template": "Cite book"
+	},
+	{
+		"name": "satellite",
+		"icon": "map",
+		"title": "Satellite image",
+		"template": "Cite satellite"
+	},
+	{
+		"name": "visit",
+		"icon": "eye",
+		"title": "Seen at the park",
+		"template": "Cite visit"
+	},
+	{
+		"name": "video",
+		"icon": "play",
+		"title": "Video",
+		"template": "Cite video"
+	}
+]

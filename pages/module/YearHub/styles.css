@@ -1,0 +1,393 @@
+/* Module:YearHub/styles.css
+ *
+ * "Attractions by year". Citizen's tokens and the --t-type-* fills from the
+ * Common.css primitives block; nothing here restates a token.
+*/
+
+.cp-yh__sub {
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+	font-variant-numeric: tabular-nums;
+}
+
+/* ── The page around it ──────────────────────────────────────────────────
+ * A module writes this page, so it reads as a landing page (CLAUDE.md,
+ * "Display size is for the one thing a page is about"): sections parted by
+ * space alone, about 5.5rem, and one display element, the year's total. */
+.cp-yh__source {
+	max-width: 40rem;
+	margin: 0;
+}
+
+/* ── Section heads ───────────────────────────────────────────────────────
+ * A heading with its aside on its right. The heading is still wikitext;
+ * Citizen wraps it in a <section>, so the spacing sits on the wrapper. */
+.cp-yh__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	column-gap: var( --space-md );
+	margin-top: 5.5rem;
+}
+
+.cp-yh__head--first {
+	margin-top: 4.5rem;
+}
+
+.cp-yh__head .mw-heading {
+	flex: 0 1 auto;
+	min-width: 0;
+	margin-top: 0;
+}
+
+.cp-yh__head h2 {
+	font-size: 1.75rem;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.cp-yh__head-aside {
+	color: var( --color-subtle );
+}
+
+/* ── This year ───────────────────────────────────────────────────────────
+ * The year's total at display size, the one sentence that says how it
+ * stands, then three count tiles side by side. Each tile wears the card, as
+ * the year page's do: the type fill across the top, the number, its page. */
+.cp-yh__hero {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-lg );
+	margin-top: var( --space-lg );
+}
+
+.cp-yh__figure {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: var( --space-sm ) 1.75rem;
+}
+
+.cp-yh__figure-number {
+	color: var( --color-emphasized );
+	font-size: 6.5rem;
+	font-weight: 800;
+	line-height: 0.85;
+	letter-spacing: -0.03em;
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-yh__figure-words {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.cp-yh__figure-noun {
+	color: var( --color-emphasized );
+	font-size: 1.375rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.cp-yh__figure-line {
+	color: var( --color-subtle );
+	font-size: 1.125rem;
+}
+
+.cp-yh__everything {
+	margin: 0;
+	font-size: 1.125rem;
+}
+
+.cp-yh__tiles {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( 200px, 1fr ) );
+	gap: var( --space-md );
+	margin-top: 1.75rem;
+}
+
+.cp-yh__tile {
+	display: flex;
+	flex-direction: column;
+	padding: 0 var( --space-xl ) 1.375rem;
+	border: var( --border-base );
+	border-radius: var( --border-radius-medium );
+	overflow: clip;
+	background-color: var( --color-surface-1 );
+}
+
+.cp-yh__tile-rule {
+	height: 8px;
+	margin: 0 calc( -1 * var( --space-xl ) ) var( --space-lg );
+}
+
+.cp-yh__tile-number {
+	color: var( --color-emphasized );
+	font-size: 3.5rem;
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-yh__tile-type {
+	margin-top: 0.375rem;
+	font-size: 1.125rem;
+	font-weight: var( --font-weight-medium );
+}
+
+.cp-yh__tile-detail {
+	margin-top: var( --space-xs );
+	color: var( --color-subtle );
+	font-variant-numeric: tabular-nums;
+}
+
+.cp-yh__announced {
+	margin-top: var( --space-lg );
+	font-size: 1.125rem;
+}
+
+.cp-yh__announced-label {
+	color: var( --color-subtle );
+}
+
+/* ── Year by year ────────────────────────────────────────────────────────
+ * The chart opens with its finding. */
+.cp-yh__lede {
+	max-width: 45rem;
+	margin: var( --space-sm ) 0 var( --space-xl );
+	font-size: 1.125rem;
+}
+
+/* ── Type marks ──────────────────────────────────────────────────────────
+ * Always beside the type's word or its number. */
+.cp-yh__tile-rule--coaster,
+.cp-yh__swatch--coaster,
+.cp-yh__seg--coaster { background-color: var( --t-type-coaster ); }
+.cp-yh__tile-rule--ride,
+.cp-yh__swatch--ride,
+.cp-yh__seg--ride { background-color: var( --t-type-ride ); }
+.cp-yh__tile-rule--slide,
+.cp-yh__swatch--slide,
+.cp-yh__seg--slide { background-color: var( --t-type-slide ); }
+
+.cp-yh__swatch {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 5px;
+	border-radius: 2px;
+	vertical-align: 1px;
+}
+
+/* ── Every year ──────────────────────────────────────────────────────────
+ * The country page's manufacturer table, a row per year: one bar of the
+ * year's new attractions split by type, then right-aligned numbers under a
+ * header that names them. A grid of rows rather than a <table>, because the
+ * decades are native <details>, which a table cannot hold. One column
+ * template keeps every row aligned; the year leads, since the list is ordered
+ * by it. */
+.cp-yh__table {
+	margin-top: var( --space-md );
+}
+
+.cp-yh__table-note {
+	margin: 0 0 var( --space-sm );
+}
+
+.cp-yh__row {
+	display: grid;
+	/* rem, not em: the header row is set smaller, and em columns would narrow
+	 * with it and drift off the numbers. About 640px of fixed columns: below
+	 * the breakpoint the bar has no room. */
+	grid-template-columns: 7.5rem minmax( 0, 1fr ) 4.5rem 4.5rem 6rem 5.5rem 4.5rem 4.5rem;
+	align-items: center;
+	column-gap: var( --space-sm );
+}
+
+.cp-yh__row > :nth-child( n + 3 ) {
+	text-align: right;
+}
+
+.cp-yh__row--head {
+	align-items: baseline;
+	padding-bottom: var( --space-xs );
+	border-bottom: var( --border-base );
+	color: var( --color-subtle );
+	font-size: var( --font-size-x-small );
+	line-height: 1.375;
+}
+
+.cp-yh__decade-body > .cp-yh__row {
+	padding: 6px 0;
+	border-top: var( --border-base );
+}
+
+.cp-yh__decade-body > .cp-yh__row:first-child {
+	border-top: 0;
+}
+
+.cp-yh__year {
+	font-weight: var( --font-weight-medium );
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* "so far" and "announced" sit beside the year, so every row is one line. */
+.cp-yh__year .cp-yh__sub {
+	margin-left: var( --space-xs );
+	font-weight: 400;
+}
+
+/* A full bar is the busiest year on the page, whatever its types. */
+.cp-yh__bar {
+	display: block;
+	height: 8px;
+	border-radius: 2px;
+	background-color: var( --color-surface-2 );
+	overflow: hidden;
+}
+
+.cp-yh__bar-fill {
+	display: flex;
+	height: 8px;
+}
+
+.cp-yh__seg {
+	display: block;
+	box-sizing: border-box;
+}
+
+.cp-yh__seg--divided {
+	border-right: 1px solid var( --color-surface-0 );
+}
+
+.cp-yh__num {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.cp-yh__num--none {
+	color: var( --color-subtle );
+}
+
+.cp-yh__num--total {
+	color: var( --color-emphasized );
+	font-weight: var( --font-weight-medium );
+}
+
+/* The header names the columns on a wide screen, so the per-number word is
+ * only for the narrow layout below. */
+.cp-yh__num-word {
+	display: none;
+}
+
+/* A decade is a label row, not a band: the name lines up with the years
+ * under it, the chevron follows it, and a rule below closes the row. Its
+ * totals are quiet and carry their word, so they read as a sum rather than
+ * as one more year. */
+.cp-yh__decade {
+	margin-top: var( --space-md );
+}
+
+.cp-yh__row--decade {
+	padding: var( --space-xs ) 0;
+	border-bottom: var( --border-base );
+	list-style: none;
+	cursor: pointer;
+}
+
+.cp-yh__row--decade:focus-visible {
+	outline: 2px solid var( --outline-color-progressive--focus );
+	outline-offset: 2px;
+}
+
+.cp-yh__decade-label {
+	display: flex;
+	align-items: center;
+	gap: var( --space-sm );
+	color: var( --color-emphasized );
+	font-size: 1.125rem;
+	font-weight: 600;
+}
+
+/* A chevron drawn from two borders: no icon file can be named from here. */
+.cp-yh__decade-label::after {
+	content: '';
+	flex: none;
+	width: 6px;
+	height: 6px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	color: var( --color-subtle );
+	transform: rotate( -45deg );
+	transition: color var( --transition-hover );
+}
+
+.cp-yh__row--decade:hover .cp-yh__decade-label::after {
+	color: var( --color-emphasized );
+}
+
+.cp-yh__decade[ open ] > summary .cp-yh__decade-label::after {
+	transform: rotate( 45deg );
+}
+
+.cp-yh__row--decade .cp-yh__num {
+	color: var( --color-subtle );
+}
+
+/* ── Narrow screens ──────────────────────────────────────────────────────
+ * As on the country page, the table stops being a table: the year, then the
+ * bar full width, then one line of labelled numbers -- "54 coasters 119 rides
+ * 60 water slides 233 new". The header is gone, so every number says what it
+ * counts, and an empty one is left out rather than shown as a dash nobody can
+ * place. A decade keeps its label only. */
+@media ( max-width: 799px ) {
+	/* A plain step, not clamp(): no TemplateStyles sheet here has used
+	 * clamp() yet, and a rejected declaration is dropped silently. */
+	.cp-yh__figure-number {
+		font-size: 4.5rem;
+	}
+
+	.cp-yh__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var( --space-xxs ) var( --space-md );
+	}
+
+	/* An empty cell only holds a column, and a flex gap would indent the
+	 * numbers after it. */
+	.cp-yh__row--head,
+	.cp-yh__row--decade > :not( .cp-yh__decade-label ),
+	.cp-yh__row > :empty,
+	.cp-yh__num--none {
+		display: none;
+	}
+
+	.cp-yh__year,
+	.cp-yh__bar {
+		flex-basis: 100%;
+	}
+
+	.cp-yh__bar {
+		margin: var( --space-xxs ) 0;
+	}
+
+	.cp-yh__row > :nth-child( n + 3 ) {
+		text-align: left;
+	}
+
+	.cp-yh__num-word {
+		display: inline;
+		color: var( --color-subtle );
+		font-weight: normal;
+	}
+
+	.cp-yh__row--decade {
+		min-height: 44px;
+		align-items: center;
+	}
+}

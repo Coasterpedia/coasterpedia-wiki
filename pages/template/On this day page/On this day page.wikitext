@@ -1,0 +1,3 @@
+<includeonly>{{Note|Everything on this page comes from articles across the site. If anything is missing or wrong, create or edit that article.}}
+{{#invoke:OnThisDay|render_onthisday|page=yes}}
+[[Category:Days of the year]]</includeonly><noinclude>{{/doc}}</noinclude>

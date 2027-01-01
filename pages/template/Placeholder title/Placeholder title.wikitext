@@ -1,0 +1,6 @@
+{{#invoke:Mbox|main
+|icon=WikimediaUI-Notice.svg
+|title=The title of this article is a placeholder.
+|text=The actual name of this attraction is not known or it may not have a formal name.
+}}<includeonly>[[Category:Articles with a placeholder title]]</includeonly><noinclude>
+{{/doc}}[[Category:Templates]]</noinclude>

@@ -1,0 +1,47 @@
+{{Documentation|fromStarCitizen=true}}
+
+Draws the box behind page notices such as {{t|Stub}} and {{t|Delete}}. A notice has a title and, if it needs one, a body that opens when the reader selects the title.
+
+== Usage ==
+In a template:
+
+<syntaxhighlight lang="wikitext">
+{{#invoke:Mbox|main
+|type=warning
+|icon=WikimediaUI-Notice.svg
+|title=This article is a stub.
+|text=You can help by expanding it.
+|open=yes
+}}
+</syntaxhighlight>
+
+In a module:
+
+<syntaxhighlight lang="lua">
+local mbox = require( 'Module:Mbox' )
+return mbox.render( { title = 'This article is a stub.', text = 'You can help by expanding it.' } )
+</syntaxhighlight>
+
+{| class="wikitable"
+! Parameter !! What it does
+|-
+| <code>title</code> || The line that always shows. Required.
+|-
+| <code>text</code> || The body. Leave it out for a box with only a title.
+|-
+| <code>type</code> || <code>notice</code> (the default), <code>warning</code> or <code>error</code>.
+|-
+| <code>icon</code> || A file name, without <code>File:</code>.
+|-
+| <code>iconmask</code> || Set to <code>no</code> to show the icon in its own colours.
+|-
+| <code>open</code> || Set to <code>yes</code> to start with the body showing. Use it when the body holds a link or a reason the reader needs.
+|-
+| <code>placeholder</code> || Set to <code>yes</code> for a dashed box that stands in for an empty section.
+|-
+| <code>class</code> || Extra classes for the box.
+|}
+
+In a module, write <code>iconMask</code>, and use <code>true</code> or <code>false</code> in place of <code>yes</code> and <code>no</code>.
+
+Keep links out of the title, because selecting the title opens the box.

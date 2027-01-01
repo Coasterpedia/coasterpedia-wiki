@@ -1,0 +1,3 @@
+{{Documentation}}
+
+This module is a helper module to be used by other modules; it may not designed to be invoked directly. See [https://runescape.wiki/w/Module:Tables Module:Tables] on RuneScape Wiki for more details.

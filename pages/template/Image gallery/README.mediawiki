@@ -1,0 +1,4 @@
+{{documentation}}
+
+==Example==
+{{Image gallery|page=The Smiler}}

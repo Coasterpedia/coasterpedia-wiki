@@ -1,0 +1,7 @@
+<includeonly>{{#invoke:YearInReview|year|year={{{1|}}}}}
+[[Category:Years]]</includeonly><noinclude>
+The "2023" overview page: every attraction type at once, and the parks that opened and closed. Usage: <code><nowiki>{{Year overview}}</nowiki></code> on a page titled with the year, or <code><nowiki>{{Year overview|2023}}</nowiki></code>.
+
+Each type tile links to that year's page ([[2023 in coasters]], [[2023 in rides]], [[2023 in water slides]]). Built by [[Module:YearInReview]].
+[[Category:Year article templates]]
+</noinclude>

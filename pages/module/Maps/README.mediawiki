@@ -1,0 +1,237 @@
+{{documentation}}
+
+'''Module:Maps''' is a generic engine for building <code><nowiki>#cargo_compound_query</nowiki></code> map calls.
+
+This module is called from other Lua modules, not via <code><nowiki>{{#invoke:}}</nowiki></code>.
+
+== Usage ==
+<syntaxhighlight lang="lua">
+local maps = require('Module:Maps')
+
+local mapHtml = maps.render(frame, {
+	match = { { columns = { 'Park' }, values = { pageName } } },
+	layers = {
+		{
+			tables = {
+				{ name = 'Roller_Coasters', icon = 'Coaster Map Pin.png' },
+				{ name = 'Rides',           icon = 'Ride Map Icon.png' },
+			},
+			statusIn = { 'operating', 'under construction' },
+		},
+	},
+})
+</syntaxhighlight>
+
+The module exposes three functions:
+
+; <code>maps.render(frame, spec)</code>
+: The normal entry point. Builds segments from a single spec and renders them as a map. Returns the rendered HTML.
+
+; <code>maps.buildSegments(spec)</code>
+: The pure, frame-free part. Turns a spec into an array of <code><nowiki>#cargo_compound_query</nowiki></code> segment strings. No <code>mw.*</code> or <code>frame</code> dependency, so it is unit-testable directly — it is what [[Module:Maps/testcases]] exercises.
+
+; <code>maps.renderSegments(frame, segments)</code>
+: The rendering counterpart to <code>buildSegments</code>. Takes a pre-built array of segment strings and fires a single <code><nowiki>#cargo_compound_query</nowiki></code> call. Useful when the caller needs to merge segments from more than one spec — for example, when different tables require different <code>match</code> columns and cannot share a single spec. <code>render</code> is implemented as a thin wrapper over this:
+<syntaxhighlight lang="lua">
+function p.render(frame, spec)
+	return p.renderSegments(frame, p.buildSegments(spec))
+end
+</syntaxhighlight>
+: To merge two specs into one map:
+<syntaxhighlight lang="lua">
+local s1 = maps.buildSegments(specA)
+local s2 = maps.buildSegments(specB)
+local combined = {}
+for _, s in ipairs(s1) do table.insert(combined, s) end
+for _, s in ipairs(s2) do table.insert(combined, s) end
+local mapHtml = maps.renderSegments(frame, combined)
+</syntaxhighlight>
+: If <code><nowiki>#cargo_compound_query</nowiki></code> returns an error, <code>renderSegments</code> logs it to <code>mw.log</code> (visible in the Scribunto console) and returns an empty string, so the page degrades silently rather than showing a red error box.
+
+== Spec shape ==
+
+A spec has two parts: <code>match</code> (what page or value this map is for) and <code>layers</code> (which tables to query, bucketed by status into icon groups).
+
+=== match ===
+
+<code>match</code> is an array of entries. All entries are AND'd together; within each entry, columns and values are OR'd. There are two entry shapes:
+
+'''Value entry''' — matches one or more columns against one or more values:
+* <code>columns</code> &ndash; one or more Cargo column names to match against.
+* <code>values</code> &ndash; one or more page names or values to match. Multiple values are OR'd together.
+* <code>negate</code> &ndash; optional boolean. Wraps the whole entry in <code>NOT (...)</code>.
+
+'''Null entry''' — checks whether columns are NULL:
+* <code>columns</code> &ndash; one or more Cargo column names. Multiple columns are OR'd (<code>col1 IS NULL OR col2 IS NULL</code>).
+* <code>isNull = true</code> &ndash; required to activate this shape.
+* <code>negate</code> &ndash; optional boolean. Produces <code>NOT (col IS NULL)</code>, i.e. IS NOT NULL.
+
+Every value match, regardless of column, uses three forms: <code>column = "value"</code>, or an unanchored <code><nowiki>[[value]]</nowiki></code> / <code><nowiki>[[value|...]]</nowiki></code> link anywhere in the field. All three forms are checked unconditionally — the forms that don't apply to a given column are harmless no-ops.
+
+=== layers ===
+
+Each layer is one icon/status bucket. A layer has:
+
+* <code>tables</code> &ndash; a list of <code>{ name = '...', icon = '...' }</code> entries. <code>icon</code> on a table entry overrides the layer's own <code>icon</code>; at least one of the two must be set.
+* <code>statusIn</code> &ndash; optional list of status values this layer is restricted to (e.g. <code>{'defunct', 'in storage'}</code>). Omit it for no status filter at all.
+* <code>icon</code> &ndash; the default icon for every table in this layer that doesn't set its own.
+* <code>pastLocation</code> &ndash; optional boolean. See [[#pastLocation|below]].
+* <code>join</code> &ndash; optional table. See [[#join|below]].
+
+== Popup fields ==
+
+What shows in a marker's popup isn't configurable per spec &ndash; every map shows <code>Status</code> (where the table being queried has that column), <code>Opened</code>, and <code>Closed</code>. One exception: a <code>pastLocation</code> segment's <code>Status</code> is always the fixed text <code>Relocated</code> rather than a real column &ndash; see [[#pastLocation|below]].
+
+== pastLocation ==
+
+Setting <code>pastLocation = true</code> on a layer auto-derives one joined <code>Roller_Coaster_Past_Locations</code> segment per table listed in that layer, instead of querying those tables directly. This is for consumers whose match columns (<code>Manufacturer</code>, <code>Product</code>, etc.) live on the base tables and not on <code>Roller_Coaster_Past_Locations</code> itself, so finding a past location requires joining back to whichever table actually has the matched column.
+
+<code>Opened</code>, <code>Closed</code>, and the coordinate (<code>PastCoord</code>) are always sourced from <code>Roller_Coaster_Past_Locations</code> itself, since those reflect what was true at that specific past location, not the entity's current or overall values. <code>Status</code> is always the fixed literal <code>Relocated</code>, rather than the joined base table's actual <code>Status</code> column &ndash; the base table's Status reflects the entity's '''current''' status (e.g. <code>operating</code> at wherever it is now), which would be misleading shown on a pin marking a site it no longer occupies.
+
+<code>Roller_Coaster_Past_Locations</code> stores <code>Park</code> directly, so a consumer matching on Park (like [[Module:Infobox/park]]) doesn't need <code>pastLocation</code> at all &ndash; it can just list <code>Roller_Coaster_Past_Locations</code> as an ordinary table in <code>tables</code>, with no join required.
+
+== join ==
+
+Setting <code>join = { table = '...', match = {...} }</code> on a layer queries the layer's tables by joining against a second table, with the match evaluated against that second table rather than the primary one. This is the mirror image of <code>pastLocation</code>: where <code>pastLocation</code> applies <code>spec.match</code> to the base table and sources output fields from the joined table, a <code>join</code> layer sources all output fields normally from the primary table but applies its own match against the joined table.
+
+A <code>join</code> layer's <code>match</code> entirely replaces <code>spec.match</code> for that layer — <code>spec.match</code> is not applied. Both tables must share a <code>_pageID</code> relationship; the join is always keyed on <code>primaryTable._pageID = joinTable._pageID</code>.
+
+The typical use case is company-ownership maps, where the company name lives in a <code>History</code> subobject table rather than on <code>Amusement_Parks</code> directly:
+
+<syntaxhighlight lang="lua">
+maps.render(frame, {
+	match = { { columns = { 'Operator' }, values = { pageName } } },
+	layers = {
+		{
+			tables = { { name = 'Amusement_Parks', icon = 'Map icon green.png' } },
+			statusIn = { 'operating' },
+			join = {
+				table = 'History',
+				match = {
+					{ columns = { 'Type' }, values = { 'owner', 'operator' } },
+					{ columns = { 'Position' }, values = { '1' } },
+				},
+			},
+		},
+	},
+})
+</syntaxhighlight>
+
+Here, <code>Amusement_Parks</code> is queried (and its coordinates/status/dates are shown), but the <code>WHERE</code> clause is evaluated against <code>History</code>. Layers without <code>join</code> in the same spec still use <code>spec.match</code> normally.
+
+A layer cannot set both <code>pastLocation</code> and <code>join</code>.
+
+== Examples ==
+
+Each example below shows the spec, followed by what it actually renders &ndash; live, from [[Module:Maps/Examples]] &ndash; against real wiki data, so the demo will reflect any future changes to those pages' data.
+
+=== Park ===
+
+<syntaxhighlight lang="lua">
+maps.render(frame, {
+	match = { { columns = { 'Park' }, values = { pageName } } },
+	layers = {
+		{
+			tables = {
+				{ name = 'Roller_Coasters', icon = 'Coaster Map Pin.png' },
+				{ name = 'Rides',           icon = 'Ride Map Icon.png' },
+				{ name = 'Water_Slides',    icon = 'Slide Map Icon.png' },
+			},
+			statusIn = { 'under construction', 'operating', 'standing but not operating' },
+		},
+		{
+			tables = {
+				{ name = 'Roller_Coasters' }, { name = 'Rides' }, { name = 'Water_Slides' },
+			},
+			statusIn = { 'defunct', 'in storage' },
+			icon = 'Grey-Marker-Icon-2x.png',
+		},
+		{
+			tables = { { name = 'Roller_Coaster_Past_Locations' } },
+			icon = 'Grey-Marker-Icon-2x.png',
+		},
+	},
+})
+</syntaxhighlight>
+
+'''Demo''' (<code>values = {"Alton Towers"}</code>):
+
+{{#invoke:Maps/Examples|park}}
+
+=== Manufacturer ===
+
+<syntaxhighlight lang="lua">
+local base3 = {
+	{ name = 'Roller_Coasters' }, { name = 'Rides' }, { name = 'Water_Slides' },
+}
+
+maps.render(frame, {
+	match = { { columns = { 'Manufacturer', 'Builder', 'Designer' }, values = { pageName } } },
+	layers = {
+		{ tables = base3, statusIn = { 'operating' }, icon = 'Map icon green.png' },
+		{ tables = base3, statusIn = { 'unknown', 'defunct' }, icon = 'Map icon red.png' },
+		{ tables = base3, statusIn = { 'under construction', 'standing but not operating', 'planned', 'in storage', 'under refurbishment' }, icon = 'Map icon amber.png' },
+		{ tables = base3, icon = 'Map icon amber.png', pastLocation = true },
+	},
+})
+</syntaxhighlight>
+
+'''Demo''' (<code>values = {"Vekoma"}</code>):
+
+{{#invoke:Maps/Examples|manufacturer}}
+
+=== Product ===
+
+<syntaxhighlight lang="lua">
+maps.render(frame, {
+	match = { { columns = { 'Product' }, values = { pageName } } },
+	layers = {
+		{ tables = base3, statusIn = { 'under construction', 'operating', 'standing but not operating' }, icon = 'Map icon green.png' },
+		{ tables = base3, statusIn = { 'defunct', 'in storage' }, icon = 'Map icon red.png' },
+		{ tables = base3, icon = 'Map icon red.png', pastLocation = true },
+	},
+})
+</syntaxhighlight>
+
+'''Demo''' (<code>values = {"Boomerang (Vekoma product)"}</code>):
+
+{{#invoke:Maps/Examples|product}}
+
+=== Country ===
+
+Demonstrates a two-entry match (Country AND State) and use of <code>Amusement_Parks</code>:
+
+<syntaxhighlight lang="lua">
+maps.render(frame, {
+	match = {
+		{ columns = { 'Country' }, values = { 'USA' } },
+		{ columns = { 'State' },   values = { 'California' } },
+	},
+	layers = {
+		{
+			tables = {
+				{ name = 'Roller_Coasters', icon = 'Coaster Map Pin.png' },
+				{ name = 'Rides',           icon = 'Ride Map Icon.png' },
+				{ name = 'Water_Slides',    icon = 'Slide Map Icon.png' },
+				{ name = 'Amusement_Parks', icon = 'Park Map Icon.png' },
+			},
+			statusIn = { 'operating' },
+		},
+	},
+})
+</syntaxhighlight>
+
+'''Demo''' (<code>Country = "USA"</code>, <code>State = "California"</code>):
+
+{{#invoke:Maps/Examples|country}}
+
+== Other behaviour ==
+
+* The query limit is a fixed constant (5000) applied to every segment, not configurable per call.
+* <code>_pageNamespace = 0</code> is always applied, so only mainspace pages can appear on a map.
+* If <code><nowiki>#cargo_compound_query</nowiki></code> returns an error, <code>renderSegments</code> logs the full error to <code>mw.log</code> and returns an empty string, so the page degrades silently. The log entry includes the page name and the raw error text, and is visible in the Scribunto console.
+* Three tables have non-default schemas: <code>Roller_Coaster_Past_Locations</code> uses <code>PastCoord</code> as its coordinate column and has no <code>Status</code> column; <code>Amusement_Parks</code> uses <code>Coordinates</code> as its coordinate column. All other tables use <code>Coord</code> and have <code>Status</code>.
+
+== Errors ==
+
+<code>buildSegments</code> (and therefore <code>render</code> and <code>renderSegments</code>) raises a Lua error, rather than silently producing a broken map, if: <code>spec.match</code> is missing or empty; any match entry is missing <code>columns</code> or has neither <code>values</code> nor <code>isNull</code>; <code>layers</code> is missing or empty; any layer has no entries in <code>tables</code>; a table entry has no <code>name</code>; a table entry has no icon resolvable from either itself or its layer; a layer sets both <code>pastLocation</code> and <code>join</code>; or a <code>join</code> is missing its <code>table</code> or <code>match</code>.

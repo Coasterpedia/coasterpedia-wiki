@@ -1,0 +1,1 @@
+<noinclude><div id="home-content" class="home-grid"></noinclude>{{#invoke:MainPage|random_article}}<templatestyles src="Template:Main page/featured/styles.css"/><noinclude></div><!-- For preview only --><templatestyles src="Template:Main page/shared/styles.css" /></noinclude>

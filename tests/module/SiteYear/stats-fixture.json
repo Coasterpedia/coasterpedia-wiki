@@ -1,0 +1,15 @@
+{
+	"_note": "Ride stats for monthly figures. Read by tests/module/SiteYear/run.lua (Lua) and tests/gadget/SiteYear/test.js (the gadget), so the two implementations can't drift. Indexes are 1-based months.",
+	"stats": [
+		{ "name": "site 2026, January to November", "vals": [2749, 2732, 2552, 5497, 4069, 6384, 8710, 8287, 11372, 9983, 9862],
+			"height": [11372, 9], "drop": [1428, 4], "hills": [4, 7, 9], "total": 72197 },
+		{ "name": "one editor, January to November", "vals": [83, 88, 120, 663, 457, 649, 1892, 674, 1796, 2085, 1549],
+			"height": [2085, 10], "drop": [1218, 7], "hills": [4, 7, 10], "total": 10056 },
+		{ "name": "a tie: the first busiest month wins, and a plateau is no hill", "vals": [5, 9, 9, 3],
+			"height": [9, 2], "drop": [6, 3], "hills": [], "total": 26 },
+		{ "name": "busier every month: no drop", "vals": [1, 2, 3],
+			"height": [3, 3], "drop": [0, null], "hills": [], "total": 6 },
+		{ "name": "one month", "vals": [7],
+			"height": [7, 1], "drop": [0, null], "hills": [], "total": 7 }
+	]
+}

@@ -1,0 +1,113 @@
+/* Gadget:RelocateDialog. Styles only markup this gadget's own JS creates. */
+
+.rl-dialog.cdx-dialog {
+	max-width: 40rem;
+}
+
+.rl-status {
+	color: var( --color-subtle );
+	font-size: var( --font-size-medium );
+}
+
+/* Sequence, not boxes: each step is a heading and space (DR-001 ladder). */
+.rl-step + .rl-step {
+	margin-top: var( --space-xl );
+}
+
+.rl-step__heading {
+	margin: 0 0 var( --space-sm );
+	font-size: var( --font-size-large );
+	font-weight: var( --font-weight-semi-bold );
+}
+
+.rl-field {
+	margin-top: var( --space-md );
+}
+
+.rl-pair {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( 12rem, 1fr ) );
+	column-gap: var( --space-md );
+}
+
+.rl-hint {
+	margin: var( --space-xs ) 0 0;
+	color: var( --color-subtle );
+	font-size: var( --font-size-medium );
+}
+
+/* What moves into the past block. A background step, not a frame: the
+   dialog is already the one frame. */
+.rl-moves {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: var( --space-xxs ) var( --space-md );
+	margin: 0;
+	padding: var( --space-sm ) var( --space-md );
+	border-radius: var( --border-radius-medium );
+	background-color: var( --color-surface-2 );
+	font-size: var( --font-size-medium );
+}
+
+.rl-moves dt {
+	color: var( --color-subtle );
+}
+
+.rl-moves dd {
+	margin: 0;
+	color: var( --color-emphasized );
+}
+
+.rl-selected {
+	display: flex;
+	align-items: center;
+	gap: var( --space-sm );
+	font-size: var( --font-size-medium );
+}
+
+.rl-selected__name {
+	font-weight: var( --font-weight-semi-bold );
+}
+
+.rl-linkbtn {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var( --color-progressive );
+	font: inherit;
+	font-size: var( --font-size-medium );
+	text-align: start;
+	cursor: pointer;
+}
+
+.rl-linkbtn:hover {
+	text-decoration: underline;
+}
+
+.rl-dialog .t-segmented {
+	margin-bottom: var( --space-xs );
+}
+
+.rl-lead {
+	margin-top: var( --space-sm );
+}
+
+.rl-suggest {
+	display: flex;
+	gap: var( --space-xs );
+	margin-top: var( --space-sm );
+	font-size: var( --font-size-medium );
+}
+
+.rl-suggest__label {
+	flex: none;
+	color: var( --color-subtle );
+}
+
+.rl-newpark {
+	margin-top: var( --space-xs );
+}
+
+.rl-newpark + .cdx-checkbox {
+	margin-top: var( --space-xxs );
+}

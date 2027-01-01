@@ -1,0 +1,18 @@
+{{documentation}}
+<pre>
+{{trains
+|type      =
+|no/trains =
+|no/cars   =
+|across    =
+|rows      = 
+}}
+</pre>
+This template is used to display;
+*The number of trains
+*The number of cars per train
+*The number of riders per row
+*The number of rows per car
+*The total amount of riders per train
+{{Article templates}}
+<includeonly>[[Category:Templates]]</includeonly><noinclude>[[Category:Template documentation]]</noinclude>

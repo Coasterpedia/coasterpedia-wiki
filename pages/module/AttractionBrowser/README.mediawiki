@@ -1,0 +1,321 @@
+{{documentation}}
+''This module is the Attractions Browser's own back end, and its JSON can change whenever the browser does. To use Coasterpedia's data in your own project, use the [https://developer.coasterpedia.net Coasterpedia API]. Keys for non-commercial projects are free.''
+
+This module provides a filterable, paginated browser for Cargo-based attraction databases on Coasterpedia. It is generic and config-driven — each browser type (coasters, water slides, parks, etc.) is defined entirely by a config submodule with no changes to this module required.
+
+The browser is activated via the [[Special:Gadgets|AttractionBrowser]] gadget, which mounts a Vue.js frontend that communicates with this module through <code>action=parse</code> API calls.
+
+== Public functions ==
+
+=== p.getConfig ===
+Called once by the JS gadget on page load to fetch the full browser configuration as JSON.
+
+<syntaxhighlight lang="text">
+{{#invoke:AttractionBrowser|getConfig|config_name=coasters}}
+</syntaxhighlight>
+
+; Parameters
+: <code>config_name</code> — the name of the config submodule to load (case-insensitive; <code>coasters</code> loads <code>Module:AttractionBrowser/Coasters</code>). Also accepts a positional first argument.
+
+; Returns
+: A hidden <code>&lt;div class="ab-data"&gt;</code> containing a JSON object with a <code>config</code> key holding the full config table, or an <code>error</code> key if the submodule could not be loaded.
+
+=== p.query ===
+Returns a page of results for the given filter state.
+
+<syntaxhighlight lang="text">
+{{#invoke:AttractionBrowser|query|config_name=coasters|limit=25|offset=0|sort=name|dir=asc}}
+</syntaxhighlight>
+
+; Parameters
+{| class="wikitable"
+! Parameter !! Type !! Description
+|-
+| <code>config_name</code> || string || Config submodule name (required)
+|-
+| <code>limit</code> || integer || Results per page. Maximum 100. Default 25.
+|-
+| <code>offset</code> || integer || Pagination offset. Default 0.
+|-
+| <code>sort</code> || string || Sort field: <code>name</code>, or the lowercase column name of any range filter with a <code>sort</code> definition (e.g. <code>height</code>, <code>opened</code>). Default <code>name</code>.
+|-
+| <code>dir</code> || string || Sort direction: <code>asc</code> or <code>desc</code>. Default <code>asc</code>.
+|-
+| <code>status</code> || string || Comma-separated lowercase status values (e.g. <code>operating</code>, <code>defunct,unknown</code>). Multiple values are OR'd.
+|-
+| <code>country</code> || string || Comma-separated country names. Matches current and/or formerly located attractions depending on <code>location_filter</code>. Only meaningful when <code>pastLocations = true</code>.
+|-
+| <code>state</code> || string || Comma-separated US state names. Only applies when <code>country</code> includes USA.
+|-
+| <code>location_filter</code> || string || <code>both</code> (default), <code>current</code>, or <code>formerly</code>. Controls whether the country filter matches current location, past locations, or both. Only meaningful when <code>pastLocations = true</code>.
+|-
+| <code>q</code> || string || Free-text search. Matched against columns defined in the <code>type='search'</code> filter's <code>columns</code> array. Also searches the past locations table (when <code>pastLocations = true</code>) and the history table (when the search filter has <code>historyType</code> set).
+|-
+| ''list filter keys'' || string || Comma-separated values for each list filter, keyed by <code>argKey</code> or lowercase of the first column (e.g. <code>manufacturer=Vekoma</code>, <code>type=Steel,Wooden</code>, <code>owner=Six Flags</code>).
+|-
+| ''range filter keys'' || number || Min/max bounds for each range filter, keyed as <code>''column''_min</code> and <code>''column''_max</code> (e.g. <code>height_min=100</code>, <code>opened_max=2000</code>).
+|}
+
+; Returns
+: JSON object:
+<syntaxhighlight lang="json">
+{
+  "total": 3503,
+  "results": [
+    {
+      "pageTitle": "Nemesis",
+      "name": "Nemesis",
+      "image": "Nemesis (Alton Towers) 2016 01.jpg",
+      "imagePlaceholder": false,
+      "subtitle": { "strategy": "attraction_location", "park": "Alton Towers", "parkType": "park", "state": null, "country": "UK" },
+      "statusLabel": "Operating",
+      "statusSlug": "operating",
+      "isDefunct": false,
+      "pills": [{ "label": "Steel", "slug": "steel" }, { "label": "Inverted", "slug": "inverted" }],
+      "stats": [
+        { "key": "height", "label": "Height", "value": 13, "unit": "m", "convertable": true, "stat": "default" }
+      ],
+      "opened": "1994",
+      "formerly": null,
+      "isFormerlyMatch": false
+    }
+  ]
+}
+</syntaxhighlight>
+
+=== p.options ===
+Returns filter option lists with faceted counts, range bounds, and location counts. Called on initial load and after filter changes.
+
+<syntaxhighlight lang="text">
+{{#invoke:AttractionBrowser|options|config_name=coasters}}
+{{#invoke:AttractionBrowser|options|config_name=coasters|country=UK|manufacturer=Vekoma}}
+</syntaxhighlight>
+
+Accepts the same filter parameters as <code>p.query</code>. Each filter's options are counted with all ''other'' filters applied, so counts reflect how many results each option would produce given the current selection.
+
+; Returns
+: JSON object containing:
+{| class="wikitable"
+! Key !! Description
+|-
+| <code>grandTotal</code> || Total unfiltered row count for the main table
+|-
+| <code>statuses</code> || Array of <code>{value, label, count}</code> — status values with result counts
+|-
+| <code>countries</code> || Array of <code>{value, label, count}</code> — countries sorted by count. When <code>pastLocations = true</code>, counts include formerly-located attractions.
+|-
+| <code>states</code> || Array of <code>{value, label, count}</code> for US states, or <code>null</code> if USA is not in the active country filter.
+|-
+| <code>locationCounts</code> || <code>{both, current, formerly}</code> result counts for the current country selection, or <code>null</code> if no country is selected or <code>pastLocations</code> is false.
+|-
+| <code>listOptions</code> || Object keyed by filter <code>argKey</code>. Each value is an array of <code>{value, label, count}</code> sorted by count descending, then label ascending. Values are wikilink targets (not display labels) to ensure consistent grouping across piped links.
+|-
+| <code>bounds</code> || Object keyed by lowercase column name. Each value is <code>{min, max}</code> — the data bounds for each range filter under the current filter state.
+|}
+
+=== p.debug ===
+Renders the JSON output of <code>query</code>, <code>options</code>, or <code>getConfig</code> in a visible scrollable <code>&lt;pre&gt;</code> block. For use on test and sandbox pages only.
+
+<syntaxhighlight lang="text">
+{{#invoke:AttractionBrowser|debug|func=query|config_name=coasters|q=Nemesis|limit=1}}
+{{#invoke:AttractionBrowser|debug|func=options|config_name=coasters|country=UK}}
+{{#invoke:AttractionBrowser|debug|func=getConfig|config_name=coasters}}
+</syntaxhighlight>
+
+== Config submodules ==
+
+Each browser type is defined in a submodule that returns a single Lua table. The submodule is loaded by name: <code>config_name=coasters</code> loads <code>Module:AttractionBrowser/Coasters</code>.
+
+=== Available configs ===
+{| class="wikitable"
+! Submodule !! config_name !! Table !! Notes
+|-
+| [[Module:AttractionBrowser/Coasters]] || <code>coasters</code> || <code>Roller_Coasters</code> || Past location support via <code>Roller_Coaster_Past_Locations</code> (<code>pastLocations = true</code>)
+|-
+| [[Module:AttractionBrowser/Rides]] || <code>rides</code> || <code>Rides</code> || Past location support via <code>Roller_Coaster_Past_Locations</code> (<code>pastLocations = true</code>)
+|-
+| [[Module:AttractionBrowser/WaterSlides]] || <code>waterslides</code> || <code>Water_Slides</code> || Past location support via <code>Roller_Coaster_Past_Locations</code> (<code>pastLocations = true</code>)
+|-
+| [[Module:AttractionBrowser/Parks]] || <code>parks</code> || <code>Amusement_Parks</code> || Owner/operator/name history via <code>History</code> table (<code>historyTable = 'History'</code>); enriched with attraction counts
+|}
+
+=== Creating a new config ===
+Create <code>Module:AttractionBrowser/''Name''</code> returning a config table. No changes to this module are needed. The full set of config keys is documented below.
+
+=== Config reference ===
+
+==== Top-level keys ====
+{| class="wikitable"
+! Key !! Type !! Default !! Description
+|-
+| <code>mainTable</code> || string || required || Cargo table name to query
+|-
+| <code>title</code> || string || required || Heading shown in the browser
+|-
+| <code>noResultsText</code> || string || required || Message shown when filters return no results
+|-
+| <code>sortKeyField</code> || string || — || Cargo field used for name sorting (e.g. strips "The " prefix). Omit if the table has no sort key field.
+|-
+| <code>openedField</code> || string || <code>'Opened'</code> || Cargo field used for the year display on each result row and for the default date sort.
+|-
+| <code>pastLocations</code> || boolean || <code>false</code> || Enable the <code>Roller_Coaster_Past_Locations</code> table. When true: country filter includes formerly-located attractions; search also matches past location name/park fields; formerly text shows past location entries.
+|-
+| <code>historyTable</code> || string || — || Name of a Cargo history table (e.g. <code>'History'</code>). Required for list filters with <code>historyType</code> and for the search filter's <code>historyType</code>. The table must have <code>Type</code>, <code>Name</code>, <code>Start</code>, <code>End</code>, and <code>Position</code> fields. Entries at <code>Position = 1</code> are treated as current and excluded from historical matching.
+|}
+
+==== image ====
+Controls the image shown on each result row. Set to <code>false</code> to disable images entirely (skips the SQL SELECT).
+
+{| class="wikitable"
+! Key !! Type !! Description
+|-
+| <code>column</code> || string || Cargo field containing the image filename
+|-
+| <code>fallback</code> || string || Image shown when the field is blank. Omit for no fallback.
+|}
+
+==== subtitle ====
+Controls the location line shown below each result's name.
+
+; Simple array mode
+: <code>subtitle = { 'Location', 'State', 'Country' }</code> — comma-joins the named column values, skipping nulls. Wikilinks are stripped. Each value is uppercased on the first letter.
+
+; Strategy mode
+: <code>subtitle = { strategy = 'attraction_location' }</code> — handles the park/travelling/standalone/unknown display logic for attractions. Shows "Travelling" for rides with an owner but no fixed park, and "Onboard ship" when <code>Country = 'ship'</code>.
+: Optional field overrides: <code>parkField</code>, <code>ownerField</code>, <code>locationField</code>. Each defaults to the standard column name. Set to <code>false</code> to skip that field (e.g. <code>ownerField = false</code> for tables without an Owner column).
+
+==== storedUnit ====
+Tells the module how to interpret per-row numeric values for unit conversion. Omit entirely if the table always stores in one unit or has no convertable measurements.
+
+{| class="wikitable"
+! Key !! Type !! Description
+|-
+| <code>column</code> || string || Cargo field that indicates the stored unit per row (e.g. <code>'Units'</code>)
+|-
+| <code>imperialValue</code> || string || The value of that field meaning imperial (e.g. <code>'imperial'</code>). Anything else is treated as metric.
+|}
+
+==== filters ====
+An ordered array of filter definitions. The search box (<code>type='search'</code>) and status pill bar (<code>type='status'</code>) are rendered above the results panel regardless of where they appear in the array. All other filter types appear in the sidebar in array order.
+
+===== type: 'search' =====
+Defines the search box. Should appear once per config. Rendered above results, not in the sidebar.
+
+{| class="wikitable"
+! Key !! Type !! Default !! Description
+|-
+| <code>columns</code> || array || required || Cargo columns to LIKE-match against (e.g. <code>{'Name', 'Park'}</code>)
+|-
+| <code>placeholder</code> || string || <code>'Search…'</code> || Input placeholder text
+|-
+| <code>historyType</code> || string or array || — || History table <code>Type</code> value(s) to also search (e.g. <code>'name'</code>). Requires <code>historyTable</code>. When active, the history table is queried for <code>Name LIKE "%q%"</code> entries of the given type, and matching pages are added to results. Also causes matching history entries to appear in the formerly text.
+|}
+
+===== type: 'status' =====
+Built-in. Renders the status pill bar above results. Multiple statuses can be selected simultaneously (OR logic). <code>column</code> defaults to <code>'Status'</code>.
+
+===== type: 'country' =====
+Built-in. Renders the country list, a current/formerly/both location sub-filter (shown only when <code>pastLocations = true</code>), and a state list when USA is selected. No further config keys needed.
+
+===== type: 'list' =====
+Checkbox group with faceted counts.
+
+{| class="wikitable"
+! Key !! Type !! Default !! Description
+|-
+| <code>columns</code> || array || required || Cargo column(s) to query. Multiple columns are merged into one unified filter (e.g. <code>{'Owner', 'Operator'}</code> or <code>{'Category1',...,'Category6'}</code>). Page counts are deduplicated across columns so a page matching in multiple columns is counted once.
+|-
+| <code>label</code> || string || required || Sidebar heading
+|-
+| <code>pill</code> || boolean || required || If true, matched values appear as tags on each result row
+|-
+| <code>argKey</code> || string || lowercase of first column || URL parameter key. Override to avoid clashes (e.g. <code>argKey = 'type'</code> for Category columns).
+|-
+| <code>nullMeansValue</code> || string || — || A selectable UI value representing NULL/blank rows (e.g. <code>'roller'</code> for a Class filter where blank means roller coaster).
+|-
+| <code>pillShowNull</code> || boolean || <code>false</code> || If true, the <code>nullMeansValue</code> label is shown as a pill on result rows where the column is blank.
+|-
+| <code>hideUnknown</code> || boolean || <code>false</code> || If true, NULL/blank rows are not shown as "Unknown" in the filter options.
+|-
+| <code>historyType</code> || string or array || — || History table <code>Type</code> value(s) this filter corresponds to (e.g. <code>'owner'</code>, <code>{'owner', 'operator'}</code>). Requires <code>historyTable</code>. Enables a two-step WHERE: the history table is queried for pages with matching values, and those pages are added to results via <code>_pageTitle IN (...)</code>. Also enables history entries in the formerly text when this filter is active.
+|-
+| <code>searchable</code> || boolean || <code>true</code> || If false, the search box inside this filter group is hidden.
+|}
+
+Option values from wikitext-type columns are normalised by extracting the wikilink '''target''' (not label), so <code>[[Disney Experiences|Disney Cruise Line]]</code> groups under "Disney Experiences". This ensures all piped variants of the same entity count together and match consistently in WHERE clauses.
+
+===== type: 'range' =====
+Min/max numeric slider. Hidden automatically when the table has no data for that field.
+
+{| class="wikitable"
+! Key !! Type !! Default !! Description
+|-
+| <code>column</code> || string || required || Cargo column name (used for SELECT and result row display)
+|-
+| <code>metricColumn</code> || string || — || A parallel always-metric column (e.g. <code>'Height_Metric'</code>). When set, WHERE clauses, bounds queries, and sort use this column; the display <code>column</code> is used for the result row value with per-row unit conversion.
+|-
+| <code>label</code> || string || required || Sidebar heading and sort dropdown label
+|-
+| <code>statLabel</code> || string || same as <code>label</code> || Override label for the result row stat strip (e.g. <code>'tall'</code> instead of <code>'Height'</code>).
+|-
+| <code>fieldType</code> || string || — || Set to <code>'date'</code> to wrap the column in <code>YEAR()</code> for filtering and display year only.
+|-
+| <code>unitSuffix</code> || string or table || — || Fixed string (e.g. <code>'°'</code>) for non-convertable units, or <code>{ imperial = 'ft', metric = 'm' }</code> for convertable fields. Omit for unitless fields (e.g. Inversions).
+|-
+| <code>stat</code> || string or false || — || <code>'default'</code>: always shown in the result row stat strip. <code>'contextual'</code>: shown only when this filter is active or the results are sorted by this field. <code>false</code>: never shown in the stat strip (filter and sort still work).
+|-
+| <code>sort</code> || table || — || <code>{ asc = '...', desc = '...' }</code> labels for the sort dropdown. Omit to exclude this field from sort options.
+|}
+
+==== enrichers ====
+An array of Lua submodule names called after the main query to decorate result rows with additional computed data. Each submodule must export an <code>enrich(results, pageTitles)</code> function that returns the decorated results array. Errors in enrichers are silently swallowed so they cannot break the main response.
+
+<syntaxhighlight lang="lua">
+enrichers = {
+    'Module:AttractionBrowser/Enricher/ParkCounts',
+},
+</syntaxhighlight>
+
+See [[Module:AttractionBrowser/Enricher/ParkCounts]] for an example that queries attraction counts per park.
+
+== Past location behaviour ==
+
+When <code>pastLocations = true</code> and filters are active, the formerly text on each result row shows only the past location entries that match the active filters:
+
+* Country filter: only entries where <code>past_location.country</code> is in the selected countries
+* State filter: only entries where <code>past_location.state</code> is in the selected states
+* Search: only entries where <code>past_location.name</code> or <code>past_location.park</code> contains the query
+
+When no filters are active, the formerly text shows the full unfiltered location history.
+
+The '''relocated badge''' (<code>isFormerlyMatch = true</code>) shows when at least one active location filter (country, state, search) does not match the attraction's current data from the main table. For example, filtering by UK on a ride currently located in the USA sets <code>isFormerlyMatch = true</code>.
+
+== History table behaviour ==
+
+When <code>historyTable</code> is set, list filters with <code>historyType</code> and the search filter with <code>historyType</code> use a two-step lookup:
+
+# The history table is queried for pages where <code>Type IN (...)</code> and the name matches the filter value.
+# Matching <code>_pageTitle</code> values are appended to the main WHERE clause via <code>_pageTitle IN (...)</code>, alongside any current-column matches.
+
+This means filtering by "Six Flags" returns parks currently owned/operated by Six Flags (via the main table columns) and parks formerly associated with Six Flags (via the history table). The formerly text on each matching row shows which history entries triggered the match.
+
+History entries with <code>Position = 1</code> are excluded from history matching (treated as current). Multiple entry types (owner, operator, name) can share a position number for the same page without conflict, since <code>groupBy</code> includes <code>Type</code>.
+
+Option values from wikitext columns (e.g. <code>[[Six Flags|Premier Parks/Six Flags]]</code>) are normalised by extracting the wikilink target (<code>Six Flags</code>), not the label. This ensures all piped variants group under the same filter option and match consistently in WHERE clauses.
+
+== SQL injection defence ==
+
+All user-supplied filter values pass through <code>sanitiseInput()</code> before being interpolated into SQL. This strips control characters, SQL comment markers (<code>--</code>, <code>/*</code>, <code>*/</code>), semicolons, and truncates to 200 characters. Single quotes and backslashes are then doubled by <code>escapeSql()</code>. This is defence-in-depth since Cargo does not support prepared statements.
+
+== Testing ==
+
+Unit tests (pure Lua, no Cargo): [[Module:AttractionBrowser/testcases]]
+
+== See also ==
+
+* [[Module:AttractionBrowser/Coasters]] — roller coaster config
+* [[Module:AttractionBrowser/WaterSlides]] — water slides config
+* [[Module:AttractionBrowser/Parks]] — amusement park config
+* [[Module:AttractionBrowser/Enricher/ParkCounts]] — attraction count enricher
+* [[Template:AttractionBrowser]] — mount point template
+* [[Special:Gadgets]] — ResourceLoader gadget definition

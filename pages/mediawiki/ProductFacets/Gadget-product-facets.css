@@ -1,0 +1,25 @@
+/* Gadget: ProductFacets — only what the primitive cannot know.
+ *
+ * The strip's pills are t-chip in the parser output and become t-facet when
+ * product-facets.js binds them. Everything a facet looks like — the pill shape,
+ * hover, focus, the selected state — is .t-facet in
+ * MediaWiki:Gadget-cp-primitives.css. This file used to restate all of it, and
+ * its selected state put --color-progressive on
+ * --background-color-progressive-subtle, which measures 2.44:1 and fails AA on
+ * a control this small; the primitive keeps the label in normal ink for exactly
+ * that reason.
+ *
+ * This is a general gadget, so ResourceLoader applies this file after first
+ * paint. That is fine for what is left: neither rule below matters until the
+ * script has run.
+ */
+
+/* t-facet is built for a <button>. These are spans with role="button", so
+   without this a double-click selects the label instead of toggling twice. */
+.productFacets .t-facet {
+	user-select: none;
+}
+
+.productFacets-hidden {
+	display: none;
+}

@@ -1,0 +1,2 @@
+{{Documentation|fromStarCitizen=true}}
+A less intimidating version of the built-in <syntaxhighlight inline lang="lua">error(...)</syntaxhighlight> function, to help editors fix their mistakes when transcluding a template.

@@ -1,0 +1,27 @@
+{{Infobox ride product
+|image        = 
+|name         = Twister
+|status       = discontinued
+|introduced   = 
+|discontinued = 
+|cost         = 
+|manufacturer = [[Heinz Fähtz]]
+|designer     = 
+|type         = Paratrooper
+|dimension1   = 
+|dimension2   = 
+|riders/train = 
+|riders/hour  = 
+|height       = 
+|speed        = 
+|length       = 
+|duration     = 
+|power        = 
+}}
+'''Twister''' was a [[Paratrooper]] product previously manufactured by German firm [[Heinz Fähtz]].
+
+==Completed attractions==
+{{attractions by product|Type=Ride}}
+{{Product footer}}
+[[Category:Products manufactured by Heinz Fähtz]]
+[[Category:Paratrooper products]]

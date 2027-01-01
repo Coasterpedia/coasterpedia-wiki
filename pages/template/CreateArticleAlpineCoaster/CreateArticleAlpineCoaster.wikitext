@@ -1,0 +1,49 @@
+<includeonly>{{Infobox roller coaster
+|class        = alpine
+|units        = $6
+|video        = 
+|image        = 
+|name         = $1
+|park         = $2
+|location     = $3
+|state        = $4
+|country      = $5
+|coord_lat    = 
+|coord_long   = 
+|status       = 
+|opened       = 
+|closed       = 
+|cost         = 
+|replaced     = 
+|replacement  = 
+|min_height   = 
+|min_height_unaccompanied = 
+|max_height   = 
+|manufacturer = 
+|builder      = 
+|designer     = 
+|track_material = 
+|category1    = 
+|category2    = 
+|category3    = 
+|category4    = 
+|product      = 
+|dimension1   = 
+|dimension2   = 
+|riders/train = 
+|riders/hour  = 
+|lift/launch  = 
+|height       = 
+|drop         = 
+|speed        = 
+|length       = 
+|duration     = 
+|angle        = 
+}}
+Start writing your article here. Select the infobox to add information.
+
+==References==
+<references />
+
+{{Navplate park}}</includeonly>
+<noinclude>{{/doc}}[[Category:Article creation templates]]</noinclude>

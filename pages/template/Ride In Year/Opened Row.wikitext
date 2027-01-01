@@ -1,0 +1,21 @@
+<includeonly>|-
+|{{{Name}}}
+|{{{Park}}}
+|{{Country|{{{Country}}}}}
+|{{{Type}}}
+|{{{Manufacturer}}}
+|{{CargoTd|Date={{{Opened}}}|Precision={{{Opened_Precision}}}}}</includeonly><noinclude>
+<templatedata>
+{
+	"params": {
+        "Name": {},
+		"Park": {},
+        "Country": {},
+        "Type": {},
+        "Manufacturer": {},
+        "Opened": {},
+        "Opened_Precision": {}
+	}
+}
+</templatedata>
+</noinclude>

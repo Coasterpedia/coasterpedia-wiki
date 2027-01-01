@@ -1,0 +1,16 @@
+{{#invoke:Navpills|pagenav
+|text1 = About
+|page1 = Coasterpedia:About
+|text2 = Statistics
+|page2 = Coasterpedia:Statistics
+|text3 = Help
+|page3 = Help:Contents
+|text4 = Contact
+|page4 = Coasterpedia:Contact us
+|text5 = Privacy policy
+|page5 = Coasterpedia:Privacy policy
+|text6 = Cookie statement
+|page6 = Coasterpedia:Cookie statement
+|text7 = Terms of use
+|page7 = Coasterpedia:Terms of use
+}}<noinclude>[[Category:Side notice templates]]</noinclude>

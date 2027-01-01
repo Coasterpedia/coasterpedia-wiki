@@ -1,0 +1,55 @@
+{{Infobox water slide
+|image        = Wet 'n' Wild Sydney 2015 04.jpg
+|video        = wV2583e_UqE
+|name         = The Breakers
+|park         = [[Raging Waters Sydney]]
+|location     = Prospect, New South Wales
+|country      = Australia
+|coord_lat    = -33.807539
+|coord_long   = 150.912620
+|caption      = The Breakers, start can be seen to the rear of the tower
+|status       = operating
+|opened       = 12 December 2013
+|closed       = 
+|cost         = <!-- Units for height restrictions is inches (US), cm (everywhere else), input numbers only -->
+|min_height   = 110
+|min_height_unaccompanied = 
+|max_height   = 
+|manufacturer = [[WhiteWater West]]
+|yearbuilt    = 
+|class        = Tube
+|exit         = Runout
+|category1    = Water Coaster
+|category2    = 
+|category3    = 
+|category4    = 
+|category5    = 
+|category6    = 
+|number_of_slides = 4
+|environment  = Outdoors
+|containment  = Partially enclosed
+|serialnumber = 
+|builder      = 
+|designer     = 
+|product      = [[Master Blaster (WhiteWater West product)|Master Blaster]]
+|dimension1   = 
+|dimension2   = 
+|riders/tube  = 2
+|riders/hour  = 
+|power        = 
+|height       = 
+|diff_elevation = 
+|length       = 
+|animatronics = 
+|units        = metric
+}}
+
+'''The Breakers''' are a set of 4 [[WhiteWater West]] [[Master Blaster (WhiteWater West product)|Master Blaster]] [[tube]] [[Water Coaster|water coaster]] water slides located at [[Raging Waters Sydney]] in Prospect, New South Wales, Australia.<ref name=":0">{{Cite news |last=Seifert |first=Jeffrey |date=September 2013 |title=Newsplash |pages=24 |work=Amusement Today |url=http://www.amusementtoday.com/backissues/at_september_2013_web.pdf |access-date=2024-06-21|archive-url=http://web.archive.org/web/20260422033635/https://www.amusementtoday.com/backissues/at_september_2013_web.pdf|archive-date=2026-04-22|url-status=live}}</ref><ref name=":1">{{Cite web |title=The Breakers Info, Facts and Statistics |url=https://www.parkz.com.au/attraction/the-breakers |access-date=2024-06-23 |website=Parkz |language=en|archive-url=http://web.archive.org/web/20260417213012/https://www1.parkz.com.au/attraction/the-breakers|archive-date=2026-04-17|url-status=live}}</ref> The rides opened on 12 December 2013.<ref name=":0" /><ref name=":1" />
+
+The slides share a tower with [[Typhoon (Raging Waters Sydney)|Typhoon]], [[Half Pipe (Raging Waters Sydney)|Half Pipe]], [[Aqua Tube (Raging Waters Sydney)|Aqua Tube]], and [[Tropical Cyclone (Raging Waters Sydney)|Tropical Cyclone]]. The four slides are colored green, red, orange, and blue; the ride layout consists of a drop into the [[Master Blaster (WhiteWater West product)|Master Blaster]] element, followed by an enclosed turnaround leading into the largest drop of the ride; on the red and orange slides, this is a straight drop, while on the blue and green slides it is a double down.
+
+==References==
+<references />{{Navplate park}}
+[[Category:Water slides manufactured by WhiteWater West]]
+[[Category:Water slides opened in 2013]]
+[[Category:Master Blaster (WhiteWater West product)]]

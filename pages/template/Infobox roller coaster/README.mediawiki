@@ -1,0 +1,79 @@
+{{documentation}}
+This template is added at the top section of an article that is about a [[roller coaster]], [[powered coaster]], or [[alpine coaster]]. For coasters with multiple tracks, use [[Template:Infobox coaster multitrack]] instead.
+{{template usage|
+<pre><nowiki>
+{{Infobox roller coaster
+|units        = metric <!-- Change to imperial for US coasters only -->
+|image        = 
+|name         = 
+|park         = 
+|location     = 
+|country      = 
+|state        = 
+|status       = 
+|opened       = 
+|closed       = 
+|cost         = 
+<!-- Units for height restrictions is inches (US), cm (everywhere else), input numbers only -->
+|min_height   = 
+|min_height_unaccompanied = 
+|max_height   = 
+|manufacturer = 
+|builder      = 
+|designer     = 
+|category1    = 
+|category2    = 
+|category3    = 
+|category4    = 
+|layout       = 
+|product      = 
+|dimension1   = 
+|dimension2   = 
+|riders/train = 
+|riders/hour  = 
+|lift/launch  = 
+|height       = 
+|drop         = 
+|speed        = 
+|length       = 
+|duration     = 
+|inversions   = 
+|angle        = 
+|g-force      = 
+}}
+</nowiki></pre>}}
+{{clr}}
+==Parameters==
+{{#invoke:Infobox/coaster|templatedata}}
+
+==Auto-categorisation==
+All categories are modified by the <code>class</code> category. If not present, the article is classed as a ''roller coaster''. If present, <code>|class=powered</code> classes the article as a ''powered coaster'' and <code>|class=alpine</code> classes the article as an ''alpine coaster''.
+
+All articles which include this template are added to one of [[:Category:Roller coasters by name]], [[:Category:Powered coasters by name]], or [[:Category:Alpine coasters by name]], depending on the value of <code>class</code>.
+
+The following parameters will auto-categorise the article (the following list assumes <code>|class=roller</code>):
+*<code>country</code>:
+**Example: if <code>|country=Netherlands</code>, article is added to [[:Category:Roller coasters in the Netherlands]]
+*<code>state</code>:
+**Example: if <code>|state=New Jersey</code>, article is added to [[:Category:Roller coasters in New Jersey]] (This overrides the <code>country</code> parameter)
+*<code>status</code>:
+**If <code>|status=operating</code>, article is added to [[:Category:Operating roller coasters]]
+**If <code>|status=defunct</code>, article is added to [[:Category:Defunct roller coasters]]
+**If <code>|status=under construction</code>, article is added to [[:Category:Under construction roller coasters]]
+**If <code>|status=under refurbishment</code>, article is added to [[:Category:Roller coasters under refurbishment]]
+**If <code>|status=in storage</code>, article is added to [[:Category:Dismantled roller coasters]]
+**If <code>|status=planned</code>, article is added to [[:Category:Planned roller coasters]]
+**If <code>|status=cancelled</code>, article is added to [[:Category:Cancelled roller coasters]]
+**If <code>|status=unknown</code>, article is added to [[:Category:Roller coasters whose status is unknown]]
+*<code>category1</code>, <code>category2</code>, <code>category3</code>, and <code>category4</code>
+**Example: if <code>|category1=Steel</code>, article is added to [[:Category:Steel roller coasters]]</code>
+===Hidden categories===
+This infobox populates the following hidden categories:
+*{{clc|Coasters outwith the US with imperial units}}
+*{{clc|Infoboxes using the "name-former" parameter}}
+*{{clc|Infoboxes using the "theme" parameter}}
+==Cargo==
+This template populates the <code>Roller_Coasters</code> Cargo table.
+{{Article templates}}
+<noinclude>[[Category:Template documentation]]
+</noinclude>

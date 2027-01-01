@@ -1,0 +1,79 @@
+{{Infobox amusement park
+|logo         = 
+|image        = 
+|name1        = World Of Sunrise
+|location     = Manavgat, Antalya
+|state        = 
+|country      = Turkey
+|coord_lat    = 36.72632632723939
+|coord_long   = 31.52944105145296
+|status       = operating
+|opened       = 
+|owner1       = 
+|operator1    = 
+|area         = 
+|operatingseason = 
+|website      = https://worldofsunrise.com/en/
+}}
+'''World Of Sunrise''' is a hotel and water park in Manavgat, Antalya, Turkey.
+
+==Operating water slides==
+{| class="wikitable sortable"
+!Name
+!Manufacturer
+!Class
+!Type
+!Opened
+|-
+|[[Bowl Slide (World Of Sunrise)|Bowl Slide]]
+|{{Unknown}}
+|[[Body]]
+|[[Bowl]]
+|{{Unknown}}
+|-
+|[[Green Slide (World Of Sunrise)|Green Slide]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|-
+|[[Kiddie Tube Slide (World Of Sunrise)|Kiddie Tube Slide]]
+|{{Unknown}}
+|[[Body]]
+|[[Kiddie Slide|Kiddie]]
+|{{Unknown}}
+|-
+|[[Orange Slide (World Of Sunrise)|Orange Slide]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|-
+|[[Orange Kiddie Slide (World Of Sunrise)|Orange Kiddie Slide]]
+|{{Unknown}}
+|[[Body]]
+|[[Kiddie Slide|Kiddie]]
+|{{Unknown}}
+|-
+|[[Racer Slide (World Of Sunrise)|Racer Slide]]
+|{{Unknown}}
+|[[Body]]
+|[[Racer]]
+|{{Unknown}}
+|-
+|[[Rainbow Slide (World Of Sunrise)|Rainbow Slide]]
+|{{Unknown}}
+|[[Body]]
+|[[Wide]] / [[Kiddie Slide|Kiddie]]
+|{{Unknown}}
+|-
+|[[Yellow Slide (World Of Sunrise)|Yellow Slide]]
+|{{Unknown}}
+|[[Body]]
+|{{N/A}}
+|{{Unknown}}
+|}
+
+==References==
+<references />
+{{Park footer}}

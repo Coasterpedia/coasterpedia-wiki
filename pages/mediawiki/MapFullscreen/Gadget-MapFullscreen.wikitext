@@ -1,0 +1,1 @@
+Map fullscreen: adds fullscreen button to maps

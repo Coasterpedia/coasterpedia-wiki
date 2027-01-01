@@ -1,0 +1,979 @@
+{{Documentation}}
+
+'''Module:Infobox/typed''' is a typed rendering layer built on top of [[Module:Infobox]]. It handles Cargo accumulation, unit conversion, data validation, and TemplateData generation for infobox modules. Consumer modules (e.g. [[Module:Infobox/ride/sandbox]]) call its render methods to build an infobox without needing to interact with [[Module:Infobox]], [[mw.ext.cargo]], or TemplateData JSON directly.
+
+This page documents the module from the perspective of writing a new infobox module that uses it as a base.
+
+<syntaxhighlight lang="lua">
+local Typed = require('Module:Infobox/typed')
+</syntaxhighlight>
+
+== Creating an instance ==
+
+<syntaxhighlight lang="lua">
+local infobox = Typed:new({
+    frame            = frame,          -- required for param resolution and TemplateData
+    placeholderImage = 'Placeholder.svg',
+    description      = 'An infobox for ...',  -- used as the TemplateData root description
+    cargo            = { table = 'MyTable' },  -- omit to disable Cargo entirely
+})
+</syntaxhighlight>
+
+{| class="wikitable"
+! Parameter !! Description !! Required
+|-
+| <code>frame</code> || The MediaWiki frame object passed to the entry-point function. Required for <code>param=</code> resolution and for <code>frame:extensionTag</code> in <code>templatedata()</code>. || For param use
+|-
+| <code>placeholderImage</code> || Filename (no <code>File:</code> prefix) shown when no image is provided. || No
+|-
+| <code>description</code> || Root description written into the generated TemplateData JSON. || No
+|-
+| <code>cargo</code> || Table containing <code>table</code> (the Cargo table name), optionally <code>parent</code> (parent table name), and optionally <code>noDeclare = true</code> (skip schema declaration — use when another template already declares the same table). Omit <code>cargo</code> entirely to disable all Cargo operations. || No
+|-
+| <code>horizontal</code> || If <code>true</code>, switches to the horizontal/column layout (see [[#Horizontal layout|Horizontal layout]] below). || No
+|}
+
+=== Cargo flush behaviour ===
+
+[[Module:Infobox/typed]] calls <code>cargo.declare()</code> in namespace 10 (Template) and <code>cargo.store()</code> in namespace 0 (article). No Cargo call is made in any other namespace, including during the TemplateData render (which explicitly omits the cargo config). There is no need to call either function manually.
+
+Declared column order follows the order Cargo fields are first registered in <code>populateInfobox</code> — the same way <code>paramOrder</code> follows registration order in TemplateData. If you need certain fields to appear first in the declared schema (e.g. <code>Name</code>/<code>Owner</code>/<code>Operator</code> ahead of images and dates), register them earlier in <code>populateInfobox</code> regardless of where their display row ends up — see [[#registerHistory|registerHistory]] for the pattern this is built around.
+
+=== Entry-point pattern ===
+
+The standard pattern is two separate entry points sharing a single <code>populateInfobox(infobox)</code> function:
+
+<syntaxhighlight lang="lua">
+local function makeInfobox(frame, withCargo)
+    return Typed:new({
+        frame            = frame,
+        placeholderImage = 'Placeholder.svg',
+        description      = 'An infobox for ...',
+        cargo            = withCargo and { table = 'MyTable' } or nil,
+    })
+end
+
+function MyModule.main(frame)
+    local infobox = makeInfobox(frame, true)
+    myInstance:populateInfobox(infobox)
+    return infobox:renderInfobox() .. table.concat(categories)
+end
+
+function MyModule.templatedata(frame)
+    local infobox = makeInfobox(frame, false)   -- no cargo
+    myInstance:populateInfobox(infobox)
+    return frame:extensionTag({ name = 'templatedata', content = infobox:templatedata() })
+end
+</syntaxhighlight>
+
+The doc page then needs only <code><nowiki>{{#invoke:MyModule|templatedata}}</nowiki></code> — no <code>&lt;templatedata&gt;</code> wrapper, because the entry point emits the tags itself.
+
+== Horizontal layout ==
+
+Infoboxes for non-attraction entities (products, manufacturers, companies) typically use a horizontal/column layout instead of the standard vertical one. This requires three things working together:
+
+# Pass <code>horizontal = true</code> to the constructor.
+# Build columns with <code>renderColumn</code> instead of letting sections accumulate automatically.
+# Pass the assembled layout string to <code>renderInfobox(layout)</code> instead of calling it with no arguments.
+
+<syntaxhighlight lang="lua">
+local infobox = Typed:new({ frame = frame, horizontal = true, cargo = { table = 'Products' } })
+
+local headerHtml = infobox:renderHeader({ param = 'name', image_param = 'image', ... })
+local detailsSection = infobox:renderSection({ title = 'Details', col = 3, content = {...} }, true)  -- bypass = true
+local mapColumn = infobox:renderColumn({ narrow = true, content = infobox:renderMap({...}) })
+
+local contentColumn = infobox:renderColumn({
+    content = { headerHtml, infobox:renderColumn({ content = { detailsSection } }) },
+})
+
+return infobox:renderInfobox(contentColumn .. mapColumn)
+</syntaxhighlight>
+
+'''Important''': <code>renderHeader</code>, <code>renderImage</code>, and <code>renderSection</code> (without the <code>bypass</code> second argument) all insert their own output into the infobox's internal entry list as a side effect, ''in addition to'' returning it. In the explicit-content layout above, only the returned strings you place into <code>renderColumn</code> end up in the final output — when <code>renderInfobox(layout)</code> is called with an explicit argument, any side-effect entries that were never placed into the layout are discarded rather than appended. Pass <code>true</code> as the second argument to <code>renderSection</code> to suppress the side effect for sections you're assembling manually (as in the example above).
+
+=== renderColumn ===
+
+Wraps content in a column <code>&lt;div&gt;</code> for the horizontal layout. Pure layout — no Cargo or TemplateData involvement.
+
+{| class="wikitable"
+! Key !! Description
+|-
+| <code>content</code> || String or array of strings (concatenated).
+|-
+| <code>narrow</code> || If <code>true</code>, applies a fixed-width style. Use for side panels such as the map.
+|-
+| <code>class</code> || Extra CSS class.
+|}
+
+Columns can nest: a column containing other <code>renderColumn</code> calls in its content lays those out side by side, while any non-column children span the full width.
+
+== General concepts ==
+
+=== param vs value ===
+
+Every render method accepts either <code>param</code> or <code>value</code>.
+
+* <code>param = 'foo'</code> — the module reads <code>|foo=</code> from the template call, registers a TemplateData entry, and fires required-field validation. Use this in all production infoboxes.
+* <code>value = someString</code> — the module uses the string directly with no TemplateData registration. Use this only for computed values (e.g. when the render call happens inside a loop, or when building a display string from several params at once).
+
+'''<code>renderItem</code> accepts both at once''': when both are set, <code>param</code> still drives TemplateData registration, Cargo storage, and validation, while <code>value</code> overrides what's actually displayed. Use this when the stored data and the displayed data need to differ — e.g. storing a raw param value in Cargo while showing a wikilinked or otherwise formatted version:
+
+<syntaxhighlight lang="lua">
+infobox:renderItem({
+    param      = 'layout',
+    value      = layoutLinks[frameArgs['layout']],  -- wikilinked display string, may be nil
+    cargoField = 'Layout',
+    suggestedvalues = { 'Out and Back', 'Figure-8', 'Oval' },
+})
+</syntaxhighlight>
+
+No other method currently supports this combined mode — for everything else, pick one of <code>param</code> or <code>value</code>.
+
+=== Aliases ===
+
+Pass <code>aliases = { 'oldParamName' }</code> alongside <code>param</code> on any method that resolves through <code>param=</code> (i.e. everything except <code>renderRestrictions</code>, which self-registers its own params). If the main param is absent, each alias is tried in order and the first one with a value wins — this is a genuine runtime fallback, not just TemplateData documentation. <code>required</code> and <code>strictValues</code> checks run against whichever value was actually resolved.
+
+<syntaxhighlight lang="lua">
+-- |length= is preferred; |track_length= still works for older articles
+infobox:renderLength({ param = 'length', aliases = { 'track_length' },
+    cargoField = 'Track_Length', metric = true })
+</syntaxhighlight>
+
+Aliases are listed in the generated TemplateData entry for the main param, so the Visual Editor shows both names as valid.
+
+=== Default values ===
+
+Pass <code>default = 'metric'</code> to supply a fallback used when the param (and all its aliases) resolve to nil. The default applies to both the Cargo value and the displayed value, and it suppresses the <code>required</code> error — the field is considered satisfied even though nothing was typed. <code>strictValues</code> does not validate the default; it's developer-specified and assumed correct.
+
+<syntaxhighlight lang="lua">
+infobox:storeField({ param = 'units', cargoField = 'Units', default = 'metric',
+    required = true, suggestedvalues = { 'metric', 'imperial' }, strictValues = true })
+</syntaxhighlight>
+
+Numeric defaults are converted with <code>tostring()</code> before use, so <code>default = 0</code> works as expected.
+
+=== Label auto-derivation ===
+
+The <code>label</code> key is optional in every render call. When omitted and <code>param</code> is set, the label is derived automatically: underscores become spaces and the first letter is capitalised.
+
+{| class="wikitable"
+! param !! Auto-derived label
+|-
+| <code>park</code> || Park
+|-
+| <code>min_height</code> || Min height
+|-
+| <code>dark_ride</code> || Dark ride
+|-
+| <code>riders/hour</code> || Riders/hour
+|}
+
+Provide an explicit <code>label</code> whenever the auto-derived form would be wrong — for example <code>riders/hour</code> → <code>Riders per hour</code>, or <code>drop</code> → <code>Drop height</code>.
+
+The label controls:
+* The row label shown in the infobox
+* The label shown in TemplateData's parameter list in the Visual Editor
+* The label shown in the ''Data issues'' section if validation fails
+
+=== Cargo field derivation ===
+
+When <code>cargoField</code> is not specified, it is derived from the label (auto-derived or explicit) using <code>deriveFieldName</code>: words are title-cased, spaces and hyphens become underscores, and all other non-alphanumeric characters are removed.
+
+{| class="wikitable"
+! Label !! Derived cargoField
+|-
+| Park || Park
+|-
+| Min height || Min_Height
+|-
+| Riders per hour || Riders_Per_Hour
+|-
+| G-Force || G_Force
+|}
+
+Provide an explicit <code>cargoField</code> whenever the derived name would not match the declared Cargo column — for example when an existing schema uses an abbreviation or a different casing convention.
+
+=== Units ===
+
+All numeric render methods read <code>|units=</code> from the template automatically. An explicit <code>units=</code> key in the render call overrides this. The accepted values are <code>metric</code> and <code>imperial</code>; anything else defaults to metric display.
+
+The <code>units</code> parameter itself should be stored via <code>storeField</code> and '''not''' given a display row:
+
+<syntaxhighlight lang="lua">
+infobox:storeField({ param = 'units', cargoField = 'Units',
+    description = 'Use "metric" or "imperial".',
+    suggestedvalues = { 'metric', 'imperial' } })
+</syntaxhighlight>
+
+=== Required fields ===
+
+Setting <code>required = true</code> in a render call does two things:
+
+# Adds a <code>required</code> flag to the generated TemplateData entry, so the Visual Editor highlights the field.
+# In namespace 0 only, if the param is absent, adds a ''Data issues'' entry naming the missing field.
+
+Required validation does '''not''' fire in Template namespace (namespace 10) or during the TemplateData render.
+
+=== Strict values ===
+
+Setting <code>strictValues = true</code> alongside <code>suggestedvalues</code> turns the suggestion list into an allowlist. If the editor enters a value that is not in the list, a ''Data issues'' error is shown. Absent values are not flagged — use <code>required = true</code> for that.
+
+The comparison is case-insensitive, so <code>Operating</code> matches <code>operating</code> without error. If the list has more than 10 items, the error message names the bad value without enumerating every accepted value.
+
+<syntaxhighlight lang="lua">
+-- Status: 8 accepted values → listed in the error if unrecognised
+infobox:renderStatus({
+    param           = 'status',
+    required        = true,
+    suggestedvalues = { 'operating', 'defunct', 'under construction',
+        'under refurbishment', 'standing but not operating',
+        'in storage', 'planned', 'unknown' },
+    strictValues    = true,
+})
+
+-- Units: 2 accepted values
+infobox:storeField({ param = 'units', cargoField = 'Units',
+    suggestedvalues = { 'metric', 'imperial' },
+    strictValues    = true })
+
+-- Country: 191 values → error just says "not a recognised value"
+infobox:storeField({ param = 'country', cargoField = 'Country',
+    suggestedvalues = tdValues.country,
+    strictValues    = true })
+</syntaxhighlight>
+
+<code>strictValues</code> is supported on any method that accepts <code>param</code> and <code>suggestedvalues</code>: <code>renderItem</code>, <code>renderStatus</code>, <code>storeField</code>, and the numeric/date methods. It has no effect when <code>value=</code> is used instead of <code>param=</code>.
+
+=== Suggested fields ===
+
+Setting <code>suggested = true</code> marks the parameter as suggested in TemplateData. The Visual Editor promotes suggested fields above optional ones. Use it for fields that should be filled on most articles even though the infobox won't break without them.
+
+=== Data issues section ===
+
+If any render call produces a validation error, a collapsible ''Data issues'' section appears at the bottom of the infobox, listing each field name and error message. The article is also added to [[:Category:Pages with infobox data issues]].
+
+Validation errors are non-fatal: the field is simply omitted from the infobox and from Cargo storage; all other fields render normally.
+
+=== Sanitization ===
+
+Every value is sanitized before use: control characters are stripped, leading/trailing whitespace is trimmed, and empty strings are treated as absent. A value that expands to a reference tag (<code>&lt;ref&gt;</code>) is rejected with an error — citations must go in the article body, not the infobox.
+
+== Methods ==
+
+=== renderHeader ===
+
+Renders the infobox title bar. Also stores the name in Cargo as <code>Name (String)</code>, and automatically derives and stores <code>Name_sortKey</code> (the name with a leading "The " stripped) — no separate call needed.
+
+{| class="wikitable"
+! Key !! Description !! Required
+|-
+| <code>param</code> || Template parameter name for the infobox name. || Yes (recommended)
+|-
+| <code>description</code> || TemplateData description for the name field. || No
+|-
+| <code>example</code> || TemplateData example value. || No
+|-
+| <code>required</code> || Whether the name field is required. Defaults to <code>false</code>. || No
+|-
+| <code>park_param</code> || If set, reads <code>|park_param=</code> to build the subtitle. When the park value is non-nil, uses <code>get_attraction_subheading</code>; when nil, falls back to a location/state/country string. || No
+|-
+| <code>owner_param</code> || Param name for owner, used in the attraction subheading. || No
+|-
+| <code>location_param</code> || Param name for location, used in subtitle when no park is set. || No
+|-
+| <code>state_param</code> || Param name for US state, used in subtitle when no park is set. || No
+|-
+| <code>country_param</code> || Param name for country. Also auto-generates the flag badge when <code>badge</code> is not set explicitly. || No
+|-
+| <code>badge</code> || Explicit badge HTML. Overrides auto-generation from <code>country_param</code>. || No
+|-
+| <code>subtitle</code> || Explicit subtitle string. Pass <code>false</code> to suppress the subtitle entirely (for past-location infoboxes). || No
+|-
+| <code>image_param</code> || Horizontal-layout only. Param name for a header image. Registers TemplateData, stores Cargo as <code>Image (File)</code>, and forwards the filename to the base header. || No
+|-
+| <code>status_param</code> || Param name for status. The typed module handles the full pipeline: TemplateData, Cargo storage (as <code>Status</code>, with any wikilink stripped), and rendering the value as a styled pill via <code>Module:Status.get_pill()</code>. See <code>status_required</code>, <code>status_suggested</code>, <code>status_suggestedvalues</code>, <code>status_strictValues</code>, <code>status_description</code> for the matching TemplateData options. || No
+|-
+| <code>status</code> || Pre-rendered status HTML, for callers that compute it themselves instead of using <code>status_param</code>. || No
+|}
+
+'''Subtitle logic''': if <code>park_param</code> is set, the subtitle is derived automatically from the stored frame args: park present → attraction subheading; park absent → location/state/country string. If neither <code>park_param</code> nor <code>subtitle</code> is provided, no subtitle is shown.
+
+<syntaxhighlight lang="lua">
+-- Attraction infobox (coaster, ride, slide)
+infobox:renderHeader({
+    param          = 'name',
+    description    = 'Name to display at the top of the infobox.',
+    example        = "Falcon's Fury",
+    required       = true,
+    park_param     = 'park',
+    owner_param    = 'owner',
+    location_param = 'location',
+    state_param    = 'state',
+    country_param  = 'country',
+})
+
+-- Manufacturer infobox (no park)
+infobox:renderHeader({
+    param          = 'name',
+    required       = true,
+    location_param = 'location',
+    country_param  = 'country',
+})
+
+-- Past location (no subtitle)
+infobox:renderHeader({ param = 'name', subtitle = false })
+
+-- Horizontal layout with a header image and status pill (product infobox)
+infobox:renderHeader({
+    param        = 'name',
+    required     = true,
+    image_param  = 'image',
+    subtitle     = subtitle,  -- pre-computed, e.g. from a class lookup
+    status_param           = 'status',
+    status_required        = true,
+    status_suggestedvalues = { 'in production', 'discontinued', 'cancelled' },
+    status_strictValues    = true,
+})
+</syntaxhighlight>
+
+=== renderImage ===
+
+Renders the infobox image. Also stores the filename in Cargo and, on the first call, stores ''and displays'' the caption underneath the image.
+
+{| class="wikitable"
+! Key !! Description !! Required
+|-
+| <code>param</code> || Template parameter name for the image filename. || Yes (recommended)
+|-
+| <code>cargoField</code> || Cargo field for the image. Defaults to derived from label. || No
+|-
+| <code>caption_param</code> || Template parameter name for the caption. || No
+|-
+| <code>caption_label</code> || Label for the caption in TemplateData. Defaults to <code>Image caption</code>. || No
+|-
+| <code>showPlaceholder</code> || If <code>true</code>, shows the placeholder image when no image is provided. || No
+|-
+| <code>description</code>, <code>example</code>, <code>suggested</code> || TemplateData fields. || No
+|}
+
+The caption is always registered for Cargo (even on second/third image calls) on the first <code>renderImage</code> call. Subsequent calls only register their own image field. Because of this, call <code>renderImage</code> for the primary image first.
+
+<syntaxhighlight lang="lua">
+infobox:renderImage({
+    param               = 'image',
+    caption_param       = 'caption',
+    cargoField          = 'Image',
+    caption_label       = 'Image caption',
+    showPlaceholder     = true,
+    suggested           = true,
+    example             = 'Photo.jpg',
+})
+infobox:renderImage({ param = 'image2', cargoField = 'Image2', label = 'Image 2' })
+</syntaxhighlight>
+
+=== renderItem ===
+
+Renders a generic label–value row. Stores the value in Cargo unless <code>storeCargo = false</code>.
+
+{| class="wikitable"
+! Key !! Description !! Required
+|-
+| <code>param</code> or <code>value</code> || Source of the field value. || One of these
+|-
+| <code>label</code> || Row label. Auto-derived from <code>param</code> if omitted. || No
+|-
+| <code>cargoField</code> || Cargo field name. Auto-derived from label if omitted. || No
+|-
+| <code>cargoType</code> || Cargo field type. Defaults to <code>Wikitext string</code>. || No
+|-
+| <code>storeCargo</code> || Set <code>false</code> to display the row without storing it in Cargo. || No
+|-
+| <code>colspan</code> || Number of columns the row spans in the section grid. || No
+|-
+| <code>description</code>, <code>example</code>, <code>suggested</code>, <code>required</code> || TemplateData fields. || No
+|}
+
+<syntaxhighlight lang="lua">
+-- param with auto-derived label "Manufacturer"
+infobox:renderItem({ param = 'manufacturer',
+    description = 'Include a wikilink.',
+    example     = '[[Zierer]]',
+    suggested   = true })
+
+-- explicit label that differs from param
+infobox:renderItem({ param = 'riders/hour', label = 'Riders per hour',
+    cargoField = 'Riders_Hour', suggested = true })
+
+-- display-only (no Cargo storage)
+infobox:renderItem({ label = 'Type', data = pillsHtml, storeCargo = false })
+</syntaxhighlight>
+
+=== storeField ===
+
+Stores a value in Cargo and registers it in TemplateData, but does '''not''' render a display row. Use for metadata fields that drive categories, the subtitle, or Cargo queries but don't need to appear in the infobox itself.
+
+{| class="wikitable"
+! Key !! Description !! Required
+|-
+| <code>param</code> || Template parameter name. || Yes (recommended)
+|-
+| <code>cargoField</code> || Cargo field name. Auto-derived from label/param if omitted. || No
+|-
+| <code>cargoType</code> || Cargo field type. Defaults to <code>Wikitext string</code>. When set to <code>Date</code>, the TemplateData type is set to <code>date</code> automatically. || No
+|-
+| <code>suggestedvalues</code> || Array of suggested values for TemplateData. || No
+|-
+| <code>description</code>, <code>example</code>, <code>suggested</code> || TemplateData fields. || No
+|-
+| <code>strictValues</code> || If <code>true</code>, fires a data error when the value is not in <code>suggestedvalues</code>. || No
+|}
+
+<syntaxhighlight lang="lua">
+infobox:storeField({ param = 'park', cargoField = 'Park',
+    description = 'Wikilink to the park article.',
+    suggested   = true })
+
+infobox:storeField({ param = 'country', cargoField = 'Country',
+    suggested       = true,
+    suggestedvalues = tdValues.country })
+
+infobox:storeField({ param = 'indoor',  cargoField = 'Indoor',
+    cargoType       = 'Boolean',
+    suggestedvalues = { 'yes', 'no' } })
+</syntaxhighlight>
+
+=== renderDate ===
+
+Renders a date field. The value is stored in Cargo as a <code>Date</code> field via <code>common.processDate()</code>.
+
+{| class="wikitable"
+! Key !! Description !! Required
+|-
+| <code>param</code> or <code>value</code> || Source of the date value. || One of these
+|-
+| <code>label</code> || Row label. Auto-derived from <code>param</code> if omitted. || No
+|-
+| <code>cargoField</code> || Cargo field name. Auto-derived from label if omitted. || No
+|-
+| <code>description</code>, <code>example</code>, <code>suggested</code>, <code>required</code> || TemplateData fields. || No
+|}
+
+No date format validation is performed — the value is passed to <code>processDate</code> as-is. Approximate dates such as <code>''1993 or earlier''</code> (italicised) are handled by the consumer.
+
+<syntaxhighlight lang="lua">
+infobox:renderDate({ param = 'opened', label = 'Opened',
+    description = 'Date the ride first opened to the public.',
+    example     = 'July 19, 2018',
+    suggested   = true })
+
+infobox:renderDate({ param = 'closing', label = 'Expected closing',
+    cargoField  = 'Closing',
+    description = 'Date this ride is expected to close permanently.' })
+</syntaxhighlight>
+
+=== renderLength ===
+
+Renders a length measurement, converting between metric and imperial based on <code>|units=</code>.
+
+{| class="wikitable"
+! Key !! Description !! Required
+|-
+| <code>param</code> or <code>value</code> || Numeric value (number only — no units). || One of these
+|-
+| <code>label</code> || Row label. Auto-derived from <code>param</code> if omitted. || No
+|-
+| <code>cargoField</code> || Cargo field name. Auto-derived from label if omitted. Stored as <code>Float</code>. || No
+|-
+| <code>metric</code> || If <code>true</code>, also stores the metric equivalent in <code>cargoField .. '_Metric'</code> as a <code>Float</code>. || No
+|-
+| <code>small</code> || If <code>true</code>, displays in cm/inches instead of metres/feet. Use for restriction heights. || No
+|-
+| <code>allowNone</code> || If <code>true</code>, accepts <code>none</code> as a value (displays as "None", stores as <code>0</code>). Use for height restrictions where the park explicitly states there is no requirement. || No
+|-
+| <code>description</code>, <code>example</code>, <code>suggested</code> || TemplateData fields. || No
+|}
+
+'''Validation''': the value must be a plain number. If it contains units (e.g. <code>10m</code> or <code>32ft</code>) or is non-numeric, a data error is shown. Zero is not accepted unless <code>allowNone = true</code>.
+
+<syntaxhighlight lang="lua">
+-- Ride height in metres/feet, with metric Cargo backup
+infobox:renderLength({ param = 'height',
+    description = 'Maximum height from ground level in feet (US) or metres.',
+    example     = '456.5',
+    metric      = true,
+    suggested   = true })
+
+-- Drop height with explicit label
+infobox:renderLength({ param = 'drop', label = 'Drop height',
+    description = 'Tallest single drop.',
+    metric      = true })
+
+-- Restriction height in inches/cm
+infobox:renderLength({ value = frameArgs['min_height'], label = 'Minimum',
+    cargoField = 'Min_Height', allowNone = true, small = true,
+    row = true, spacebetween = true })
+</syntaxhighlight>
+
+=== renderSpeed ===
+
+Renders a speed value in mph or km/h depending on <code>|units=</code>.
+
+Same parameter set as [[#renderLength|renderLength]] except <code>small</code> and <code>allowNone</code> are not used. Stored as <code>Float</code>.
+
+<syntaxhighlight lang="lua">
+infobox:renderSpeed({ param = 'speed',
+    description = 'Top speed in mph (US) or km/h.',
+    metric      = true,
+    suggested   = true })
+</syntaxhighlight>
+
+=== renderWeight ===
+
+Renders a weight value in lb or kg depending on <code>|units=</code>. Stored as <code>Float</code>.
+
+Same parameter set as [[#renderLength|renderLength]] (without <code>small</code> and without <code>metric</code> convention for a backup field).
+
+<syntaxhighlight lang="lua">
+infobox:renderWeight({ value = frameArgs['max_weight'], label = 'Maximum',
+    cargoField = 'Max_Weight', row = true, spacebetween = true })
+</syntaxhighlight>
+
+=== renderAngle ===
+
+Renders an angle in degrees. Stored as <code>Float</code>. Value must be a plain number.
+
+<syntaxhighlight lang="lua">
+infobox:renderAngle({ param = 'angle', label = 'Steepest angle',
+    description = 'Steepest descent angle in degrees.' })
+</syntaxhighlight>
+
+=== renderAge ===
+
+Renders an age or year as an integer. The display is formatted via <code>common.years()</code>. Stored as <code>Integer</code>.
+
+'''Validation''': value must be a whole number. Decimal inputs are floored.
+
+<syntaxhighlight lang="lua">
+-- Used inside renderRestrictions — not normally called directly
+infobox:renderAge({ value = frameArgs['min_age'], label = 'Minimum',
+    cargoField = 'Min_Age', row = true, spacebetween = true })
+</syntaxhighlight>
+
+=== renderBool ===
+
+Renders a boolean field (yes/no). Returns an empty string for <code>no</code> or absent values — the row is only shown when the value is explicitly <code>yes</code>.
+
+{| class="wikitable"
+! Key !! Description !! Required
+|-
+| <code>param</code> or <code>value</code> || Source of the value. || One of these
+|-
+| <code>label</code> || Row label. Auto-derived from <code>param</code> if omitted. || No
+|-
+| <code>cargoField</code> || Cargo field name. Stored as <code>Boolean</code>. || No
+|-
+| <code>suggestedvalues</code> || TemplateData suggested values. Defaults to <code>['yes', 'no']</code> when <code>param</code> is set. || No
+|}
+
+'''Validation''': only <code>yes</code> and <code>no</code> are accepted (case-insensitive). Any other value produces a data error.
+
+<syntaxhighlight lang="lua">
+infobox:renderBool({ param = 'indoor', cargoField = 'Indoor',
+    description = 'Set to "yes" if the ride is indoors.' })
+</syntaxhighlight>
+
+=== renderStatus ===
+
+Renders a status field via <code>Module:Status</code>, which formats the value as a styled badge. Stored in Cargo as a <code>String</code>.
+
+'''Note''': for the entity-name infoboxes (coaster, product, park, manufacturer, park company), status is now shown as a pill in the header via <code>renderHeader</code>'s <code>status_param</code> option (see [[#renderHeader|renderHeader]]) rather than as a body row. Use <code>renderStatus</code> directly only when a status value genuinely belongs as its own row — e.g. a per-track status on a multitrack infobox.
+
+{| class="wikitable"
+! Key !! Description !! Required
+|-
+| <code>param</code> or <code>value</code> || The status value. || One of these
+|-
+| <code>label</code> || Row label. Defaults to <code>Status</code>. || No
+|-
+| <code>cargoField</code> || Cargo field name. Defaults to <code>Status</code>. || No
+|-
+| <code>suggestedvalues</code> || Suggested status values for TemplateData. || No
+|-
+| <code>required</code> || Whether the field is required. || No
+|-
+| <code>strictValues</code> || If <code>true</code>, fires a data error when the value is not in <code>suggestedvalues</code>. || No
+|}
+
+<syntaxhighlight lang="lua">
+infobox:renderStatus({
+    param           = 'status',
+    required        = true,
+    suggested       = true,
+    suggestedvalues = {
+        'operating', 'defunct', 'under construction',
+        'under refurbishment', 'standing but not operating',
+        'in storage', 'planned', 'unknown',
+    },
+})
+</syntaxhighlight>
+
+=== renderCoord ===
+
+Stores coordinates in Cargo. Does not render a visible row. Can register multiple coordinate pairs.
+
+{| class="wikitable"
+! Key !! Description !! Required
+|-
+| <code>lat_param</code> / <code>long_param</code> || Param names for primary latitude/longitude. || Yes (recommended)
+|-
+| <code>lat_label</code> / <code>long_label</code> || TemplateData labels for the coordinate params. || No
+|-
+| <code>cargoField</code> || Base Cargo field name. Defaults to <code>Coord</code>. Additional pairs are stored as <code>Coord2</code>, <code>Coord3</code>, etc. || No
+|-
+| <code>primary</code> || If <code>true</code> (default), sets the coordinate indicator on the article. || No
+|-
+| <code>suggested</code> || TemplateData suggested flag applied to both lat and long params. || No
+|-
+| <code>additional</code> || Array of <code>{ lat_param, long_param }</code> tables for additional locations. || No
+|}
+
+<syntaxhighlight lang="lua">
+infobox:renderCoord({
+    lat_param  = 'coord_lat',
+    long_param = 'coord_long',
+    cargoField = 'Coord',
+    primary    = true,
+    suggested  = true,
+    additional = {
+        { lat_param = 'coord2_lat', long_param = 'coord2_long' },
+        { lat_param = 'coord3_lat', long_param = 'coord3_long' },
+    },
+})
+</syntaxhighlight>
+
+=== renderParkSection ===
+
+Renders the section/area within a park. Stores <code>Section</code> and <code>Subsection</code> in Cargo.
+
+{| class="wikitable"
+! Key !! Description !! Required
+|-
+| <code>section_param</code> || Param name for the section. || No
+|-
+| <code>subsection_param</code> || Param name for the subsection. || No
+|-
+| <code>section_label</code> || TemplateData label for the section param. Defaults to <code>Section</code>. || No
+|-
+| <code>subsection_label</code> || TemplateData label for the subsection param. Defaults to <code>Subsection</code>. || No
+|-
+| <code>section_description</code> / <code>subsection_description</code> || TemplateData descriptions. || No
+|-
+| <code>section_suggested</code> || TemplateData suggested flag for the section param. || No
+|}
+
+<syntaxhighlight lang="lua">
+infobox:renderParkSection({
+    section_param          = 'section',
+    subsection_param       = 'subsection',
+    section_description    = 'Section or themed area within the park.',
+    subsection_description = 'Subsection within the park.',
+    section_suggested      = true,
+})
+</syntaxhighlight>
+
+=== renderProduct ===
+
+Renders a manufacturer product name and optional variant. Stores <code>Product</code> and <code>Product_Variant</code> in Cargo (or custom field names).
+
+{| class="wikitable"
+! Key !! Description !! Required
+|-
+| <code>product_param</code> || Param name for the product. || No
+|-
+| <code>variant_param</code> || Param name for the product variant. || No
+|-
+| <code>label</code> || Row label. Defaults to <code>Product</code>. || No
+|-
+| <code>product_label</code> / <code>variant_label</code> || TemplateData labels for each param. || No
+|-
+| <code>product_description</code> / <code>variant_description</code> || TemplateData descriptions. || No
+|-
+| <code>productField</code> / <code>variantField</code> || Cargo field names. Default to <code>Product</code> and <code>Product_Variant</code>. || No
+|-
+| <code>product_suggested</code> / <code>variant_suggested</code> || TemplateData suggested flags. || No
+|-
+| <code>product_example</code> || TemplateData example for the product param. || No
+|}
+
+<syntaxhighlight lang="lua">
+infobox:renderProduct({
+    product_param       = 'product',
+    variant_param       = 'product_variant',
+    product_description = 'Mass-produced product name. Always use a wikilink.',
+    variant_description = 'Subcategory of the product.',
+    product_suggested   = true,
+    product_example     = '[[Wave Swinger (Zierer product)|Wave Swinger]]',
+})
+</syntaxhighlight>
+
+=== renderCategories ===
+
+Renders a row of pill-style type badges. Two modes:
+
+'''Values mode''' — pass a pre-built array of display strings. Used when the type display is assembled from multiple boolean params (e.g. coaster/ride infoboxes where Indoor, Enclosed, and Dark Ride each contribute a pill).
+
+{| class="wikitable"
+! Key !! Description
+|-
+| <code>values</code> || Array of strings to display as pills.
+|-
+| <code>label</code> || Row label. Defaults to <code>Type</code>.
+|-
+| <code>storeCargo</code> || Set <code>false</code> to suppress Cargo storage (use when the values are computed from already-stored fields).
+|-
+| <code>colspan</code> || Column span for the row. Pass the section column count to prevent pills from wrapping across columns.
+|}
+
+'''paramBase mode''' — used when the categories are entered directly as numbered params (e.g. water slide infoboxes with <code>category1</code>, <code>category2</code>, …).
+
+{| class="wikitable"
+! Key !! Description
+|-
+| <code>paramBase</code> || Prefix for the numbered params (e.g. <code>'category'</code> generates <code>category1</code>, <code>category2</code>, …).
+|-
+| <code>count</code> || Number of params to register. Defaults to 1.
+|-
+| <code>label</code> || Row label and TemplateData label for the first param.
+|-
+| <code>description</code> || TemplateData description applied to all params.
+|-
+| <code>suggested</code> || TemplateData suggested flag applied to all params.
+|}
+
+<syntaxhighlight lang="lua">
+-- Values mode (ride infobox)
+local cats = {}
+if cat1 then table.insert(cats, '[[' .. cat1 .. ']]') end
+if infobox:getParam('indoor') == 'yes' then table.insert(cats, '[[Indoor]]') end
+infobox:renderCategories({ label = 'Type', values = cats, storeCargo = false, colspan = 3 })
+
+-- paramBase mode (water slide infobox)
+infobox:renderCategories({
+    label       = 'Category',
+    paramBase   = 'category',
+    count       = 6,
+    description = 'Generic type of the slide.',
+    suggested   = true,
+})
+</syntaxhighlight>
+
+=== renderDimensions ===
+
+Renders a two-value area or dimension field (e.g. length × breadth of a footprint). Stores each value in a separate Cargo <code>Float</code> field.
+
+{| class="wikitable"
+! Key !! Description !! Required
+|-
+| <code>param1</code> / <code>param2</code> || Param names for the two dimensions. || No
+|-
+| <code>label</code> || Row label. Defaults to <code>Area</code>. || No
+|-
+| <code>label1</code> / <code>label2</code> || TemplateData labels for each param. || No
+|-
+| <code>field1</code> / <code>field2</code> || Cargo field names. If omitted, derived from label + <code>1</code>/<code>2</code>. || No
+|-
+| <code>description1</code> / <code>description2</code> || TemplateData descriptions. || No
+|-
+| <code>suggested1</code> / <code>suggested2</code> || TemplateData suggested flags. || No
+|-
+| <code>example1</code> || TemplateData example for the first param. || No
+|}
+
+=== registerHistory / renderHistory ===
+
+For fields that change over time (name, owner, operator) using a numbered-param scheme — <code>name1</code>/<code>name1From</code>/<code>name1To</code>, <code>name2</code>/..., where the '''highest existing number is the current value'''. These two methods split TemplateData/Cargo registration from display rendering on purpose, so registration can happen early (controlling field order) while display stays wherever it visually belongs.
+
+<code>registerHistory</code> — call this '''early''' in <code>populateInfobox</code>, before images/header/anything else, if you want the numbered params to appear first in <code>paramOrder</code> and the current-value field to appear first in the Cargo declare order (both follow call order, independent of where the display call below ends up).
+
+{| class="wikitable"
+! Key !! Description !! Required
+|-
+| <code>paramBase</code> || Prefix for the numbered params, e.g. <code>'name'</code> generates <code>name1</code>..<code>name{maxCount}</code> plus <code>From</code>/<code>To</code> variants for each. Slot 1 is marked required and aliased to the bare param (<code>name1</code> ~ legacy bare <code>name</code>). || No
+|-
+| <code>maxCount</code> || Number of numbered slots to register. Defaults to 5. || No
+|-
+| <code>cargoField</code> || If set, stores <code>value</code> under this field in the main Cargo table. || No
+|-
+| <code>value</code> || The pre-resolved current value (e.g. <code>history[1].name</code>), used only for the <code>cargoField</code> write. || No
+|}
+
+<code>renderHistory</code> — call this in the normal display position. Writes every entry to the separate <code>History</code> Cargo table (article namespace only) and returns the tabber-ready section HTML, or <code>nil</code> when there's nothing to show (0 or 1 entries — a single entry doesn't need its own tab).
+
+{| class="wikitable"
+! Key !! Description !! Required
+|-
+| <code>history</code> || Array of <code>{ name, from, to }</code>, pre-parsed by the consumer from the numbered params, ordered '''most recent first'''. || Yes
+|-
+| <code>type</code> || Written as <code>History.Type</code> for each stored entry (e.g. <code>'owner'</code>). || Yes
+|}
+
+<syntaxhighlight lang="lua">
+-- Parse numbered params into a most-recent-first array (your own helper,
+-- e.g. looping i = 50, 1, -1 and inserting whichever exist).
+local ownerHistory = parseHistory(frameArgs, 'owner')
+local ownerCurrent = ownerHistory[1] and ownerHistory[1].name or nil
+
+-- Early: claims the front of paramOrder and the Cargo field order.
+infobox:registerHistory({ paramBase = 'owner', cargoField = 'Owner', value = ownerCurrent })
+
+-- ... images, header, general section, etc. ...
+
+-- Late: actual display, in its normal visual position.
+local ownerHtml = infobox:renderHistory({ history = ownerHistory, type = 'owner' })
+if ownerHtml then table.insert(tabberData, { label = 'Owners', content = ownerHtml }) end
+</syntaxhighlight>
+
+=== renderVideo ===
+
+Registers a YouTube video. Videos are accumulated and flushed to a section when [[#renderVideoSection|renderVideoSection]] is called. Does not render a visible row — only <code>renderVideoSection</code> produces output.
+
+{| class="wikitable"
+! Key !! Description !! Required
+|-
+| <code>param</code> or <code>value</code> || YouTube video ID (11 characters). || One of these
+|-
+| <code>cargoField</code> || Cargo field name. Use a different name for each slot (e.g. <code>Video</code>, <code>Video2</code>, <code>Video3</code>). || Yes
+|-
+| <code>label</code> || TemplateData label. || No
+|-
+| <code>description</code>, <code>example</code>, <code>suggested</code> || TemplateData fields. || No
+|}
+
+'''Validation''': the value must be exactly 11 characters and contain only letters, digits, hyphens, and underscores (<code>[A-Za-z0-9_-]</code>). Full YouTube URLs are rejected. The Cargo field is pre-registered even when the value is absent, so the schema is declared correctly.
+
+<syntaxhighlight lang="lua">
+infobox:renderVideo({ param = 'video',  cargoField = 'Video',
+    description = 'YouTube video ID (11 characters), not the full URL.',
+    example     = 'dQw4w9WgXcQ',
+    suggested   = true })
+infobox:renderVideo({ param = 'video2', cargoField = 'Video2' })
+infobox:renderVideo({ param = 'video3', cargoField = 'Video3' })
+infobox:renderVideoSection()
+</syntaxhighlight>
+
+=== renderVideoSection ===
+
+Flushes all videos accumulated via [[#renderVideo|renderVideo]] into a collapsible section. Call this once, at the position in the infobox where the video section should appear. If no videos were registered, the call is a no-op.
+
+=== renderLogo ===
+
+Stores a logo filename in Cargo (<code>Logo</code> as <code>File</code>) and renders it below the infobox. Call it early in <code>populateInfobox</code> so it appears in the correct position in TemplateData's param order, even though it renders last.
+
+<syntaxhighlight lang="lua">
+infobox:renderLogo({ param = 'logo', example = 'Alton Towers logo.png' })
+</syntaxhighlight>
+
+=== renderRestrictions ===
+
+Renders a Restrictions section covering height, age, and weight. All parameters are read automatically from the template frame args — no param names need to be passed. TemplateData entries are self-registered.
+
+The default parameter set covers:
+
+* Height: <code>min_height</code>, <code>min_height_driver</code>, <code>min_height_standing</code>, <code>min_height_upside_down</code>, <code>min_height_unaccompanied</code>, <code>max_height_without_child</code>, <code>max_height</code>
+* Age: <code>min_age</code>, <code>min_age_driver</code>, <code>min_age_unaccompanied</code>, <code>max_age_without_child</code>, <code>max_age</code>, <code>children_only</code>, <code>adult_only_with_child</code>
+* Weight: <code>min_weight</code>, <code>max_weight</code>
+
+Heights are displayed in inches (US/imperial) or centimetres (metric), not feet/metres. The <code>min_height</code> value should be the restriction in inches or centimetres — the unit display is controlled by <code>|units=</code>. <code>none</code> is an accepted value for height fields, displayed as "None".
+
+Additional per-infobox restriction params (e.g. <code>max_weight_per_tube</code> for water slides) can be added via the <code>additional</code> key:
+
+<syntaxhighlight lang="lua">
+infobox:renderRestrictions()  -- ride infobox
+
+infobox:renderRestrictions({
+    additional = {
+        weight = {
+            { param      = 'max_weight_per_tube',
+              label      = 'Max per tube',
+              cargoField = 'Max_Weight_Per_Tube',
+              description = 'Maximum weight per tube in lb (US) or kg.' },
+        },
+    },
+})
+</syntaxhighlight>
+
+=== renderSection ===
+
+Wraps content into a named section. Extends the base [[Module:Infobox]] <code>renderSection</code> with <code>autoColumns</code> support.
+
+{| class="wikitable"
+! Key !! Description
+|-
+| <code>content</code> || Either a string (concatenated items) or a table (array of item strings). A table is required for <code>autoColumns</code>.
+|-
+| <code>title</code> || Section heading.
+|-
+| <code>col</code> || Number of columns. Defaults to the base module's default when not set.
+|-
+| <code>autoColumns</code> || If <code>true</code> and <code>content</code> is a table, counts non-empty items and sets columns automatically: 1 item → 1 col, 2 items → 2 col, 4 items → 2 col, all other counts → 3 col.
+|-
+| <code>class</code>, <code>collapsible</code>, <code>open</code> || Passed through to the base module.
+|}
+
+<syntaxhighlight lang="lua">
+infobox:renderSection({
+    autoColumns = true,
+    content = {
+        infobox:renderStatus({ ... }),
+        infobox:renderDate({ ... }),
+        infobox:renderItem({ ... }),
+        -- empty strings from absent params are filtered out by autoColumns
+    },
+})
+</syntaxhighlight>
+
+== Utility methods ==
+
+=== getParam ===
+
+Reads a template argument from the stored frame args. Useful for reading a value needed for computation (e.g. building a subtitle or a badge) without rendering a row.
+
+<syntaxhighlight lang="lua">
+local country = infobox:getParam('country')  -- nil if not set
+</syntaxhighlight>
+
+=== templatedata ===
+
+Returns the accumulated TemplateData as a JSON string. Call after running <code>populateInfobox</code> (which registers all params as a side effect). Do '''not''' call <code>renderInfobox</code> in the templatedata path — it is not needed and would attempt a Cargo store.
+
+The output includes the description passed to the constructor, the custom format string, and a <code>paramOrder</code> that follows the render call order in <code>populateInfobox</code>.
+
+<syntaxhighlight lang="lua">
+function MyModule.templatedata(frame)
+    local infobox = makeInfobox(frame, false)   -- no cargo
+    myInstance:populateInfobox(infobox)
+    return frame:extensionTag({ name = 'templatedata', content = infobox:templatedata() })
+end
+</syntaxhighlight>
+
+=== renderInfobox ===
+
+Finalises the infobox and returns the HTML string. Appends error categories, the logo, and any article categories. Flushes Cargo (<code>declare</code> in ns 10, <code>store</code> in ns 0). Call once, at the end of the main entry point.
+
+Takes an optional layout string for [[#Horizontal layout|horizontal layout]] infoboxes; omit it for the standard vertical layout, which uses the entries accumulated automatically by earlier render calls.
+
+<syntaxhighlight lang="lua">
+-- Standard (vertical) layout
+return infobox:renderInfobox() .. table.concat(categories)
+
+-- Horizontal layout
+return infobox:renderInfobox(contentColumn .. mapColumn) .. table.concat(categories)
+</syntaxhighlight>
+
+== See also ==
+
+* [[Module:Infobox]] — the base rendering module
+* [[Module:Infobox/ride/sandbox]] — a full worked example using this module
+* [[Module:Infobox/common]] — shared formatting and subheading helpers used by render methods
+* [[Module:TemplateData/values]] — shared <code>suggestedvalues</code> lists for country, state, units, and yes/no fields

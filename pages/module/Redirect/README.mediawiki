@@ -1,0 +1,4 @@
+{{Documentation}}
+{{Wikipedia template}}
+
+'''Module:Redirect''' contains functions to find the target of a redirect page. See [[Wikipedia:Module:Redirect|Module:Redirect]] on Wikipedia for more details.

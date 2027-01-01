@@ -1,0 +1,9 @@
+#home-editing {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.home-editing__stats {
+	display: flex;
+}

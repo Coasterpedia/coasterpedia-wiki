@@ -1,0 +1,3 @@
+{{Documentation|fromWikipedia=true}}
+
+'''Module:TableTools''' includes a number of functions for dealing with Lua tables. It is a meta-module, meant to be called from other Lua modules, and should not be called directly from #invoke.

@@ -1,0 +1,112 @@
+{{Infobox roller coaster
+|class        = roller
+|units        = imperial
+|video        = 6Qys7e_oNW4
+|image        = 
+|name         = Project Purple
+|name1From    = 2026
+|name1To      = 2026
+|name2        = Bakunawa
+|name2From    = 2026
+|name2To      = present
+|park         = [[Six Flags Great Adventure]]
+|location     = Jackson
+|country      = USA
+|state        = New Jersey
+|coord_lat    = 40.1383927181
+|coord_long   = -74.4380887731
+|status       = under construction
+|opening      = 2027
+|closed       = 
+|cost         = 
+|replaced     = [[Green Lantern]], [[Twister (Six Flags Great Adventure)|Twister]]
+|min_height   = 48
+|min_height_unaccompanied = 
+|max_height   = 
+|manufacturer = [[Mack Rides]]
+|builder      = 
+|designer     = 
+|product_variant = Floorless
+|category1    = Launched
+|track_material = Steel
+|category2    = Floorless
+|category3    = Spinning
+|category4    = Shuttle
+|category5    = 
+|product      = [[Xtreme Spinning Coaster]]
+|dimension1   = 
+|dimension2   = 
+|riders/train = 20
+|restraints   = Lap-bars
+|riders/hour  = 
+|lift/launch  = LSM launch
+|height       = 382
+|drop         = 
+|speed        = 100
+|length       = 3163
+|duration     = 2:17
+|inversions   = 1
+|track_inversions = 
+|rider_inversions = 2
+|angle        = 90
+|g-force      = 
+}}
+[[File:Bakunawa's spire.jpg|thumb|A view of Bakunawa's helix/spiral from the Safari]]
+'''Bakunawa''' is a [[steel]] [[roller coaster]] currently [[under construction]] at [[Six Flags Great Adventure]] in Jackson, New Jersey, USA. The park has confirmed that it will be the world’s first [[Floorless roller coaster|floorless]] [[spinning roller coaster]].<ref name=":0" />
+
+==History==
+The ride was first publicly acknowledged in a press release on November 14, 2024.<ref>{{cite web |title=Six Flags to Invest More Than $1 Billion Over the Next Two Years to Enhance Guest Experience |url=https://www.businesswire.com/news/home/20241114984167/en/Six-Flags-to-Invest-More-Than-%241-Billion-Over-the-Next-Two-Years-to-Enhance-Guest-Experience |website=Business Wire|archive-url=http://web.archive.org/web/20260207043008/https://www.businesswire.com/news/home/20241114984167/en/Six-Flags-to-Invest-More-Than-%241-Billion-Over-the-Next-Two-Years-to-Enhance-Guest-Experience|archive-date=2026-02-07|url-status=live}}</ref>
+
+On July 17, 2025, groundworks began.<ref>{{cite web |title=🦺Every great story begins with a single step... or in this case, a single scoop. |url=https://www.instagram.com/p/DMNmtOhMmRE/?igsh=MTNwZHN5cnI4MHlncA== |website=Instagram |publisher=sfgradventure|url-status=live|archive-url=http://web.archive.org/web/20260916235429/https://www.instagram.com/p/DMNmtOhMmRE/?igsh=MTNwZHN5cnI4MHlncA==|archive-date=2026-09-16}}</ref>
+
+On July 26, 2025, the park shared an update via email stating that the opening had been pushed back to "beyond 2026".<ref>{{Cite web |last=DrHersheyPhD |date=2025-07-26 |title=[Six Flags Great Adventure] Holiday in The Park cancelled &amp; 2026 Coaster Update |url=http://www.reddit.com/r/rollercoasters/comments/1m9xewh/six_flags_great_adventure_holiday_in_the_park/ |access-date=2025-07-27 |website=r/rollercoasters|archive-url=http://web.archive.org/web/20250728182318/https://www.reddit.com/r/rollercoasters/comments/1m9xewh/six_flags_great_adventure_holiday_in_the_park/|archive-date=2025-07-28|url-status=live}}</ref>
+
+On November 28, 2025, what are presumed to be supports for the ride were photographed at the park and shared online.<ref>{{cite web |title=It appears that supports are now ON SITE for Six Flags Great Adventure’s new record-breaking launch coaster! |url=https://www.instagram.com/p/DRnAEOFjkO6/ |website=Instagram |publisher=coliwood_studios |date=2025-11-28 |accessdate=2025-12-04|url-status=live|archive-url=http://web.archive.org/web/20260916235438/https://www.instagram.com/p/DRnAEOFjkO6/|archive-date=2026-09-16}}</ref>
+
+The first [[track]] piece arrived on February 18, 2026.<ref>{{cite web|url=https://www.nbcphiladelphia.com/news/local/six-flags-record-breaking-roller-coaster/4355218/|title=Six Flags begins building new 'record-breaking' roller coaster on Wednesday|archive-url=http://web.archive.org/web/20260312165730/https://www.nbcphiladelphia.com/news/local/six-flags-record-breaking-roller-coaster/4355218/|archive-date=2026-03-12|url-status=live}}</ref> On March 19, the park shared that construction had gone vertical.<ref>{{cite web |title=Something big is beginning to rise. 🎢💜 The first piece is officially in, marking the start of vertical construction! This is where it starts to take shape...the kind of scale that doesn’t come around often. 👀😏 #AdventureAwakens #SFGAD2027 |url=https://www.facebook.com/sixflagsgreatadventure/posts/pfbid0qwTAUgyoPNxJo3xR5VPuwuvQ9fxNL1B94rtsD6ChTQ7taCmfa3c5Ub5EiofRtsBBl |website=Facebook |publisher=Six Flags Great Adventure |date=2026-03-19 |accessdate=2026-03-20|archive-url=https://web.archive.org/web/20260429123150/https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fsixflagsgreatadventure%2Fposts%2Fpfbid0qwTAUgyoPNxJo3xR5VPuwuvQ9fxNL1B94rtsD6ChTQ7taCmfa3c5Ub5EiofRtsBBl|archive-date=2026-04-29|url-status=live}}</ref> By this point, the park was using the hashtag #SFGAD2027, implying a 2027 opening.
+
+Around March 2026, photos were seen online about a possible Upside Down Launch for the coaster.<ref>{{Cite web |title=Very fast process on the New [Six Flags Great Adventure] Project Purple Coaster |url=https://www.reddit.com/r/rollercoasters/comments/1sbllkm/very_fast_process_on_the_new_six_flags_great/?solution=57aa111b8070dd9957aa111b8070dd99&js_challenge=1&token=bbbe4bf1c9a2b5160829c4be34da58619c133bbdf234f63d784f26d0a6029c31&jsc_orig_r= |access-date=2026-04-29 |website=r/rollercoasters|archive-url=https://web.archive.org/web/20260429123321/https://www.reddit.com/r/rollercoasters/comments/1sbllkm/very_fast_process_on_the_new_six_flags_great/?solution=496187a8d8558f47496187a8d8558f47&js_challenge=1&token=bbbe4bf1c9a2b5160829c4be34da586122694e07a0b42862db28f54507820ae4&jsc_orig_r=&solution=57aa111b8070dd9957aa111b8070dd99&js_challenge=1&token=bbbe4bf1c9a2b5160829c4be34da58619c133bbdf234f63d784f26d0a6029c31&jsc_orig_r=|archive-date=2026-04-29|url-status=live}}</ref><ref>{{Cite web |title=eltororyan Instagram post |url=https://www.instagram.com/p/DWtwL7EFf32/?igsh=MW96Zm9uaGs2eXUxaw== |access-date=2026-04-29 |website=www.instagram.com|url-status=live|archive-url=http://web.archive.org/web/20260916235449/https://www.instagram.com/p/DWtwL7EFf32/?igsh=MW96Zm9uaGs2eXUxaw==|archive-date=2026-09-16}}</ref>
+
+On May 16, 2026, Six Flags announced a partnership with the Project Purple nonprofit. At this time, the coaster was dubbed Project Purple.<ref>{{Cite web |title=Six Flags Great Adventure Partners With Project Purple {{!}} Six Flags Great Adventure and Project Purple Partner to Turn Thrills Into Something Bigger |url=https://www.sixflags.com/blog/six-flags-great-adventure-and-project-purple-partner-to-turn-thrills-into-something-bigger |access-date=2026-05-20 |website=www.sixflags.com |language=en-US|archive-url=https://web.archive.org/web/20260520130927/https://www.sixflags.com/blog/six-flags-great-adventure-and-project-purple-partner-to-turn-thrills-into-something-bigger|archive-date=2026-05-20|url-status=live}}</ref>
+
+On May 20, 2026, the third section of Launch Track was installed.<ref>{{Citation |last=Coliwood Studios |title=Project Purple Third Launch INSTALLED + Shoreline Pier {{!}} Six Flags Great Adventure Update 5/20/26 |date=2026-05-20 |url=https://www.youtube.com/watch?v=oQaW_kgRADk |access-date=2026-05-21}}</ref>
+
+On June 22, 2026, the park announced that the ride had reached a height of {{feet|315}}, making it the tallest structure currently standing at the park.<ref>{{cite news |title=Project Purple becomes tallest structure at Six Flags Great Adventure, reaching 315 feet |url=https://amusementtoday.com/2026/06/project-purple-becomes-tallest-structure-at-six-flags-great-adventure-reaching-315-feet/ |access-date=2026-09-23 |work=Amusement Today |date=2026-06-22|archive-url=http://web.archive.org/web/20260624174521/https://amusementtoday.com/2026/06/project-purple-becomes-tallest-structure-at-six-flags-great-adventure-reaching-315-feet/|archive-date=2026-06-24|url-status=live}}</ref>
+
+The ride was topped off on July 1, 2026.<ref>{{cite web |title=[Project Purple] is topped off! |url=https://www.reddit.com/r/rollercoasters/comments/1ukxcvo/project_purple_is_topped_off/ |website=Reddit |publisher=LouderKnights |date=2026-07-01 |accessdate=2026-07-02|archive-url=https://web.archive.org/web/20260702123506/https://www.reddit.com/r/rollercoasters/comments/1ukxcvo/project_purple_is_topped_off/?solution=c00e4d7facd2ab2cc00e4d7facd2ab2c&js_challenge=1&token=7afd7253fec22262ff1c52b1703fe9ec20755fa49ab73ec7e5dabf0b924f42a6&jsc_orig_r=|archive-date=2026-07-02|url-status=live}}</ref>
+
+On July 22 the park announced that the ride's details would be announced on July 28.<ref>{{cite web |title=[Great adventure] posted this on their website |url=https://www.reddit.com/r/rollercoasters/comments/1v3mau8/great_adventure_posted_this_on_their_website/ |website=Reddit |publisher=MaximumOk9551 |access-date=2026-07-22 |date=2026-07-22|archive-url=https://web.archive.org/web/20260723013417/https://www.reddit.com/r/rollercoasters/comments/1v3mau8/great_adventure_posted_this_on_their_website/?solution=0d969d97d717e7aa0d969d97d717e7aa&js_challenge=1&token=7afd7253fec22262ff1c52b1703fe9ec96827b0eaf4b7d8821fd99807df26d23&jsc_orig_r=|archive-date=2026-07-23|url-status=live}}</ref>
+
+On July 28, 2026, Six Flags Great Adventure announced that the ride would be called Bakunawa, the world's first [[Floorless roller coaster|floorless]] [[spinning roller coaster]].<ref name=":0">{{Cite web |last=Meyering |first=Dani |date=2026-07-28 |title=Six Flags Great Adventure reveals Bakunawa coaster with world's first upside-down launch |url=https://attractionsmagazine.com/six-flags-great-adventure-bakunawa-coaster-upside-down-launch/ |access-date=2026-07-28 |website=Attractions Magazine |language=en-US|archive-url=https://web.archive.org/web/20260728201432/https://attractionsmagazine.com/six-flags-great-adventure-bakunawa-coaster-upside-down-launch/|archive-date=2026-07-28|url-status=live}}</ref> Alongside the ride's announcement, a [[car]] from the ride's [[Train|trains]] were revealed at the park.<ref>{{Cite web |title=Instagram |url=https://www.instagram.com/p/DbWlCdvkbYn/ |access-date=2026-07-29 |website=www.instagram.com|url-status=live|archive-url=https://web.archive.org/web/20261013133937/https://www.instagram.com/p/DbWlCdvkbYn/|archive-date=2026-10-13}}</ref> 
+
+== Etymology ==
+The ride is inspired by, and named after, the [[wikipedia:Bakunawa |Bakunawa]], a sea serpent from Philippine mythology.<ref name=":0" /> 
+
+== Design ==
+{{Elementbox|{{Mph|60}} [[LSM | LSM Launch]] 
+*[[Zero-G stall]]
+*{{Mph|80}} inverted [[LSM | LSM Launch]] 
+*{{Mph|100}} [[LSM | LSM Launch]] 
+*180° [[outward banked turn]]
+}}
+
+==Trains==
+
+{{Trains
+| no/cars = 5
+| across = 2
+| rows = 2
+| type = train
+}}
+[[File:One car from Bakunawa.jpg|thumb|A car from Bakunawa's purple train]]
+
+==Colors==
+Purple [[track]] with grey [[supports]].
+==References==
+<references />
+
+==External links==
+{{RCDB|link=https://rcdb.com/22245.htm}}
+
+{{Navplate park}}
+[[Category:Roller coasters opened in 2027]]

@@ -1,0 +1,44 @@
+== appearance ==
+*DisambiguationLinks[ResourceLoader]|DisambiguationLinks.css
+
+== editing ==
+* instantDiffs [ResourceLoader|default|dependencies=site,mediawiki.api,mediawiki.util,mediawiki.storage,mediawiki.notification,mediawiki.Title,oojs|rights=edit]|instantDiffs-loader.js
+* HotCat[ResourceLoader|rights=edit,purge]|HotCat.js
+* refToolbar [ResourceLoader |default |dependencies=mediawiki.util |actions=edit |contentModels=wikitext] |refToolbar.js
+* refToolbarBase [ResourceLoader |hidden] |refToolbarBase.js
+* ImageWizard[ResourceLoader|default|hidden|package|rights=upload|dependencies=vue,@wikimedia/codex|codexIcons=cdxIconUpload,cdxIconLink,cdxIconTrash,cdxIconCheck,cdxIconMapPin,cdxIconAlert]|image-wizard.js|image-wizard-api.js|image-wizard-wikitext.js|image-wizard-licences.js|image-wizard-source.js|image-wizard-flickr.js|image-wizard-main.vue|image-wizard-option.vue|image-wizard-licence-preview.vue|image-wizard-licence-picker.vue|image-wizard-source-picker.vue|image-wizard-photo-row.vue|image-wizard-cascade.vue|image-wizard-upload-stage.vue|image-wizard-cull-stage.vue|image-wizard-source-stage.vue|image-wizard-originals.vue|image-wizard-replace.vue|image-wizard-subject-stage.vue|image-wizard-park-picker.vue|image-wizard-ride-picker.vue|image-wizard-details-stage.vue|image-wizard-finish-stage.vue|image-wizard-country-picker.vue|image-wizard-category-picker.vue|image-wizard-company-picker.vue|image-wizard-auth-gate.vue|image-wizard-inplace.js|image-wizard-dialog.vue|image-doc-editor.js|image-doc-editor.vue|image-wizard-styles.css|cp-codex-geometry.css
+* ImageRotate[ResourceLoader|package|dependencies=mediawiki.api,mediawiki.util|rights=upload|namespaces=6|codexIcons=cdxIconReload,cdxIconRestart,cdxIconRotate]|ImageRotate.js
+* Relocate[ResourceLoader|rights=edit|namespaces=0|actions=view|dependencies=mediawiki.util]|relocate.js
+* RelocateDialog[ResourceLoader|hidden|package|rights=edit|dependencies=vue,@wikimedia/codex,mediawiki.api,mediawiki.util,mediawiki.diff.styles]|relocate-dialog.js|relocate-wikitext.js|relocate-dialog.vue|relocate-styles.css|cp-codex-geometry.css
+* MassRollback[ResourceLoader|type=general|hidden|default|rights=rollback|dependencies=mediawiki.api,mediawiki.Title,mediawiki.notification]|mass-rollback.js|mass-rollback.css
+* Patrol[ResourceLoader|default|hidden|rights=patrol|dependencies=mediawiki.api]|patrol.js|patrol-loader.css
+* PatrolCore[ResourceLoader|hidden|package|rights=patrol|dependencies=vue,@wikimedia/codex,mediawiki.api,mediawiki.util,mediawiki.user,mediawiki.Title,mediawiki.diff.styles]|patrol-main.js|patrol-core.js|patrol-checks.js|needs-work-wikitext.js|patrol-reasons.json|patrol-api.js|coord-picker-map.js|patrol-composer.vue|patrol-greet.vue|patrol-quickfix.vue|patrol-coords.vue|patrol-run.vue|patrol-batch.vue|patrol-file.vue|patrol-uploads.vue|patrol-work-item.vue|patrol-work.vue|patrol-deletion-item.vue|patrol-deletion.vue|patrol-app.vue|patrol-fix-dialog.vue|patrol.css
+* NeedsWork[ResourceLoader|default|hidden|package|rights=edit|dependencies=mediawiki.api,mediawiki.util,mediawiki.user,mediawiki.Title]|needs-work.js|needs-work-wikitext.js|patrol-reasons.json|needs-work.css
+* CoordPicker[ResourceLoader|default|hidden|namespaces=0|actions=view|dependencies=mediawiki.user]|coord-picker.js|coord-picker.css
+* CoordPickerDialog[ResourceLoader|hidden|package|dependencies=vue,@wikimedia/codex,mediawiki.api,mediawiki.util]|coord-picker-dialog.js|relocate-wikitext.js|coord-picker-wikitext.js|coord-picker-map.js|coord-picker-history.js|coord-picker-dialog.vue|coord-picker-styles.css|cp-codex-geometry.css
+* AddAttractions[ResourceLoader|rights=edit|namespaces=0|actions=view|dependencies=mediawiki.util,mediawiki.user]|add-attractions.js
+* AddAttractionsDialog[ResourceLoader|hidden|package|rights=edit|dependencies=vue,@wikimedia/codex,mediawiki.api,mediawiki.util]|add-attractions-dialog.js|relocate-wikitext.js|coord-picker-map.js|coord-picker-history.js|add-attractions-wikitext.js|add-attractions-dialog.vue|coord-picker-styles.css|add-attractions-styles.css|cp-codex-geometry.css
+* Disambiguate[ResourceLoader|rights=move|namespaces=0|actions=view|dependencies=mediawiki.util]|disambiguate.js
+* DisambiguateDialog[ResourceLoader|hidden|package|rights=move|dependencies=vue,@wikimedia/codex,mediawiki.api,mediawiki.util,mediawiki.user,mediawiki.Title]|disambiguate-dialog.js|disambiguate-wikitext.js|disambiguate-dialog.vue|disambiguate-styles.css|cp-codex-geometry.css
+* Rename[ResourceLoader|rights=move|namespaces=0|actions=view|dependencies=mediawiki.util]|rename.js
+* RenameDialog[ResourceLoader|hidden|package|rights=move|dependencies=vue,@wikimedia/codex,mediawiki.api,mediawiki.util,mediawiki.Title]|rename-dialog.js|relocate-wikitext.js|rename-wikitext.js|rename-dialog.vue|rename-styles.css|cp-codex-geometry.css
+* ArticleCreatorStyles[ResourceLoader|hidden|type=styles]|article-creator-loading.css
+* ArticleCreator[ResourceLoader|default|hidden|package|categories=Article Creation|rights=edit|peers=ArticleCreatorStyles|dependencies=vue,@wikimedia/codex,mediawiki.api,mediawiki.util|codexIcons=cdxIconCheck,cdxIconAlert]|article-creator.js|article-creator-catalogue.js|article-creator-api.js|article-creator-app.vue|article-creator-styles.css|cp-codex-geometry.css
+* ResortBox[ResourceLoader|rights=edit|namespaces=0|actions=view|dependencies=mediawiki.util,mediawiki.user]|resort-box.js
+* ResortBoxDialog[ResourceLoader|hidden|package|rights=edit|dependencies=vue,@wikimedia/codex,mediawiki.api,mediawiki.util,mediawiki.Title]|resort-box-dialog.js|relocate-wikitext.js|resort-box-wikitext.js|resort-box-dialog.vue|resort-box-styles.css|cp-codex-geometry.css
+
+== browsing ==
+* RideTagFilter [ResourceLoader|default|hidden|categories=Type guide]|ridetagfilter.js
+* ExpandPanel [ResourceLoader | default | hidden ] | expandPanel.js
+* MapFullscreen [ResourceLoader | package | default | hidden | codexIcons=cdxIconFullscreen,cdxIconExitFullscreen ] | mapFullscreen.js | mapFullscreen.css
+* AttractionBrowser[ResourceLoader|package|default|categories=Browser|hidden|dependencies=vue,@wikimedia/codex,mediawiki.user]|attraction-browser.js|attraction-browser-api.js|attraction-browser-collapse.js|attraction-browser-main.vue|attraction-browser-filter-group.vue|attraction-browser-range-filter.vue|attraction-browser-result-row.vue|attraction-browser-result-card.vue|attraction-browser-styles.css|cp-codex-geometry.css
+*ImageLightbox[ResourceLoader|default|hidden|package|dependencies=vue,mediawiki.util]|image-lightbox.js|image-lightbox-overlay.vue|image-lightbox.css
+*ProductFacets[ResourceLoader|hidden|default|dependencies=mediawiki.util]|product-facets.js|product-facets.css
+* AtlasMap[ResourceLoader|default|hidden|package|dependencies=vue,mediawiki.util|codexIcons=cdxIconFullscreen,cdxIconExitFullscreen]|atlas-map.js|atlas-map-api.js|atlas-map-tiers.js|atlas-map-layer.js|atlas-map-main.vue|infobox-map.js|infobox-map-layer.js|infobox-map-main.vue|map-chrome.js|map-chrome-styles.css|atlas-map-styles.css|infobox-map-styles.css
+* Segmented[ResourceLoader|type=general|default|hidden|categories=Pages with segmented tabs]|segmented.js
+* PlaceFilter[ResourceLoader|type=general|default|hidden|categories=Pages with a place filter]|place-filter.js
+* SiteYearStyles[ResourceLoader|hidden|type=styles]|site-year.css
+* SiteYear[ResourceLoader|default|hidden|package|categories=Year on Coasterpedia|peers=SiteYearStyles|dependencies=mediawiki.api,mediawiki.user,mediawiki.util]|site-year.js|site-year-track.js|site-year-mine.js|site-year-card.js
+
+== preferences ==
+* UnitSelect [ResourceLoader | package | default | hidden | dependencies=mediawiki.cookie,mediawiki.storage] | unitselect.js

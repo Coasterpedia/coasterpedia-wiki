@@ -1,0 +1,55 @@
+{{Infobox water slide
+|image        = Wet 'n' Wild Sydney 2015 01.jpg
+|video        = 
+|name         = T5
+|park         = [[Raging Waters Sydney]]
+|location     = Prospect, New South Wales
+|country      = Australia
+|coord_lat    = -33.806028
+|coord_long   = 150.910042
+|caption      = T5 (right) next to [[Tantrum (Raging Waters Sydney)|Tantrum]] (middle) and [[Bombora (Raging Waters Sydney)|Bombora]] (left)
+|status       = operating
+|opened       = 12 December 2013
+|closed       = 
+|cost         = <!-- Units for height restrictions is inches (US), cm (everywhere else), input numbers only -->
+|min_height   = 122
+|min_height_unaccompanied = 
+|max_height   = 
+|manufacturer = [[ProSlide]]
+|yearbuilt    = 
+|class        = Tube
+|exit         = Pool
+|category1    = Funnel
+|category2    = 
+|category3    = 
+|category4    = 
+|category5    = 
+|category6    = 
+|number_of_slides = 
+|environment  = Outdoors
+|containment  = Enclosed
+|serialnumber = 
+|builder      = 
+|designer     = 
+|product      = [[TORNADO 60 (ProSlide product)|TORNADO 60]]
+|dimension1   = 
+|dimension2   = 
+|riders/tube  = 4
+|riders/hour  = 
+|power        = 
+|height       = 
+|diff_elevation = 
+|length       = 
+|animatronics = 
+|units        = metric
+}}
+
+'''T5''' is a [[ProSlide]] [[TORNADO 60 (ProSlide product)|TORNADO 60]] [[tube]] [[funnel]] water slide located at [[Raging Waters Sydney]] in Prospect, New South Wales, Australia.<ref>{{Cite web |title=ProSlide - Raging Waters Sydney |url=https://www.proslide.com/projects/raging-waters-sydney/ |access-date=2024-06-23 |website=ProSlide |language=en-US|archive-url=http://web.archive.org/web/20260214022550/https://www.proslide.com/projects/raging-waters-sydney/|archive-date=2026-02-14|url-status=live}}</ref><ref name=":0">{{Cite web |title=T5 Info, Facts and Statistics |url=https://www.parkz.com.au/attraction/t5 |access-date=2024-06-23 |website=Parkz |language=en|archive-url=http://web.archive.org/web/20260417215836/https://www1.parkz.com.au/attraction/t5|archive-date=2026-04-17|url-status=live}}</ref> The ride opened on 12 December 2013.<ref name=":0" /><ref>{{Cite web |title=ProSlide - TORNADO 45-60 Timeline |url=https://www.proslide.com/tornado-45-60-timeline/ |access-date=2024-06-23 |website=ProSlide |language=en-US|archive-url=http://web.archive.org/web/20260419144158/https://www.proslide.com/tornado-45-60-timeline/|archive-date=2026-04-19|url-status=dead}}</ref>
+
+The ride shares a slide tower with [[Bombora (Raging Waters Sydney)|Bombora]] and [[Tantrum (Raging Waters Sydney)|Tantrum]]. The ride consists of a tight helix that drops suddenly into a fully enclosed [[TORNADO 60 (ProSlide product)|TORNADO 60]] element. Most of the ride has a green-yellow color scheme, while the funnel element contains blue as well.
+
+==References==
+<references />{{Navplate park}}
+[[Category:Water slides opened in 2013]]
+[[Category:Water slides manufactured by ProSlide]]
+[[Category:TORNADO 60 (ProSlide product)]]

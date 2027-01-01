@@ -1,0 +1,150 @@
+{{Infobox amusement park
+|name1        = Wet'n'Wild Sydney
+|name1From    = 2013
+|name1To      = 2019
+|name2        = Raging Waters Sydney
+|name2From    = 2019
+|name2To      = 2026
+|name3        = Sydney Action Park
+|name3From    = 2026
+|name3To      = present
+|logo         = Sydney Action Park Logo.png
+|image        = Wet 'n' Wild Sydney 2015 05.jpg
+|name         = Sydney Action Park
+|location     = Prospect, New South Wales
+|country      = Australia
+|coord_lat    = -33.80743230135345
+|coord_long   = 150.91038988699395
+|status       = operating
+|opened       = 12 December 2013
+|owner1       = [[Village Roadshow Theme Parks]]
+|owner1From   = 2013
+|owner1To     = 2018
+|owner2       = [[Palace Entertainment]]
+|owner2From   = 2018
+|owner2To     = 2025
+|owner3       = [[Parques Reunidos]]
+|owner3From   = 2025
+|owner3To     = 2026
+|owner4       = [[Eddy Group of Companies]]
+|owner4From   = 2026
+|owner4To     = present
+|operator     = 
+|area         = 25 hectares
+|operatingseason = September to April/May
+|website      = https://sydneyactionpark.com.au
+}}
+
+'''Sydney Action Park''' (formerly ''Wet'n'Wild Sydney'' and ''Raging Waters Sydney'') is a water park located in Prospect, New South Wales, Australia.
+
+== History ==
+The park opened on 12 December 2013 and was called Wet'n'Wild Sydney.<ref>{{Cite news |last=Sieff |first=Evan |date=2013-10-29 |title=Wet'n'Wild Sydney to open to the public on December 12 |language=en-AU |work=The Daily Telegraph |url=https://www.dailytelegraph.com.au/newslocal/west/wetnwild-sydney-to-open-to-the-public-on-december-12/news-story/402bb1370e2d51433425e045cec75159 |access-date=2024-06-21|url-status=live}}</ref><ref>{{Cite news |last=Karbowska |first=Iwona |date=2013-12-12 |title=In pictures: Wet'n'Wild theme park opens in Prospect |work=The Independent |url=https://www.independent.co.uk/news/world/australasia/in-pictures-wet-n-wild-theme-park-opens-in-prospect-9000109.html |access-date=2024-06-21|archive-url=https://web.archive.org/web/20260418174517/https://www.independent.co.uk/news/world/australasia/in-pictures-wet-n-wild-theme-park-opens-in-prospect-9000109.html|archive-date=2026-04-18|url-status=live}}</ref>
+
+In 2018 it was acquired by [[Parques Reunidos]] under their [[Palace Entertainment]] subsidiary and renamed to Raging Waters Sydney in 2019.<ref>{{Cite web |last=Knaggs |first=Andy |date=2019-07-05 |title=Wet'N'Wild Sydney undergoes rebrand as Parques Reunidos aims to reverse visitor decline {{!}} Leisure Opportunities news |url=https://www.leisureopportunities.co.uk/news/WetNWild-Sydney-undergoes-rebrand-as-Parques-Reunidos-aims-to-reverse-visitor-decline/342387 |access-date=2024-06-21 |website=www.leisureopportunities.co.uk|archive-url=http://web.archive.org/web/20190915094918/https://www.leisureopportunities.co.uk/news/WetNWild-Sydney-undergoes-rebrand-as-Parques-Reunidos-aims-to-reverse-visitor-decline/342387|archive-date=2019-09-15|url-status=live}}</ref><ref>{{Cite web |title=Our Parks |url=https://palaceentertainment.com/our-parks#tabs-66f5a435de-item-4de78becb8-tab |access-date=2026-04-18 |website=palaceentertainment.com |language=en|archive-url=http://web.archive.org/web/20250923022128/https://www.palaceentertainment.com/our-parks|archive-date=2025-09-23|url-status=live}}</ref> Following the sale of Palace Entertainment in 2025, the park was managed directly by Parques Reunidos.<ref>{{Cite web |title=Our Parks - Parques Reunidos |url=https://www.parquesreunidos.com/en/our-parks#tabs-b628735d05-item-d425739f08-tab |access-date=2026-04-18 |website=www.parquesreunidos.com|archive-url=http://web.archive.org/web/20260209225841/https://www.parquesreunidos.com/en/our-parks|archive-date=2026-02-09|url-status=live}}</ref>
+
+In June 2026, the park was acquired by the [[Eddy Group of Companies]], the owners and operators of [[Jamberoo Action Park]].<ref>{{Cite web |date=2026-06-16 |title=Jamberoo Action Park acquires Raging Waters Sydney |url=https://www.ausleisure.com.au/news/jamberoo-action-park-acquires-raging-waters-sydney |access-date=2026-10-16 |website=Australasian Leisure Management|url-status=live}}</ref> Following off-season refurbishments, the park reopened under the name Sydney Action Park on 26 September 2026.<ref>{{Cite web |date=2026-09-25 |title=Rebranded and transformed Sydney Action Park to welcome guests from tomorrow |url=https://www.ausleisure.com.au/news/rebranded-and-transformed-sydney-action-park-to-welcome-guests-from-tomorrow |access-date=2026-10-16 |website=Australasian Leisure Management|url-status=live}}</ref>
+
+==Operating water slides==
+{| class= "wikitable sortable"
+! Name
+! Manufacturer
+!Class
+! Type
+! Opened
+|-
+| [[360 Rush]]
+| [[WhiteWater West]]
+|[[Body]]
+| [[Trapdoor]] / [[Looping]]
+| 2013
+|-
+| [[Aqua Tube (Raging Waters Sydney)|Aqua Tube]]
+| [[WhiteWater West]]
+|[[Tube]]
+| {{N/A}}
+| 2013
+|-
+| [[Bombora (Raging Waters Sydney)|Bombora]]
+| [[ProSlide]]
+| [[Tube]]
+| [[Wall]]
+| 2013
+|-
+|[[Breakers]]
+|[[WhiteWater West]]
+|[[Tube]]
+|[[Water Coaster]]
+|2013
+|-
+|[[Curler]]
+|[[ProSlide]]
+|[[Tube]]
+|{{N/A}}
+|2013
+|-
+|[[Double BOWLSeye]]
+|[[ProSlide]]
+|[[Tube]]
+|[[Bowl]]
+|2013
+|-
+|[[H2Go Racers]]
+|[[WhiteWater West]]
+|[[Mat]]
+|[[Racer]]
+|2013
+|-
+|[[Half Pipe (Raging Waters Sydney)|Half Pipe]]
+|[[WhiteWater West]]
+|[[Tube]]
+|[[Wall]]
+|2013
+|-
+|[[Junior Slides (Raging Waters Sydney)|Junior Slides]]
+|[[ProSlide]]
+|{{N/A}}
+|[[Kiddie Slide]]
+|2013
+|-
+|[[Riptide (Raging Waters Sydney)|Riptide]]
+|[[ProSlide]]
+|[[Tube]]
+|{{N/A}}
+|2013
+|-
+|[[T5]]
+|[[ProSlide]]
+|[[Tube]]
+|[[Funnel]]
+|2013
+|-
+|[[Tantrum (Raging Waters Sydney)|Tantrum]]
+|[[ProSlide]]
+|[[Tube]]
+|[[Funnel]]
+|2013
+|-
+|[[Tropical Cyclone (Raging Waters Sydney)|Tropical Cyclone]]
+|[[WhiteWater West]]
+|[[Tube]]
+|{{N/A}}
+|2013
+|-
+|[[Typhoon (Raging Waters Sydney)|Typhoon]]
+|[[WhiteWater West]]
+|[[Tube]]
+|[[Funnel]]
+|2013
+|-
+|[[Whirlwind (Raging Waters Sydney)|Whirlwind]]
+|[[WhiteWater West]]
+|[[Tube]]
+|{{N/A}}
+|2019
+|}
+
+==References==
+<references />
+{{Park footer}}
+[[Category:Amusement parks opened in 2013]]
+[[Category:Water parks]]

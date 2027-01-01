@@ -1,0 +1,66 @@
+<includeonly>{{#if:{{{url|}}}|[{{{url}}} "{{#if:{{{title|}}}|{{{title}}}|Untitled video}}"]|"{{#if:{{{title|}}}|{{{title}}}|Untitled video}}"}} (video).{{#if:{{{channel|}}}{{{date|}}}|&#32;{{{channel|}}}{{#if:{{{channel|}}}|{{#if:{{{date|}}}|,&#32;}}}}{{{date|}}}.}}{{#if:{{{time|}}}|&#32;At {{{time}}}.}}{{#if:{{{shows|}}}|&#32;{{{shows}}}}}</includeonly><noinclude>
+A video used as a source. In the visual editor, paste the link under Cite → Automatic and the title, channel and date are filled in. Then press Edit to add the time and what it shows.
+
+Cite what you can see in the video. A ride running in a video from 2015 shows that it was there by 2015. Somebody in the video saying it opened in 2003 isn't a good source for that.
+
+== Example ==
+<pre>
+<ref>{{Cite video |url=https://www.youtube.com/watch?v=t4G9gnjixhk |title=Slammer Front Seat on-ride HD POV Thorpe Park |channel=EastCoasterGeneral |date=2012-05-09 |time=0:10 |shows=The ride is running}}</ref>
+</pre>
+{{Cite video |url=https://www.youtube.com/watch?v=t4G9gnjixhk |title=Slammer Front Seat on-ride HD POV Thorpe Park |channel=EastCoasterGeneral |date=2012-05-09 |time=0:10 |shows=The ride is running}}
+
+<templatedata>
+{
+	"description": "A video, cited for what you can see in it.",
+	"format": "inline",
+	"params": {
+		"url": {
+			"label": "Link",
+			"type": "url",
+			"example": "https://www.youtube.com/watch?v=t4G9gnjixhk",
+			"required": true
+		},
+		"title": {
+			"label": "Title",
+			"type": "string",
+			"required": true
+		},
+		"time": {
+			"label": "Time in the video",
+			"description": "Where to look, in minutes and seconds",
+			"type": "string",
+			"example": "1:24",
+			"suggested": true
+		},
+		"shows": {
+			"label": "What it shows",
+			"description": "What you can see, not what someone in it says",
+			"type": "string",
+			"example": "The manufacturer's plate says Zamperla, 2003",
+			"suggested": true
+		},
+		"channel": {
+			"label": "Channel",
+			"type": "string",
+			"suggested": true
+		},
+		"date": {
+			"label": "Date published",
+			"type": "string",
+			"example": "2012-05-09",
+			"suggested": true
+		}
+	},
+	"paramOrder": [ "url", "title", "time", "shows", "channel", "date" ],
+	"maps": {
+		"citoid": {
+			"url": "url",
+			"title": "title",
+			"date": "date",
+			"author": "channel"
+		}
+	}
+}
+</templatedata>
+[[Category:Templates]]
+</noinclude>

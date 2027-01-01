@@ -1,0 +1,1 @@
+Relocate: adds relocate button to attraction articles

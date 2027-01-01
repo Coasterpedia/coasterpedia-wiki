@@ -1,0 +1,35 @@
+{{Infobox ride
+|units        = imperial
+|image        = Silver Bullet (Six Flags Darien Lake) 2019 01.jpg
+|name         = Silver Bullet
+|park         = [[Six Flags Darien Lake]]
+|location     = Darien Center
+|country      = USA
+|state        = New York
+|coord_lat    = 42.928552
+|coord_long   = -78.384343
+|status       = operating
+|opened       = 1980
+|closed       = 
+|cost         = 
+|min_height   = 48
+|manufacturer = [[Heinz Fähtz]]
+|builder      = 
+|designer     = 
+|product      = [[Condor (Heinz Fähtz product)|Condor]]
+|category1    = Enterprise
+|dimension1   = 
+|dimension2   = 
+|capacity     = 32 per cycle
+|riders/hour  = 
+|height       = 
+}}
+[[File:Silver Bullet (Darien Lake) 2012-07 01.jpg|thumb|left]]
+'''Silver Bullet''' is an [[Enterprise]] built by German manufacturer [[Heinz Fähtz]] currently located at [[Six Flags Darien Lake]] in Darien Center, New York, USA. The ride opened as Enterprise in 1980.<ref>{{Cite news |date=1980-05-13 |title=Snyder Sells Half Interest In Darien Lake |pages=1 |work=The Buffalo News |url=https://www.newspapers.com/article/the-buffalo-news-snyder-sells-half-inter/201694406/ |access-date=2026-07-15}}</ref>
+
+== References ==
+<references />
+{{Navplate park}}
+[[Category:Rides manufactured by Heinz Fähtz]]
+[[Category:Condor (Heinz Fähtz product)]]
+[[Category:Rides opened in 1980]]

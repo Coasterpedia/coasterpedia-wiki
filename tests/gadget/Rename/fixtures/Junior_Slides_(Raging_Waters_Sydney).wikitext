@@ -1,0 +1,63 @@
+{{Infobox water slide
+|image        = Junior Slides (Raging Waters Sydney).jpg
+|video        = 
+|name         = Junior Slides
+|park         = [[Raging Waters Sydney]]
+|location     = Prospect, New South Wales
+|country      = Australia
+|coord_lat    = -33.808075
+|coord_long   = 150.909751
+|caption      = 
+|status       = operating
+|opened       = 12 December 2013
+|closed       = 
+|cost         = <!-- Units for height restrictions is inches (US), cm (everywhere else), input numbers only -->
+|min_height   = 
+|min_height_unaccompanied = 
+|max_height_without_child = 137
+|max_height   = 
+|manufacturer = [[ProSlide]]
+|yearbuilt    = 
+|class        = Body
+|category1    = Kiddie Slide
+|category2    = 
+|category3    = 
+|category4    = 
+|category5    = 
+|category6    = 
+|number_of_slides = 8
+|environment  = Outdoors
+|containment  = 
+|serialnumber = 
+|builder      = 
+|designer     = 
+|product1     = [[KIDZ (ProSlide product)|KIDZ MiniRIVER]]
+|product2     = [[KIDZ (ProSlide product)|KIDZ ProRACER]]
+|product3     = [[KIDZ (ProSlide product)|KIDZ TWISTER]]
+|product4     = [[KIDZ (ProSlide product)|KIDZ PIPEline]]
+|product5     = [[KIDZ (ProSlide product)|KIDZ BOWL 14]]
+|dimension1   = 
+|dimension2   = 
+|riders/tube  = 
+|riders/hour  = 
+|power        = 
+|height       = 
+|diff_elevation = 
+|length       = 
+|animatronics = 
+|units        = metric
+}}
+
+'''Junior Slides''' are a collection of [[ProSlide]] water slides located at [[Raging Waters Sydney]] in Prospect, New South Wales, Australia.<ref name=":0">{{Cite web |title=ProSlide - KIDZ Timeline |url=https://www.proslide.com/kidz-timeline/ |access-date=2024-06-23 |website=ProSlide |language=en-US|archive-url=http://web.archive.org/web/20260118080418/https://www.proslide.com/kidz-timeline/|archive-date=2026-01-18|url-status=dead}}</ref> They opened on 12 December 2013.<ref name=":0" />
+
+The area consists of a [[KIDZ (ProSlide product)|KIDZ MiniRIVER]], [[KIDZ (ProSlide product)|KIDZ ProRACER]], [[KIDZ (ProSlide product)|KIDZ TWISTER]], [[KIDZ (ProSlide product)|KIDZ PIPEline]], and [[KIDZ (ProSlide product)|KIDZ BOWL 14]].<ref name=":0" />
+
+==References==
+<references />{{Navplate park}}
+[[Category:Water slides opened in 2013]]
+[[Category:Water slides manufactured by ProSlide]]
+[[Category:KIDZ MiniRIVER (ProSlide product)]]
+[[Category:KIDZ ProRACER (ProSlide product)]]
+[[Category:KIDZ PIPEline (ProSlide product)]]
+[[Category:KIDZ TWISTER (ProSlide product)]]
+[[Category:KIDZ BOWL 14 (ProSlide product)]]

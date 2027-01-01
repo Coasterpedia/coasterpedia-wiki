@@ -1,0 +1,518 @@
+/**
+ * ImageLightbox-styles.css
+ *
+ * Gadget CSS is not run through the TemplateStyles sanitiser, so this file can
+ * use the full vocabulary the module's own styles.css has to avoid.
+ *
+ * It used to carry Codex tokens with literal fallbacks. Checked against
+ * getComputedStyle( document.documentElement ) on a live article: Citizen ships
+ * none of the --spacing-* scale, so all 23 of those declarations were rendering
+ * from their fallback and stripping them would have removed the padding
+ * outright. They are remapped onto Citizen's own --space-* ladder instead —
+ * which is rem-based, so the chrome now scales with the reader's text — and the
+ * two sizes with no rung, 2px and 6px, stay literal. Everything else resolved,
+ * so those fallbacks never rendered; they are gone, and with them two #36c
+ * blues that made the file read as Vector when the token is Coasterpedia green.
+ *
+ * The lesson, per DR-001 §6.5: a var( --token, fallback ) is not insurance, it
+ * is a silent claim that the token exists. Check it live before adding one.
+ *
+ * The overlay is deliberately dark and near-opaque regardless of theme. Colours
+ * here are mostly literal rather than tokenised: the surface is a photo viewer,
+ * not a page surface, and a light-theme reader still wants the chrome to recede
+ * behind the photograph.
+ */
+
+/* Scroll lock. The overlay is fixed, so without this the page behind it scrolls
+   under the reader's fingers on touch. */
+body.ilb-open {
+	overflow: hidden;
+}
+
+/* Citizen's stacking scale, read off the live skin — it compiles its z-index
+   Less variables away, so there is no custom property to reference and the
+   number has to be written here:
+       .citizen-loading::after                 9999
+       .oo-ui-windowManager-modal > .oo-ui-dialog  500
+       .citizen-dropdown-details[open] …       300–351
+       .citizen-header                          200
+       .citizen-sticky-header-container         100
+   400 clears every piece of skin chrome — the header rail and the open-dropdown
+   stack above it — while staying deliberately below OOUI dialogs and the page
+   loading indicator, both of which should win if they ever coincide. The
+   original 100 tied with the sticky header and lost to the header outright. */
+.ilb {
+	position: fixed;
+	inset: 0;
+	z-index: 400;
+	display: flex;
+	flex-direction: column;
+	/* Opaque enough that page text behind it stops competing with the photo.
+	   Not fully opaque: a little of the page showing through is what tells the
+	   reader this is a layer over the article rather than a new page. */
+	background-color: rgba( 0, 0, 0, 0.94 );
+	color: #fff;
+	/* The dialog root takes focus on open and is not a control, so suppress the
+	   ring on it specifically — the buttons inside keep theirs. */
+	outline: none;
+}
+
+/* Bar ---------------------------------------------------------------------- */
+
+.ilb__bar {
+	display: flex;
+	align-items: center;
+	gap: var( --space-xs );
+	padding: 6px var( --space-xs );
+	font-size: var( --font-size-small );
+}
+
+.ilb__where {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: var( --space-xxs ) 6px;
+	min-inline-size: 0;
+}
+
+.ilb__subject {
+	font-weight: var( --font-weight-semi-bold );
+}
+
+/* Which location this set belongs to. Present in the chrome at all times
+   because the whole point of the per-location split is that a reader always
+   knows which place they are looking at — a counter alone would not say. */
+.ilb__park,
+.ilb__era {
+	color: rgba( 255, 255, 255, 0.72 );
+}
+
+/* Square, not a pill: what this renders is a date range, and a date range is a
+   fact. Full radius is reserved for the things that answer which or what state
+   (DR-001 §2). Fixed rgba rather than tokens because it sits on the overlay's
+   own dark ground, which is the same reason its sibling in
+   Module:ImageGallery/styles.css cannot simply be shared with it. */
+.ilb__era {
+	padding: 1px var( --space-xxs );
+	border-radius: var( --border-radius-base );
+	background-color: rgba( 255, 255, 255, 0.12 );
+	font-size: var( --font-size-x-small );
+}
+
+.ilb__counter {
+	margin-inline-start: auto;
+	color: rgba( 255, 255, 255, 0.72 );
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* Controls ----------------------------------------------------------------- */
+
+.ilb__btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 0;
+	background-color: transparent;
+	color: inherit;
+	cursor: pointer;
+	line-height: 1;
+	border-radius: var( --border-radius-medium );
+}
+
+.ilb__btn:hover {
+	background-color: rgba( 255, 255, 255, 0.14 );
+}
+
+.ilb__btn:focus-visible {
+	outline: 2px solid var( --outline-color-progressive--focus );
+	outline-offset: 2px;
+}
+
+.ilb__close {
+	inline-size: 2rem;
+	block-size: 2rem;
+	font-size: 1.6rem;
+}
+
+.ilb__nav {
+	flex: 0 0 auto;
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
+	font-size: 2rem;
+	background-color: rgba( 0, 0, 0, 0.4 );
+}
+
+/* Stage -------------------------------------------------------------------- */
+
+.ilb__stage {
+	flex: 1 1 auto;
+	display: flex;
+	align-items: center;
+	gap: var( --space-xxs );
+	padding-inline: var( --space-xxs );
+	/* Lets the frame shrink below the image's intrinsic size instead of
+	   overflowing the viewport. */
+	min-block-size: 0;
+}
+
+.ilb__frame {
+	position: relative;
+	flex: 1 1 auto;
+	block-size: 100%;
+	min-inline-size: 0;
+	/* The window the filmstrip runs behind. Without the clip the neighbouring
+	   photos show beside the one on screen at rest, and on a phone the strip
+	   would run out under the caption and the bar. */
+	overflow: hidden;
+	/* Claims horizontal movement for the swipe handler while leaving the browser
+	   its vertical pan and its pinch-zoom — a reader zooming into a photo is the
+	   one gesture the overlay should never take. Declaring it here rather than
+	   calling preventDefault is what keeps the touch listeners passive, so the
+	   drag never blocks the compositor.
+
+	   iOS's back-swipe from the very left edge is a system gesture and outruns
+	   this: a right-swipe begun on the bezel navigates rather than stepping. It
+	   is the same trade every in-page carousel on the platform makes, and the
+	   prev arrow sits over that edge anyway. */
+	touch-action: pan-y pinch-zoom;
+
+	/* The space between one photograph and the next on the strip. The swipe
+	   handler measures the distance it travels off the rendered slides rather
+	   than recomputing it, so this is the only place the gap is stated. */
+	--ilb-gap: var( --space-sm );
+}
+
+/* The filmstrip. Carries the photo on screen and its neighbours, so dragging
+   uncovers the next photograph as the finger moves instead of the set cutting
+   to it at the end of the gesture. Moved as one element, on the compositor. */
+.ilb__track {
+	position: absolute;
+	inset: 0;
+}
+
+/* Only while the strip is easing to a stop. Off during the drag, so the photo
+   tracks the finger exactly; off again at the moment the strip is re-centred
+   on the photo it arrived at, because that re-centre is bookkeeping and not a
+   change the reader should be shown. */
+.ilb__track--settling {
+	transition: transform var( --transition-duration-medium ) var( --transition-timing-function-ease );
+}
+
+/* One photograph's cell: the size of the frame, a pitch away from its
+   neighbour. --ilb-pos is the slot, -1, 0 or 1. */
+.ilb__slide {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transform: translateX( calc( var( --ilb-pos, 0 ) * ( 100% + var( --ilb-gap ) ) ) );
+}
+
+.ilb__img {
+	max-inline-size: 100%;
+	max-block-size: 100%;
+	/* object-fit rather than a crop: the grid crops to make rows line up, the
+	   lightbox is where the photo is finally shown whole. */
+	object-fit: contain;
+	display: block;
+	/* Movement belongs to the strip; all this carries is the load fade. */
+	transition: opacity var( --transition-hover );
+}
+
+/* Fades in on load so a slow photo does not pop. A photo pulled in by a swipe
+   was on the strip long enough to have loaded already, so in practice this is
+   the first photo of a set and a slow connection. */
+.ilb__img--loading {
+	opacity: 0;
+}
+
+.ilb__spinner {
+	position: absolute;
+	inline-size: 2rem;
+	block-size: 2rem;
+	border: 2px solid rgba( 255, 255, 255, 0.25 );
+	border-block-start-color: #fff;
+	border-radius: 50%;
+	animation: ilb-spin 700ms linear infinite;
+}
+
+@keyframes ilb-spin {
+	to {
+		transform: rotate( 360deg );
+	}
+}
+
+/* The spinner's stand-in wherever motion is off: reduced motion, or Citizen's
+   performance mode, which is on by default here. Both stop every animation with
+   !important, which froze the ring on its first frame: a still arc, read as a
+   broken icon rather than a wait. A word says it without moving (DR-007).
+   Held back 200ms, so a photo that arrives quickly never flashes the word; the
+   delay survives both, as only durations are zeroed. */
+.ilb__loading {
+	display: none;
+	position: absolute;
+	color: rgba( 255, 255, 255, 0.72 );
+	font-size: var( --font-size-medium );
+	transition: opacity 0s 200ms;
+}
+
+@starting-style {
+	.ilb__loading {
+		opacity: 0;
+	}
+}
+
+.citizen-feature-performance-mode-clientpref-1 .ilb__spinner {
+	display: none;
+}
+
+.citizen-feature-performance-mode-clientpref-1 .ilb__loading {
+	display: block;
+}
+
+/* Grid --------------------------------------------------------------------- */
+
+/* The scroll container. Sections live inside it, so a multi-location sheet
+   scrolls as one document rather than each location scrolling separately.
+
+   Capped and centred: left to fill a wide desktop the sheet spreads to nine or
+   ten columns and reads as a filmstrip, and holding it near the article's own
+   measure keeps it looking like a set of photographs. */
+.ilb__sheet {
+	flex: 1 1 auto;
+	overflow-y: auto;
+	min-block-size: 0;
+	box-sizing: border-box;
+	inline-size: 100%;
+	max-inline-size: 1100px;
+	margin-inline: auto;
+	/* No top padding: a sticky header pins to the padding box, so any gap here
+	   becomes a strip that thumbnails scroll up into and show above the header
+	   that is supposed to be covering them. */
+	padding: 0 var( --space-xs ) var( --space-xs );
+}
+
+.ilb__section + .ilb__section {
+	margin-block-start: var( --space-sm );
+}
+
+/* Sticky so the location stays named while you scroll its photos — on a ride
+   with three parks and sixty photos, losing track of which park you are in is
+   the whole failure mode this sectioning exists to prevent. */
+.ilb__sectionhead {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: var( --space-xxs );
+	padding-block: 6px;
+	margin-block-end: var( --space-xxs );
+	/* Fully opaque, unlike the overlay backdrop it sits on. At 0.94 the photos
+	   passing underneath stayed faintly visible through the header, which read
+	   as a rendering fault rather than as depth. */
+	background-color: #000;
+	font-size: var( --font-size-small );
+}
+
+.ilb__sectionpark {
+	font-weight: var( --font-weight-semi-bold );
+}
+
+.ilb__sectioncount {
+	margin-inline-start: auto;
+	color: rgba( 255, 255, 255, 0.72 );
+	font-size: var( --font-size-x-small );
+	font-variant-numeric: tabular-nums;
+}
+
+/* One location's thumbnails. auto-fill is available here in a way it is not in
+   the module's styles.css — that file goes through the TemplateStyles sanitiser,
+   which rejects it — so the grid sizes itself to the viewport instead of
+   stepping through fixed column counts at breakpoints. */
+.ilb__grid {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 150px, 1fr ) );
+	gap: 6px;
+	align-content: start;
+}
+
+.ilb__thumb {
+	position: relative;
+	padding: 0;
+	border: 0;
+	border-radius: var( --border-radius-medium );
+	background-color: rgba( 255, 255, 255, 0.08 );
+	cursor: pointer;
+	overflow: hidden;
+	/* Same 4:3 crop as the in-article grid, so the contact sheet reads as the
+	   same set of photos rather than a different one. */
+	aspect-ratio: 4 / 3;
+}
+
+.ilb__thumb-img {
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+	display: block;
+	transition: var( --transition-hover );
+	transition-property: opacity;
+}
+
+/* Held back until the photo is decoded so a half-painted row never shows over
+   the wait cue, then fades in on the transition above. */
+.ilb__thumb-img--loading {
+	opacity: 0;
+}
+
+/* The stage's ring at thumbnail scale. Centred by inset + auto margins rather
+   than a translate, because the spin writes `transform` and would drop it.
+
+   Both this and the word below start hidden and are switched on 200ms after the
+   cell is drawn: a sheet served from cache paints in one go, and a grid of rings
+   flashing on and straight back off would be motion that explained nothing.
+   Only durations are zeroed when motion is off, so the delay still holds there
+   (DR-007). */
+.ilb__thumb-spinner {
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	border: 2px solid rgba( 255, 255, 255, 0.25 );
+	border-block-start-color: #fff;
+	border-radius: 50%;
+	animation: ilb-spin 700ms linear infinite;
+	transition: opacity 0s 200ms;
+}
+
+/* The ring's stand-in wherever motion is off — reduced motion, or Citizen's
+   performance mode. A frozen arc in every cell reads as a grid of broken icons,
+   so a word takes its place. Small because it sits inside a 4:3 thumbnail: this
+   is a label, not something the reader operates or reads at length. */
+.ilb__thumb-loading {
+	display: none;
+	position: absolute;
+	inset: 0;
+	align-items: center;
+	justify-content: center;
+	color: rgba( 255, 255, 255, 0.72 );
+	font-size: var( --font-size-small );
+	transition: opacity 0s 200ms;
+}
+
+@starting-style {
+	.ilb__thumb-spinner,
+	.ilb__thumb-loading {
+		opacity: 0;
+	}
+}
+
+.citizen-feature-performance-mode-clientpref-1 .ilb__thumb-spinner {
+	display: none;
+}
+
+.citizen-feature-performance-mode-clientpref-1 .ilb__thumb-loading {
+	display: flex;
+}
+
+/* Scoped past a cell that has not arrived: the dim is more specific than the
+   load fade, so without this hovering a waiting cell would pull a half-decoded
+   photo up over its own spinner. */
+.ilb__thumb:hover .ilb__thumb-img:not( .ilb__thumb-img--loading ),
+.ilb__thumb:focus-visible .ilb__thumb-img:not( .ilb__thumb-img--loading ) {
+	opacity: 0.75;
+}
+
+.ilb__thumb:focus-visible {
+	outline: 2px solid var( --outline-color-progressive--focus );
+	outline-offset: 2px;
+}
+
+/* Pressed state for the mode toggle, so it reads as a switch rather than a
+   button that did nothing. */
+.ilb__toggle[ aria-pressed='true' ] {
+	background-color: rgba( 255, 255, 255, 0.2 );
+}
+
+.ilb__toggle {
+	inline-size: 2rem;
+	block-size: 2rem;
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.ilb__thumb-spinner {
+		display: none;
+	}
+
+	.ilb__thumb-loading {
+		display: flex;
+	}
+}
+
+/* Caption ------------------------------------------------------------------ */
+
+.ilb__caption {
+	flex: 0 0 auto;
+	padding: 6px var( --space-xs ) var( --space-xs );
+	font-size: var( --font-size-small );
+	text-align: center;
+}
+
+.ilb__desc {
+	margin: 0 0 var( --space-xxs );
+}
+
+.ilb__meta {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var( --space-xxs ) var( --space-xs );
+	margin: 0;
+	color: rgba( 255, 255, 255, 0.72 );
+	font-size: var( --font-size-x-small );
+}
+
+.ilb__filelink,
+.ilb__filelink:visited {
+	color: #9ecbff;
+}
+
+/* Narrow ------------------------------------------------------------------- */
+
+/* Shared 640px breakpoint with Module:ImageGallery/styles.css. Below it the nav
+   arrows sit over the photo rather than beside it — at phone widths two 2.75rem
+   gutters are a meaningful share of the screen, and the photo should have it. */
+@media screen and ( max-width: 639px ) {
+	.ilb__stage {
+		position: relative;
+		padding-inline: 0;
+	}
+
+	.ilb__nav {
+		position: absolute;
+		inset-block-start: 50%;
+		transform: translateY( -50% );
+		z-index: 1;
+	}
+
+	.ilb__nav--prev {
+		inset-inline-start: 2px;
+	}
+
+	.ilb__nav--next {
+		inset-inline-end: 2px;
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.ilb__spinner {
+		display: none;
+	}
+
+	.ilb__loading {
+		display: block;
+	}
+}

@@ -1,0 +1,13 @@
+<noinclude><div id="home-content" class="home-grid"></noinclude><div id="home-onthisday" class="home-card home-card--col2">
+<div class="home-onthisday__top">
+<div>
+<div class="home-card__label">{{CURRENTDAY}} {{CURRENTMONTHNAME}}</div>
+<div class="home-card__header">[[Coasterpedia:On this day/{{CURRENTMONTH}} {{CURRENTDAY2}}|On this day]]</div>
+</div>
+<div class="home-onthisday__more">[[Attractions by year|By year]]</div>
+</div>
+<div class="home-onthisday-section">
+{{#invoke:OnThisDay|render_onthisday}}
+</div>
+<div class="home-onthisday__expand"><span class="citizen-ui-icon mw-ui-icon-wikimedia-collapse"></span></div>
+</div><templatestyles src="Template:Main page/onthisday/styles.css"/><noinclude></div><!-- For preview only --><templatestyles src="Template:Main page/shared/styles.css" /></noinclude>

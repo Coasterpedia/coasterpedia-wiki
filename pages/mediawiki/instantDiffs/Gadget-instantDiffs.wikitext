@@ -1,0 +1,1 @@
+[https://www.mediawiki.org/wiki/Instant_Diffs Instant Diffs]: interact with diffs and revisions directly within the page in a dialog

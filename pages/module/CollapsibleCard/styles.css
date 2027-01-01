@@ -1,0 +1,53 @@
+/* Collapse-specific styling only. The card shell, header row, title /
+ * description, content border and footer live in Module:Card/styles.css —
+ * this component composes that shell and adds the interactive <summary>
+ * affordances and the chevron rotate-on-open. The body's open/close animation
+ * is in MediaWiki:Common.css, because TemplateStyles drops ::details-content. */
+
+.t-collapsible-card {
+	--t-collapsible-card-transform-rotate-collapse: rotate3d(1, 0, 0, 180deg);
+}
+
+/* Interactive header: the summary is clickable, so add cursor + hover/active
+   feedback and drop the native disclosure marker. Layout (flex, padding) comes
+   from .t-card__header. */
+.t-collapsible-card__header {
+	cursor: pointer;
+	user-select: none;
+	-webkit-user-select: none;
+	list-style: none;
+}
+
+.t-collapsible-card__header:hover {
+	background-color: var(--background-color-button-quiet--hover);
+}
+
+.t-collapsible-card__header:active {
+	background-color: var(--background-color-button-quiet--active);
+}
+
+/* The open/close animation (Common.css) measures the body's height, and a
+   child's margin collapsing out through it is left out of that measurement:
+   the last few pixels jump in when the animation ends. flow-root keeps the
+   margins inside, at the same resting height. */
+.t-collapsible-card__body > .t-card__content {
+	display: flow-root;
+}
+
+.t-collapsible-card__body[open] .t-collapsible-card__header {
+	background: var(--color-surface-2);
+}
+
+.t-collapsible-card__icon {
+	--size-icon: var(--font-size-small);
+	transition: var(--transition-hover);
+	transition-property: transform;
+	/* Turns in step with the body opening (Common.css): movement, so the
+	   medium duration (DR-007). */
+	transition-duration: var(--transition-duration-medium);
+	transform: var(--t-collapsible-card-transform-rotate-collapse);
+}
+
+.t-collapsible-card__body[open] > .t-collapsible-card__header .t-collapsible-card__icon {
+	transform: none;
+}

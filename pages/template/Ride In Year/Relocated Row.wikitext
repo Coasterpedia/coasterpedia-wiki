@@ -1,0 +1,22 @@
+<includeonly>|-
+|{{{Name}}}
+|{{{Park}}}
+|{{Country|{{{Country}}}}}
+|{{{Type}}}
+|{{{Manufacturer}}}
+|{{{Opened}}}
+</includeonly><noinclude>
+<templatedata>
+{
+	"params": {
+        "Name": {},
+		"Park": {},
+        "Country": {},
+        "Type": {},
+        "Manufacturer": {},
+        "Opened": {},
+        "Opened_Precision": {}
+	}
+}
+</templatedata>
+</noinclude>

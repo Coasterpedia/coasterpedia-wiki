@@ -1,0 +1,1115 @@
+/* Gadget:PatrolCore. Styles only markup this gadget's own components render.
+   Citizen tokens throughout; the only literals are 1px hairlines and the 2px
+   focus ring, as in the primitives block of Common.css. */
+
+.pt-app {
+	font-size: var( --font-size-medium );
+	transition: var( --transition-hover );
+	transition-property: opacity;
+}
+
+/* Reloading keeps the last list; it dims once the fetch passes 200ms. */
+.pt-app--dim .pt-queue,
+.pt-app--dim .pt-run,
+.pt-app--dim .pt-uploads {
+	opacity: 0.55;
+	pointer-events: none;
+}
+
+.pt-bar,
+.pt-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-sm );
+}
+
+.pt-row--tight {
+	gap: var( --space-xs );
+}
+
+.pt-actions__spacer {
+	flex-grow: 1;
+}
+
+.pt-status {
+	min-height: 1.5em;
+	margin: var( --space-xs ) 0;
+	color: var( --color-subtle );
+}
+
+.pt-empty,
+.pt-intro {
+	margin: var( --space-md ) 0;
+	color: var( --color-subtle );
+}
+
+.pt-hint {
+	margin: 0;
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+.pt-pad {
+	padding: var( --space-md );
+}
+
+/* A label, and only a label: 0.75rem is for these. */
+.pt-label {
+	display: block;
+	color: var( --color-subtle );
+	font-size: var( --font-size-x-small );
+}
+
+.pt-app kbd,
+.pt-fix kbd {
+	margin-inline-start: var( --space-xxs );
+	padding: 0 var( --space-xxs );
+	border: 1px solid var( --border-color-base );
+	border-bottom-width: 2px;
+	border-radius: var( --border-radius-base );
+	color: var( --color-subtle );
+	font-size: var( --font-size-x-small );
+	font-family: inherit;
+}
+
+.pt-linkbtn {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var( --color-link );
+	font: inherit;
+	cursor: pointer;
+}
+
+.pt-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* ── Layout ───────────────────────────────────────────────────────────── */
+
+.pt-edits {
+	display: grid;
+	grid-template-columns: minmax( 16rem, 22rem ) minmax( 0, 1fr );
+	gap: var( --space-xl );
+	align-items: start;
+	margin-top: var( --space-md );
+}
+
+@media ( max-width: 900px ) {
+	.pt-edits {
+		grid-template-columns: minmax( 0, 1fr );
+	}
+}
+
+/* ── Queue: a list control, one edge round it, dividers between rows ──── */
+
+.pt-queue .pt-list {
+	overflow-y: auto;
+	max-height: 75vh;
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+}
+
+.pt-queue__row + .pt-queue__row {
+	border-top: 1px solid var( --border-color-subtle );
+}
+
+.pt-queue__btn {
+	display: grid;
+	grid-template-columns: 5rem minmax( 0, 1fr );
+	gap: var( --space-sm );
+	width: 100%;
+	padding: var( --space-sm ) var( --space-md );
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+	transition: var( --transition-hover );
+	transition-property: background-color;
+}
+
+.pt-queue__btn:hover {
+	background-color: var( --color-surface-2 );
+}
+
+.pt-queue__btn:focus-visible {
+	outline: 2px solid var( --outline-color-progressive--focus );
+	outline-offset: -2px;
+}
+
+/* Selection is a background step; the expiry warning has its own chip. */
+.pt-queue__row--on .pt-queue__btn {
+	background-color: var( --color-surface-3 );
+}
+
+.pt-queue__age {
+	font-weight: var( --font-weight-semi-bold );
+	font-variant-numeric: tabular-nums;
+}
+
+.pt-queue__main {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var( --space-xxs );
+	min-width: 0;
+}
+
+.pt-queue__title {
+	color: var( --color-link );
+	overflow-wrap: anywhere;
+}
+
+.pt-queue__meta {
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+/* Settled by someone else: kept in place so the list doesn't move, in subtle text. */
+.pt-queue__row--settled .pt-queue__age,
+.pt-queue__row--settled .pt-queue__title {
+	color: var( --color-subtle );
+}
+
+.pt-new {
+	margin-bottom: var( --space-sm );
+}
+
+.pt-more {
+	margin-top: var( --space-sm );
+}
+
+/* Needs work: the same list control three times, told apart by space. */
+.pt-work {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-lg );
+}
+
+.pt-work__group {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xs );
+}
+
+/* Two classes, because Citizen spaces every paragraph and heading in a page. */
+.pt-work .pt-work__h,
+.pt-work .pt-hint {
+	margin: 0;
+}
+
+.pt-work__toggle {
+	align-self: flex-start;
+}
+
+/* A nomination's reason can run to a paragraph; the row shows its start. */
+.pt-work__why {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow-wrap: anywhere;
+}
+
+/* The nominated page beside the one that would stay. A table read across, so
+   dividers, not frames. */
+.pt-versus {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.pt-versus th,
+.pt-versus td {
+	padding: var( --space-xs ) var( --space-md ) var( --space-xs ) 0;
+	text-align: start;
+	vertical-align: top;
+	overflow-wrap: anywhere;
+}
+
+.pt-versus thead th {
+	font-weight: var( --font-weight-semi-bold );
+}
+
+.pt-versus th[ scope='row' ],
+.pt-versus thead td {
+	width: 10rem;
+	color: var( --color-subtle );
+	font-weight: var( --font-weight-normal );
+}
+
+.pt-versus tbody tr {
+	border-top: 1px solid var( --border-color-subtle );
+}
+
+@media ( max-width: 640px ) {
+	.pt-versus th[ scope='row' ],
+	.pt-versus thead td {
+		width: 5.5rem;
+	}
+}
+
+/* A choice and what it does, in one row of the list. */
+.pt-choice {
+	display: flex;
+	flex-direction: column;
+}
+
+/* A comment's paragraphs, as it was written on the talk page. */
+.pt-note .pt-work__said {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+/* Attention, in maintenance amber; never the type or status hues. */
+.pt-soon,
+.pt-same,
+.pt-held {
+	display: inline-block;
+	padding: 0 var( --space-xs );
+	border-radius: var( --border-radius-base );
+	background-color: var( --background-color-warning-subtle );
+	color: var( --color-emphasized );
+	font-size: var( --font-size-small );
+}
+
+.pt-low {
+	color: var( --color-warning );
+	font-weight: var( --font-weight-semi-bold );
+}
+
+/* ── One run ──────────────────────────────────────────────────────────── */
+
+.pt-run,
+.pt-panel,
+.pt-file {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-md );
+	min-width: 0;
+}
+
+.pt-run__title,
+.pt-file__title {
+	margin: 0;
+	font-size: var( --font-size-x-large );
+	font-weight: var( --font-weight-semi-bold );
+	overflow-wrap: anywhere;
+}
+
+.pt-run__meta,
+.pt-file__meta {
+	margin: var( --space-xxs ) 0 0;
+	color: var( --color-subtle );
+}
+
+.pt-file__description {
+	margin: var( --space-xs ) 0 0;
+}
+
+.pt-context {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( 16rem, 1fr ) );
+	gap: var( --space-md );
+}
+
+/* Thank and welcome, under what's known about the person. */
+.pt-greet {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xs ) var( --space-sm );
+	align-items: center;
+	margin-top: var( --space-xs );
+}
+
+.pt-greet__error {
+	color: var( --color-error );
+}
+
+.pt-inline-chips .t-chip {
+	margin-inline-end: var( --space-xxs );
+}
+
+/* A sentence with a button in it: wraps as text does. */
+.pt-inline {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xs ) var( --space-sm );
+	align-items: center;
+	margin: 0;
+}
+
+/* Open notes on the article: the same background step as the strip on the
+   article itself, so they read as the same thing. A list, so dividers. */
+.pt-notes {
+	border-radius: var( --border-radius-medium );
+	background-color: var( --color-surface-2 );
+}
+
+.pt-note {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-sm );
+	padding: var( --space-sm ) var( --space-md );
+}
+
+.pt-note + .pt-note {
+	border-top: 1px solid var( --border-color-subtle );
+}
+
+.pt-note__line {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xs ) var( --space-md );
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+.pt-note__body {
+	display: flex;
+	flex: 1 1 20rem;
+	flex-direction: column;
+	gap: var( --space-xxs );
+	min-width: 0;
+}
+
+.pt-note__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xs );
+	align-items: center;
+}
+
+.pt-note__acts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xs );
+}
+
+.pt-note__form {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-sm );
+}
+
+/* Links the change added: the host in bold to recognise, the path to tell
+   apart. All of it is the link, so all of it stays link blue. */
+.pt-links__row {
+	display: flex;
+	gap: var( --space-sm );
+	align-items: baseline;
+	min-width: 0;
+	padding: var( --space-xxs ) 0;
+}
+
+.pt-links__row .pt-hint {
+	flex-shrink: 0;
+}
+
+.pt-links__row a {
+	overflow: hidden;
+	min-width: 0;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Coordinates the change added, moved or removed, and the map showing them.
+   The map is media, so it wears the frame; the rows above it don't. */
+.pt-coords {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xs );
+}
+
+.pt-coords__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-sm );
+	align-items: center;
+	justify-content: space-between;
+}
+
+.pt-coords__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var( --space-sm );
+	align-items: baseline;
+	padding: var( --space-xxs ) 0;
+}
+
+.pt-coords__where {
+	font-weight: var( --font-weight-semi-bold );
+}
+
+.pt-coords__map {
+	z-index: 0;
+	height: 18rem;
+	overflow: hidden;
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+	background-color: var( --color-surface-2 );
+}
+
+/* Fixed rgba, like the coordinate picker's labels: read over any imagery in
+   either theme. */
+.pt-coords__map .leaflet-tooltip.pt-coords__label {
+	padding: 1px 6px;
+	border: 0;
+	border-radius: var( --border-radius-base );
+	background-color: rgba( 0, 0, 0, 0.68 );
+	box-shadow: none;
+	color: #fff;
+	font-family: inherit;
+	font-size: var( --font-size-small );
+}
+
+.pt-coords__map .leaflet-tooltip.pt-coords__label::before {
+	display: none;
+}
+
+/* The line between old and new: white over imagery, dark over the street map. */
+.pt-coords__map--light .pt-coords__route {
+	stroke: #14160f;
+}
+
+.pt-view {
+	align-self: flex-start;
+}
+
+/* A new page's wikitext, as the editor wrote it. */
+.pt-source {
+	overflow: auto;
+	max-height: 32rem;
+	margin: 0;
+	padding: var( --space-md );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+	background-color: var( --color-surface-1 );
+	font-size: var( --font-size-medium );
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.pt-diff {
+	overflow-x: auto;
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+}
+
+.pt-diff table.diff {
+	width: 100%;
+	margin: 0;
+}
+
+.pt-preview__body {
+	overflow-y: auto;
+	max-height: 32rem;
+	padding: var( --space-md );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+}
+
+.pt-collapsed {
+	display: flex;
+	align-items: center;
+	gap: var( --space-sm );
+	padding-bottom: var( --space-sm );
+	border-bottom: 1px solid var( --border-color-subtle );
+	color: var( --color-subtle );
+}
+
+.pt-facts {
+	display: grid;
+	grid-template-columns: max-content minmax( 0, 1fr );
+	gap: var( --space-xxs ) var( --space-md );
+	margin: 0;
+}
+
+.pt-facts dt {
+	color: var( --color-subtle );
+}
+
+.pt-facts dd {
+	margin: 0;
+}
+
+.pt-warn {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xxs );
+	padding: var( --space-sm ) var( --space-md );
+	border-radius: var( --border-radius-medium );
+	background-color: var( --background-color-warning-subtle );
+}
+
+.pt-warn__list {
+	margin: 0;
+	padding-inline-start: var( --space-lg );
+}
+
+.pt-warn__aside {
+	font-size: var( --font-size-small );
+}
+
+/* The checks: what, the correction, and whether this edit brought it in. */
+.pt-checks__row {
+	display: grid;
+	grid-template-columns: 8rem minmax( 0, 1fr ) auto;
+	gap: var( --space-sm );
+	align-items: baseline;
+	padding: var( --space-xxs ) 0;
+	overflow-wrap: anywhere;
+}
+
+.pt-checks__what {
+	color: var( --color-subtle );
+}
+
+.pt-checks__act {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-sm );
+	align-items: center;
+	margin-top: var( --space-xs );
+}
+
+.pt-checks__note {
+	color: var( --color-subtle );
+}
+
+@media ( max-width: 640px ) {
+	.pt-checks__row {
+		grid-template-columns: minmax( 0, 1fr );
+		gap: 0;
+	}
+}
+
+/* ── Outcome panels: sequence below the change, no box round them ───────── */
+
+.pt-fieldset {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.pt-legend {
+	margin: 0 0 var( --space-sm );
+	padding: 0;
+	font-size: var( --font-size-large );
+	font-weight: var( --font-weight-semi-bold );
+}
+
+.pt-field {
+	margin: 0;
+}
+
+.pt-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-xs );
+}
+
+/* Which reasons: round, because it answers "which". Selection in the accent,
+   as the facet primitive does, at control size. */
+.pt-pill {
+	padding: var( --space-xxs ) var( --space-md );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-pill );
+	background-color: var( --color-surface-1 );
+	color: var( --color-base );
+	font: inherit;
+	font-size: var( --font-size-medium );
+	cursor: pointer;
+	transition: var( --transition-hover );
+	transition-property: border-color, background-color;
+}
+
+.pt-pill:hover {
+	border-color: var( --border-color-progressive );
+}
+
+.pt-pill[ aria-pressed='true' ] {
+	border-color: var( --border-color-progressive );
+	background-color: var( --background-color-progressive-subtle );
+	color: var( --color-emphasized );
+	font-weight: var( --font-weight-medium );
+}
+
+.pt-pill:focus-visible {
+	outline: 2px solid var( --outline-color-progressive--focus );
+	outline-offset: 1px;
+}
+
+/* A list the reader picks one from: one edge, dividers between rows. */
+.pt-picklist {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-base );
+	overflow: hidden;
+}
+
+.pt-picklist__row {
+	display: flex;
+	align-items: center;
+	gap: var( --space-sm );
+	padding: var( --space-xs ) var( --space-md );
+	cursor: pointer;
+}
+
+.pt-picklist__row + .pt-picklist__row,
+.pt-picklist__group + .pt-picklist__row {
+	border-top: 1px solid var( --border-color-subtle );
+}
+
+.pt-picklist__row--on {
+	background-color: var( --background-color-progressive-subtle );
+}
+
+.pt-picklist__group {
+	padding: var( --space-xxs ) var( --space-md );
+	border-top: 1px solid var( --border-color-subtle );
+	background-color: var( --color-surface-2 );
+	color: var( --color-subtle );
+	font-size: var( --font-size-x-small );
+}
+
+.pt-compare__row {
+	display: grid;
+	grid-template-columns: 8rem minmax( 0, 1fr ) auto;
+	gap: var( --space-sm );
+	align-items: center;
+	padding: var( --space-xs ) 0;
+}
+
+.pt-compare__row + .pt-compare__row {
+	border-top: 1px solid var( --border-color-subtle );
+}
+
+.pt-compare__key {
+	color: var( --color-subtle );
+}
+
+.pt-done,
+.pt-match {
+	color: var( --color-emphasized );
+	font-weight: var( --font-weight-medium );
+}
+
+.pt-differ {
+	color: var( --color-warning );
+	font-weight: var( --font-weight-semi-bold );
+}
+
+/* The action bar stays in reach at the bottom of a long diff. Anchored, so
+   opaque. Below 1120px Citizen moves its header to the bottom of the screen;
+   --header-offset-block-end is its height there and 0 elsewhere. */
+.pt-actions {
+	position: sticky;
+	bottom: var( --header-offset-block-end );
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-sm );
+	padding: var( --space-md ) 0;
+	border-top: 1px solid var( --border-color-subtle );
+	background-color: var( --color-surface-0 );
+	/* Follows Citizen's header in and out, in step with it: the same distance,
+	   duration and easing its own page actions use (features.less). */
+	transition: transform var( --transition-duration-medium ) var( --transition-timing-function-ease-out );
+}
+
+/* With auto-hide on, scrolling down slides Citizen's bottom header away below
+   1120px; --header-offset-block-end doesn't change when it does, so the bar
+   would float a header's height above the edge. Go down with it. */
+@media ( max-width: 1119.98px ) {
+	.citizen-feature-autohide-navigation-clientpref-1 .citizen-scroll--down .pt-actions {
+		transform: translate3d( 0, var( --header-offset-block-end ), 0 );
+		transition-timing-function: var( --transition-timing-function-ease-in );
+	}
+}
+
+/* A rendered page brings its own stacking (the infobox layers up to z-index
+   10), which painted over the bar. Each view is its own stacking context, so
+   nothing inside can rise above anything outside. */
+.pt-preview__body,
+.pt-source,
+.pt-diff {
+	isolation: isolate;
+}
+
+/* ── A Rename batch ───────────────────────────────────────────────────── */
+
+/* Two lists read row by row, so dividers, not frames. A row's diff keeps the
+   frame every diff has. */
+.pt-batch__group h3 {
+	margin: 0 0 var( --space-xs );
+	font-weight: var( --font-weight-normal );
+}
+
+.pt-batch__list > li + li {
+	border-top: 1px solid var( --border-color-subtle );
+}
+
+.pt-batch__item .pt-diff {
+	margin-bottom: var( --space-sm );
+}
+
+.pt-batch__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var( --space-xs ) var( --space-sm );
+	padding: var( --space-xs ) 0;
+}
+
+.pt-batch__what {
+	display: flex;
+	flex: 1 1 20rem;
+	flex-direction: column;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+/* A move reads as one line: old title → new title. */
+.pt-batch__move {
+	flex: 1 1 20rem;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+/* Each step's outcome, in words; the colour only reinforces them. */
+.pt-batch__state--done {
+	color: var( --color-success );
+}
+
+.pt-batch__state--failed {
+	color: var( --color-error );
+}
+
+.pt-batch__state--working {
+	color: var( --color-subtle );
+}
+
+.pt-batch__talk {
+	align-self: center;
+}
+
+/* ── Quick fix ────────────────────────────────────────────────────────── */
+
+.pt-fixfields {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pt-fixfield {
+	display: grid;
+	grid-template-columns: minmax( 10rem, 16rem ) minmax( 0, 1fr );
+	gap: var( --space-sm );
+	align-items: center;
+	padding: var( --space-xxs ) var( --space-xs );
+	border-radius: var( --border-radius-base );
+}
+
+/* A changed field is marked by a background step and the word "Changed"; the
+   input keeps its own edge for focus. */
+.pt-fixfield--changed {
+	background-color: var( --background-color-progressive-subtle );
+}
+
+.pt-fixfield__label {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 var( --space-xs );
+}
+
+.pt-changed {
+	color: var( --color-emphasized );
+	font-size: var( --font-size-small );
+	font-weight: var( --font-weight-semi-bold );
+}
+
+.pt-fixfield__control {
+	position: relative;
+	min-width: 0;
+}
+
+.pt-input {
+	box-sizing: border-box;
+	width: 100%;
+	padding: var( --space-xxs ) var( --space-xs );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-base );
+	background-color: var( --color-surface-1 );
+	color: var( --color-base );
+	font: inherit;
+	font-size: var( --font-size-medium );
+}
+
+.pt-input:focus {
+	border-color: var( --border-color-progressive );
+	outline: 1px solid var( --border-color-progressive );
+}
+
+.pt-input:disabled {
+	background-color: var( --color-surface-2 );
+	color: var( --color-subtle );
+}
+
+/* Floating, so frosted. */
+.pt-suggest {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	left: 0;
+	z-index: 2;
+	margin: var( --space-xxs ) 0 0;
+	padding: var( --space-xxs ) 0;
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+	background-color: color-mix( in srgb, var( --color-surface-1 ) calc( var( --opacity-glass ) * 100% ), transparent );
+	box-shadow: var( --box-shadow-medium );
+	list-style: none;
+	backdrop-filter: var( --backdrop-filter-frosted-glass );
+	-webkit-backdrop-filter: var( --backdrop-filter-frosted-glass );
+}
+
+.pt-suggest__opt {
+	display: block;
+	width: 100%;
+	padding: var( --space-xxs ) var( --space-sm );
+	border: 0;
+	background: none;
+	color: var( --color-base );
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.pt-suggest__opt:hover,
+.pt-suggest__opt:focus-visible {
+	background-color: var( --color-surface-3 );
+	outline: none;
+}
+
+.pt-fixsummary__row {
+	display: grid;
+	grid-template-columns: minmax( 10rem, 16rem ) minmax( 0, 1fr );
+	gap: var( --space-sm );
+	padding: var( --space-xxs ) 0;
+	overflow-wrap: anywhere;
+}
+
+/* ── Composer ─────────────────────────────────────────────────────────── */
+
+.pt-composer {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-sm );
+}
+
+.pt-composer__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var( --space-sm );
+}
+
+.pt-history {
+	padding: var( --space-sm ) var( --space-md );
+	border-radius: var( --border-radius-medium );
+	background-color: var( --color-surface-2 );
+}
+
+.pt-history__head {
+	display: flex;
+	justify-content: space-between;
+	margin: 0 0 var( --space-xs );
+	font-weight: var( --font-weight-semi-bold );
+}
+
+.pt-history__list li {
+	display: grid;
+	grid-template-columns: 7rem minmax( 0, 1fr );
+	gap: var( --space-sm );
+	padding: var( --space-xxs ) 0;
+}
+
+.pt-history__when {
+	color: var( --color-subtle );
+}
+
+.pt-history__what {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var( --space-xxs ) var( --space-xs );
+}
+
+.pt-history__by {
+	color: var( --color-subtle );
+}
+
+/* ── Uploads ──────────────────────────────────────────────────────────── */
+
+.pt-uploads {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-md );
+	margin-top: var( --space-md );
+}
+
+.pt-grid,
+.pt-batch__grid {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 12rem, 1fr ) );
+	gap: var( --space-md );
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pt-batch__grid {
+	grid-template-columns: repeat( auto-fill, minmax( 7.5rem, 1fr ) );
+	gap: var( --space-sm );
+}
+
+/* A photo is a thing in a grid of siblings: it wears the card. */
+.pt-tile {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+	background-color: var( --color-surface-1 );
+}
+
+.pt-tile--focus {
+	box-shadow: 0 0 0 2px var( --color-progressive );
+}
+
+/* The box holds its shape by padding and the image is taken out of flow.
+   With aspect-ratio and a 100%-height image, Safari (iPadOS 17) sized each
+   grid row by the photo's natural height, so rows came out as tall as the
+   portrait shots and the second row spilled over the text below the grid. */
+.pt-tile__img {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 0;
+	padding: 75% 0 0;
+	overflow: hidden;
+	border: 0;
+	background-color: var( --color-surface-3 );
+	cursor: pointer;
+}
+
+.pt-tile__img img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.pt-tile__img--small {
+	padding-top: 66.667%;
+	cursor: default;
+}
+
+.pt-tile__body {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-xxs );
+	padding: var( --space-xs ) var( --space-sm );
+}
+
+.pt-tile__t {
+	font-weight: var( --font-weight-medium );
+}
+
+.pt-tile__m {
+	color: var( --color-subtle );
+	font-size: var( --font-size-small );
+}
+
+.pt-keys kbd {
+	margin: 0;
+}
+
+.pt-file {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr ) minmax( 18rem, 26rem );
+	gap: var( --space-lg ) var( --space-xl );
+}
+
+.pt-file__main {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-sm );
+	min-width: 0;
+}
+
+.pt-file__image {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 20rem;
+	border-radius: var( --border-radius-medium );
+	background-color: var( --color-surface-3 );
+	overflow: hidden;
+}
+
+.pt-file__image img {
+	display: block;
+	max-width: 100%;
+	max-height: 60vh;
+	object-fit: contain;
+}
+
+.pt-file__evidence {
+	display: flex;
+	flex-direction: column;
+	gap: var( --space-md );
+}
+
+.pt-file .pt-batch,
+.pt-file .pt-panel,
+.pt-file .pt-actions,
+.pt-file > .cdx-message {
+	grid-column: 1 / -1;
+}
+
+@media ( max-width: 900px ) {
+	.pt-file {
+		grid-template-columns: minmax( 0, 1fr );
+	}
+}
+
+.pt-group__h {
+	margin: 0 0 var( --space-xs );
+	font-size: var( --font-size-large );
+	font-weight: var( --font-weight-semi-bold );
+}
+
+.pt-fix.cdx-dialog {
+	max-width: 40rem;
+}
+
+.pt-fix .pt-fieldset,
+.pt-fix .pt-field {
+	margin-top: var( --space-md );
+}

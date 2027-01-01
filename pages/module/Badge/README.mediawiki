@@ -1,0 +1,125 @@
+{{documentation|fromStarCitizen=true}}
+
+Lua interface for rendering an inline badge — a single icon-led fact, with an
+optional icon, link, and literal colour overrides. Square-cornered: 4px marks a
+thing, and full radius is reserved for state (see [[Module:Status]]).
+
+The module emits a <code><nowiki><span class="t-badge"></nowiki></code>. It
+ships '''no stylesheet of its own''' — <code>.t-badge</code> lives in
+[[MediaWiki:Gadget-cp-primitives.css]], which loads on every page. The icon
+(when supplied) is rendered through [[Module:Icon]] at
+<code><nowiki>16px</nowiki></code> — a <code><nowiki>metadata</nowiki></code>
+thumbnail by default, or a <code><nowiki>currentColor</nowiki></code> mask when
+<code><nowiki>mask</nowiki></code> is set, so it recolours with the badge. When
+<code><nowiki>link</nowiki></code> is set the whole badge is wrapped in a single
+anchor, so all of it is the link rather than just its text.
+
+== Usage ==
+
+<syntaxhighlight lang="lua">
+local Badge = require( 'Module:Badge' )
+
+local html = Badge.render( {
+    text = '30 km/h',
+    icon = 'TI-Gauge.svg',
+    mask = true,
+} )
+</syntaxhighlight>
+
+For a colour the subject genuinely owns — a manufacturer's brand colour on its
+own badge — fall back to the literal colour props:
+
+<syntaxhighlight lang="lua">
+local html = Badge.render( {
+    text = 'Intamin',
+    color = '#fff',
+    backgroundColor = '#c8102e',
+} )
+</syntaxhighlight>
+
+From wikitext, invoke <code><nowiki>main</nowiki></code> directly:
+
+<syntaxhighlight lang="wikitext">
+{{#invoke:Badge|main|Intamin|bg=#c8102e|color=#fff}}
+</syntaxhighlight>
+
+<code><nowiki>render</nowiki></code> returns a string. When the badge has an
+icon it is prefixed with a <code><nowiki><templatestyles></nowiki></code> tag
+for <code><nowiki>Module:Icon/styles.css</nowiki></code>; otherwise it is the
+badge markup alone. Concatenate it directly into your module's output.
+
+== API ==
+
+=== <code><nowiki>p.render( props )</nowiki></code> ===
+
+Builds and returns the badge.
+
+==== <code><nowiki>BadgeProps</nowiki></code> ====
+
+{| class="wikitable"
+|-
+! Field
+! Type
+! Required
+! Default
+! Description
+|-
+| <code><nowiki>text</nowiki></code> || <code><nowiki>string</nowiki></code> || Yes || || Badge label. Wikitext allowed.
+|-
+| <code><nowiki>icon</nowiki></code> || <code><nowiki>string</nowiki></code> || No || || File name (without the <code><nowiki>File:</nowiki></code> prefix) of an icon to render before the text at 16px, via [[Module:Icon]].
+|-
+| <code><nowiki>mask</nowiki></code> || <code><nowiki>boolean</nowiki></code> || No || <code><nowiki>false</nowiki></code> || Render the icon as a <code><nowiki>currentColor</nowiki></code> mask instead of a thumbnail, so it matches the badge colour.
+|-
+| <code><nowiki>link</nowiki></code> || <code><nowiki>string</nowiki></code> || No || || Wrap the whole badge in a single anchor to this page.
+|-
+| <code><nowiki>color</nowiki></code> || <code><nowiki>string</nowiki></code> || No || || Literal CSS colour for the badge text, as an inline style. See the note below.
+|-
+| <code><nowiki>backgroundColor</nowiki></code> || <code><nowiki>string</nowiki></code> || No || || Literal CSS background colour, as an inline style. See the note below.
+|-
+| <code><nowiki>class</nowiki></code> || <code><nowiki>string</nowiki></code> || No || || Extra class appended to the badge root.
+|}
+
+There is no <code><nowiki>variant</nowiki></code> field. <code>error</code>,
+<code>success</code> and <code>warning</code> were removed along with the
+module's stylesheet: a tint like that describes the ''document'' rather than its
+subject, so it belongs to [[Template:Mbox]] and the infobox indicators. A
+<code><nowiki>variant</nowiki></code> passed anyway is ignored.
+
+=== <code><nowiki>p.main( frame )</nowiki></code> ===
+
+Wikitext entry point. Reads named arguments via [[Module:Arguments]] and
+forwards them to <code><nowiki>render</nowiki></code>. The argument names match
+the <code><nowiki>BadgeProps</nowiki></code> fields above.
+
+Two shorthands are accepted, so common cases stay terse in wikitext:
+
+{| class="wikitable"
+|-
+! Shorthand
+! Resolves to
+! Notes
+|-
+| <code><nowiki>1</nowiki></code> (positional) || <code><nowiki>text</nowiki></code> || First positional argument is the badge label when <code><nowiki>text=</nowiki></code> is omitted.
+|-
+| <code><nowiki>bg</nowiki></code> || <code><nowiki>backgroundColor</nowiki></code> || Used when <code><nowiki>backgroundColor=</nowiki></code> is omitted.
+|}
+
+Explicit named arguments always win over their shorthands.
+
+== Styles ==
+
+<code>.t-badge</code>, <code>.t-badge__icon</code> and the link treatment are
+defined once in [[MediaWiki:Gadget-cp-primitives.css]], which is loaded
+site-wide, so the badge looks the same in an article and inside a gadget's
+dialog. Do not add a local stylesheet redefining them: TemplateStyles is
+injected inline in the body and would silently beat the primitive on every page
+that rendered a badge, which is exactly the collision that removed
+<code><nowiki>Module:Badge/styles.css</nowiki></code>.
+
+<code><nowiki>color</nowiki></code> and
+<code><nowiki>backgroundColor</nowiki></code> are written as inline styles, so
+they win against any class-based theming. That makes them the one place a
+caller can leave the design system — keep them for a colour the subject
+genuinely owns, and never for one that encodes meaning. Lifecycle status is
+green, orange and red and is reserved to [[Module:Status]]; everything else
+neutral is what <code>.t-badge</code> already gives you.

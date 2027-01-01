@@ -1,0 +1,55 @@
+{{Infobox water slide
+|image        = Wet 'n' Wild Sydney 2015 03.jpg
+|video        = 
+|name         = The Curler
+|park         = [[Raging Waters Sydney]]
+|location     = Prospect, New South Wales
+|country      = Australia
+|coord_lat    = -33.808631
+|coord_long   = 150.909863
+|caption      = The Curler (right) next to [[Riptide (Raging Waters Sydney)|Riptide]] (middle) and [[Double BOWLSeye]] (left)
+|status       = operating
+|opened       = 12 December 2013
+|closed       = 
+|cost         = <!-- Units for height restrictions is inches (US), cm (everywhere else), input numbers only -->
+|min_height   = 122
+|min_height_unaccompanied = 
+|max_height   = 
+|manufacturer = [[ProSlide]]
+|yearbuilt    = 
+|class        = Tube
+|exit         = Pool
+|category1    = 
+|category2    = 
+|category3    = 
+|category4    = 
+|category5    = 
+|category6    = 
+|number_of_slides = 
+|environment  = Outdoors
+|containment  = Partially enclosed
+|serialnumber = 
+|builder      = 
+|designer     = 
+|product      = [[MAMMOTH (ProSlide product)|MAMMOTH]]
+|dimension1   = 
+|dimension2   = 
+|riders/tube  = 4
+|riders/hour  = 
+|power        = 
+|height       = 
+|diff_elevation = 
+|length       = 
+|animatronics = 
+|units        = metric
+}}
+
+'''The Curler''' is a [[ProSlide]] [[MAMMOTH (ProSlide product)|MAMMOTH]] [[tube]] water slide located at [[Raging Waters Sydney]] in Prospect, New South Wales, Australia.<ref>{{Cite web |title=ProSlide - Raging Waters Sydney |url=https://www.proslide.com/projects/raging-waters-sydney/ |access-date=2024-06-23 |website=ProSlide |language=en-US|archive-url=http://web.archive.org/web/20260214022550/https://www.proslide.com/projects/raging-waters-sydney/|archive-date=2026-02-14|url-status=live}}</ref><ref name=":0">{{Cite web |title=The Curler Info, Facts and Statistics |url=https://www.parkz.com.au/attraction/the-curler |access-date=2024-06-23 |website=Parkz |language=en|archive-url=http://web.archive.org/web/20260317100938/https://www1.parkz.com.au/attraction/the-curler|archive-date=2026-03-17|url-status=live}}</ref> The ride opened on 12 December 2013.<ref name=":0" /><ref>{{Cite web |title=ProSlide - Mammoth Timeline |url=https://www.proslide.com/about-proslide/mammoth-timeline/ |access-date=2024-06-23 |website=ProSlide |language=en-US|archive-url=http://web.archive.org/web/20250516070841/https://www.proslide.com/about-proslide/mammoth-timeline/|archive-date=2025-05-16|url-status=dead}}</ref>
+
+The ride shares a slide tower with [[Riptide (Raging Waters Sydney)|Riptide]] and [[Double BOWLSeye]]. It has a dark-blue-light-blue color scheme, and alternates between enclosed turns and exposed dips.
+
+==References==
+<references />{{Navplate park}}
+[[Category:Water slides opened in 2013]]
+[[Category:Water slides manufactured by ProSlide]]
+[[Category:MAMMOTH (ProSlide product)]]

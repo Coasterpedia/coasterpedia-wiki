@@ -1,0 +1,49 @@
+{{clr}}
+{{documentation}}
+Lists a manufacturer's product range as a grid of cards, one section per class. It takes
+no data of its own: a product appears here as soon as its infobox names this manufacturer,
+and disappears when it stops.
+
+Successor to {{tl|product list}}, which reads the retiring <code>Products</code> table.
+This one reads only the new per-class product tables, so a manufacturer whose products
+have not been converted yet renders nothing at all — the two can sit on one page for the
+length of the conversion, and the old one simply runs out of things to say.
+
+==Syntax==
+<pre><nowiki>{{Products by manufacturer}}</nowiki></pre>
+
+Place it at the foot of the article, below the prose. It emits its own
+<code>== Coaster products ==</code>, <code>== Ride products ==</code> and
+<code>== Water slide products ==</code> headings, and skips any class the manufacturer has
+no products in.
+
+==What a card shows==
+The product's image, its name, and the type or types it is offered as, followed by the
+number of variants it declares. A product that sets no image of its own borrows a photo
+from one of its installations, exactly as its own infobox does, so the card and the
+product page show the same picture. The class is the section heading and is not repeated on
+the card. A product with no type falls back to its track material (coasters) or slide
+class (water slides).
+
+Underneath, the number of installations on Coasterpedia, linking to the product page's
+<code>== Installations ==</code> section. This counts attractions whose product field links
+to the product page, so it matches the figures in the product's own infobox.
+
+A discontinued or cancelled product keeps its card, marked with a badge and with its
+photo dropped back.
+
+==Manufacturer==
+The manufacturer is the page the template sits on, and normally needs no parameter.
+Redirects count too, so products left behind under a company's former name still appear.
+Set {{para|manufacturer}} to a page title only to list some other company's range — on a
+sandbox or a test page, for instance:
+
+<pre><nowiki>{{Products by manufacturer|manufacturer=Zamperla}}</nowiki></pre>
+
+==A product that is missing==
+Check that the product article's infobox links the manufacturer directly, as
+<code><nowiki>|manufacturer = [[Zamperla]]</nowiki></code>. Plain text, or a link through a
+piped label to a different page, will not match. A manufacturer field naming several
+companies is fine — each link is matched separately, so a product built by one company and
+later taken over by another appears on both pages.
+{{article templates}}

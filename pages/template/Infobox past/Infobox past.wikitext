@@ -1,0 +1,2 @@
+{{#invoke:Infobox/past location|main|Ordering={{#vardefineecho:n|{{#expr:{{#var:n}}+1}}}}}}<noinclude>
+{{/doc}}</noinclude>

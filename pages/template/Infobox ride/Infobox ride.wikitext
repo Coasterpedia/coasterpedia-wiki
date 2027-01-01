@@ -1,0 +1,2 @@
+{{#invoke:Infobox/ride|main}}<noinclude>
+{{/doc}}</noinclude>
