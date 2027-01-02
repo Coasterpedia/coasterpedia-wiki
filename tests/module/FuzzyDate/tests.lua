@@ -201,6 +201,19 @@ for _, c in ipairs( {
 	eq( c[1] .. ' as a year', FD.format( c[1], { year = true } ), c[2] )
 end
 
+-- stack: an uncertain date in a narrow column, as above / year / below
+for _, c in ipairs( {
+	{ '2028-39', 'Late|2028|' }, { '2027-38', 'Mid|2027|' }, { '2027-21', 'Spring|2027|' },
+	{ '[2026..]', '|2026|or later' }, { '[2026-05..]', '|2026|or later' }, { '[..2026]', '|2026|or earlier' },
+	{ '[2027..2029]', '|2027|to 2029' }, { '[2027-04..2027-08]', '|2027|' },
+	{ '2028~', 'c.|2028|' }, { '2028?', '|2028?|' }, { '202X', '||2020s' },
+	{ '2028', '||' }, { '2028-05', '||' }, { '2028-05-04', '||' }, { '', '||' }, { 'nonsense', '||' },
+} ) do
+	local a, y, b = FD.stack( c[1] )
+	eq( c[1] .. ' stacked', ( a or '' ) .. '|' .. ( y or '' ) .. '|' .. ( b or '' ), c[2] )
+end
+eq( 'nothing stacked', FD.stack( nil ), nil )
+
 -- span: a stint's years, or an attraction's in a disambiguator
 eq( 'span both exact', FD.span( '1989-05-04', '1997' ), '1989–1997' )
 eq( 'span uncertain start', FD.span( '[..1989]', '1997' ), '1989 or earlier – 1997' )

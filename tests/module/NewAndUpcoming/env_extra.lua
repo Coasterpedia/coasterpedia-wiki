@@ -45,11 +45,12 @@ mw.ext = {
 	},
 }
 
-package.preload[ 'Module:CargoUtils' ]  = function() return dofile( 'Module_CargoUtils.lua' ) end
+package.preload[ 'Module:CargoUtils' ]  = function() return dofile( '../CargoUtils.lua' ) end
 package.preload[ 'Module:Scope' ]       = function() return dofile( '../Scope.lua' ) end
 package.preload[ 'Module:SchemaState' ] = function() return dofile( '../SchemaState.lua' ) end
 package.preload[ 'Module:Travelling' ]  = function() return dofile( '../Travelling.lua' ) end
 package.preload[ 'Module:ProductSchema' ] = function() return dofile( '../ProductSchema.lua' ) end
+package.preload[ 'Module:FuzzyDate' ]   = function() return dofile( '../FuzzyDate.lua' ) end
 package.preload[ 'Module:Milestones' ]  = function() return dofile( '../Milestones.lua' ) end
 package.preload[ 'Module:LeadImage' ]   = function() return dofile( '../LeadImage.lua' ) end
 package.preload[ 'Module:Arguments' ]   = function()

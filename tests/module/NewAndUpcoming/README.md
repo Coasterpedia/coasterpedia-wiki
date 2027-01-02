@@ -4,6 +4,7 @@ Offline checks for `Modules/NewAndUpcoming.lua`, in the shape the other module
 harnesses in this repo use: a mock `mw` (`env.lua`, shared with MapData) plus
 the extras this module needs — `mw.language:formatDate`, a recordable
 `mw.ext.cargo.query`, and stubs for `Module:Arguments` / `Module:ImageGallery`.
+The module itself is read from `../`, as `python3 tools/test.py` lays it out.
 `Module:CargoUtils` is loaded for real, so the subtitle's link-stripping is
 genuinely exercised. So are `Module:Scope`, `Module:Milestones` and
 `Module:LeadImage`, read straight from `../`: the queries and the park-day
@@ -11,8 +12,6 @@ collapse live there now, and these checks are what proves the lift.
 
 ```bash
 cd Modules/NewAndUpcoming-harness
-cp ../NewAndUpcoming.lua Module_NewAndUpcoming.lua
-cp ../CargoUtils.lua     Module_CargoUtils.lua
 lua5.4 run.lua           # 58 checks
 luac5.4 -p ../NewAndUpcoming.lua
 ```

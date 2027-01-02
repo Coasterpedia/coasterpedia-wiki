@@ -669,11 +669,12 @@ local function date_parts( date, precision )
 	return lang:formatDate( 'j', date ), month
 end
 
---- What is opening next: overdue, then dated soonest first, then undated.
+--- What is opening next: overdue, then dated soonest first, then "2026 or
+--- later", then undated.
 ---
 --- The first ten are open and the rest are behind "Show all", because most are
 --- dated only to a year and the ten are then just the start of the alphabet.
---- Overdue and undated take what is under construction only: "opening soon" is
+--- All but the dated ones take what is under construction only: "opening soon" is
 --- not about a plan, or something standing but not operating or in storage.
 function p.upcoming_section( frame )
 	local OPEN = 10
@@ -691,6 +692,7 @@ function p.upcoming_section( frame )
 		-- Collapsed the way the main page's card is: a park opening with its
 		-- rides is one event.
 		{ when = 'future', order = 'asc', collapseIntoPark = true },
+		{ when = 'openEnded', order = 'asc', collapseIntoPark = true, statuses = BUILDING },
 		{ when = 'undated', statuses = BUILDING },
 	} do
 		opts.event, opts.fetch = 'opening', EVERY_OPENING
@@ -723,14 +725,22 @@ function p.upcoming_section( frame )
 		-- Both forms are emitted and the stylesheet picks one: the full date on
 		-- a wide screen, the stacked day-over-month on a phone, where the full
 		-- one took the width the name needed.
-		local full, above, primary, secondary
+		local full, above, word, primary, secondary
 		if row.when == 'undated' then
 			when:addClass( 'cp-country__coming-date--none' )
 			full, above = 'No date', 'No date'
 		else
-			full = cargoUtils.format_date( row.date, row.precision )
-				or lang:formatDate( 'j M Y', row.date )
-			primary, secondary = date_parts( row.date, row.precision )
+			-- "Late 2028": as it was written, not the year it falls in.
+			local written, vague = FuzzyDate.format( row.edtf )
+			if vague then
+				when:addClass( 'cp-country__coming-date--vague' )
+				full = written
+				word, primary, secondary = FuzzyDate.stack( row.edtf )
+			else
+				full = cargoUtils.format_date( row.date, row.precision )
+					or lang:formatDate( 'j M Y', row.date )
+				primary, secondary = date_parts( row.date, row.precision )
+			end
 			if row.when == 'overdue' then
 				when:addClass( 'cp-country__coming-date--overdue' )
 				full, above = 'Was due ' .. full, 'Was due'
@@ -740,6 +750,9 @@ function p.upcoming_section( frame )
 		local stack = when:tag( 'span' ):addClass( 'cp-country__coming-date-stack' )
 		if above then
 			stack:tag( 'span' ):addClass( 'cp-country__coming-date-secondary' ):wikitext( above ):done()
+		end
+		if word then
+			stack:tag( 'span' ):addClass( 'cp-country__coming-date-secondary' ):wikitext( word ):done()
 		end
 		if primary then
 			stack:tag( 'span' ):addClass( 'cp-country__coming-date-primary' ):wikitext( primary ):done()
@@ -1013,6 +1026,10 @@ local function travelling_label( row, args )
 	return nil
 end
 
+local function no_opening_date( row )
+	return not ( row.opened or row.openedEdtf or row.opening or row.openingEdtf )
+end
+
 --- Park, place and date, in that order. The park stays wikitext, so a linked
 --- park with no article shows red -- the same gap the help section names.
 local function entry_where( row, args )
@@ -1033,6 +1050,8 @@ local function entry_where( row, args )
 		add( 'Opened ' .. FuzzyDate.format( row.openedEdtf ) )
 	elseif row.opening then
 		add( 'Opening ' .. when_phrase( row.opening, row.openingPrecision ) )
+	elseif row.openingEdtf and FuzzyDate.format( row.openingEdtf ) then
+		add( 'Opening ' .. FuzzyDate.format( row.openingEdtf ) )
 	end
 	return table.concat( parts, ' · ' )
 end
@@ -1075,7 +1094,7 @@ local function roster_row( row, file, args )
 	end
 
 	local missing = {}
-	if not row.opened and not row.openedEdtf and not row.opening then table.insert( missing, 'opening date' ) end
+	if no_opening_date( row ) then table.insert( missing, 'opening date' ) end
 	if row.measured == false then table.insert( missing, 'dimensions' ) end
 	if not file then table.insert( missing, 'photograph' ) end
 	if #missing > 0 then
@@ -1113,7 +1132,7 @@ local function sparse_gaps( groups, files )
 	for _, group in ipairs( groups ) do
 		for _, row in ipairs( group.rows ) do
 			if not files[ row.page ] then table.insert( noPhoto, row ) end
-			if not row.opened and not row.openedEdtf and not row.opening then table.insert( noDate, row ) end
+			if no_opening_date( row ) then table.insert( noDate, row ) end
 			if row.measured == false then table.insert( noSize, row ) end
 
 			-- A wikilinked park only. Bare text is too often a placeholder to

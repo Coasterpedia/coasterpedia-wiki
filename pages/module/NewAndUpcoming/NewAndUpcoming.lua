@@ -23,6 +23,7 @@ local Scope = require('Module:Scope')
 local Milestones = require('Module:Milestones')
 local LeadImage = require('Module:LeadImage')
 local cargoUtils = require('Module:CargoUtils')
+local FuzzyDate = require('Module:FuzzyDate')
 local getArgs = require('Module:Arguments').getArgs
 local lang = mw.language.getContentLanguage()
 
@@ -235,11 +236,15 @@ end
 --- @param datePrimary string|nil  the date's top line
 --- @param dateSecondary string|nil  the line under it, if the date carries one
 --- @param file string|nil  File page name for the thumbnail, if one was found
+--- @param dateAbove string|nil  a word over the top line, "Late" over "2028"
 --- @return mw.html
-local function renderRow(row, datePrimary, dateSecondary, file)
+local function renderRow(row, datePrimary, dateSecondary, file, dateAbove)
 	local node = mw.html.create('div'):addClass('home-list__row')
 
 	local date = node:tag('div'):addClass('home-list__date')
+	if dateAbove then
+		date:tag('div'):addClass('home-list__date-secondary'):wikitext(dateAbove)
+	end
 	if datePrimary then
 		date:tag('div'):addClass('home-list__date-primary'):wikitext(datePrimary)
 	end
@@ -291,8 +296,8 @@ local function renderCard(props)
 	else
 		local files = resolveThumbnails(props.rows)
 		for _, row in ipairs(props.rows) do
-			local primary, secondary = props.dateFor(row)
-			list:node(renderRow(row, primary, secondary, files[row.page]))
+			local primary, secondary, above = props.dateFor(row)
+			list:node(renderRow(row, primary, secondary, files[row.page], above))
 		end
 	end
 
@@ -350,6 +355,11 @@ function p.opening_soon(frame)
 		moreLabel = args.morelabel,
 		empty = 'No announced openings.',
 		dateFor = function(row)
+			local _, vague = FuzzyDate.format(row.edtf)
+			if vague then
+				local above, year, below = FuzzyDate.stack(row.edtf)
+				return year, below, above
+			end
 			return dateParts(row.date, row.precision)
 		end,
 	})

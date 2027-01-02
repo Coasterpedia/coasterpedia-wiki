@@ -77,7 +77,7 @@ CARGO = function( tbl, fields )
 				{ Page = 'Big Wheel (Casela)', Name = 'Big Wheel', Park = '[[Casela]]', Location = 'Cascavelle, Mauritius', Status = 'operating', Opened = '2015-01-01', OpenedPrecision = '3', M_Height_Metric = '30' },
 				{ Page = 'Frisbee (Joe Showman)', Name = 'Frisbee', Owner = '[[Joe Showman]]', Status = 'operating' },
 				{ Page = 'Pirate Ship (Port Louis)', Name = 'Pirate Ship', Park = '[[Port Louis Fun Fair]]', Location = 'Port Louis, Mauritius', Status = 'defunct',
-				  OpenedEdtf = UNCERTAIN and '[..1989]' or nil },
+				  OpenedEdtf = UNCERTAIN and '[..1989]' or nil, OpeningEdtf = PLANNED and '2028-39' or nil },
 				-- The live Mauritius row: a placeholder park on a touring ride.
 				{ Page = 'Scream Machine (Mark Thurston)', Name = 'Scream Machine', Park = 'Owner unknown', Location = 'Travelling', Status = 'operating', Opened = '2018-09-01', OpenedPrecision = '2' },
 			}
@@ -118,6 +118,17 @@ UNCERTAIN = nil
 check( 'Mauritius: an uncertain opening shows as written', has( mu, 'Opened 1989 or earlier' ) )
 check( 'Mauritius: and is not counted as missing', not has( mu, 'Two articles have no opening date' ) )
 check( 'Mauritius: nor told it has none', not has( mu:match( 'Pirate Ship.-</div></div>' ) or '', 'No opening date' ) )
+
+-- And so is a vague planned one, once Opening has its bounds.
+PLANNED = true
+CountryPage = fresh()
+mu = CountryPage.render_page_v2( frame_for{ Country = 'Mauritius' } )
+PLANNED = nil
+check( 'Mauritius: a vague planned opening shows as written', has( mu, 'Opening Late 2028' ) )
+check( 'Mauritius: and is not a missing date', not has( mu, 'Two articles have no opening date' ) )
+for _, c in ipairs( CALLS ) do
+	if c[ 2 ]:find( 'Opening_', 1, true ) and not c[ 2 ]:find( 'Opening__precision', 1, true ) then check( 'Opening bounds are not asked for yet', false ) end
+end
 
 -- ── Records need two candidates ───────────────────────────────────────────
 CARGO = function( tbl, fields )
@@ -323,7 +334,7 @@ local function upcoming_with( overdue, future, undated )
 	OPENING_SOON = function( _, opts )
 		asked[ opts.when ] = opts
 		local rows = {}
-		for i = 1, given[ opts.when ] do
+		for i = 1, given[ opts.when ] or 0 do
 			rows[ i ] = { page = opts.when .. ' ' .. i, name = opts.when .. ' ' .. i, kind = 'ride', label = 'Ride',
 				date = opts.when == 'overdue' and '2026-01-01' or opts.when == 'future' and '2027-01-01' or '',
 				precision = opts.when ~= 'undated' and '3' or '' }
@@ -356,6 +367,28 @@ check( 'Opening soon: overdue and undated are under construction only',
 	and asked.undated.statuses[ 1 ] == 'under construction' and #asked.undated.statuses == 1 and asked.future.statuses == nil )
 check( 'Opening soon: overdue rows are never folded into a park', not asked.overdue.collapseIntoPark and asked.future.collapseIntoPark )
 check( 'Opening soon: asks for every row, not one page of them', asked.future.limit == nil and asked.future.fetch >= 100 )
+
+-- "Late 2028" and "2026 or later", once the tables store their bounds.
+do
+	local given = {
+		overdue = { '2026-39', '2026-09-01' }, future = { '2028-39', '2028-09-01' }, openEnded = { '[2026..]', '2026-01-01' },
+	}
+	local opts = {}
+	OPENING_SOON = function( _, o )
+		opts[ o.when ] = o
+		local g = given[ o.when ]
+		return g and { { page = o.when, name = o.when, kind = 'slide', label = 'Water slide', edtf = g[ 1 ], date = g[ 2 ], precision = '3' } } or {}
+	end
+	local vague = CountryPage.upcoming_section( frame_for{ Country = 'Germany' } )
+	OPENING_SOON = nil
+	check( 'Opening soon: a vague date reads as written', has( vague, 'coming-date-full">Late 2028</span>' )
+		and has( vague, 'coming-date-full">2026 or later</span>' ) and has( vague, 'coming-date-full">Was due Late 2026</span>' ) )
+	check( 'Opening soon: and stacks with its year large', has( vague,
+		'coming-date-secondary">Late</span><span class="cp-country__coming-date-primary">2028</span>' ) and has( vague,
+		'coming-date-primary">2026</span><span class="cp-country__coming-date-secondary">or later</span>' ) )
+	check( 'Opening soon: one with no end comes after the dated ones', pos( vague, '[[openEnded|' ) > pos( vague, '[[future|' ) )
+	check( 'Opening soon: and only while under construction', opts.openEnded.statuses[ 1 ] == 'under construction' )
+end
 
 -- ── A state page leaves manufacturers to its country ──────────────────────
 CountryPage = fresh()

@@ -291,7 +291,8 @@ end
 --- @param column string  'Opened', 'Closed'
 --- @return boolean
 function Scope.dateBounds(tableName, column)
-	return schemaState.isAdded(tableName, column .. '_EDTF') and schemaState.readsNew(tableName)
+	local field = column .. '_EDTF'
+	return schemaState.isAdded(tableName, field) and schemaState.readsNew(tableName, field)
 end
 
 --- The years a date can fall in, as SQL: `lo` the earliest, `hi` the latest,
