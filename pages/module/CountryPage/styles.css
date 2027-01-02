@@ -313,8 +313,8 @@
 }
 
 /* ── Opening soon ────────────────────────────────────────────────────────
- * Lead with the constant: every row here has a date, and the date is what the
- * list is ordered by, so it is the left-most fixed-width column. The type is a
+ * Lead with the constant: the date is what the list is ordered by, and a row
+ * without one says so, so it is the left-most fixed-width column. The type is a
  * dot AND a word -- colour never carries a type on its own. */
 .cp-country__coming {
 	display: grid;
@@ -337,6 +337,15 @@
 	font-size: var( --font-size-small );
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
+}
+
+/* "Was due 13 March 2026" is longer than the column. */
+.cp-country__coming-date--overdue {
+	white-space: normal;
+}
+
+.cp-country__coming-date--none {
+	color: var( --color-subtle );
 }
 
 .cp-country__coming-what {

@@ -169,8 +169,12 @@ local function buildWhere(scope, entry, event, opts)
 		col = '_pageData._creationDate'
 	else
 		table.insert(parts, scope:filter(t))
-		-- inYear below says the date is there, bounds or not.
-		if not opts.inYear then table.insert(parts, col .. ' IS NOT NULL') end
+		if opts.when == 'undated' then
+			table.insert(parts, '(' .. col .. ' IS NULL OR ' .. col .. ' = "")')
+		elseif not opts.inYear then
+			-- inYear below says the date is there, bounds or not.
+			table.insert(parts, col .. ' IS NOT NULL')
+		end
 	end
 	if opts.precision == 'day' and event ~= 'created' then
 		table.insert(parts, col .. '__precision <= 1')
@@ -183,6 +187,15 @@ local function buildWhere(scope, entry, event, opts)
 		end
 	elseif opts.when == 'future' then
 		table.insert(parts, notOver(col, event))
+	elseif opts.when == 'overdue' then
+		table.insert(parts, 'NOT ' .. notOver(col, event))
+	end
+	if opts.statuses then
+		local arms = {}
+		for _, s in ipairs(opts.statuses) do
+			table.insert(arms, cargoUtils.buildValueMatchClause(t .. '.Status', s))
+		end
+		table.insert(parts, '(' .. table.concat(arms, ' OR ') .. ')')
 	end
 	if opts.on then
 		table.insert(parts, string.format('MONTH(%s) = %d AND DAYOFMONTH(%s) = %d',
@@ -362,7 +375,9 @@ end
 --- @param opts table
 ---		   event|events	 'opened', 'closed', 'opening', 'created' (or a list)
 ---		   when			 'past' or 'future'; a month or a year is future until
----						 it ends
+---						 it ends. 'overdue' is a date whose whole period has
+---						 gone, 'undated' no date at all, by page title
+---		   statuses		 only rows in these statuses, as written in Status
 ---		   withinYears	 with when = 'past', how far back
 ---		   on			 `{ month, day }`: that day in any year
 ---		   inYear		 a year: the event's own column falls in it
@@ -420,6 +435,7 @@ function Milestones.forScope(scope, opts)
 				orderBy = orderBy .. ', ' .. qualified .. '__precision ASC'
 			end
 			if soonestFirst(event, opts) then orderBy = soonestOrder(t, qualified) end
+			if opts.when == 'undated' then orderBy = t .. '._pageTitle ASC' end
 			local args = {
 				where = buildWhere(scope, entry, event, opts),
 				groupBy = entry.family == 'stint' and (t .. '._pageID,' .. t .. '.Ordering') or (t .. '._pageID'),
@@ -493,34 +509,6 @@ function Milestones.forScope(scope, opts)
 		for i = #rows, opts.limit + 1, -1 do rows[i] = nil end
 	end
 	return rows
-end
-
---- How many rows in a scope are in the given statuses with no Opening date --
---- the ones an "opening soon" list cannot order, and so should count in words.
---- @param scope table
---- @param opts table  `statuses` (required, e.g. { 'under construction' })
---- @return number
-function Milestones.undated(scope, opts)
-	checkType('Module:Milestones.undated', 1, scope, 'table')
-	checkType('Module:Milestones.undated', 2, opts, 'table')
-	checkType('Module:Milestones.undated', 2, opts.statuses, 'table')
-
-	local arms = {}
-	for _, s in ipairs(opts.statuses) do
-		table.insert(arms, cargoUtils.buildValueMatchClause('Status', s))
-	end
-	if #arms == 0 then return 0 end
-
-	local n = 0
-	for _, entry in ipairs(scope:tables()) do
-		local rows = run(opts, entry.name, 'COUNT(DISTINCT _pageID)=N', {
-			where = scope:filter(entry.name)
-				.. ' AND (Opening IS NULL OR Opening = "")'
-				.. ' AND (' .. table.concat(arms, ' OR ') .. ')',
-		})
-		n = n + (tonumber(rows[1] and rows[1].N) or 0)
-	end
-	return n
 end
 
 Milestones.EVENTS = EVENTS

@@ -669,31 +669,38 @@ local function date_parts( date, precision )
 	return lang:formatDate( 'j', date ), month
 end
 
---- What is opening next.
+--- What is opening next: overdue, then dated soonest first, then undated.
 ---
---- Dated rows only, soonest first. The first ten are open and the rest are
---- behind "Show all", because most are dated only to a year and the ten are
---- then just the start of the alphabet. The undated ones -- under construction
---- with no announced opening -- are counted in a line beneath rather than
---- listed, because there is nothing to order them by and putting them first
---- would bury the answer.
+--- The first ten are open and the rest are behind "Show all", because most are
+--- dated only to a year and the ten are then just the start of the alphabet.
+--- Overdue and undated take what is under construction only: "opening soon" is
+--- not about a plan, or something standing but not operating or in storage.
 function p.upcoming_section( frame )
 	local OPEN = 10
 	-- Rows asked of each table: far more than any country has announced.
 	local EVERY_OPENING = 300
+	local BUILDING = { 'under construction' }
 	local args = getArgs( frame )
 	local scope = scope_from_args( args )
-	-- Collapsed into the park the way the main page's card is: a park opening
-	-- with its rides is one event.
-	local rows = Milestones.forScope( scope, {
-		event = 'opening', when = 'future', order = 'asc',
-		fetch = EVERY_OPENING, collapseIntoPark = true,
-	} )
+
+	local rows = {}
+	for _, opts in ipairs{
+		-- Never collapsed into the park: each of these articles needs its
+		-- date or its status corrected, so each is there to be found.
+		{ when = 'overdue', order = 'asc', statuses = BUILDING },
+		-- Collapsed the way the main page's card is: a park opening with its
+		-- rides is one event.
+		{ when = 'future', order = 'asc', collapseIntoPark = true },
+		{ when = 'undated', statuses = BUILDING },
+	} do
+		opts.event, opts.fetch = 'opening', EVERY_OPENING
+		for _, row in ipairs( Milestones.forScope( scope, opts ) ) do
+			row.when = opts.when
+			table.insert( rows, row )
+		end
+	end
 	relabel( args, rows )
-	-- Under construction only. Standing but not operating and in storage are
-	-- also undated and also 'transit', but "opening soon" is not about them.
-	local undated = Milestones.undated( scope, { statuses = { 'under construction' } } )
-	if #rows == 0 and undated == 0 then return '' end
+	if #rows == 0 then return '' end
 
 	local wrap = mw.html.create( 'div' ):addClass( 'cp-country__upcoming' )
 
@@ -706,8 +713,8 @@ function p.upcoming_section( frame )
 			:cssText( 'background:' .. TYPE_COLOURS[ row.kind ] ):done()
 
 		local when = line:tag( 'span' ):addClass( 'cp-country__coming-date' )
-		-- Lead with the constant: every row here has a date, and the date is
-		-- what the list is ordered by.
+		-- Lead with the constant: the date is what the list is ordered by, and
+		-- a row without one says so in the same place.
 		--
 		-- Rendered at the precision Cargo stored, not at day precision. An
 		-- article saying only "2027" is kept as 2027-01-01, and printing that
@@ -716,12 +723,27 @@ function p.upcoming_section( frame )
 		-- Both forms are emitted and the stylesheet picks one: the full date on
 		-- a wide screen, the stacked day-over-month on a phone, where the full
 		-- one took the width the name needed.
-		when:tag( 'span' ):addClass( 'cp-country__coming-date-full' )
-			:wikitext( cargoUtils.format_date( row.date, row.precision )
-				or lang:formatDate( 'j M Y', row.date ) ):done()
-		local primary, secondary = date_parts( row.date, row.precision )
+		local full, above, primary, secondary
+		if row.when == 'undated' then
+			when:addClass( 'cp-country__coming-date--none' )
+			full, above = 'No date', 'No date'
+		else
+			full = cargoUtils.format_date( row.date, row.precision )
+				or lang:formatDate( 'j M Y', row.date )
+			primary, secondary = date_parts( row.date, row.precision )
+			if row.when == 'overdue' then
+				when:addClass( 'cp-country__coming-date--overdue' )
+				full, above = 'Was due ' .. full, 'Was due'
+			end
+		end
+		when:tag( 'span' ):addClass( 'cp-country__coming-date-full' ):wikitext( full ):done()
 		local stack = when:tag( 'span' ):addClass( 'cp-country__coming-date-stack' )
-		stack:tag( 'span' ):addClass( 'cp-country__coming-date-primary' ):wikitext( primary ):done()
+		if above then
+			stack:tag( 'span' ):addClass( 'cp-country__coming-date-secondary' ):wikitext( above ):done()
+		end
+		if primary then
+			stack:tag( 'span' ):addClass( 'cp-country__coming-date-primary' ):wikitext( primary ):done()
+		end
 		if secondary then
 			stack:tag( 'span' ):addClass( 'cp-country__coming-date-secondary' ):wikitext( secondary ):done()
 		end
@@ -740,14 +762,6 @@ function p.upcoming_section( frame )
 		line:tag( 'span' ):addClass( 'cp-country__coming-type' ):wikitext( row.label ):done()
 	end
 	if tail then wrap:node( tail ) end
-
-	if undated > 0 then
-		wrap:tag( 'div' ):addClass( 'cp-country__aside' ):wikitext(
-			lang:formatNum( undated ) .. ' more '
-			.. ( undated == 1 and 'attraction is' or 'attractions are' )
-			.. ' under construction with no announced date.'
-		):done()
-	end
 
 	return tostring( wrap )
 end
