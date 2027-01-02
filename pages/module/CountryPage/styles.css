@@ -219,7 +219,7 @@
 	}
 }
 
-/* ── Asides and the collapsed manufacturer tail ──────────────────────────*/
+/* ── Asides and the rows behind "Show all" ──────────────────────────*/
 .cp-country__aside {
 	margin-top: var( --space-md );
 	color: var( --color-subtle );
@@ -228,7 +228,7 @@
 
 /* The tail carries no header of its own -- the open rows above it already
  * name the columns, and repeating them would read as a second table. */
-.cp-country__makers-tail .cp-country__maker:first-child {
+.cp-country__tail .cp-country__maker:first-child {
 	border-top: 0;
 }
 
@@ -239,12 +239,12 @@
 /* "Show all" is a button, not a bracketed link. It is ordered after the rows
  * it reveals, so it stays below the list open or closed rather than ending up
  * between row ten and eleven. */
-.cp-country__makers-tail.mw-made-collapsible {
+.cp-country__tail.mw-made-collapsible {
 	display: flex;
 	flex-direction: column;
 }
 
-.cp-country__makers-tail > .mw-collapsible-toggle {
+.cp-country__tail > .mw-collapsible-toggle {
 	order: 1;
 	align-self: flex-start;
 	float: none;
@@ -259,22 +259,22 @@
 	cursor: pointer;
 }
 
-.cp-country__makers-tail > .mw-collapsible-toggle::before,
-.cp-country__makers-tail > .mw-collapsible-toggle::after {
+.cp-country__tail > .mw-collapsible-toggle::before,
+.cp-country__tail > .mw-collapsible-toggle::after {
 	content: none;
 }
 
-.cp-country__makers-tail > .mw-collapsible-toggle:hover {
+.cp-country__tail > .mw-collapsible-toggle:hover {
 	background-color: var( --color-surface-2 );
 	color: var( --color-emphasized );
 }
 
-.cp-country__makers-tail > .mw-collapsible-toggle:focus-visible {
+.cp-country__tail > .mw-collapsible-toggle:focus-visible {
 	outline: 2px solid var( --outline-color-progressive--focus );
 	outline-offset: 1px;
 }
 
-.cp-country__makers-tail .mw-collapsible-text {
+.cp-country__tail .mw-collapsible-text {
 	color: inherit;
 	text-decoration: none;
 }
