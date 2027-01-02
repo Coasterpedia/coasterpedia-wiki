@@ -276,6 +276,7 @@ CARGO = function( tbl, fields, args )
 end
 local soonOpts
 OPENING_SOON = function( _, opts )
+	if opts.when ~= 'future' then return {} end
 	soonOpts = opts
 	return { { page = 'New Ride', name = 'New Ride', kind = 'ride', label = 'Ride', park = '[[Some Park]]',
 		date = '2027-01-01', precision = '3' } }
@@ -314,31 +315,47 @@ check( 'USA: travelling ranking link', has( usa, 'loc=current&sort=height-desc&s
 check( 'USA: all travelling coasters link', has( usa, '/wiki/Coasters?country=USA&loc=current&travelling=1 All 30 travelling roller coasters]' ) )
 check( 'USA: travelling rides tab without records keeps its link', has( usa, '/wiki/Rides?country=USA&loc=current&travelling=1 All 30 travelling rides]' ) )
 
--- ── Opening soon: ten open, the rest behind "Show all" ────────────────────
-local function upcoming_with( n )
+-- ── Opening soon: overdue, dated, undated; ten open, the rest folded ──────
+local asked
+local function upcoming_with( overdue, future, undated )
+	asked = {}
+	local given = { overdue = overdue, future = future, undated = undated }
 	OPENING_SOON = function( _, opts )
-		soonOpts = opts
+		asked[ opts.when ] = opts
 		local rows = {}
-		for i = 1, n do
-			rows[ i ] = { page = 'Ride ' .. i, name = 'Ride ' .. i, kind = 'ride', label = 'Ride',
-				date = '2027-01-01', precision = '3' }
+		for i = 1, given[ opts.when ] do
+			rows[ i ] = { page = opts.when .. ' ' .. i, name = opts.when .. ' ' .. i, kind = 'ride', label = 'Ride',
+				date = opts.when == 'overdue' and '2026-01-01' or opts.when == 'future' and '2027-01-01' or '',
+				precision = opts.when ~= 'undated' and '3' or '' }
 		end
 		return rows
 	end
-	UNDATED = 3
 	local out = CountryPage.upcoming_section( frame_for{ Country = 'USA' } )
-	OPENING_SOON, UNDATED = nil, nil
+	OPENING_SOON = nil
 	return out
 end
-local ten, twelve = upcoming_with( 10 ), upcoming_with( 12 )
-check( 'Opening soon: ten rows need no button', has( ten, '[[Ride 10|' ) and not has( ten, 'mw-collapsible' ) )
-local fold = twelve:find( 'class="cp-country__tail mw-collapsible mw-collapsed"', 1, true ) or 0
-check( 'Opening soon: the eleventh row on is folded', fold > twelve:find( '[[Ride 10|', 1, true )
-	and fold < twelve:find( '[[Ride 11|', 1, true ) and has( twelve, '[[Ride 12|' ) )
-check( 'Opening soon: the button counts every row', has( twelve, 'data-expandtext="Show all 12 openings"' ) )
-check( 'Opening soon: undated line comes after the folded rows',
-	twelve:find( '3 more attractions are under construction', 1, true ) > twelve:find( '[[Ride 12|', 1, true ) )
-check( 'Opening soon: asks for every row, not one page of them', soonOpts.limit == nil and soonOpts.fetch >= 100 )
+local function pos( s, needle ) return s:find( needle, 1, true ) or 0 end
+
+check( 'Opening soon: nothing to show, no section', upcoming_with( 0, 0, 0 ) == '' )
+check( 'Opening soon: undated alone still shows', has( upcoming_with( 0, 0, 1 ), '[[undated 1|' ) )
+
+local ten, mixed = upcoming_with( 1, 8, 1 ), upcoming_with( 2, 9, 3 )
+check( 'Opening soon: ten rows need no button', has( ten, '[[undated 1|' ) and not has( ten, 'mw-collapsible' ) )
+check( 'Opening soon: overdue, then dated, then undated', pos( mixed, '[[overdue 2|' ) > 0
+	and pos( mixed, '[[overdue 2|' ) < pos( mixed, '[[future 1|' ) and pos( mixed, '[[future 9|' ) < pos( mixed, '[[undated 1|' ) )
+local fold = pos( mixed, 'class="cp-country__tail mw-collapsible mw-collapsed"' )
+check( 'Opening soon: the eleventh row on is folded', fold > pos( mixed, '[[future 8|' ) and fold < pos( mixed, '[[future 9|' ) )
+check( 'Opening soon: the button counts every row', has( mixed, 'data-expandtext="Show all 14 openings"' ) )
+check( 'Opening soon: an overdue row says when it was due', has( mixed, 'coming-date-full">Was due Y(2026-01-01)</span>' )
+	and has( mixed, 'coming-date-secondary">Was due</span><span class="cp-country__coming-date-primary">Y(2026-01-01)</span>' ) )
+check( 'Opening soon: a dated row does not', has( mixed, 'coming-date-full">Y(2027-01-01)</span>' ) )
+check( 'Opening soon: an undated row says so, and formats no date', has( mixed, 'coming-date-full">No date</span>' )
+	and not has( mixed, '()' ) )
+check( 'Opening soon: overdue and undated are under construction only',
+	asked.overdue.statuses[ 1 ] == 'under construction' and #asked.overdue.statuses == 1
+	and asked.undated.statuses[ 1 ] == 'under construction' and #asked.undated.statuses == 1 and asked.future.statuses == nil )
+check( 'Opening soon: overdue rows are never folded into a park', not asked.overdue.collapseIntoPark and asked.future.collapseIntoPark )
+check( 'Opening soon: asks for every row, not one page of them', asked.future.limit == nil and asked.future.fetch >= 100 )
 
 -- ── A state page leaves manufacturers to its country ──────────────────────
 CountryPage = fresh()

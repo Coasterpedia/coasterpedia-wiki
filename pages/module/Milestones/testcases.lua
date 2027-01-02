@@ -267,18 +267,36 @@ function suite:testSafeSwallowsAFailingTable()
 	self:assertEquals(4, calls)
 end
 
-function suite:testUndatedCountsOnlyTheNamedStatuses()
-	local m = { calls = {} }
-	runWithMock(function(tables, fields, args)
-		table.insert(m.calls, { tables = tables, args = args })
-		return { { N = '2' } }
-	end, function()
-		self:assertEquals(8, Milestones.undated(Scope.new(), { statuses = { 'under construction' } }))
+function suite:testOverdueIsADateWhosePeriodHasGone()
+	local m = mock({})
+	runWithMock(m.fn, function()
+		Milestones.forScope(Scope.new(), { event = 'opening', when = 'overdue', order = 'asc',
+			statuses = { 'under construction' } })
 	end)
-	local w = m.calls[1].args.where
-	self:assertStringContains('Status = "under construction"', w, true)
-	self:assertNotStringContains('standing but not operating', w, true)
-	self:assertStringContains('Opening IS NULL', w, true)
+	local w = m.calls[3].args.where
+	-- The exact opposite of 'future', so nothing is in both or in neither.
+	self:assertStringContains('Rides.Opening IS NOT NULL AND NOT (Rides.Opening >= CURDATE()'
+		.. ' OR (Rides.Opening__precision = 2', w, true)
+	self:assertStringContains('Rides.Status = "under construction"', w, true)
+	self:assertStringContains('Rides.Opening ASC', m.calls[3].args.orderBy, true)
+end
+
+function suite:testUndatedRowsComeByTitle()
+	local m = mock({ byTable = {
+		Roller_Coasters = { { PageTitle = 'B', SortDate = '', Prec = '' } },
+		Rides = { { PageTitle = 'A', SortDate = '', Prec = '' }, { PageTitle = 'C', SortDate = '', Prec = '' } },
+	} })
+	runWithMock(m.fn, function()
+		local rows = Milestones.forScope(Scope.new(), { event = 'opening', when = 'undated',
+			statuses = { 'under construction' } })
+		self:assertEquals('A,B,C', pages(rows))
+	end)
+	local args = m.calls[3].args
+	self:assertStringContains('(Rides.Opening IS NULL OR Rides.Opening = "")', args.where, true)
+	self:assertNotStringContains('IS NOT NULL', args.where, true)
+	self:assertStringContains('Rides.Status = "under construction"', args.where, true)
+	self:assertNotStringContains('standing but not operating', args.where, true)
+	self:assertEquals('Rides._pageTitle ASC', args.orderBy)
 end
 
 function suite:testCollapsedRowsAreKeptOnThePark()
