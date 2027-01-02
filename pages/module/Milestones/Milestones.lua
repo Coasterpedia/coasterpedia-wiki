@@ -28,6 +28,10 @@
 	  one event. Creation never collapses: a park and its rides written up on
 	  the same afternoon are separate articles, each new.
 	* "FUTURE" IS THE DATABASE'S CLOCK, via CURDATE(), for every caller.
+	* A VAGUE DATE IS FUTURE UNTIL ITS PERIOD ENDS. Something due in "2027" is
+	  still due in June, though Cargo stores it as 1 January. Soonest first
+	  orders by the end of the period too, so the firm dates in a year come
+	  before the ones that name only the year.
 
 	See design-system/DR-004-scoped-aggregates.md §11.
 ]]
@@ -118,6 +122,44 @@ local function readsBounds(entry, event, opts)
 		and Scope.dateBounds(entry.name, EVENTS[event].column)
 end
 
+--- Not over yet, as SQL. Cargo refuses LAST_DAY(), so the current month and
+--- year are matched by their parts.
+local function notOver(col, event)
+	local firm = col .. ' >= CURDATE()'
+	if event == 'created' then return firm end
+	local thisYear = 'YEAR(' .. col .. ') = YEAR(CURDATE())'
+	return '(' .. firm
+		.. ' OR (' .. col .. '__precision = 2 AND ' .. thisYear
+		.. ' AND MONTH(' .. col .. ') = MONTH(CURDATE()))'
+		.. ' OR (' .. col .. '__precision = 3 AND ' .. thisYear .. '))'
+end
+
+--- Whether the rows are wanted soonest first, which orders by period end.
+local function soonestFirst(event, opts)
+	return event ~= 'created' and opts.when == 'future' and opts.order == 'asc'
+end
+
+--- Period-end order as SQL, matching periodEnd() below: a table is cut to
+--- `fetch` rows before the merge, so it has to put the same rows first.
+local function soonestOrder(t, col)
+	return table.concat({
+		'YEAR(' .. col .. ') ASC',
+		col .. '__precision = 3 ASC',
+		'MONTH(' .. col .. ') ASC',
+		col .. '__precision = 2 ASC',
+		col .. ' ASC',
+		t .. '._pageTitle ASC',
+	}, ', ')
+end
+
+--- The last day a date can mean. Only ever compared, so every month ends on
+--- the 31st.
+local function periodEnd(date, precision)
+	if precision == '3' then return date:sub(1, 4) .. '-12-31' end
+	if precision == '2' then return date:sub(1, 7) .. '-31' end
+	return date:sub(1, 10)
+end
+
 local function buildWhere(scope, entry, event, opts)
 	local t = entry.name
 	local col = t .. '.' .. EVENTS[event].column
@@ -140,7 +182,7 @@ local function buildWhere(scope, entry, event, opts)
 				col, tonumber(opts.withinYears) or 1))
 		end
 	elseif opts.when == 'future' then
-		table.insert(parts, col .. ' >= CURDATE()')
+		table.insert(parts, notOver(col, event))
 	end
 	if opts.on then
 		table.insert(parts, string.format('MONTH(%s) = %d AND DAYOFMONTH(%s) = %d',
@@ -319,7 +361,8 @@ end
 --- @param scope table	a Module:Scope instance
 --- @param opts table
 ---		   event|events	 'opened', 'closed', 'opening', 'created' (or a list)
----		   when			 'past' or 'future'
+---		   when			 'past' or 'future'; a month or a year is future until
+---						 it ends
 ---		   withinYears	 with when = 'past', how far back
 ---		   on			 `{ month, day }`: that day in any year
 ---		   inYear		 a year: the event's own column falls in it
@@ -328,7 +371,8 @@ end
 ---		   tables		 table names to ask, of those the scope applies to;
 ---						 parks collapse only when Amusement_Parks is among them
 ---		   collapseIntoPark  never applied to 'created' rows
----		   order		 'desc' (default) or 'asc'
+---		   order		 'desc' (default) or 'asc'; 'asc' with when = 'future'
+---						 is soonest first, by the end of each date's period
 ---		   fetch		 rows asked of each table (default 10); a caller that
 ---						 drops rows after the merge must fetch past what it shows
 ---		   limit		 rows returned after the merge; omit for all
@@ -375,6 +419,7 @@ function Milestones.forScope(scope, opts)
 			if event ~= 'created' and opts.order == 'asc' then
 				orderBy = orderBy .. ', ' .. qualified .. '__precision ASC'
 			end
+			if soonestFirst(event, opts) then orderBy = soonestOrder(t, qualified) end
 			local args = {
 				where = buildWhere(scope, entry, event, opts),
 				groupBy = entry.family == 'stint' and (t .. '._pageID,' .. t .. '.Ordering') or (t .. '._pageID'),
@@ -429,6 +474,8 @@ function Milestones.forScope(scope, opts)
 	local asc = opts.order == 'asc'
 	table.sort(rows, function(a, b)
 		local da, db = a.date or '', b.date or ''
+		if soonestFirst(a.event, opts) then da = periodEnd(da, a.precision) end
+		if soonestFirst(b.event, opts) then db = periodEnd(db, b.precision) end
 		if da ~= db then
 			if asc then return da < db end
 			return da > db

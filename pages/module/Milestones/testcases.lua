@@ -127,6 +127,61 @@ function suite:testFutureIsTheDatabaseClock()
 	self:assertStringContains('Amusement_Parks.Opening >= CURDATE()', m.calls[1].args.where, true)
 end
 
+function suite:testAVagueDateIsFutureUntilItsPeriodEnds()
+	local m = mock({})
+	runWithMock(m.fn, function()
+		Milestones.forScope(Scope.new(), { event = 'opening', when = 'future' })
+		Milestones.forScope(Scope.new(), { event = 'opened', when = 'past' })
+	end)
+	local w = m.calls[2].args.where
+	self:assertStringContains("(Roller_Coasters.Opening >= CURDATE()"
+		.. " OR (Roller_Coasters.Opening__precision = 2"
+		.. " AND YEAR(Roller_Coasters.Opening) = YEAR(CURDATE())"
+		.. " AND MONTH(Roller_Coasters.Opening) = MONTH(CURDATE()))"
+		.. " OR (Roller_Coasters.Opening__precision = 3"
+		.. " AND YEAR(Roller_Coasters.Opening) = YEAR(CURDATE())))", w, true)
+	-- The past still goes by the stored date.
+	self:assertNotStringContains('YEAR(CURDATE())', m.calls[6].args.where, true)
+end
+
+--- In December the year-only dates used to fill the list, A to Z.
+function suite:testSoonestFirstPutsFirmDatesBeforeVagueOnes()
+	local m = mock({ byTable = {
+		Roller_Coasters = {
+			{ PageTitle = 'A year', SortDate = '2027-01-01', Prec = '3' },
+			{ PageTitle = 'B next year', SortDate = '2028-01-01', Prec = '3' },
+			{ PageTitle = 'C firm next year', SortDate = '2028-03-05', Prec = '1' },
+		},
+		Rides = {
+			{ PageTitle = 'D month', SortDate = '2027-02-01', Prec = '2' },
+			{ PageTitle = 'E in that month', SortDate = '2027-02-19', Prec = '1' },
+			{ PageTitle = 'F last day', SortDate = '2027-12-31', Prec = '1' },
+			{ PageTitle = 'G last month', SortDate = '2027-12-01', Prec = '2' },
+			{ PageTitle = 'H new year', SortDate = '2027-01-01', Prec = '1' },
+		},
+	} })
+	local rows
+	runWithMock(m.fn, function()
+		rows = Milestones.forScope(Scope.new(), { event = 'opening', when = 'future', order = 'asc' })
+	end)
+	self:assertEquals('H new year,E in that month,D month,F last day,G last month,A year,'
+		.. 'C firm next year,B next year', pages(rows))
+end
+
+--- Each table is cut to `fetch` rows before the merge, so the query has to
+--- rank them the same way.
+function suite:testSoonestFirstReachesTheQuery()
+	local m = mock({})
+	runWithMock(m.fn, function()
+		Milestones.forScope(Scope.new(), { event = 'opening', when = 'future', order = 'asc' })
+		Milestones.forScope(Scope.new(), { event = 'opened', inYear = 2026, order = 'asc' })
+	end)
+	self:assertEquals('YEAR(Rides.Opening) ASC, Rides.Opening__precision = 3 ASC,'
+		.. ' MONTH(Rides.Opening) ASC, Rides.Opening__precision = 2 ASC,'
+		.. ' Rides.Opening ASC, Rides._pageTitle ASC', m.calls[3].args.orderBy)
+	self:assertNotStringContains('precision = 3', m.calls[7].args.orderBy, true)
+end
+
 function suite:testSelectOmitsColumnsATableLacks()
 	local m = mock({})
 	runWithMock(m.fn, function()
