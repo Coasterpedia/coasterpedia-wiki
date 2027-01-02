@@ -124,6 +124,17 @@ local function section_head( title, aside )
 		.. tostring( mw.html.create( 'div' ):addClass( 'cp-country__head-aside' ):wikitext( aside ) )
 end
 
+--- The rows past the first few of a list, folded behind a "Show all" button.
+--- @param total number  every row in the list, the open ones included
+--- @param noun string  what they are, in the plural
+--- @return mw.html
+local function collapsed_tail( total, noun )
+	return mw.html.create( 'div' )
+		:addClass( 'cp-country__tail mw-collapsible mw-collapsed' )
+		:attr( 'data-expandtext', 'Show all ' .. lang:formatNum( total ) .. ' ' .. noun )
+		:attr( 'data-collapsetext', 'Show fewer' )
+end
+
 --- Round to at most one decimal and group thousands, so a stored
 --- 128.01599590349 reads as 128 rather than as a machine artefact.
 local function formatNum( n )
@@ -582,10 +593,7 @@ function p.manufacturers_section( frame )
 
 	local tail
 	if #kept > OPEN then
-		tail = mw.html.create( 'div' )
-			:addClass( 'cp-country__makers-tail mw-collapsible mw-collapsed' )
-			:attr( 'data-expandtext', 'Show all ' .. lang:formatNum( #kept ) .. ' manufacturers' )
-			:attr( 'data-collapsetext', 'Show fewer' )
+		tail = collapsed_tail( #kept, 'manufacturers' )
 	end
 
 	for index, row in ipairs( kept ) do
@@ -663,18 +671,23 @@ end
 
 --- What is opening next.
 ---
---- Dated rows only, ordered by date then precision. The undated ones -- under
---- construction with no announced opening -- are counted in a line beneath rather than
+--- Dated rows only, soonest first. The first ten are open and the rest are
+--- behind "Show all", because most are dated only to a year and the ten are
+--- then just the start of the alphabet. The undated ones -- under construction
+--- with no announced opening -- are counted in a line beneath rather than
 --- listed, because there is nothing to order them by and putting them first
 --- would bury the answer.
 function p.upcoming_section( frame )
+	local OPEN = 10
+	-- Rows asked of each table: far more than any country has announced.
+	local EVERY_OPENING = 300
 	local args = getArgs( frame )
 	local scope = scope_from_args( args )
 	-- Collapsed into the park the way the main page's card is: a park opening
 	-- with its rides is one event.
 	local rows = Milestones.forScope( scope, {
 		event = 'opening', when = 'future', order = 'asc',
-		fetch = 6, limit = 6, collapseIntoPark = true,
+		fetch = EVERY_OPENING, collapseIntoPark = true,
 	} )
 	relabel( args, rows )
 	-- Under construction only. Standing but not operating and in storage are
@@ -684,8 +697,11 @@ function p.upcoming_section( frame )
 
 	local wrap = mw.html.create( 'div' ):addClass( 'cp-country__upcoming' )
 
-	for _, row in ipairs( rows ) do
-		local line = wrap:tag( 'div' ):addClass( 'cp-country__coming' )
+	local tail = #rows > OPEN and collapsed_tail( #rows, 'openings' ) or nil
+
+	for index, row in ipairs( rows ) do
+		local host = ( tail and index > OPEN ) and tail or wrap
+		local line = host:tag( 'div' ):addClass( 'cp-country__coming' )
 		line:tag( 'span' ):addClass( 'cp-country__dot' )
 			:cssText( 'background:' .. TYPE_COLOURS[ row.kind ] ):done()
 
@@ -723,6 +739,7 @@ function p.upcoming_section( frame )
 
 		line:tag( 'span' ):addClass( 'cp-country__coming-type' ):wikitext( row.label ):done()
 	end
+	if tail then wrap:node( tail ) end
 
 	if undated > 0 then
 		wrap:tag( 'div' ):addClass( 'cp-country__aside' ):wikitext(

@@ -314,6 +314,32 @@ check( 'USA: travelling ranking link', has( usa, 'loc=current&sort=height-desc&s
 check( 'USA: all travelling coasters link', has( usa, '/wiki/Coasters?country=USA&loc=current&travelling=1 All 30 travelling roller coasters]' ) )
 check( 'USA: travelling rides tab without records keeps its link', has( usa, '/wiki/Rides?country=USA&loc=current&travelling=1 All 30 travelling rides]' ) )
 
+-- ── Opening soon: ten open, the rest behind "Show all" ────────────────────
+local function upcoming_with( n )
+	OPENING_SOON = function( _, opts )
+		soonOpts = opts
+		local rows = {}
+		for i = 1, n do
+			rows[ i ] = { page = 'Ride ' .. i, name = 'Ride ' .. i, kind = 'ride', label = 'Ride',
+				date = '2027-01-01', precision = '3' }
+		end
+		return rows
+	end
+	UNDATED = 3
+	local out = CountryPage.upcoming_section( frame_for{ Country = 'USA' } )
+	OPENING_SOON, UNDATED = nil, nil
+	return out
+end
+local ten, twelve = upcoming_with( 10 ), upcoming_with( 12 )
+check( 'Opening soon: ten rows need no button', has( ten, '[[Ride 10|' ) and not has( ten, 'mw-collapsible' ) )
+local fold = twelve:find( 'class="cp-country__tail mw-collapsible mw-collapsed"', 1, true ) or 0
+check( 'Opening soon: the eleventh row on is folded', fold > twelve:find( '[[Ride 10|', 1, true )
+	and fold < twelve:find( '[[Ride 11|', 1, true ) and has( twelve, '[[Ride 12|' ) )
+check( 'Opening soon: the button counts every row', has( twelve, 'data-expandtext="Show all 12 openings"' ) )
+check( 'Opening soon: undated line comes after the folded rows',
+	twelve:find( '3 more attractions are under construction', 1, true ) > twelve:find( '[[Ride 12|', 1, true ) )
+check( 'Opening soon: asks for every row, not one page of them', soonOpts.limit == nil and soonOpts.fetch >= 100 )
+
 -- ── A state page leaves manufacturers to its country ──────────────────────
 CountryPage = fresh()
 check( 'State: no manufacturers', CountryPage.manufacturers_section( frame_for{ Country = 'USA', State = 'Ohio' } ) == '' )
