@@ -1109,11 +1109,12 @@ local function numFrom(v)
 end
 
 --- Store one date (migration/rebuild-2026-10.md A9). The Date column takes only
---- an exact date; anything else would reach Cargo's own parser, which stores
---- nothing or invents a day. Where Module:SchemaState lists `<field>_EDTF` for
---- this table, the EDTF and its bounds go beside it, so "1989 or earlier" is
---- kept too. A date the Manual of Style spells differently is stored and
---- raised; one that can't be read is raised and left out.
+--- an exact date, or for Opening a certain year; anything else would reach
+--- Cargo's own parser, which stores nothing or invents a day. Where
+--- Module:SchemaState lists `<field>_EDTF` for this table, the EDTF and its
+--- bounds go beside it, so "1989 or earlier" is kept too. A date the Manual of
+--- Style spells differently is stored and raised; one that can't be read is
+--- raised and left out.
 ---@return table|nil  Module:FuzzyDate's result
 --- The date pairs that must run in order: an attraction or park's opening and
 --- closing, a product or variant's introduction and discontinuation.
@@ -1154,6 +1155,16 @@ function methodtable._checkDateOrder(self, field, label, parsed)
     end
 end
 
+--- The year a planned opening certainly falls in, when its month isn't known:
+--- "Late 2028" is 2028. Opening has no EDTF beside it to keep the rest, and
+--- without the year the article is listed as having no date at all. nil for
+--- "2026 or later", "2027-2029" and an approximate date.
+local function certainYear(parsed)
+    if not (parsed.earliest and parsed.latest) or parsed.edtf:find('[~?]') then return nil end
+    local year = parsed.earliest:sub(1, 4)
+    return year == parsed.latest:sub(1, 4) and year or nil
+end
+
 function methodtable._storeDate(self, label, field, cleaned)
     local parsed, problem, readable = fuzzyDate.parse(cleaned)
     if problem then
@@ -1162,7 +1173,9 @@ function methodtable._storeDate(self, label, field, cleaned)
     end
     if not field then return parsed end
     if parsed then self:_checkDateOrder(field, label, parsed) end
-    self:_cargo(field, parsed and parsed.cargo or nil, 'Date')
+    local exact = parsed and parsed.cargo or nil
+    if parsed and not exact and field == 'Opening' then exact = certainYear(parsed) end
+    self:_cargo(field, exact, 'Date')
     local tbl = self._cargoConfig and self._cargoConfig.table
     if tbl and schemaState.isAdded(tbl, field .. '_EDTF') then
         self:_cargo(field .. '_EDTF', parsed and parsed.edtf or nil, 'String')

@@ -449,7 +449,7 @@ infobox:storeField({ param = 'indoor',  cargoField = 'Indoor',
 
 === renderDate ===
 
-Renders a date field. The value is stored in Cargo as a <code>Date</code> field via <code>common.processDate()</code>.
+Renders a date field. The value is stored in Cargo as a <code>Date</code> field.
 
 {| class="wikitable"
 ! Key !! Description !! Required
@@ -463,7 +463,7 @@ Renders a date field. The value is stored in Cargo as a <code>Date</code> field 
 | <code>description</code>, <code>example</code>, <code>suggested</code>, <code>required</code> || TemplateData fields. || No
 |}
 
-No date format validation is performed — the value is passed to <code>processDate</code> as-is. Approximate dates such as <code>''1993 or earlier''</code> (italicised) are handled by the consumer.
+The <code>Date</code> field only takes an exact year, month or day. [[Module:FuzzyDate]] reads anything vaguer, such as <code>''1993 or earlier''</code>, and it is stored in the <code>_EDTF</code>, <code>_Earliest</code> and <code>_Latest</code> fields where the table has them. <code>Opening</code> has no such fields, so a date that certainly falls in one year is stored as that year: <code>Late 2028</code> is stored as <code>2028</code>.
 
 <syntaxhighlight lang="lua">
 infobox:renderDate({ param = 'opened', label = 'Opened',
