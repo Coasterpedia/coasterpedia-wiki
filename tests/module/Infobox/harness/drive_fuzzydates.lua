@@ -160,5 +160,34 @@ check( 'past location: raised', find( html, 'is before the opening date' ) )
 html = out( 'water slide', '2010', nil )
 check( 'no closing, nothing to compare', not find( html, 'is before the opening date' ) )
 
+-- ── a planned opening keeps its year ────────────────────────────────────────
+for _, c in ipairs( { { 'Roller_Coasters', 'coaster' }, { 'Rides', 'ride' },
+	{ 'Water_Slides', 'water slide' }, { 'Amusement_Parks', 'park' } } ) do
+	local was = STATE[c[1]]
+	STATE[c[1]] = 'live'
+	local function opening( text )
+		local out, stored = run( c[2], { units = 'metric', name = 'Planned', status = 'under construction',
+			park = '[[Some Park]]', country = 'Germany', opening = text }, 0 )
+		return stored.Opening, out
+	end
+	local got, out = opening( 'Late 2028' )
+	check( c[1] .. ': Late 2028 is stored as 2028', got == '2028', got )
+	check( c[1] .. ': and still shows as written', find( out, 'Late 2028' ) )
+	for text, want in pairs( { ['Spring 2027'] = '2027', ['Mid-2027'] = '2027', ['April–August 2027'] = '2027',
+		['March 2027'] = 'March 2027', ['2027-05-04'] = '2027-05-04', ['2027'] = '2027' } ) do
+		got = opening( text )
+		check( c[1] .. ': ' .. text .. ' is stored as ' .. want, got == want, got )
+	end
+	for _, text in ipairs( { "''2026 or later''", '2027-2029', 'c. 2028', 'Summer 2028?', 'Unknown' } ) do
+		got = opening( text )
+		check( c[1] .. ': ' .. text .. ' stores no date', got == nil, got )
+	end
+	local _, stored = run( c[2], { units = 'metric', name = 'Open', status = 'operating',
+		park = '[[Some Park]]', country = 'UK', opened = 'Late 2020' }, 0 )
+	check( c[1] .. ': Opened still takes only an exact date', stored.Opened == nil
+		and stored.Opened_EDTF == '2020-39', stored.Opened )
+	STATE[c[1]] = was
+end
+
 print( string.format( '\n%d passed, %d failed', pass, fail ) )
 os.exit( fail == 0 and 0 or 1 )
