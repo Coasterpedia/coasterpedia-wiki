@@ -274,8 +274,15 @@ CARGO = function( tbl, fields, args )
 	if tbl == 'Roller_Coasters' and fields:find( 'Height = Raw', 1, true ) then return height_rows() end
 	return {}
 end
+local soonOpts
+OPENING_SOON = function( _, opts )
+	soonOpts = opts
+	return { { page = 'New Ride', name = 'New Ride', kind = 'ride', label = 'Ride', park = '[[Some Park]]',
+		date = '2027-01-01', precision = '3' } }
+end
 CountryPage = fresh()
 local usa = CountryPage.render_page_v2( frame_for{ Country = 'USA' } )
+OPENING_SOON = nil
 -- Parsoid ends a heading's section at any wrapper round it, splitting the section.
 check( 'Headings: never wrapped in HTML', not has( usa, 'cp-country__head"' ) and not has( usa, '<SLOT/>' ) )
 check( 'USA: one row for each state', select( 2, usa:gsub( 'data%-coaster="', '' ) ) == 2 )
@@ -295,7 +302,14 @@ check( 'USA: Ohio flag', has( usa, '[[File:Ohio.svg|20x14px|link=|alt=]]' ) )
 check( 'USA: rendered A–Z', usa:find( 'Georgia (state)', 1, true ) < usa:find( '[[Ohio', 1, true ) )
 check( 'USA: empty counts are dashes', has( usa, 'cp-country__num--none' ) )
 check( 'USA: national records, with their holder', usa:find( '[[A|A]]', usa:find( '==National records==', 1, true ) or #usa, true ) ~= nil )
-check( 'USA: no opening soon or parks', not has( usa, '==Opening soon==' ) and not has( usa, '==Biggest parks==' ) )
+local usaSoon = usa:find( '\n==Opening soon==\n', 1, true ) or 0
+check( 'USA: opening soon sits between the records and the travelling rides',
+	usaSoon > usa:find( '==National records==', 1, true ) and usaSoon < usa:find( '==Traveling==', 1, true ) )
+check( 'USA: opening soon lists a ride at the precision it has',
+	usa:find( 'coming-date-full">Y(2027-01-01)</span>', usaSoon, true ) ~= nil and usa:find( '[[New Ride|New Ride]]', usaSoon, true ) ~= nil )
+check( 'USA: opening soon asks for future openings, soonest first',
+	soonOpts ~= nil and soonOpts.event == 'opening' and soonOpts.when == 'future' and soonOpts.order == 'asc' )
+check( 'USA: no parks section', not has( usa, '==Biggest parks==' ) )
 check( 'USA: travelling ranking link', has( usa, 'loc=current&sort=height-desc&status=operating&travelling=1' ) )
 check( 'USA: all travelling coasters link', has( usa, '/wiki/Coasters?country=USA&loc=current&travelling=1 All 30 travelling roller coasters]' ) )
 check( 'USA: travelling rides tab without records keeps its link', has( usa, '/wiki/Rides?country=USA&loc=current&travelling=1 All 30 travelling rides]' ) )

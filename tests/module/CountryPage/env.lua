@@ -115,7 +115,11 @@ local stubs = {
 	[ 'Module:Maps' ] = { renderData = function() return '<MAP/>' end },
 	[ 'Module:ManufacturerTally' ] = { basedIn = function() return {} end },
 	[ 'Module:ParkTally' ] = { forScope = function( scope ) PARK_TALLY_SCOPE = scope; return {} end },
-	[ 'Module:Milestones' ] = { forScope = function() return {} end, undated = function() return 0 end },
+	[ 'Module:Milestones' ] = {
+		-- A test sets OPENING_SOON to give the section rows.
+		forScope = function( scope, opts ) return OPENING_SOON and OPENING_SOON( scope, opts ) or {} end,
+		undated = function() return 0 end,
+	},
 	[ 'Module:PhotoGrid' ] = { new = function() return { add = function() end, render = function() return '' end } end },
 	[ 'Module:Segmented' ] = {
 		render = function( tabs, opts )
