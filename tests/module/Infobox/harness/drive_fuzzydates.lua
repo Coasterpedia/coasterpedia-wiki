@@ -189,5 +189,37 @@ for _, c in ipairs( { { 'Roller_Coasters', 'coaster' }, { 'Rides', 'ride' },
 	STATE[c[1]] = was
 end
 
+-- ── Opening and Closing bounds, waiting for the next rebuild ────────────────
+local PENDING = require( 'Module:SchemaState' )._PENDING_STATE
+for _, c in ipairs( { { 'Roller_Coasters', 'coaster' }, { 'Rides', 'ride' },
+	{ 'Water_Slides', 'water slide' }, { 'Amusement_Parks', 'park' } } ) do
+	local was = STATE[c[1]]
+	STATE[c[1]] = 'live'
+	local plan = { units = 'metric', name = 'Planned', status = 'under construction',
+		park = '[[Some Park]]', country = 'Germany', opening = 'Late 2028' }
+	local last = { units = 'metric', name = 'Going', status = 'operating',
+		park = '[[Some Park]]', country = 'Germany', closing = '2027 or later' }
+
+	check( c[1] .. ': pending columns start switched off', PENDING[c[1]] == 'old', PENDING[c[1]] )
+	local _, stored = run( c[2], plan, 0 )
+	check( c[1] .. ' waiting: no Opening_EDTF stored', stored.Opening_EDTF == nil and stored.Opening_Latest == nil, stored.Opening_EDTF )
+	run( c[2], plan, 10 )
+	check( c[1] .. ' waiting: none declared', H.declaredType( 'Opening_EDTF' ) == nil and H.declaredType( 'Closing_Latest' ) == nil )
+	check( c[1] .. ' waiting: Opened_EDTF still declared', H.declaredType( 'Opened_EDTF' ) == 'String' )
+
+	PENDING[c[1]] = 'building'
+	_, stored = run( c[2], plan, 0 )
+	check( c[1] .. ' building: the whole date is stored', stored.Opening_EDTF == '2028-39'
+		and stored.Opening_Earliest == '2028-09-01' and stored.Opening_Latest == '2028-12-31', stored.Opening_EDTF )
+	check( c[1] .. ' building: Opening is exact dates only again', stored.Opening == nil, stored.Opening )
+	_, stored = run( c[2], last, 0 )
+	check( c[1] .. ' building: Closing too', stored.Closing_EDTF == '[2027..]' and stored.Closing_Latest == nil, stored.Closing_EDTF )
+	run( c[2], plan, 10 )
+	check( c[1] .. ' building: declared', H.declaredType( 'Opening_EDTF' ) == 'String'
+		and H.declaredType( 'Opening_Latest' ) == 'Date' and H.declaredType( 'Closing_Earliest' ) == 'Date' )
+	PENDING[c[1]] = 'old'
+	STATE[c[1]] = was
+end
+
 print( string.format( '\n%d passed, %d failed', pass, fail ) )
 os.exit( fail == 0 and 0 or 1 )

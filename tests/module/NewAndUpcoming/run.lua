@@ -1,6 +1,6 @@
 require( 'env_extra' )
 
-local M   = dofile( 'Module_NewAndUpcoming.lua' )
+local M   = dofile( '../NewAndUpcoming.lua' )
 local FIX = dofile( 'fixtures.lua' )
 
 local failures, checks = 0, 0
@@ -201,6 +201,16 @@ local mixed = M.opening_soon( { args = {} } )
 
 check( 'a park and its rides differing in date are both kept',
 	contains( mixed, '[[Cacau Park|' ) and contains( mixed, '[[Unknown Monorail (Cacau Park)|' ) )
+
+-- "Late 2028", once Water_Slides stores the bounds of its Opening.
+local pending = require( 'Module:SchemaState' )._PENDING_STATE
+pending.Water_Slides = 'live'
+SERVE( { Water_Slides = { { PageTitle = 'Breitrutsche', Name = 'Breitrutsche', Country = 'Germany', Image = '',
+	SortDate = '', Prec = '', Edtf = '2028-39', Earliest = '2028-09-01', Latest = '2028-12-31' } } } )
+local vague = M.opening_soon( { args = {} } )
+pending.Water_Slides = 'old'
+check( 'a vague opening sets its year large, with its word above',
+	contains( vague, 'home-list__date-secondary">Late</div><div class="home-list__date-primary">2028</div>' ), vague )
 
 -- Same string, different precision: a park known only to the year and a coaster
 -- known to that 1 January are stored alike and are not the same opening.

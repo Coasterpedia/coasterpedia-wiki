@@ -32,6 +32,10 @@
 	  still due in June, though Cargo stores it as 1 January. Soonest first
 	  orders by the end of the period too, so the firm dates in a year come
 	  before the ones that name only the year.
+	* A VAGUE OPENING IS READ BY ITS BOUNDS, on a table that stores them
+	  (Scope.dateBounds). "Late 2028" is due until the end of 2028. "2026 or
+	  later" has no end, so it is never overdue and never soon: it is its own
+	  `when`, 'openEnded'.
 
 	See design-system/DR-004-scoped-aggregates.md §11.
 ]]
@@ -42,6 +46,7 @@ local checkType = require('libraryUtil').checkType
 local cargo = mw.ext.cargo
 local cargoUtils = require('Module:CargoUtils')
 local Scope = require('Module:Scope')
+local FuzzyDate = require('Module:FuzzyDate')
 
 local Milestones = {}
 
@@ -81,7 +86,7 @@ local DEFAULT_FETCH = 10
 --- No precision column here: Cargo rejects a table-qualified Foo__precision in
 --- a SELECT list (it accepts one in a WHERE), so it is appended unqualified,
 --- which is unambiguous because only the `created` query joins, and it has none.
-local function selectFields(entry, event, extra, bounded)
+local function selectFields(entry, event, extra, bounded, listed)
 	local t = entry.name
 	local dateTable = event == 'created' and '_pageData' or t
 	local fields = {
@@ -107,6 +112,9 @@ local function selectFields(entry, event, extra, bounded)
 		table.insert(fields, t .. '.' .. EVENTS[event].column .. '_EDTF=Edtf')
 		table.insert(fields, t .. '.' .. EVENTS[event].column .. '_Earliest=Earliest')
 	end
+	if listed then
+		table.insert(fields, t .. '.' .. EVENTS[event].column .. '_Latest=Latest')
+	end
 	local out = table.concat(fields, ',')
 	if event ~= 'created' then
 		out = out .. ',' .. EVENTS[event].column .. '__precision=Prec'
@@ -114,13 +122,30 @@ local function selectFields(entry, event, extra, bounded)
 	return out
 end
 
---- Whether a query reads the date's bounds as well as the Date column: only to
---- ask which year a date falls in, where "Summer 2022" certainly counts for
---- 2022 though it has no exact date. Every other question needs a real date.
-local function readsBounds(entry, event, opts)
-	return opts.inYear ~= nil and event ~= 'created'
-		and Scope.dateBounds(entry.name, EVENTS[event].column)
+--- Whether a query lists openings by their bounds: what is due, overdue, open
+--- ended or undated. Only on a table that has them.
+local function listsBounds(entry, event, opts)
+	return event == 'opening' and opts.when ~= nil and opts.inYear == nil
+		and Scope.dateBounds(entry.name, 'Opening')
 end
+
+--- Whether a query reads the date's bounds as well as the Date column: to list
+--- openings, or to ask which year a date falls in, where "Summer 2022"
+--- certainly counts for 2022 though it has no exact date. Every other question
+--- needs a real date.
+local function readsBounds(entry, event, opts)
+	return listsBounds(entry, event, opts) or (opts.inYear ~= nil and event ~= 'created'
+		and Scope.dateBounds(entry.name, EVENTS[event].column))
+end
+
+--- Each `when` of an opening in terms of its bounds. Every row is in exactly
+--- one: an exact date has bounds too, and only an open end has no latest day.
+local LISTED = {
+	future	  = '%s_Latest >= CURDATE()',
+	overdue	  = '%s_Latest < CURDATE()',
+	openEnded = '%s_EDTF IS NOT NULL AND %s_Latest IS NULL',
+	undated	  = '%s_EDTF IS NULL',
+}
 
 --- Not over yet, as SQL. Cargo refuses LAST_DAY(), so the current month and
 --- year are matched by their parts.
@@ -152,6 +177,15 @@ local function soonestOrder(t, col)
 	}, ', ')
 end
 
+--- The same order where the bounds are stored: the narrowest date leads among
+--- those ending together. An open end has no last day, so its first ranks it.
+local function listedOrder(t, col, opts)
+	if opts.when == 'openEnded' then
+		return col .. '_Earliest ASC, ' .. t .. '._pageTitle ASC'
+	end
+	return col .. '_Latest ASC, ' .. col .. '_Earliest DESC, ' .. t .. '._pageTitle ASC'
+end
+
 --- The last day a date can mean. Only ever compared, so every month ends on
 --- the 31st.
 local function periodEnd(date, precision)
@@ -162,6 +196,7 @@ end
 
 local function buildWhere(scope, entry, event, opts)
 	local t = entry.name
+	local listed = listsBounds(entry, event, opts) and LISTED[opts.when]
 	local col = t .. '.' .. EVENTS[event].column
 	local parts = {}
 	if event == 'created' then
@@ -169,7 +204,9 @@ local function buildWhere(scope, entry, event, opts)
 		col = '_pageData._creationDate'
 	else
 		table.insert(parts, scope:filter(t))
-		if opts.when == 'undated' then
+		if listed then
+			table.insert(parts, (listed:gsub('%%s', col)))
+		elseif opts.when == 'undated' then
 			table.insert(parts, '(' .. col .. ' IS NULL OR ' .. col .. ' = "")')
 		elseif not opts.inYear then
 			-- inYear below says the date is there, bounds or not.
@@ -179,7 +216,9 @@ local function buildWhere(scope, entry, event, opts)
 	if opts.precision == 'day' and event ~= 'created' then
 		table.insert(parts, col .. '__precision <= 1')
 	end
-	if opts.when == 'past' then
+	if listed then
+		-- Said above, by the bounds.
+	elseif opts.when == 'past' then
 		table.insert(parts, col .. ' <= CURDATE()')
 		if opts.withinYears then
 			table.insert(parts, string.format('%s >= DATE_SUB(CURDATE(), INTERVAL %d YEAR)',
@@ -323,16 +362,19 @@ local function collapseIntoPark(rows, opts)
 		end
 	end
 
-	local function stamp(date, precision)
-		if not date or date == '' then return nil end
-		return date .. '/' .. (precision or '')
+	-- As EDTF, which holds the precision and tells "Late 2028" from "2028".
+	local function stamp(edtf, date, precision)
+		if edtf and edtf ~= '' then return edtf end
+		return FuzzyDate.fromCargo(date, precision)
 	end
 
 	local parkStamps = {}
 	for event, set in pairs(byEvent) do
 		local col = EVENTS[event].column
+		local edtf = event == 'opening' and Scope.dateBounds('Amusement_Parks', col)
+			and col .. '_EDTF=Edtf,' or ''
 		local result = run(opts, 'Amusement_Parks',
-			'_pageTitle=PageTitle,' .. col .. '=SortDate,' .. col .. '__precision=Prec', {
+			'_pageTitle=PageTitle,' .. col .. '=SortDate,' .. edtf .. col .. '__precision=Prec', {
 				where = '_pageTitle IN (' .. cargoUtils.quoteList(set.titles) .. ')'
 					.. ' AND _pageNamespace = 0',
 				groupBy = '_pageID',
@@ -340,7 +382,7 @@ local function collapseIntoPark(rows, opts)
 			})
 		parkStamps[event] = {}
 		for _, r in ipairs(result) do
-			if r.PageTitle then parkStamps[event][r.PageTitle] = stamp(r.SortDate, r.Prec) end
+			if r.PageTitle then parkStamps[event][r.PageTitle] = stamp(r.Edtf, r.SortDate, r.Prec) end
 		end
 	end
 
@@ -353,7 +395,7 @@ local function collapseIntoPark(rows, opts)
 	for i, row in ipairs(rows) do
 		local title = parkOf[i]
 		local parkStamp = title and parkStamps[row.event] and parkStamps[row.event][title]
-		if parkStamp and parkStamp == stamp(row.date, row.precision) then
+		if parkStamp and parkStamp == stamp(row.edtf, row.date, row.precision) then
 			local park = parkRows[row.event .. '\0' .. title]
 			if park then
 				park.collapsed = (park.collapsed or 0) + 1
@@ -376,7 +418,9 @@ end
 ---		   event|events	 'opened', 'closed', 'opening', 'created' (or a list)
 ---		   when			 'past' or 'future'; a month or a year is future until
 ---						 it ends. 'overdue' is a date whose whole period has
----						 gone, 'undated' no date at all, by page title
+---						 gone, 'undated' no date at all, by page title, and
+---						 'openEnded' an opening like "2026 or later" (no rows
+---						 from a table without bounds)
 ---		   statuses		 only rows in these statuses, as written in Status
 ---		   withinYears	 with when = 'past', how far back
 ---		   on			 `{ month, day }`: that day in any year
@@ -398,7 +442,8 @@ end
 ---			opened, openedLatest, extra, collapsed, collapsedRows }`. For a
 ---			closing, `openedLatest` is the latest an uncertain opening can be. With `inYear`, a date
 ---			certainly in that year but not exact comes back as its earliest day
----			at year precision, with `edtf` saying what was written.
+---			at year precision, with `edtf` saying what was written. So does an
+---			opening listed by `when`, with `earliest` and `latest` as well.
 function Milestones.forScope(scope, opts)
 	checkType('Module:Milestones.forScope', 1, scope, 'table')
 	checkType('Module:Milestones.forScope', 2, opts, 'table')
@@ -415,6 +460,14 @@ function Milestones.forScope(scope, opts)
 			if f ~= 'stint' or opts.stints then table.insert(families, f) end
 		end
 		local entries = scope:tables({ families = families, names = opts.tables })
+		if opts.when == 'openEnded' then
+			-- Without bounds nothing can say a date has no end.
+			local bounded = {}
+			for _, e in ipairs(entries) do
+				if listsBounds(e, event, opts) then table.insert(bounded, e) end
+			end
+			entries = bounded
+		end
 		for i, e in ipairs(entries) do e.index = i end
 		table.sort(entries, function(a, b)
 			if FAMILY_ORDER[a.family] ~= FAMILY_ORDER[b.family] then
@@ -425,6 +478,7 @@ function Milestones.forScope(scope, opts)
 
 		for _, entry in ipairs(entries) do
 			local t = entry.name
+			local listed = listsBounds(entry, event, opts)
 			local extra = (entry.family ~= 'stint' and opts.fields) and opts.fields(t) or nil
 			local tables = event == 'created' and (t .. ',_pageData') or t
 			local qualified = (event == 'created' and '_pageData._creationDate' or (t .. '.' .. spec.column))
@@ -435,6 +489,9 @@ function Milestones.forScope(scope, opts)
 				orderBy = orderBy .. ', ' .. qualified .. '__precision ASC'
 			end
 			if soonestFirst(event, opts) then orderBy = soonestOrder(t, qualified) end
+			if listed and (soonestFirst(event, opts) or opts.when == 'openEnded') then
+				orderBy = listedOrder(t, qualified, opts)
+			end
 			if opts.when == 'undated' then orderBy = t .. '._pageTitle ASC' end
 			local args = {
 				where = buildWhere(scope, entry, event, opts),
@@ -444,7 +501,7 @@ function Milestones.forScope(scope, opts)
 			}
 			if event == 'created' then args.join = t .. '._pageID = _pageData._pageID' end
 
-			for _, r in ipairs(run(opts, tables, selectFields(entry, event, extra, bounded), args)) do
+			for _, r in ipairs(run(opts, tables, selectFields(entry, event, extra, bounded, listed), args)) do
 				local x = {}
 				for _, col in ipairs(extra or {}) do x[col] = r['X_' .. col] end
 				-- No exact date, but certainly this year ("Summer 2022"): it
@@ -452,6 +509,8 @@ function Milestones.forScope(scope, opts)
 				local date, precision = r.SortDate, r.Prec
 				if (date == nil or date == '') and r.Earliest and r.Earliest ~= '' then
 					date, precision = r.Earliest, '3'
+				elseif (date == nil or date == '') and r.Latest and r.Latest ~= '' then
+					date, precision = r.Latest, '3'
 				end
 				table.insert(rows, {
 					event = event,
@@ -473,6 +532,8 @@ function Milestones.forScope(scope, opts)
 					precision = precision,
 					-- EDTF as written, where the query read it.
 					edtf = r.Edtf ~= '' and r.Edtf or nil,
+					earliest = listed and r.Earliest ~= '' and r.Earliest or nil,
+					latest = r.Latest ~= '' and r.Latest or nil,
 					opened = r.OpenedOn,
 					-- The latest an uncertain, non-approximate opening can be.
 					openedLatest = (r.OpenedEdtf and r.OpenedEdtf ~= '' and not r.OpenedEdtf:find('[~?]')
@@ -490,11 +551,15 @@ function Milestones.forScope(scope, opts)
 	local asc = opts.order == 'asc'
 	table.sort(rows, function(a, b)
 		local da, db = a.date or '', b.date or ''
-		if soonestFirst(a.event, opts) then da = periodEnd(da, a.precision) end
-		if soonestFirst(b.event, opts) then db = periodEnd(db, b.precision) end
+		if soonestFirst(a.event, opts) then da = a.latest or periodEnd(da, a.precision) end
+		if soonestFirst(b.event, opts) then db = b.latest or periodEnd(db, b.precision) end
 		if da ~= db then
 			if asc then return da < db end
 			return da > db
+		end
+		if soonestFirst(a.event, opts) then
+			local sa, sb = a.earliest or a.date or '', b.earliest or b.date or ''
+			if sa ~= sb then return sa > sb end
 		end
 		local pa, pb = a.precision or '', b.precision or ''
 		if pa ~= pb then return pa < pb end

@@ -339,8 +339,9 @@
 	white-space: nowrap;
 }
 
-/* "Was due 13 March 2026" is longer than the column. */
-.cp-country__coming-date--overdue {
+/* "Was due 13 March 2026" and "April–August 2027" are longer than the column. */
+.cp-country__coming-date--overdue,
+.cp-country__coming-date--vague {
 	white-space: normal;
 }
 

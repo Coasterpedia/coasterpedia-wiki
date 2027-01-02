@@ -265,7 +265,7 @@ function methodtable._cargo(self, field, value, cargoType)
     -- table is building (Module:SchemaState): cpCargoRebuild --create builds the
     -- replacement from the declaration exactly as it stands.
     local tbl = self._cargoConfig.table
-    if schemaState.isAdded(tbl, field) and not schemaState.storesNew(tbl) then return end
+    if schemaState.isAdded(tbl, field) and not schemaState.storesNew(tbl, field) then return end
     -- Too long for its column: report it and store the rest of the row without
     -- it, rather than lose the row. A list checks each member.
     if type(value) == 'string' then
@@ -1109,7 +1109,7 @@ local function numFrom(v)
 end
 
 --- Store one date (migration/rebuild-2026-10.md A9). The Date column takes only
---- an exact date, or for Opening a certain year; anything else would reach
+--- an exact date, or for now a certain year of Opening; anything else would reach
 --- Cargo's own parser, which stores nothing or invents a day. Where
 --- Module:SchemaState lists `<field>_EDTF` for this table, the EDTF and its
 --- bounds go beside it, so "1989 or earlier" is kept too. A date the Manual of
@@ -1156,9 +1156,10 @@ function methodtable._checkDateOrder(self, field, label, parsed)
 end
 
 --- The year a planned opening certainly falls in, when its month isn't known:
---- "Late 2028" is 2028. Opening has no EDTF beside it to keep the rest, and
---- without the year the article is listed as having no date at all. nil for
---- "2026 or later", "2027-2029" and an approximate date.
+--- "Late 2028" is 2028. Used only until Opening has its EDTF beside it to keep
+--- the whole date (Module:SchemaState): without the year the article is listed
+--- as having no date at all. nil for "2026 or later", "2027-2029" and an
+--- approximate date.
 local function certainYear(parsed)
     if not (parsed.earliest and parsed.latest) or parsed.edtf:find('[~?]') then return nil end
     local year = parsed.earliest:sub(1, 4)
@@ -1173,10 +1174,14 @@ function methodtable._storeDate(self, label, field, cleaned)
     end
     if not field then return parsed end
     if parsed then self:_checkDateOrder(field, label, parsed) end
-    local exact = parsed and parsed.cargo or nil
-    if parsed and not exact and field == 'Opening' then exact = certainYear(parsed) end
-    self:_cargo(field, exact, 'Date')
     local tbl = self._cargoConfig and self._cargoConfig.table
+    local exact = parsed and parsed.cargo or nil
+    if parsed and not exact and field == 'Opening'
+        and not (tbl and schemaState.isAdded(tbl, 'Opening_EDTF')
+            and schemaState.storesNew(tbl, 'Opening_EDTF')) then
+        exact = certainYear(parsed)
+    end
+    self:_cargo(field, exact, 'Date')
     if tbl and schemaState.isAdded(tbl, field .. '_EDTF') then
         self:_cargo(field .. '_EDTF', parsed and parsed.edtf or nil, 'String')
         self:_cargo(field .. '_Earliest', parsed and parsed.earliest or nil, 'Date')

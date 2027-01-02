@@ -1,5 +1,5 @@
 require( 'env_extra' )
-local M   = dofile( 'Module_NewAndUpcoming.lua' )
+local M   = dofile( '../NewAndUpcoming.lua' )
 local FIX = dofile( 'fixtures.lua' )
 
 LEAD_FILES = {}

@@ -64,9 +64,9 @@ end
 --- @return table[]	 one entry per table holding at least one row, in vocabulary
 ---			order: `{ kind, table, label, plural, rows = { { page, name, park,
 ---			owner, location, status, opened, openedPrecision, openedEdtf, opening,
----			openingPrecision, closed, closedEdtf, image, manufacturer, category,
----			measured } } }`. `openedEdtf` / `closedEdtf` are the date as written
----			(A9), set also when it is uncertain and `opened` is empty.
+---			openingPrecision, openingEdtf, closed, closedEdtf, image, manufacturer,
+---			category, measured } } }`. The `…Edtf` fields are the date as written
+---			(A9), set also when it is uncertain and the date itself is empty.
 ---			Blank fields come back nil. Rows are ordered by page name.
 function Roster.forScope(scope, opts)
 	checkType('Module:Roster.forScope', 1, scope, 'table')
@@ -88,6 +88,9 @@ function Roster.forScope(scope, opts)
 			end
 			if Scope.dateBounds(entry.name, 'Opened') then
 				table.insert(fields, 'Opened_EDTF=OpenedEdtf')
+			end
+			if Scope.dateBounds(entry.name, 'Opening') then
+				table.insert(fields, 'Opening_EDTF=OpeningEdtf')
 			end
 			if hasClosed and Scope.dateBounds(entry.name, 'Closed') then
 				table.insert(fields, 'Closed_EDTF=ClosedEdtf')
@@ -129,6 +132,7 @@ function Roster.forScope(scope, opts)
 						openedEdtf = emptyToNil(r.OpenedEdtf),
 						opening = emptyToNil(r.Opening),
 						openingPrecision = emptyToNil(r.OpeningPrecision),
+						openingEdtf = emptyToNil(r.OpeningEdtf),
 						closed = emptyToNil(r.Closed),
 						closedEdtf = emptyToNil(r.ClosedEdtf),
 						image = emptyToNil(r.Image),

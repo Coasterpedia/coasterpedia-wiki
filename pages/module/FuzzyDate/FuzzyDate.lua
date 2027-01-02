@@ -547,6 +547,33 @@ function FuzzyDate.format(edtf, opts)
 	return nil
 end
 
+--- An uncertain date for a column too narrow for it in one line: a year to set
+--- large, and the small words that go over or under it. "Late" over "2028",
+--- "2026" over "or later", "2027" over "to 2029". A month inside a wider date
+--- is dropped to its year. nil for a plain date, which the caller stacks.
+---@param edtf string|nil
+---@return string|nil above
+---@return string|nil year
+---@return string|nil below
+function FuzzyDate.stack(edtf)
+	local _, uncertain = FuzzyDate.format(edtf)
+	if not uncertain then return nil end
+	local y, part = edtf:match('^(%d%d%d%d)%-(%d%d)$')
+	if y then
+		local word = SEASON_NAMES[tonumber(part)] or YEAR_PART_NAMES[tonumber(part)]
+		return (word:gsub('%-$', '')), y, nil
+	end
+	local text = FuzzyDate.format(edtf, { year = true })
+	local base, rest = text:match('^(.+) (or %a+)$')
+	if base and not base:find(' ') then return nil, base, rest end
+	local circa = text:match('^c%. (%d%d%d%d)$')
+	if circa then return 'c.', circa, nil end
+	local a, b = text:match('^(%d%d%d%d)–(%d%d%d%d)$')
+	if a then return nil, a, 'to ' .. b end
+	if text:match('^%d%d%d%d%??$') then return nil, text, nil end
+	return nil, nil, text
+end
+
 --- A Cargo Date at its __precision (1 day, 2 month, 3 year), as EDTF, so an
 --- exact date and an uncertain one go through format() alike. A bare year, as
 --- YEAR(Opened) returns, passes through.

@@ -165,7 +165,7 @@ end
 --- any earlier, the unknown field kills the whole query.
 local function dateFields(tbl, field)
     local fields = { field, field .. '__precision' }
-    if schemaState.isAdded(tbl, field .. '_EDTF') and schemaState.readsNew(tbl) then
+    if schemaState.isAdded(tbl, field .. '_EDTF') and schemaState.readsNew(tbl, field .. '_EDTF') then
         table.insert(fields, field .. '_EDTF')
         table.insert(fields, field .. '_Earliest')
         table.insert(fields, field .. '_Latest')

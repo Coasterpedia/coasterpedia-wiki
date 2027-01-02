@@ -6,6 +6,8 @@ local suite			= ScribuntoUnit.new()
 local Milestones	= require("Module:Milestones")
 local Scope			= require("Module:Scope")
 
+local PENDING		= require("Module:SchemaState")._PENDING_STATE
+
 local realCargoQuery = mw.ext.cargo.query
 
 local function runWithMock(mockFn, fn)
@@ -279,6 +281,110 @@ function suite:testOverdueIsADateWhosePeriodHasGone()
 		.. ' OR (Rides.Opening__precision = 2', w, true)
 	self:assertStringContains('Rides.Status = "under construction"', w, true)
 	self:assertStringContains('Rides.Opening ASC', m.calls[3].args.orderBy, true)
+end
+
+--- Runs `fn` as if the Opening columns were in place on these tables.
+local function withBounds(tables, fn)
+	local was = {}
+	for _, t in ipairs(tables) do was[t], PENDING[t] = PENDING[t], 'live' end
+	local ok, err = pcall(fn)
+	for t, s in pairs(was) do PENDING[t] = s end
+	if not ok then error(err, 0) end
+end
+local ALL = { 'Amusement_Parks', 'Roller_Coasters', 'Rides', 'Water_Slides' }
+
+function suite:testOpeningBoundsAreNotAskedForBeforeTheRebuild()
+	local m = mock({})
+	runWithMock(m.fn, function()
+		for _, when in ipairs({ 'future', 'overdue', 'undated' }) do
+			Milestones.forScope(Scope.new(), { event = 'opening', when = when, order = 'asc', collapseIntoPark = true })
+		end
+		Milestones.forScope(Scope.new(), { event = 'opening', inYear = 2028 })
+	end)
+	self:assertEquals(16, #m.calls)
+	for _, c in ipairs(m.calls) do
+		self:assertNotStringContains('Opening_', (c.fields .. c.args.where .. c.args.orderBy):gsub('Opening__', ''), true)
+	end
+	local open = mock({})
+	runWithMock(open.fn, function()
+		Milestones.forScope(Scope.new(), { event = 'opening', when = 'openEnded' })
+	end)
+	self:assertEquals(0, #open.calls)
+end
+
+function suite:testOpeningsAreListedByTheirBounds()
+	local m = mock({})
+	withBounds(ALL, function()
+		runWithMock(m.fn, function()
+			for _, when in ipairs({ 'future', 'overdue', 'openEnded', 'undated' }) do
+				Milestones.forScope(Scope.new(), { event = 'opening', when = when, order = 'asc' })
+			end
+		end)
+	end)
+	local function where(i) return m.calls[i].args.where end
+	self:assertStringContains('Rides.Opening_Latest >= CURDATE()', where(3), true)
+	self:assertStringContains('Rides.Opening_Latest < CURDATE()', where(7), true)
+	self:assertStringContains('Rides.Opening_EDTF IS NOT NULL AND Rides.Opening_Latest IS NULL', where(11), true)
+	self:assertStringContains('Rides.Opening_EDTF IS NULL', where(15), true)
+	for i = 1, 16 do
+		-- "Late 2028" has no exact date, so asking for one would lose it.
+		self:assertNotStringContains('Opening IS NOT NULL', where(i), true)
+		self:assertNotStringContains('Opening__precision', where(i), true)
+	end
+	self:assertEquals('Rides.Opening_Latest ASC, Rides.Opening_Earliest DESC, Rides._pageTitle ASC', m.calls[3].args.orderBy)
+	self:assertEquals('Rides.Opening_Earliest ASC, Rides._pageTitle ASC', m.calls[11].args.orderBy)
+	self:assertStringContains('Rides.Opening_EDTF=Edtf', m.calls[3].fields, true)
+end
+
+--- Tables are rebuilt one at a time, so a list can hold rows of both sorts.
+function suite:testVagueOpeningsSortByPeriodEndAcrossBothSchemas()
+	local m = mock({ byTable = {
+		Rides = {
+			{ PageTitle = 'A year', SortDate = '2028-01-01', Prec = '3' },
+			{ PageTitle = 'B firm', SortDate = '2028-10-05', Prec = '1' },
+		},
+		Water_Slides = {
+			{ PageTitle = 'C early', SortDate = '', Prec = '', Edtf = '2028-37', Earliest = '2028-01-01', Latest = '2028-04-30' },
+			{ PageTitle = 'D late', SortDate = '', Prec = '', Edtf = '2028-39', Earliest = '2028-09-01', Latest = '2028-12-31' },
+			{ PageTitle = 'E range', SortDate = '', Prec = '', Edtf = '[2027..2029]', Earliest = '2027-01-01', Latest = '2029-12-31' },
+		},
+	} })
+	withBounds({ 'Water_Slides' }, function()
+		runWithMock(m.fn, function()
+			local rows = Milestones.forScope(Scope.new(), { event = 'opening', when = 'future', order = 'asc' })
+			self:assertEquals('C early,B firm,D late,A year,E range', pages(rows))
+			self:assertEquals('2028-39', rows[3].edtf)
+			self:assertEquals('3', rows[3].precision)
+			self:assertEquals(nil, rows[4].edtf)
+		end)
+	end)
+end
+
+function suite:testAVagueOpeningCollapsesIntoItsPark()
+	local late = { SortDate = '', Prec = '', Edtf = '2028-39', Earliest = '2028-09-01', Latest = '2028-12-31' }
+	local function row(title, over)
+		local r = { PageTitle = title }
+		for k, v in pairs(late) do r[k] = v end
+		for k, v in pairs(over or {}) do r[k] = v end
+		return r
+	end
+	local m = mock({
+		byTable = {
+			Amusement_Parks = { row('Pool') },
+			Water_Slides = {
+				row('Same', { Park = '[[Pool]]' }),
+				row('Year only', { Park = '[[Pool]]', SortDate = '2028-01-01', Prec = '3', Edtf = '2028', Earliest = '2028-01-01' }),
+			},
+		},
+		parkDates = { { PageTitle = 'Pool', SortDate = '', Prec = '', Edtf = '2028-39' } },
+	})
+	withBounds(ALL, function()
+		runWithMock(m.fn, function()
+			local rows = Milestones.forScope(Scope.new(), { event = 'opening', when = 'future', order = 'asc', collapseIntoPark = true })
+			self:assertEquals('Pool,Year only', pages(rows))
+			self:assertEquals(1, rows[1].collapsed)
+		end)
+	end)
 end
 
 function suite:testUndatedRowsComeByTitle()
